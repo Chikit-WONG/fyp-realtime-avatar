@@ -1,6 +1,8 @@
 # Release boundary
 
-This private collaboration repository is a public-source candidate, not a public release or an accepted full runtime. A valid source inventory is not permission to share unrelated company content with repository members or publish it publicly.
+English | [简体中文](RELEASE_BOUNDARY.zh-CN.md)
+
+This private collaboration repository is a public-source candidate, not a public release or an accepted full runtime. A valid source inventory is not permission to share unreviewed restricted material with repository members or publish it publicly.
 
 ## Included candidates
 
@@ -8,7 +10,7 @@ Project-authored measurement tools, original scenario scripts, documented integr
 
 ## Excluded material
 
-Company server snapshots and history; unpublished checkpoints; private reference recordings; company portraits; chat exports; server addresses, account names, keys and passwords; old deployment wrappers without provenance review; recordings without participant permission. None of these is necessary for the new baseline. Existing local demos remain separate and unchanged.
+Unreviewed deployment snapshots and history; unpublished checkpoints; restricted reference recordings or portraits; chat exports; server addresses, account names, keys and passwords; old deployment wrappers without provenance review; recordings without participant permission. None of these is necessary for the new baseline. Existing local demos remain separate and unchanged.
 
 Only explicit reviewed files may be staged for a future public release. Do not initialize or push a repository containing the parent workspace. Do not bundle model weights: preserve the per-component terms and point to fixed official downloads. A root code license cannot override model, dataset, image or third-party license terms.
 

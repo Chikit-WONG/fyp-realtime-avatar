@@ -1,32 +1,34 @@
-# 用户建库后的首次迁入
+# Initial import scope
 
-用户已创建并克隆 `Chikit-WONG/fyp-realtime-avatar`。2026-10-28 已核对远程为 Private、拥有推送权限、本地 main 尚无提交且没有其他工作文件。首批内容由独立准备目录复制到用户指定的克隆目录；旧目录不改动。组员名单尚未提供，本次不邀请成员。
+English | [简体中文](FIRST_IMPORT.zh-CN.md)
 
-## 首次迁入流程
+The owner created and cloned `Chikit-WONG/fyp-realtime-avatar`. On 2026-10-28, private visibility, push access and an initially empty local `main` branch were verified. The first import was completed in commit `c914e94`. Files were copied from a separate preparation directory into the designated clone; the original directory was unchanged. No member invitations have been sent because the member list is still pending.
 
-1. 检查该目录的 Git 根、origin 地址、当前分支、已有提交与未提交文件，确认是用户指定的 Private 仓库。
-2. 先展示迁入范围与已有文件的差异，再保留已有 README、LICENSE 或团队内容，按实际情况合并。不要覆盖或强推。
-3. 只迁入经过逐项核对的文件。候选范围：
-   - `.gitignore`、`.gitattributes`、`environment-cpu.yml`、`README.md`、`CONTRIBUTING.md`、`docs/` 和 `.github/PULL_REQUEST_TEMPLATE.md`；
-   - `adapters/`、`services/`、`tools/`、`tests/`、`integration_tests/`；
-   - `benchmark/` 的脚本、网页、场景定义和协议；
-   - `provenance/` 的公开来源、固定版本、许可副本和依赖锁；
-   - `research/` 的资料索引；
-   - `assets/generated/` 的本项目合成人物及来源记录。
-4. 复查个人路径、凭据、非公开数据、异常大文件和第三方权利范围；`.gitignore` 不能替代检查。
-5. 在克隆目录运行适用的 CPU 检查，记录通过、失败和跳过，不自动启动模型或 GPU。
-6. 用可读提交说明上传，核对远程内容和 Private 状态。收到成员名单后再处理邀请。
+## Import procedure
 
-## 不进入首批提交
+1. Check the Git root, `origin`, branch, existing commits and uncommitted files. Confirm the designated private repository.
+2. Review the proposed import against existing files. Preserve and merge existing README, LICENSE and team content as appropriate; do not overwrite or force-push.
+3. Import only individually reviewed files. The candidate scope is:
+   - `.gitignore`, `.gitattributes`, `environment-cpu.yml`, README and CONTRIBUTING files, `docs/`, and the pull-request templates, including their English and Chinese versions;
+   - `adapters/`, `services/`, `tools/`, `tests/` and `integration_tests/`;
+   - scripts, web client, scenarios and protocol under `benchmark/`;
+   - public sources, pinned versions, license copies and dependency locks under `provenance/`;
+   - the resource index under `research/`;
+   - the project's synthetic portrait and provenance under `assets/generated/`.
+4. Check personal paths, credentials, non-public data, unusually large files and third-party permissions. `.gitignore` does not replace this review.
+5. Run applicable CPU checks from the clone, recording passes, failures and skips. Do not automatically start models or GPUs.
+6. Push with a readable commit message and verify remote content and private visibility. Handle invitations after the member list is provided.
 
-- 毕业设计父目录及其 Git 历史；任何旧 Demo 快照、公司服务器代码或未公开权重。
-- 公司参考图、授权仅用于本地复现的人声、微信群导出和私人录屏。
-- `runtime/`、实际 Conda 环境、模型缓存、权重、镜像及大录像。
-- 服务器账户、SSH 配置、token、口令、私钥、预算账本和未脱敏日志。
-- 尚未确认分享范围的课程 PDF 和其他组员资料。
+## Excluded from the initial import
 
-## 迁入后的状态说明
+- The parent FYP workspace and its Git history; existing demo snapshots, restricted source code or unpublished weights.
+- Portraits without permission to share, voices authorized only for local reproduction, private chat exports and private screen recordings.
+- `runtime/`, actual Conda environments, model caches, weights, container images and large recordings.
+- Server accounts, SSH configurations, tokens, passwords, private keys, budget ledgers and unsanitized logs.
+- Course PDFs or teammates' materials whose sharing scope has not been established.
 
-仓库用于团队开发，不宣称三个模型已通过完整网页验收。现有 r13 是另一条历史工程分支，保留在原位置。未来如需将其部分内容加入团队仓库，另行核对公司授权、成员范围和依赖来源。
+## Status after import
 
-当前没有替项目代码统一指定开源许可证；Private 协作不改变各个上游组件的许可证。未来公开前再确认项目权属、许可和文件范围。
+This repository supports team development. It does not claim that the three models have passed complete browser acceptance. Historical r13 work is a separate engineering branch retained in its original location. Before importing any part of it, review permission to use and share it, repository membership and dependency provenance.
+
+No blanket open-source license has been assigned to the project code. Private collaboration does not change upstream licenses. Confirm ownership, licensing and the release file list before any future public release.

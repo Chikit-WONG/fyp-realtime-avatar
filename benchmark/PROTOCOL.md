@@ -1,5 +1,7 @@
 # Interactive avatar evaluation protocol, draft 2
 
+English | [简体中文](PROTOCOL.zh-CN.md)
+
 This protocol has not produced experimental results. It is a proposed engineering FYP protocol that must be frozen before formal testing.
 
 ## Published foundations and the added scope
@@ -8,7 +10,7 @@ This protocol has not produced experimental results. It is a proposed engineerin
 - Full-Duplex-Bench v1.5 (ICASSP 2026): real interruption, listener backchannel, speech addressed to another person, and background speech. https://arxiv.org/abs/2507.23159
 - TurnBench: jointly evaluate event recall, false positives, and reaction latency. https://turnbench.sesame.com/
 
-These are cited prior work, not newly invented tasks. Their full benchmarks and leaderboard scores are not reproduced by a small custom subset. Dataset code, audio and participant consent need their own review before any redistribution. Initial fixtures will be project-authored scripts and consented or synthetic recordings, not copied group-chat or company recordings.
+These are cited prior work, not newly invented tasks. Their full benchmarks and leaderboard scores are not reproduced by a small custom subset. Dataset code, audio and participant consent need their own review before any redistribution. Initial fixtures will be project-authored scripts and consented or synthetic recordings, with documented permission for the intended use.
 
 The additional avatar evaluation covers the visible tail of an obsolete reply, sound/video stopping skew, pose discontinuity, duplicate/ghost frames, black screens, and long-session drift. These video effects are not captured by a voice-only response-time score.
 
@@ -74,7 +76,7 @@ Prompt fixtures are development scripts only. Audio generation, participant cons
 
 ## Round-6 scope reconciliation (2026-10-27)
 
-The three planned renderer candidates are official SoulX-LiveAct, FlashHead Lite and MuseTalk 1.5. They are not three accepted Demos. The pinned OpenAvatarChat checkout has FlashHead and MuseTalk handlers but no LiveAct handler. Public integration, source/model locks and runtime acceptance remain prerequisites; company wrappers cannot fill that gap. A renderer that only passes fixed-audio replay stays in that track until full interaction is validated.
+The three planned renderer candidates are official SoulX-LiveAct, FlashHead Lite and MuseTalk 1.5. They are not three accepted Demos. The pinned OpenAvatarChat checkout has FlashHead and MuseTalk handlers but no LiveAct handler. Public integration, source/model locks and runtime acceptance remain prerequisites; unverified wrappers are not a substitute for that qualification. A renderer that only passes fixed-audio replay stays in that track until full interaction is validated.
 
 Compare lip sync, face appearance and displayed delivery on a documented common face region; report full-body motion separately. Record source-image versus source-video use, preprocessing time, face pixel coverage, native resolution and display scaling. MuseTalk can retain body movement from the source video, so whole-body smoothness is not solely evidence of its generation quality.
 

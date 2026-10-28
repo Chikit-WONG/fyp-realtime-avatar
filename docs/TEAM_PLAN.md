@@ -1,61 +1,63 @@
-# FYP 团队执行计划
+# FYP team plan
 
-更新：2026-10-28。此文件是建议的工作顺序，不是实验结果或新增 GPU 授权。
+English | [简体中文](TEAM_PLAN.zh-CN.md)
 
-建议题目：**面向实时交互数字人的端到端评测与打断恢复优化**。
+Updated: 2026-10-28. This is a proposed work sequence, not experimental results or authorization for additional GPU use.
 
-核心交付是可核查的个人设计、实现和实验。模型、框架及已有公司的成果分别注明来源；最终工程型或研究型分类由导师和课程确认。
+Suggested title: **End-to-End Evaluation and Interruption Recovery for Real-Time Conversational Avatars**.
 
-## 1. 建立私有协作仓库
+The main deliverables are verifiable individual design, implementation and experiments. Credit models, frameworks and existing external work separately. The supervisor and course staff will confirm the final engineering or research classification.
 
-- 用户已创建并克隆 `Chikit-WONG/fyp-realtime-avatar`；已核对 Private 可见性及仓库归属。
-- 首批内容按 FIRST_IMPORT.md 迁入。后续更新继续检查已有文件、远程和分支，避免覆盖组员的工作。
-- 首批内容包括自己的接口、测量工具、场景定义、CPU 测试、公开来源与环境锁定记录，以及协作文档。
-- 组员名单稍后提供；届时再确认任务负责人及邀请权限。
-- 不在项目父目录初始化或推送 Git，不覆盖其他 Demo，也不将私人服务器资料带入首批提交。
+## 1. Establish the private collaboration repository
 
-验收：组员能克隆仓库，读懂当前状态，运行 CPU 检查，找到自己负责的问题和结果存放规则。
+- The owner has created and cloned `Chikit-WONG/fyp-realtime-avatar`. Private visibility and repository ownership have been verified.
+- The initial files were imported according to [FIRST_IMPORT.md](FIRST_IMPORT.md). Continue checking existing files, the remote and the branch before updates to avoid overwriting teammates' work.
+- The initial content includes project-authored interfaces, measurement tools, scenario definitions, CPU tests, public-source and environment locks, and collaboration documents.
+- Team members will be specified later; task ownership and invitation permissions will then be confirmed.
+- Do not initialize or push Git from the parent project directory, overwrite other demos or include private server material in the initial import.
 
-## 2. 建立可比较的基线
+Acceptance: teammates can clone the repository, understand its status, run CPU checks, and find their tasks and the rules for storing results.
 
-- 继续已准备的 LiveAct、FlashHead Lite、MuseTalk 三模型试跑，共享语音链路、输入和测量方法。
-- 先完成可运行性检查，再形成正式比较。CPU 测试、校准录像和失败运行不算模型性能结果。
-- 在 HPC3 使用现有授权作业和预算；本阶段累计上限仍为 220 元，预计超预算先告知用户，结束确认 GPU 释放。
-- 固定正常短回答、长回答、语音打断、打断后恢复、视觉输入问答及附和误打断等场景。
-- 首次运行的少量样本作为试跑；正式测试的重复数与顺序依据试跑耗时、波动和剩余预算另行冻结。
+## 2. Establish comparable baselines
 
-验收：每个系统有真实网页声画、原始记录、失败说明和资源记录；缺失的指标明确留空。
+- Continue the prepared LiveAct, FlashHead Lite and MuseTalk pilot with a shared speech stack, inputs and measurement methods.
+- Qualify each runnable system before formal comparison. CPU tests, calibration recordings and failed runs are not model-performance results.
+- Use existing authorized HPC3 jobs and budgets. The current stage cap remains CNY 220. Notify the project owner before an expected overrun and confirm GPU release after each run.
+- Fix scenarios covering normal short answers, long answers, speech interruptions, recovery, camera-grounded questions and false interruptions caused by backchannels.
+- Treat the first small samples as a pilot. Freeze the formal repetition count and order later, using pilot duration, variability and the remaining budget.
 
-## 3. 定位跳变并选择一项主要改进
+Acceptance: each system has actual browser audio/video, raw records, failure explanations and resource records. Missing metrics remain explicitly missing.
 
-- 保留 r13 的历史录像和验收记录作为内部参考；它通过过完整网页语音功能检查，但姿态跳变和长期稳定性尚未完全解决。
-- 区分四个阶段：开始回答、回答结束、被打断、打断后重新回答。
-- 分别检查人物参考姿态、旧帧队列、音视频同步以及生成状态接续。它们是待验证原因，不预先认定根因。
-- 先用日志和已有录像缩小范围，再做有针对性的 GPU 验证。
-- 若公司允许使用、修改及向评审提供必要材料，r13 可成为工程实验底座；私有 GitHub 本身不代替这些授权。相关公司代码和素材不进入当前首批提交。
-- 原创改进尽量形成独立模块，在公开来源基线上复现。依据证据选定一个主要方向，避免同时改模型、音色、缓存和人物后无法解释效果。
+## 3. Diagnose discontinuities and select one main improvement
 
-验收：能说明问题发生在哪个阶段、改了什么、预计改善什么，以及可能损失什么。
+- Keep historical r13 recordings and acceptance records as an internal reference. It passed full browser speech-function checks, but pose jumps and long-session stability are not fully resolved.
+- Distinguish four stages: answer onset, answer completion, interruption, and the next answer after interruption.
+- Examine the reference pose, obsolete-frame queues, audio/video synchronization and generation-state continuity separately. These are candidate explanations, not established root causes.
+- Narrow the problem using logs and existing recordings before targeted GPU verification.
+- r13 may serve as an engineering baseline where permission to use, modify and provide necessary review materials is established. Private repository visibility does not replace those permissions. Restricted code and media are outside the current import scope.
+- Keep project-authored improvements modular where possible and reproduce them on public-source baselines. Choose one main direction from evidence; changing models, voices, buffers and portraits together would obscure the cause of any improvement.
 
-## 4. 做前后对照和消融
+Acceptance: explain when the problem occurs, what changed, what should improve and what may get worse.
 
-- 保存不变基线、单项改进和最终组合配置，使用相同输入和可比硬件条件。
-- 比较说完到首声/回答首帧、打断到旧声/旧画面停止、重新回答等待、卡顿、跳变、黑屏、误打断及资源消耗。
-- 浏览器呈现、浏览器解码、服务端首包和物理播放是不同口径，不混用。
-- 同时保留原尺寸画质录像和带输入声音的演示录像；精选视频只作展示。
-- 在一个系统上做深入消融，再检查主要方法能否迁移到其他系统；无效结果也保留。
+## 4. Compare versions and run ablations
 
-验收：每个结论能追溯到固定版本、配置、原始记录和统计方法。
+- Preserve the unchanged baseline, individual interventions and final combination, using identical inputs and comparable hardware.
+- Measure speech-end to first answer audio/video, interruption to obsolete audio/video stopping, recovery delay, stalls, jumps, black screens, false interruptions and resource use.
+- Browser presentation, browser decoding, server first packets and physical playback are different measurement levels; do not mix them.
+- Preserve both native-size quality recordings and demonstration recordings containing input audio. Selected clips are for illustration only.
+- Perform detailed ablations on one system, then test whether the main method transfers to the others. Retain negative results.
 
-## 5. 团队分工和答辩交付
+Acceptance: every conclusion is traceable to fixed revisions, configurations, raw records and statistical methods.
 
-以下是工作包，组员确定后再分配名字，不预先认定个人贡献：
+## 5. Allocate work and prepare the final deliverables
 
-- 系统与集成：模型接口、环境、HPC 启停和故障定位。
-- 测量与评测：音视频输入、时间口径、场景、原始记录及统计。
-- 连续性方法：依据基线证据实现改进，维护开关和消融配置。
-- 画质与报告：按固定规则检查嘴型、动作、跳变和黑屏，整理对比录像和论文图表。
+These are work packages, not assignments or claims of individual contribution:
 
-每个任务设一名负责人和一名复核人；人数不足时允许兼任。每位组员通过 Issue、PR、实验记录和个人贡献说明留下证据。AI 辅助的用途及人的核查也要记录。
+- Systems and integration: model interfaces, environments, HPC startup/shutdown and fault diagnosis.
+- Measurement and evaluation: audio/video inputs, timing boundaries, scenarios, raw records and statistics.
+- Continuity method: implement an evidence-driven intervention and maintain switches and ablation configurations.
+- Quality and reporting: inspect lip sync, motion, jumps and black screens using fixed criteria; prepare comparison videos and report figures.
 
-答辩前交付：可运行代码与说明、来源及许可记录、固定实验配置、原始指标、对比视频、局限分析和个人贡献声明。公开范围与评审访问方式分别确认。
+Assign an owner and reviewer to each task; roles may be combined if necessary. Each member should retain evidence through issues, pull requests, experiment records and an individual contribution statement. Record AI assistance and the human checks applied to it.
+
+Before the final presentation, deliver runnable code and instructions, source and license records, frozen configurations, raw metrics, comparison videos, limitations and individual contribution statements. Confirm public-release scope and reviewer access separately.

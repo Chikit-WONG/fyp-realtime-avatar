@@ -1,23 +1,27 @@
-## 问题与改动
+# Pull request
 
-关联 Issue：
+English | [简体中文](https://github.com/Chikit-WONG/fyp-realtime-avatar/blob/main/.github/PULL_REQUEST_TEMPLATE.zh-CN.md)
 
-说明原行为、改后的行为以及选择该方案的原因。
+## Problem and change
 
-## 验证
+Related issue:
 
-- 执行的命令、环境和结果：
-- 跳过、失败或尚未验证的部分：
-- 涉及模型实验时，填写配置、输入哈希、实验编号及原始记录位置：
+Describe the previous behavior, resulting behavior and why this approach was chosen.
 
-CPU 测试、合成校准和模型性能结果分别说明。涉及性能结论时附同条件基线，不只放精选录像。
+## Validation
 
-## 贡献与来源
+- Commands, environment and results:
+- Skipped, failed or unverified parts:
+- For model experiments, provide the configuration, input hashes, experiment ID and raw-record location:
 
-- 本人设计、实现、验证和分析：
-- 上游代码、组员协作及 AI 辅助：
-- 本次新增依赖或素材及其来源：
+Separate CPU tests, synthetic calibration and model-performance results. Support performance claims with a baseline under the same conditions, not only selected recordings.
 
-## 影响与待办
+## Contributions and sources
 
-记录兼容性、已知限制及后续任务。确认没有混入凭据、私有服务器快照、权重或未授权素材。
+- Your design, implementation, verification and analysis:
+- Upstream code, teammate contributions and AI assistance:
+- New dependencies or media and their sources:
+
+## Impact and follow-up
+
+Record compatibility, known limitations and remaining work. Confirm that no credentials, private deployment snapshots, weights or unauthorized media are included.

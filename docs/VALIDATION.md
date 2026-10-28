@@ -1,22 +1,24 @@
-# 首次迁入验证记录
+# Initial import validation
 
-日期：2026-10-28。仅针对协作仓库初始内容，无模型推理、无 GPU 使用。
+English | [简体中文](VALIDATION.zh-CN.md)
 
-## 已完成
+Date: 2026-10-28. This record covers the initial collaboration-repository content only, without model inference or GPU use.
 
-- 在 Windows 的现有独立 Conda 环境运行 `python -X utf8 -B -m unittest discover -s tests -v`：53 项通过，0 失败、0 跳过。
-- 运行 `python -X utf8 -I -B tools/preflight.py --scope specification`：规格有效，检查通过。
-- 检查首次迁入范围，保留公开来源和权重校验记录；权重、实际 Conda 环境和旧 Demo 未复制。
-- 补充协作约定、PR 模板、文件排除规则和 CPU 环境配方。
+## Completed checks
 
-本机实际测试版本：Python 3.11.17、NumPy 2.4.6、httpx 0.28.1。`environment-cpu.yml` 与这些 NumPy/httpx 版本对齐；此次复用了已有 Conda 环境，没有另建环境或重新执行全新安装。Linux 推理环境的 NumPy 等版本仍以原有独立锁文件为准。
+- In an existing independent Conda environment on Windows, `python -X utf8 -B -m unittest discover -s tests -v` passed 53 tests, with 0 failures and 0 skips.
+- `python -X utf8 -I -B tools/preflight.py --scope specification` passed with a valid specification.
+- The import scope was reviewed. Public-source and weight-checksum records were retained; weights, actual Conda environments and existing demos were not copied.
+- Collaboration guidelines, pull-request templates, exclusion rules and a CPU environment recipe were added.
 
-测试覆盖 PCM 协议、按轮次取消、60 秒上限、有界缓存、本机 HTTP 传输、下载校验和指标统计等。HTTP 测试使用临时本机回环端口，不连接真实模型服务。
+The actual test environment used Python 3.11.17, NumPy 2.4.6 and httpx 0.28.1. `environment-cpu.yml` matches those NumPy/httpx versions. An existing Conda environment was reused; a fresh environment was not created or installed during this validation. Linux inference dependencies, including NumPy, remain governed by their separate lock files.
 
-## 限制与待验证
+Tests cover the PCM protocol, per-turn cancellation, the 60-second limit, bounded buffers, local HTTP transport, download verification and metric analysis. HTTP tests use temporary local loopback ports and do not connect to real model services.
 
-- 第一遍在受限沙箱中超过 150 秒未完成；停止该进程后，在普通本机权限下同一组测试约 1.6 秒完成。未修改应用代码或放宽断言。
-- 尚未运行本次克隆目录的完整 GPU 推理、浏览器声画和端到端测试。
-- 未在新机器上执行完整的 Conda 创建及所有集成测试；不能把单元测试通过描述成完整安装已验证。
-- 规格检查报告 `runtime_ready: false` 是预期结果：克隆目录没有权重和运行验收回执，且 s3fd 辅助权重的再分发许可仍待核实。仓库仅包含相关元数据，不包含该权重。
-- 基线性能及改进效果应引用后续实际实验记录，不能从 CPU 检查推断。
+## Limitations and pending validation
+
+- The first run did not finish within 150 seconds in the restricted sandbox. After that process was stopped, the same tests completed in about 1.6 seconds under ordinary local permissions. Application code and assertions were unchanged.
+- Full GPU inference, browser audio/video and end-to-end tests have not been run from this clone.
+- A complete fresh Conda installation on another machine and all integration tests have not been verified. Passing unit tests is not proof of a complete installation.
+- The specification report's `runtime_ready: false` is expected: the clone lacks weights and runtime acceptance receipts, and redistribution terms for the auxiliary s3fd weights remain unverified. Only their metadata is included.
+- Baseline performance and improvement claims must cite subsequent real experiment records; they cannot be inferred from these CPU checks.
