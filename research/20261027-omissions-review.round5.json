@@ -1,0 +1,714 @@
+{
+  "date": "2026-10-27",
+  "round": 5,
+  "previous_entries": 117,
+  "added_entries": 12,
+  "total_entries": 129,
+  "added_ids": [
+    "duplug",
+    "duplugeval",
+    "maai",
+    "voxcpm",
+    "gptsovits",
+    "vibevoice",
+    "imtalker",
+    "stableavatar",
+    "personalive",
+    "airi",
+    "embodiedhead",
+    "freezeomni"
+  ],
+  "key_changes": [
+    {
+      "finding": "中文轮次有现成模型与完整语音系统",
+      "meaning": "Duplug补入优先资格检查；保留各头像主对照，先判断误打断和接话等待来自决策还是视频队列。MaAI提供可在CPU运行的另一类预测组件。",
+      "ids": [
+        "duplug",
+        "maai",
+        "freezeomni"
+      ]
+    },
+    {
+      "finding": "中文benchmark不必主要靠自己翻译",
+      "meaning": "Duplug-Eval有754例中文四场景；与HumDial真实录音配合，补视频停止/衔接和浏览器墙钟测量。",
+      "ids": [
+        "duplugeval",
+        "humdial",
+        "fdb"
+      ]
+    },
+    {
+      "finding": "TTS的两种流式要分开",
+      "meaning": "VoxCPM2、GPT-SoVITS补入中文专项。VibeVoice官方所查入口仍接完整文字；核心窗口化不等于能持续接LLM新token。",
+      "ids": [
+        "voxcpm",
+        "gptsovits",
+        "vibevoice",
+        "mossrealtime"
+      ]
+    },
+    {
+      "finding": "小模型与低维运动值得比较，但先看接口",
+      "meaning": "IMTalker有公开代码权重与姿态/视线控制；42FPS是作者渲染表现，当前所查Gradio仍接整段音频。",
+      "ids": [
+        "imtalker"
+      ]
+    },
+    {
+      "finding": "摄像头驱动与理解摄像头是不同任务",
+      "meaning": "PersonaLive做动作迁移；AIRI用VRM/Live2D呈现角色；二者不可直接与音频驱动视频生成或VLM看图理解混为一项。",
+      "ids": [
+        "personalive",
+        "airi",
+        "muvap"
+      ]
+    },
+    {
+      "finding": "长期稳定和听说统一还有方法参考",
+      "meaning": "StableAvatar用于长期身份/片段一致性；EmbodiedHead听说状态条件很相关，但目前没找到算法与权重，不能算已可部署。",
+      "ids": [
+        "stableavatar",
+        "embodiedhead"
+      ]
+    }
+  ],
+  "coverage_notes": [
+    {
+      "area": "中文全双工与轮次",
+      "gap": "Duplug模型/对话/训练分支、MaAI轻量预测和Freeze-Omni旧基线",
+      "remaining": "没有安装或真人测试；H100完整资源、中文噪声/回声、视觉接续尚未实测。"
+    },
+    {
+      "area": "真实流式TTS",
+      "gap": "逐项检查完整text、动态text输入、semantic-token和PCM音频输出",
+      "remaining": "Vox/GPT/Vibe所查入口不能直接视为持续追加文字；vLLM/社区加速集成另锁版本。"
+    },
+    {
+      "area": "视频生成与视频输入",
+      "gap": "IMTalker、StableAvatar、PersonaLive补齐轻量、长期稳定与摄像头动作迁移",
+      "remaining": "中文口型、因果输入、用户最后可见帧接续需验证；不扩大所有候选为主对照。"
+    },
+    {
+      "area": "中文数据与实验公平性",
+      "gap": "中文FDB四场景和默认/论文配置差异",
+      "remaining": "数据尚未下载核对；合成数据应与真人录音分层；不同指标版本不能直接拼榜。"
+    },
+    {
+      "area": "可复现发布",
+      "gap": "训练/推理/应用/展示网站分别核查，模型卡和代码许可证分开记录",
+      "remaining": "MaAI权重文件列表暂无法经网页读取，已有模型映射与仓库元数据；Freeze代码许可、EmbodiedHead权重未确认。"
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "project": "SoulX-Duplug",
+      "path": "dialogue_system/app.py",
+      "observation": "每轮创建独立stop_event，打断时发stop_audio；按服务端已发送音频时长比例截断历史，不是实际播放回执。所查代码没有头像视频通道，不能据此承诺画面也已取消。",
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/dialogue_system/app.py"
+    },
+    {
+      "project": "SoulX-Duplug",
+      "path": "dialogue_system/frontend/processor.js",
+      "observation": "AudioWorklet收到abort后把环形缓冲读指针追到写指针并输出静音，再恢复接收。可参考快速停声；仍需验证迟到包/新旧轮次隔离及新头像媒体队列。",
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/dialogue_system/frontend/processor.js"
+    },
+    {
+      "project": "SoulX-Duplug",
+      "path": "config/config.yaml",
+      "observation": "2560/16000=160ms块，640/16000=40ms前视，默认max_wait_num=8；对话README的评测配置是5。fallback等待规则不是普通接话的固定延迟。",
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/config/config.yaml"
+    },
+    {
+      "project": "MaAI",
+      "path": "README.md",
+      "observation": "共享encoder能减少多任务重复计算；inference_chunk_frames增大减少forward次数，也降低结果更新频率，需测决策时延和漏检。",
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/README.md"
+    },
+    {
+      "project": "VoxCPM2",
+      "path": "src/voxcpm/model/voxcpm2.py",
+      "observation": "generate_streaming接target_text字符串，先tokenize目标文本后分块yield声音。已证明音频输出流式，未证明动态文字输入。",
+      "url": "https://github.com/OpenBMB/VoxCPM/blob/main/src/voxcpm/model/voxcpm2.py"
+    },
+    {
+      "project": "GPT-SoVITS",
+      "path": "api_v2.py",
+      "observation": "gpt_streaming需匹配v2ProPlus/v5turbo/v5dev及模式2/3。请求持有全局推理锁；取消用shield等待在途worker步骤和generator关闭，再释放锁。应测下一轮等待，不把取消指令当瞬时算力释放。",
+      "url": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/api_v2.py"
+    },
+    {
+      "project": "VibeVoice-Realtime",
+      "path": "vibevoice/modular/modeling_vibevoice_streaming_inference.py",
+      "observation": "generate的tts_text_ids参数文档写Full text tokens，并整体.to(device)；内部按窗口切片。结合TODO和demo连接时text参数，不能把所查API称为已实现LLM增量输入。",
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/vibevoice/modular/modeling_vibevoice_streaming_inference.py"
+    },
+    {
+      "project": "IMTalker",
+      "path": "app.py",
+      "observation": "读取完整音频、一次采样运动序列后逐帧渲染。当前Gradio文件模式与实时声音到画面的接口仍有工程差距。",
+      "url": "https://github.com/bigai-nlco/IMTalker/blob/main/app.py"
+    },
+    {
+      "project": "PersonaLive",
+      "path": "inference_online.py",
+      "observation": "在线处理驱动图像帧/输出帧队列；不能仅凭streaming名词将其当音频驱动对话生成器。",
+      "url": "https://github.com/GVCLab/PersonaLive/blob/main/inference_online.py"
+    },
+    {
+      "project": "StableAvatar",
+      "path": "inference.sh",
+      "observation": "官方单卡脚本使用完整音频、50采样步及81帧片段；只证明长视频推理入口，未证明实时对话吞吐。",
+      "url": "https://github.com/Francis-Rings/StableAvatar/blob/main/inference.sh"
+    }
+  ],
+  "corrections_to_existing": [
+    {
+      "id": "fdb",
+      "change": "补入已公开的中文Duplug-Eval关联；中文主评测优先现成场景与HumDial真实录音，附加项目自己的视频连续性检查。"
+    },
+    {
+      "id": "flashtalk",
+      "change": "去重：SoulX-LiveTalk早期名称对应同一2512.23379论文与FlashTalk仓库，不新增一个候选；与GAIR的LiveTalk不同。"
+    },
+    {
+      "id": "mossrealtime",
+      "change": "新增对照说明：保持其已核查的push_text/end_text能力，与本轮仅确认完整文字→流式声音的入口区别对待，不按TTS名称判定。"
+    }
+  ],
+  "measurement_risks": [
+    "把接话决策延迟、TTS首块、浏览器可听/可见、打断停止和下一轮恢复分别计时；不能把Duplug理论240ms或减法估计295ms称为整套数字人延迟。",
+    "同一输入分别标注完整问题、句中停顿、短附和、真正改口；快速抢答但经常打断用户不能算净改进。",
+    "固定同一TTS、LLM、声音及视频渲染器，仅切换轮次策略；再做整套系统对照，两种结果分开。",
+    "核对默认配置和论文配置：Duplug默认8块fallback、论文5块；GPT音频块/lookahead；MaAI更新频率；全部写进版本清单。",
+    "语音停止要同时验证上游任务取消、浏览器缓冲、迟到音视频包、历史文本已播放范围；功能源码存在不等于整链验收。",
+    "合成中文FDB与真人录音分别报告；更改样本/协议后称FYP派生测试。PersonaLive摄像头驱动需另设任务，不与音频头像直接排同一榜。"
+  ],
+  "screened_existing_options": [
+    {
+      "name": "FLOAT",
+      "decision": "保留论文/离线画质参考，本轮不新增主部署",
+      "reason": "官方公开推理与checkpoint，但标CC-BY-NC-ND-4.0非商用且不可分发演绎版本；这是研究基线与公开修改版的区别，并非非商用FYP不能比较。IMTalker已提供相近运动潜变量路线。",
+      "url": "https://github.com/deepbrainai-research/float"
+    },
+    {
+      "name": "A²-LLM",
+      "decision": "跟踪发布",
+      "reason": "论文介绍联合语音与3D脸，所查作者仓库README只有标题，未见可部署代码/权重。500ms论文数字不可视为可复现Demo。",
+      "url": "https://github.com/Hooyoung-for-AI/A2-LLM"
+    },
+    {
+      "name": "SyncAnimation",
+      "decision": "暂列论文检索线索",
+      "reason": "官方IJCAI论文可见，但项目网站本轮404，尚未定位可核查的匹配代码与权重，不能当已开源可部署。",
+      "url": "https://www.ijcai.org/proceedings/2025/0185.pdf"
+    },
+    {
+      "name": "Realtime_human",
+      "decision": "作为DH_live社区应用参考",
+      "reason": "README列DINet/LSTM预训练文件，默认LLM/TTS配置为Volcengine API；本轮未确认完整权重下载和浏览器WASM复建，不能据full-stack字样认定全本地完整开源。",
+      "url": "https://github.com/DuanHangyu/Realtime_human"
+    },
+    {
+      "name": "SoulX-LiveTalk早期名称",
+      "decision": "合并至已收录FlashTalk",
+      "reason": "与2512.23379及SoulX-FlashTalk对应；不要和GAIR-NLP/LiveTalk混同或重复计数。",
+      "url": "https://github.com/Soul-AILab/SoulX-FlashTalk"
+    }
+  ],
+  "next_screening_order": [
+    "duplug",
+    "duplugeval",
+    "maai",
+    "mossrealtime",
+    "voxcpm",
+    "gptsovits",
+    "imtalker"
+  ],
+  "claim_boundary": "新增12项包含模块、数据及未发布观察项，并非12个验收通过的完整Demo。全部为资料与所列源码审查，无新增实测性能、模型下载、GPU操作或付费API调用。",
+  "gpu_submitted": false,
+  "new_compute_cost_CNY": 0,
+  "source_audit": [
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/main/README.md",
+      "blob_sha": "978974f0596ba2e624e73c82e1baa42ea5542c0d",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/main/config/config.yaml",
+      "blob_sha": "7cd5e0a101a0614e64017c82441eccb7668bf281",
+      "path": "config/config.yaml",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/README.md",
+      "blob_sha": "e0ba124bc9135464226b1a98926f87e0451e228e",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/docs/vibevoice-realtime-0.5b.md",
+      "blob_sha": "6ca2deb24edf31fa342bd7c407e66143056f59ed",
+      "path": "docs/vibevoice-realtime-0.5b.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "microsoft/VibeVoice",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/OpenBMB/VoxCPM/blob/main/README.md",
+      "blob_sha": "2d9880eda3ae1d2d1288ce0edfd4f53782792d8c",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "OpenBMB/VoxCPM",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/dialogue_system/app.py",
+      "blob_sha": "0cf4d436140554587ffb43db835e42506366fc90",
+      "path": "dialogue_system/app.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/main/service/session.py",
+      "blob_sha": "1d4051c8149d5b89b7ba9e1e46829e3c5a0d97fe",
+      "path": "service/session.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/vibevoice/modular/modeling_vibevoice_streaming_inference.py",
+      "blob_sha": "70a489582b88105998281209866d919e738dfc0a",
+      "path": "vibevoice/modular/modeling_vibevoice_streaming_inference.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "microsoft/VibeVoice",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/README.md",
+      "blob_sha": "ab7ad20a4d4f50828c869bd961e572b9ad4f9cca",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "RVC-Boss/GPT-SoVITS",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/README.md",
+      "blob_sha": "bf68830610139ee2130cc773b9b050e59d76c220",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Francis-Rings/StableAvatar/blob/main/README.md",
+      "blob_sha": "a2c0003980dc4e9ba467edc0523094cf37eb1424",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Francis-Rings/StableAvatar",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/bigai-nlco/IMTalker/blob/main/README.md",
+      "blob_sha": "dd11a7da768c8994fa432ed0a00227b5aa538c39",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "bigai-nlco/IMTalker",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/moeru-ai/airi/blob/main/README.md",
+      "blob_sha": "49e460d4c35a3a6019b7844c6120c3bab0dd99b0",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "moeru-ai/airi",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/LICENSE",
+      "blob_sha": "7c9fbf0f49f3dd72b3ff8bc28de1de49fd18be5d",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap.md",
+      "blob_sha": "5b8a1c4e16f58a0f9d65c01866bd45d479410e0e",
+      "path": "readme/vap.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap_nod_para.md",
+      "blob_sha": "b387e07015a1af328e0dfdcb25bac824b8913251",
+      "path": "readme/vap_nod_para.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/main/service/model.py",
+      "blob_sha": "b643450fe38542a0c4cba4962a4f6b6c0704c1f7",
+      "path": "service/model.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/main/service/engine.py",
+      "blob_sha": "53d0f37ee8b87761e03625d38fe88483f6b75f7e",
+      "path": "service/engine.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/GVCLab/PersonaLive/blob/main/README.md",
+      "blob_sha": "eaec2459a1d2b7b51e766cb65b7b0c0735568d60",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "GVCLab/PersonaLive",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/GVCLab/PersonaLive/blob/main/LICENSE",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "GVCLab/PersonaLive",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/api_v2.py",
+      "blob_sha": "891ed2955d135d475245899d01e516e16c6fbccd",
+      "path": "api_v2.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "RVC-Boss/GPT-SoVITS",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/dialogue_system/frontend/script.js",
+      "blob_sha": "bf629cd1a68efcb031e9c343b1f738b1aeedf2b2",
+      "path": "dialogue_system/frontend/script.js",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/config/config.yaml",
+      "blob_sha": "7cd5e0a101a0614e64017c82441eccb7668bf281",
+      "path": "config/config.yaml",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/main/LICENSE",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/bigai-nlco/IMTalker/blob/main/LICENSE",
+      "blob_sha": "ac201d6b4c3007af290a2784b13845e5bba9bfd7",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "bigai-nlco/IMTalker",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/moeru-ai/airi/blob/main/LICENSE",
+      "blob_sha": "1bd715572472cd766a5c1444a467f5f011b14aaa",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "moeru-ai/airi",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-Duplug/blob/dialogue-system/dialogue_system/frontend/processor.js",
+      "blob_sha": "a92017101bf452c3a905adba36822591e338654d",
+      "path": "dialogue_system/frontend/processor.js",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Soul-AILab/SoulX-Duplug",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/OpenBMB/VoxCPM/blob/main/src/voxcpm/model/voxcpm2.py",
+      "blob_sha": "174dea3b8e1d553f53073183bbe7d6b0bd457917",
+      "path": "src/voxcpm/model/voxcpm2.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "OpenBMB/VoxCPM",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/microsoft/VibeVoice/blob/main/demo/web/app.py",
+      "blob_sha": "4985c7db15e838492d50b6ebd4fddeddf55de765",
+      "path": "demo/web/app.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "microsoft/VibeVoice",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/GVCLab/PersonaLive/blob/main/inference_online.py",
+      "blob_sha": "ee8afb9e2235022e0d1b08576a4f20af96b0cc59",
+      "path": "inference_online.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "GVCLab/PersonaLive",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/bigai-nlco/IMTalker/blob/main/app.py",
+      "blob_sha": "7815759f1dfb254d116ff83af775f423b60430f9",
+      "path": "app.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "bigai-nlco/IMTalker",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Francis-Rings/StableAvatar/blob/main/inference.sh",
+      "blob_sha": "55ddae118ad7bd613381be578307b3b7cbeab80d",
+      "path": "inference.sh",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Francis-Rings/StableAvatar",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Francis-Rings/StableAvatar/blob/main/LICENSE.txt",
+      "blob_sha": "89282bc0d4adcd69235c4e3680bba83b52f7b364",
+      "path": "LICENSE.txt",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Francis-Rings/StableAvatar",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/src/maai/models/config.py",
+      "blob_sha": "3bb58b9bd1bdd953838e655a28efd3c6bc4adb53",
+      "path": "src/maai/models/config.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/VITA-MLLM/Freeze-Omni/blob/main/README.md",
+      "blob_sha": "ec9951f5e4bb11c3f5f257277f12cfd35e634e83",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "VITA-MLLM/Freeze-Omni",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/03skyboy/EmbodiedHead/blob/main/README.md",
+      "blob_sha": "9604452fad3ddbcc07d3d461811e62596ebd3ac8",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "03skyboy/EmbodiedHead",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Hooyoung-for-AI/A2-LLM/blob/main/README.md",
+      "blob_sha": "bf7b3cd9dc59f1989353ec826943bb5c6baac7a5",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "Hooyoung-for-AI/A2-LLM",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/deepbrainai-research/float/blob/main/README.md",
+      "blob_sha": "35c928881b877a9f854292eec911cc4cca4bedde",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "deepbrainai-research/float",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/DuanHangyu/Realtime_human/blob/main/README.md",
+      "blob_sha": "643d1e7687dd204d6a46e61338d181d6e8f0b085",
+      "path": "README.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "DuanHangyu/Realtime_human",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/src/maai/model.py",
+      "blob_sha": "d93df83b805513e12bd41c868ba72ed5331b3acb",
+      "path": "src/maai/model.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/readme/vap_bc.md",
+      "blob_sha": "5ecaa3cad943a05fdb6a89d54642b8474c65ddf1",
+      "path": "readme/vap_bc.md",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/MaAI-Kyoto/MaAI/blob/main/src/maai/util.py",
+      "blob_sha": "c3157a8ee193f0b44bdefddaa91b838295cc3a1e",
+      "path": "src/maai/util.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "MaAI-Kyoto/MaAI",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/VITA-MLLM/Freeze-Omni/blob/main/bin/server.py",
+      "blob_sha": "533b5fdc8a59929029fdf9c3dc178d182b3c9551",
+      "path": "bin/server.py",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "VITA-MLLM/Freeze-Omni",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/RVC-Boss/GPT-SoVITS/blob/main/LICENSE",
+      "blob_sha": "f1d3206c3b40e0bcdc73384635ab8c59d377c997",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "RVC-Boss/GPT-SoVITS",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE",
+      "blob_sha": "abd7fd66f359b65b3f65c9b495f24a5120e9b98e",
+      "path": "LICENSE",
+      "round": 5,
+      "checked_date": "2026-10-27",
+      "repository": "OpenBMB/VoxCPM",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    }
+  ],
+  "web_sources": [
+    {
+      "url": "https://arxiv.org/html/2603.14877v1",
+      "scope": "Duplug模拟在线实验、计时边界和四类中文数据；非浏览器AV测量"
+    },
+    {
+      "url": "https://huggingface.co/datasets/Soul-AILab/SoulX-Duplug-Eval",
+      "scope": "754例中文场景与617例英文补充、Apache-2.0"
+    },
+    {
+      "url": "https://huggingface.co/maai-kyoto/vap_ch_kyoto",
+      "scope": "MIT模型元数据；模型卡正文为空"
+    },
+    {
+      "url": "https://huggingface.co/maai-kyoto/vap_ch",
+      "scope": "CC-BY-NC-ND-4.0，与京都子集不同"
+    },
+    {
+      "url": "https://huggingface.co/maai-kyoto/vap_bc_ch",
+      "scope": "中文附和MIT权重仓库元数据"
+    },
+    {
+      "url": "https://huggingface.co/Soul-AILab/SoulX-Duplug-0.6B",
+      "scope": "中英模型与Apache-2.0元数据"
+    },
+    {
+      "url": "https://huggingface.co/openbmb/VoxCPM2",
+      "scope": "Apache-2.0及参数元数据"
+    },
+    {
+      "url": "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B",
+      "scope": "MIT、英语、参数元数据"
+    },
+    {
+      "url": "https://huggingface.co/cbsjtu01/IMTalker",
+      "scope": "主要权重MIT与代码Apache-2.0不同"
+    },
+    {
+      "url": "https://huggingface.co/FrancisRing/StableAvatar",
+      "scope": "MIT卡与基础模型元数据差异"
+    },
+    {
+      "url": "https://huggingface.co/huaichang/PersonaLive",
+      "scope": "Apache-2.0模型卡"
+    },
+    {
+      "url": "https://huggingface.co/VITA-MLLM/Freeze-Omni",
+      "scope": "Apache-2.0权重卡，不自动覆盖缺LICENSE的源码"
+    },
+    {
+      "url": "https://huggingface.co/lj1995/GPT-SoVITS",
+      "scope": "MIT模型家族仓库元数据"
+    },
+    {
+      "url": "https://03skyboy.github.io/EmbodiedHead/",
+      "scope": "公开展示及体验入口，未实际连接"
+    },
+    {
+      "url": "https://arxiv.org/abs/2604.17211",
+      "scope": "听说状态条件论文；源码/权重未确认"
+    }
+  ],
+  "unresolved_reads": [
+    {
+      "source": "MaAI与Duplug模型文件列表",
+      "status": "HF树页面不可读取；已取得官方代码映射和模型元数据，不能冒充文件哈希验收"
+    },
+    {
+      "source": "AIRI完整递归源码树",
+      "status": "只读请求长时间未返回后停止等待；README及LICENSE已读，未声称完成取消实现审查"
+    },
+    {
+      "source": "HF model_search",
+      "status": "连接器接口不可用；改用已知官方仓库元数据和官方页面"
+    }
+  ],
+  "stop_rule": "调研目录用于覆盖与筛选，不以资源总数为目标。当前最有决策价值的变化是中文轮次/数据与TTS接口边界；下一步先做少量资格检查，再决定HPC3小试，不把129项全部部署。"
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "name": "public-three-renderer-pilot-r1",
+  "phase": "pilot",
+  "status": "CPU interfaces qualified; browser and GPU qualification pending",
+  "renderers": ["liveact", "flashhead_lite", "musetalk_1_5"],
+  "framework": "pinned public OpenAvatarChat; own public LiveAct bridge",
+  "sources": "Only pinned public code, public weights, and project-generated reference portrait/fixtures",
+  "shared_stack": {
+    "vad": "Silero public bundled checkpoint",
+    "asr": "SenseVoiceSmall",
+    "end_of_utterance": "SmartTurn v3.1 CPU ONNX",
+    "semantic_interruption": "public Qwen2.5-VL-7B-Instruct local endpoint",
+    "llm": "public Qwen2.5-VL-7B-Instruct local endpoint",
+    "tts": "public CosyVoice-300M-SFT built-in Chinese female speaker",
+    "input_voice": "CosyVoice-300M-SFT built-in Chinese male, generated once and content-hash frozen",
+    "sample_rate": 24000,
+    "frames_per_second": 25,
+    "max_output_tokens": 256,
+    "temperature": 0,
+    "camera": "640x480 generated blue-square/red-circle numeric scene; swap numbers for a counterfactual video-input check",
+    "browser": "same visible Edge extension-controlled WebRTC client",
+    "source_portrait": "assets/generated/neutral-front-avatar-v1.png"
+  },
+  "hardware_plan": {
+    "server": "HPC3",
+    "gpus": "3 x H100 80GB, same allocation and node for all three groups",
+    "cpu_cores": 24,
+    "memory_GiB": 240,
+    "liveact": "renderer GPU0+GPU1; ASR GPU0; shared VLM+TTS GPU2",
+    "flashhead_lite": "renderer+ASR GPU0; GPU1 unused; shared VLM+TTS GPU2",
+    "musetalk_1_5": "renderer+ASR GPU0; GPU1 unused; shared VLM+TTS GPU2",
+    "accounting": "Report both the three allocated GPUs and the actually used GPUs. This first qualification does not establish minimum resources."
+  },
+  "schedule": {
+    "max_allocation_minutes": 180,
+    "common_startup_and_fixture_minutes": 20,
+    "renderer_startup_total_minutes": 55,
+    "tests_and_reconnect_total_minutes": 60,
+    "optional_stability_total_minutes": 30,
+    "export_and_cleanup_minutes": 15,
+    "per_renderer_cases": ["normal_short", "normal_long", "voice_barge_then_recovery", "recovery_followup", "video_number_then_swap", "backchannel_false_interrupt"],
+    "repeats_per_case": 2,
+    "total_scenario_runs": 36,
+    "order": ["flashhead_lite", "musetalk_1_5", "liveact"],
+    "order_caveat": "Qualification order is not randomized and will be reported. Formal evaluation will use balanced order after feasibility is known.",
+    "failure_policy": "Retain every failure, timeout and invalid browser session; diagnose before any separate retry. No automatic repeated GPU allocation."
+  },
+  "measurements": [
+    "input speech end to browser output audio onset, with raw PCM/event evidence",
+    "input speech end to first answer-related presented video frame, independently annotated from synchronized recording",
+    "interruption onset to old audio stop and old motion stop, keeping ambiguous cases unscored",
+    "replacement speech end to new answer audio/video onset",
+    "video frame gaps, black frames, reference-pose jumps and ghosting",
+    "face identity/lip motion and temporal stability, with original decoded output size retained",
+    "vision number correctness and false interruption on backchannel",
+    "GPU memory/utilization, failures, startup duration and actual charged elapsed time"
+  ],
+  "quality_controls": {
+    "native_recording": "Record decoded remote video/audio without resizing for quality review; this is not a presentation clock or original lossless generation output.",
+    "presentation_recording": "Record the visible output with input scene and stereo input/output audio; preserve aspect ratio.",
+    "conditioning": "All receive the same portrait, but renderer-specific crops are logged. MuseTalk changes a face ROI on a static source while LiveAct/FlashHead generate movement; report these differences instead of attributing them to quality alone.",
+    "calibration": "Before GPU: verify received, decoded and presented FPS, interruption tones, both recording files and reconnect. Calibration tones are excluded from model results.",
+    "reporting": "Separate browser clock estimates, recording annotations, decoded-video quality and physical microphone/speaker measurements. Physical measurements are not performed by this automated pilot."
+  },
+  "compute_spend": {
+    "partition": "acd_u",
+    "rate_CNY_per_GPU_hour": 2.4,
+    "max_new_cost_CNY": 21.6,
+    "approved": true,
+    "stage_cap_CNY": 220,
+    "approval_date_local": "2026-10-28",
+    "note": "One pilot approved up to 21.60 CNY under a 220 CNY shared stage cap, conditional on restored browser control and fresh calibration. Fresh shared budget check still required before reserve/submit; preserve all old jobs and reservations. No automatic retries or scheduled follow-up authorized."
+  },
+  "required_before_submission": [
+    "Browser extension runtime operational and CPU voice/video/dual recording/reconnect qualified",
+    "Direct budget authorization covering fresh ledger commitments plus this maximum",
+    "Runtime source/config/environment hash manifest frozen and reviewed",
+    "Exact-job Slurm identity, H100 UUID/order/MIG/idle checks and bounded supervision/cleanup verified",
+    "No other service or old Demo is modified"
+  ],
+  "formal_results_exist": false
+}

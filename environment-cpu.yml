@@ -1,0 +1,10 @@
+# Unit/loopback tests only; full inference uses the separate Linux locks.
+name: fyp-avatar-cpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - numpy==2.4.6
+      - httpx==0.28.1

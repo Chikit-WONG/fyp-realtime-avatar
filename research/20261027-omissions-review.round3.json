@@ -1,0 +1,473 @@
+{
+  "date": "2026-10-27",
+  "round": 3,
+  "previous_entries": 92,
+  "added_entries": 16,
+  "total_entries": 108,
+  "added_ids": [
+    "openspline",
+    "fireredchat",
+    "unmute",
+    "kyutaidsm",
+    "pockettts",
+    "funaudiochat",
+    "opens2s",
+    "echoavatar",
+    "omnimateref",
+    "omniforcing",
+    "tightbench",
+    "anambench",
+    "metamuseref",
+    "fishspeech",
+    "chatterbox",
+    "whisperstream"
+  ],
+  "key_changes": [
+    {
+      "finding": "FlashHead已有另一套公开完整交互入口",
+      "meaning": "新增OpenSpline，优先核对它的现成服务、播放器和取消机制，再决定是否自行重写；这不是新基础模型。",
+      "ids": [
+        "openspline"
+      ]
+    },
+    {
+      "finding": "中文打断控制和完整语音栈也有现成方案",
+      "meaning": "FireRedChat的目标说话人pVAD/中英EoT已公开；Unmute能借鉴队列隔离但默认英法。半级联和中文能力不按宣传推断。",
+      "ids": [
+        "fireredchat",
+        "unmute",
+        "kyutaidsm"
+      ]
+    },
+    {
+      "finding": "Anam公开了评测工具，但没因此公开模型",
+      "meaning": "现有代码区分整机比较和共享语音栈比较；可用于FYP评测方法。另有Tight部署测试，但冷启动总时长不是回复延迟。",
+      "ids": [
+        "anambench",
+        "tightbench"
+      ]
+    },
+    {
+      "finding": "补齐成熟ASR、中文TTS与CPU语音候选",
+      "meaning": "Whisper/SimulStreaming、Fish、Chatterbox补入；Pocket/Turbo/Nano的快速英语配置不能用来承诺中文性能。",
+      "ids": [
+        "whisperstream",
+        "fishspeech",
+        "chatterbox",
+        "pockettts"
+      ]
+    },
+    {
+      "finding": "状态转换与全身3D还有不同路线",
+      "meaning": "EchoAvatar已有流式动作代码/模型；OmniMate仅确认论文；OmniForcing已发示例权重但完整流式管线仍待发布。",
+      "ids": [
+        "echoavatar",
+        "omnimateref",
+        "omniforcing"
+      ]
+    },
+    {
+      "finding": "语音端到端与全双工发布状态必须分开",
+      "meaning": "Fun-Audio-Chat/OpenS2S都有语音代码模型，但不能据此说自主双工与头像打断全部完成；Meta Muse只作闭源技术参考。",
+      "ids": [
+        "funaudiochat",
+        "opens2s",
+        "metamuseref"
+      ]
+    }
+  ],
+  "coverage_notes": [
+    {
+      "area": "模型、框架、现成Demo",
+      "gap": "增加FlashHead的OpenSpline集成和完整语音框架，进一步区分公开源码/模型/完整对话/商业API。",
+      "remaining": "需固定代码及模型revision，CPU预检后验证H100/中文/音视频接口；本轮没有安装验收。"
+    },
+    {
+      "area": "说话人检测与轮次",
+      "gap": "FireRedChat把‘谁在说话’和‘是否说完’拆开，给误打断提供对照；Unmute提供队列隔离实现。",
+      "remaining": "pVAD依赖目标说话人参考；需同条件测误接受/误拒绝及口音，不能把识别率提升推成画面连续性提升。"
+    },
+    {
+      "area": "浏览器真正停止及恢复",
+      "gap": "OpenSpline两个传输路径采用不同打断机制，已读到WebSocket明确清声画队列；保留动作条件避免返回参考图。",
+      "remaining": "WebRTC只见静音排空，未见同等帧队列清除；生成上下文是否对应最后实际显示画面、断网/积压后是否跳变仍待实测。"
+    },
+    {
+      "area": "背景与人物切换",
+      "gap": "OpenSpline已有背景配置；EchoAvatar提供可控3D身体路线。",
+      "remaining": "固定alpha贴图不是动态抠像；切换人物是否需要重新预热、消耗多少GPU、手部边缘是否穿帮都须测。"
+    },
+    {
+      "area": "语言与资源匹配",
+      "gap": "补成熟Whisper和中文TTS、英法低资源语音；训练资源与推理资源、激活参数与总权重分开。",
+      "remaining": "不把英语极小模型当中文方案；不将35B-A3B视作只存3B；具体VRAM/冷暖启动尚未测。"
+    },
+    {
+      "area": "benchmark复用与有效性",
+      "gap": "Anam公开可重算数据及两类比较，Tight公开部署失败和冷暖时间；已有StreamEval/HumDial继续保留。",
+      "remaining": "评分/任务/语种/硬件/观测端点改动需叫FYP派生实验；商家利益关联、样本选择和缺失值不能隐藏。"
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "project": "OpenSpline",
+      "path": "session.py · interrupt / _append",
+      "observation": "轮次epoch更新、输入与媒体队列清理，推理完成后再次拒绝旧epoch；打断时保留动作条件。未据此证明模型状态已回到最后可见帧。",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/server/src/openspline_server/session.py"
+    },
+    {
+      "project": "OpenSpline",
+      "path": "browser/src/socket.ts",
+      "observation": "WebSocket打断会stop待播AudioBufferSource、释放并清空图像队列，异步解码后也复查epoch。",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/browser/src/socket.ts"
+    },
+    {
+      "project": "OpenSpline",
+      "path": "browser/src/index.ts",
+      "observation": "WebRTC打断清计时器，短暂mute等待旧RTP排空；没有看到与WebSocket相同的显式视频队列清除。此差异是测试假设，不是已经测出的故障。",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/browser/src/index.ts"
+    },
+    {
+      "project": "Unmute",
+      "path": "unmute/unmute_handler.py",
+      "observation": "打断更换输出队列，旧TTS保留旧队列引用，清FastRTC队列并取消LLM/TTS任务，防止旧任务迟到污染新回答。",
+      "url": "https://github.com/kyutai-labs/unmute/blob/main/unmute/unmute_handler.py"
+    },
+    {
+      "project": "FireRedChat",
+      "path": "examples/fireredchat_worker.py",
+      "observation": "实际worker加载pVAD、ChineseModel、Ollama本地LLM、FireRedASR/TTS；不能仅凭根README的Apache徽章推断默认TTS权重同许可。",
+      "url": "https://github.com/fireredchat-submodules/agents/blob/fireredchat/examples/fireredchat_worker.py"
+    },
+    {
+      "project": "Anam benchmark",
+      "path": "studies/benchmark/README.md",
+      "observation": "证据包可在CPU离线重算双声道能量计时和bootstrap；原始会话录音不公开，重做真人实验需另配账号。",
+      "url": "https://github.com/anam-org/avatar-benchmark/blob/main/studies/benchmark/README.md"
+    }
+  ],
+  "measurement_risks": [
+    "广播帧、浏览器合成、AudioContext排期和物理播放是不同测量端点。WebRTC/WS还可能表现不同。",
+    "GPU模型状态可能走在实际播放之前；保留最新生成状态不等于无缝接回最后可见姿态。这是待验证假设。",
+    "冷容器生成整段视频的时间包含初始化；热服务首回应、连接时间、持续FPS分别报告。",
+    "厂商完整栈与同语音栈实验分别报告；不把两组差值全归因某个模型/协议。",
+    "默认云服务、研究受限权重、未发布模块和语言限制必须显示；这些不是一律不能做FYP的理由。"
+  ],
+  "screened_existing_options": [
+    {
+      "name": "Wav2Lip",
+      "decision": "补作经典口型基线文献；当前三主对照已有MuseTalk，不再同时扩大首轮口型部署数。",
+      "reason": "源码/预训练权重公开，原版声明研究/学术/个人用途；商业sync服务不等于旧开源模型。",
+      "url": "https://github.com/Rudrabha/Wav2Lip"
+    },
+    {
+      "name": "SadTalker",
+      "decision": "保留离线说话头像参考，暂不优先用于低延迟打断主实验。",
+      "reason": "当前README已改Apache-2.0，不能沿用早期一律非商用说法；主要公开路径是音频生成整段视频。",
+      "url": "https://github.com/OpenTalker/SadTalker"
+    },
+    {
+      "name": "MultiTalk",
+      "decision": "多人视频是可选展示方向，首轮仍按用户选择的单人对话；已有InfiniteTalk/LongCat后续模型。",
+      "reason": "低显存/4–8步生成不证明完整实时双工；参考其APG对长期颜色累积的处理。",
+      "url": "https://github.com/MeiGen-AI/MultiTalk"
+    }
+  ],
+  "next_screening_order": [
+    "先用CPU审计OpenSpline、OAC、Mynah的同一FlashHead接口与取消路径，保留现成原版及具体差异；不先重写旧Demo。",
+    "语音主线先保持同一公开中文ASR/LLM/TTS；FireRedChat作为轮次控制候选，Unmute作为源码参考；双工模型只择一比较。",
+    "评测先借鉴HumDial/StreamEval场景及Anam共享链路方法，冻结正常/打断/附和/噪声/恢复/重连场景和测量端点。",
+    "以后仅对通过接口与授权素材检查的组合提出HPC3小试预算；本轮未启动或预约新计算。"
+  ],
+  "claim_boundary": "2026-10-27资料与关键源码查漏：本次16项新增是项目/组件/评测/闭源技术观察，不是16个已验收开源Demo。没有下载模型权重、启动GPU、改旧版或新增定时任务；不能宣称延迟改善或问题已修复。",
+  "gpu_submitted": false,
+  "new_compute_cost_CNY": 0,
+  "source_audit": [
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/README.md",
+      "blob_sha": "6a169e8fa033977634f904310e117b0984b6f92a",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "tight-studio/open-source-talking-avatar-benchmark",
+      "url": "https://github.com/tight-studio/open-source-talking-avatar-benchmark/blob/main/README.md",
+      "blob_sha": "a1816f870fa4b68ea399f539185d4031d136c1e1",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/unmute",
+      "url": "https://github.com/kyutai-labs/unmute/blob/main/README.md",
+      "blob_sha": "487a807a9d9bff2617b8ee8f7212c93c1b1759da",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/pocket-tts",
+      "url": "https://github.com/kyutai-labs/pocket-tts/blob/main/README.md",
+      "blob_sha": "335d4274a93e91be3ee3d1920174e8a582afdf60",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "FireRedTeam/FireRedChat",
+      "url": "https://github.com/FireRedTeam/FireRedChat/blob/main/README.md",
+      "blob_sha": "90202983cae1f8c29adb2960ab990c05227ad531",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "CASIA-LM/OpenS2S",
+      "url": "https://github.com/CASIA-LM/OpenS2S/blob/main/README.md",
+      "blob_sha": "1ed91a60742605d7c26849f6ce2faf4001ead1f4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "RobinWitch/EchoAvatar",
+      "url": "https://github.com/RobinWitch/EchoAvatar/blob/main/readme.md",
+      "blob_sha": "9ddcf584d6d5390f5a73999e4c33afe188391053",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "tight-studio/open-source-talking-avatar-benchmark",
+      "url": "https://github.com/tight-studio/open-source-talking-avatar-benchmark/blob/main/REPORT.md",
+      "blob_sha": "6c2c9b8f414db44151f5d73e9fec36cb670908fd",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/unmute",
+      "url": "https://github.com/kyutai-labs/unmute/blob/main/docs/browser_backend_communication.md",
+      "blob_sha": "eee5d7520cd593f9f1036626397e6b16de230e71",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "FireRedTeam/FireRedChat",
+      "url": "https://github.com/FireRedTeam/FireRedChat/blob/main/fireredtts-server/README.md",
+      "blob_sha": "c45901535793108f43161699ee99e167322c2fec",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "anam-org/avatar-benchmark",
+      "url": "https://github.com/anam-org/avatar-benchmark/blob/main/LICENSE",
+      "blob_sha": "4c36bf19a6939b6cadadbd5a9fb6482458996a96",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/pocket-tts",
+      "url": "https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE",
+      "blob_sha": "31aa79387f27e730e33d871925e152e35e428031",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "QwenAudio/Fun-Audio-Chat",
+      "url": "https://github.com/QwenAudio/Fun-Audio-Chat/blob/main/README.md",
+      "blob_sha": "3cbd4a3027c667768f82ffbbff27559be2f14a6b",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "QwenAudio/Fun-Audio-Chat",
+      "url": "https://github.com/QwenAudio/Fun-Audio-Chat/blob/main/web_demo/server/server.py",
+      "blob_sha": "3f90b16ab8ce04abf9cfe08e1ef16c402e5f61cd",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/delayed-streams-modeling",
+      "url": "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/README.md",
+      "blob_sha": "db4941733752d6fc5cd9b1b8df17d837a67f80fe",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/unmute",
+      "url": "https://github.com/kyutai-labs/unmute/blob/main/unmute/unmute_handler.py",
+      "blob_sha": "cad9af0a502387cab802e257e92e74db2a8bd082",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/unmute",
+      "url": "https://github.com/kyutai-labs/unmute/blob/main/LICENSE",
+      "blob_sha": "832dd87d7ab6afe6c08dc920cfe0a1b9e044bbc3",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "FireRedTeam/FireRedChat",
+      "url": "https://github.com/FireRedTeam/FireRedChat/blob/main/.gitmodules",
+      "blob_sha": "7f59394bf9e759ba0b927ceac34e31109efbdf57",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "fireredchat-submodules/agents",
+      "url": "https://github.com/fireredchat-submodules/agents/blob/fireredchat/README.md",
+      "blob_sha": "1a009a4749e98dc297e62db5cd417bce8c5b5d09",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "fireredchat-submodules/agents",
+      "url": "https://github.com/fireredchat-submodules/agents/blob/fireredchat/examples/fireredchat_worker.py",
+      "blob_sha": "4581cee8461a13b4139100c530a43636f1553f37",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/server/src/openspline_server/session.py",
+      "blob_sha": "1036ac7c9a49dc3e57f3c7fb02f036a4dcfecbd4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/server/src/openspline_server/worker.py",
+      "blob_sha": "71bcecf84db05068932405acab1ce56562190b2c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/server/src/openspline_server/socket_playback.py",
+      "blob_sha": "2a3c7b3f4be486546c923b4cd70e864f80a38864",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/browser/src/index.ts",
+      "blob_sha": "3e9882b0ace223dd37e09a0fc0a9bbd7cdb09006",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/browser/src/playout.ts",
+      "blob_sha": "2fd47183a22f454a0863854ec2b4f9815a34dccc",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/packages/browser/src/socket.ts",
+      "blob_sha": "2c16523296cd1ec438ee12455e310a4e74812242",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "openspline/openspline",
+      "url": "https://github.com/openspline/openspline/blob/main/docs/custom_background.md",
+      "blob_sha": "a5cf0439b2d5252c71d1264718f93778f99276ba",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "fishaudio/fish-speech",
+      "url": "https://github.com/fishaudio/fish-speech/blob/main/README.md",
+      "blob_sha": "28280ae1c80d2a2297117d53a52f3aae836b48d9",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "fishaudio/fish-speech",
+      "url": "https://github.com/fishaudio/fish-speech/blob/main/LICENSE",
+      "blob_sha": "3109ed8be76ee63f8b79e8752deef2bce2886675",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "resemble-ai/chatterbox",
+      "url": "https://github.com/resemble-ai/chatterbox/blob/master/README.md",
+      "blob_sha": "b0086550bfae600e6e0c1e65b7387935c4a5bb5d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "resemble-ai/chatterbox",
+      "url": "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE",
+      "blob_sha": "c1e82fe06523f528c975719352c223a82c8f28ce",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "SYSTRAN/faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper/blob/master/README.md",
+      "blob_sha": "6fd13e62415d84828784b5e887304631190c2137",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "ufal/whisper_streaming",
+      "url": "https://github.com/ufal/whisper_streaming/blob/main/README.md",
+      "blob_sha": "5d2b18caff0b5ef99c3a0d83b281eb5cfa914bae",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "ufal/SimulStreaming",
+      "url": "https://github.com/ufal/SimulStreaming/blob/main/README.md",
+      "blob_sha": "d7d55e613d9769180bc4f2e8a33a1c9689bd19e8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "OmniForcing/OmniForcing",
+      "url": "https://github.com/OmniForcing/OmniForcing/blob/main/README.md",
+      "blob_sha": "a8f48e701ff9fe4516aafba014eaecf82722c869",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "anam-org/avatar-benchmark",
+      "url": "https://github.com/anam-org/avatar-benchmark/blob/main/README.md",
+      "blob_sha": "7f59574ec927b7ad7ca0ae2cefe496a00ad609c6",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "anam-org/avatar-benchmark",
+      "url": "https://github.com/anam-org/avatar-benchmark/blob/main/studies/benchmark/README.md",
+      "blob_sha": "c8204d64480065651f76f53ca0a16410816605e8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "Rudrabha/Wav2Lip",
+      "url": "https://github.com/Rudrabha/Wav2Lip/blob/master/README.md",
+      "blob_sha": "b1c2240c019c90466b176eed40e2d304eb9608c6",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "OpenTalker/SadTalker",
+      "url": "https://github.com/OpenTalker/SadTalker/blob/main/README.md",
+      "blob_sha": "332615dc94bb561efa051bfc4e00968ef3a21e4a",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    },
+    {
+      "repository": "MeiGen-AI/MultiTalk",
+      "url": "https://github.com/MeiGen-AI/MultiTalk/blob/main/README.md",
+      "blob_sha": "69dd2494e3dcc347738dc7010c3a69729e26e487",
+      "checked_date": "2026-10-27",
+      "scope": "Round 3 primary document / selected-code reading; blob SHA is not an installation pin"
+    }
+  ],
+  "web_sources": [
+    "https://arxiv.org/html/2607.23023v1",
+    "https://research.meta.ai/blog/bringing-your-muse-to-life",
+    "https://anam.ai/tools/latency-benchmark"
+  ],
+  "stop_rule": "覆盖关键模块后，先按中文、公开匹配权重、H100、真实流式输入/取消、可测接口筛选，不以持续增加候选数作为研究成果；尚未穷尽全部论文和社区项目。"
+}

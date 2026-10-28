@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "environment": "liveact",
+  "installed_on": "Independent HPC3 public-project Conda environment",
+  "gpu_qualified": false,
+  "sources": [
+    {
+      "name": "SageAttention",
+      "url": "https://github.com/thu-ml/SageAttention",
+      "revision": "eb615cf6cf4d221338033340ee2de1c37fbdba4a",
+      "tag": "v2.2.0",
+      "build": "CUDA 12.8 toolkit; Torch 2.8.0; TORCH_CUDA_ARCH_LIST=9.0; MAX_JOBS=2; EXT_PARALLEL=1; no GPU used to compile",
+      "build_command": "python setup.py bdist_wheel",
+      "code_changes": []
+    },
+    {
+      "name": "LightX2V VAE API",
+      "url": "https://github.com/ModelTC/LightX2V",
+      "revision": "c043db0d13599bea7a3335925093de8b08fe151b",
+      "license_basis": "pyproject.toml and package __license__ declare Apache 2.0 at this revision; root LICENSE absent",
+      "why_not_latest": "Latest inspected 543cff43829177f1032938809612f748a29d1a53 initializes full platform at import; selected older public VAE API matches the pinned LiveAct interface",
+      "patch": "provenance/patches/lightx2v-vae-package-import.patch",
+      "patch_sha256": "57daf55c5e2d58e4002581d10bb674443572b197280e2091bf5e8f5be2c46f27",
+      "patch_scope": "Remove stale import/export of nonexistent deploy package. VAE computation, weights and GPU checks unchanged.",
+      "build_command": "python setup_vae.py bdist_wheel",
+      "metadata_note": "pyproject metadata overrides the VAE setup and declares four full-engine optional dependencies. They remain absent, with pip check warnings retained; only the imported PyTorch Wan VAE path is selected."
+    }
+  ],
+  "wheels": [
+    {
+      "file": "sageattention-2.2.0-cp311-cp311-linux_x86_64.whl",
+      "bytes": 19864968,
+      "sha256": "8d55720aef33cba3436f031f0d6fa82018ebe6c7f9e47a783088b8ade329dc06"
+    },
+    {
+      "file": "lightx2v-0.1.0-py3-none-any.whl",
+      "bytes": 310001,
+      "sha256": "8231998826215ac5e9aa633397e4d51d1ca6ae950e825fb88674203d20df16ef"
+    }
+  ],
+  "pip_check": {
+    "exit": 1,
+    "output": "lightx2v 0.1.0 requires gguf, which is not installed.\nlightx2v 0.1.0 requires prometheus-client, which is not installed.\nlightx2v 0.1.0 requires qtorch, which is not installed.\nlightx2v 0.1.0 requires sgl-kernel, which is not installed.\ndecord 0.6.0 is not supported on this platform\n"
+  },
+  "pip_check_interpretation": "Not a clean whole-distribution dependency check. gguf, prometheus-client, qtorch and sgl-kernel are full-engine dependencies not selected by the imported Wan VAE. Actual VAE/model/attention CPU imports pass; real H100 execution remains unqualified. Decord retains its separately documented wheel-tag warning.",
+  "source_installs": "Install these exact locally built wheels with --no-deps into the hashed base environment; do not let a broad dependency reinstall change the baseline.",
+  "historical_archive_note": "The original packed LiveAct Conda archive predates xformers removal and these two extra wheels. Apply environment-adjustments.json plus this lock to reproduce the current candidate.",
+  "installed_package_inventory": "provenance/environment-locks/linux-py311/liveact-installed-packages.json"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "changes": [{
+    "environment": "liveact",
+    "action": "remove optional xformers==0.0.32.post2",
+    "reason": "An unnecessary added package rejected FlashAttention 2.8.3 during xfuser import. The pinned official LiveAct requirements and active model source do not require xformers. Keep Torch 2.8.0 and FlashAttention 2.8.3; resolve the remaining lock without upgrading other packages.",
+    "official_source_revision": "ac8579b907756f228e975922a5159765c93c6a34",
+    "source_url": "https://github.com/Soul-AILab/SoulX-LiveAct/blob/ac8579b907756f228e975922a5159765c93c6a34/requirements.txt",
+    "xformers_compatibility_source": "https://github.com/facebookresearch/xformers/blob/v0.0.32.post2/xformers/ops/fmha/flash.py",
+    "upstream_source_changed": false,
+    "version_check_bypass_added": false,
+    "historical_pre_fix_archive_sha256": "48cc2088e109e85329e9f4176be27220073e594efbbcf085a4f664fa1a51c668",
+    "archive_note": "The historical prepared archive predates this package removal. Reproduce from the current Conda and pip locks, or apply this explicit package removal after restoring that historical archive.",
+    "gpu_qualified": false
+  }],
+  "retained_exception": "Decord 0.6.0 has a stale wheel platform tag; CPU decoding of six frames succeeded, but pip check still reports the original metadata warning. Metadata is not altered."
+}

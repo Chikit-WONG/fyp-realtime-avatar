@@ -1,0 +1,34 @@
+{
+  "target": "Linux x86_64, Python 3.11.13, independent Conda prefixes",
+  "resolved_files": [
+    "build-constraints.txt",
+    "cosyvoice.in",
+    "cosyvoice.txt",
+    "flashhead.in",
+    "flashhead.txt",
+    "integration-cpu.in",
+    "integration-cpu.txt",
+    "liveact.in",
+    "liveact.txt",
+    "musetalk.in",
+    "musetalk.txt",
+    "vlm.in",
+    "vlm.txt"
+  ],
+  "gpu_qualified": false,
+  "exceptions": [
+    "MuseTalk Transformers 4.44.2 remains below SmartTurn's declared >=4.48; real CPU handler import, three deterministic feature cases and ONNX outputs match FlashHead's 4.57.3 exactly; natural-speech/GPU qualification pending",
+    "LiveAct decord 0.6.0 public wheel has stale CPython tag; actual CPU decode passes; retain metadata warning",
+    "No third-party model/code blanket license"
+  ],
+  "conda_explicit_files": [
+    "integration-cpu.conda-explicit.txt",
+    "flashhead.conda-explicit.txt",
+    "musetalk.conda-explicit.txt",
+    "cosyvoice.conda-explicit.txt",
+    "vlm.conda-explicit.txt",
+    "liveact.conda-explicit.txt"
+  ],
+  "post_base_runtime_extras": "provenance/liveact-runtime-extras.lock.json",
+  "installed_liveact_packages": "liveact-installed-packages.json"
+}

@@ -1,0 +1,513 @@
+{
+  "date": "2026-10-27",
+  "round": 4,
+  "previous_entries": 108,
+  "added_entries": 9,
+  "total_entries": 117,
+  "added_ids": [
+    "feathertalk",
+    "genefacepp",
+    "dhlivemates",
+    "muvap",
+    "nvvoicechat",
+    "reactface",
+    "vico",
+    "talkingturns",
+    "tauvoice"
+  ],
+  "key_changes": [
+    {
+      "finding": "提前训练的人物也是重要对照路线",
+      "meaning": "补入FeatherTalk与GeneFace++。推理便宜的代价可能转移到人物视频、训练、前视上下文或较小面部区域，准备成本应另记。",
+      "ids": [
+        "feathertalk",
+        "genefacepp"
+      ]
+    },
+    {
+      "finding": "摄像头输入要有明确作用",
+      "meaning": "MuVAP把视频用于识别说话者并预测轮次；ReactFace/ViCo研究倾听表情。摄像头理解、轮次判断、人物渲染是三个不同能力。",
+      "ids": [
+        "muvap",
+        "reactface",
+        "vico"
+      ]
+    },
+    {
+      "finding": "公开的低延迟语音模型仍有明显限制",
+      "meaning": "新增NemotronLabs VoiceChat：公开代码和权重，官方要求80GB显存，但主要英语、固定声音，工具执行期间不能打断，不能只按约450ms挑选。",
+      "ids": [
+        "nvvoicechat"
+      ]
+    },
+    {
+      "finding": "评测还需看打断后是否答对",
+      "meaning": "τ-Voice补充多语言任务完成；Talking Turns补充自然轮次裁判。已有FDB v3也含工具任务，本项目无需从零再造全套benchmark。",
+      "ids": [
+        "tauvoice",
+        "talkingturns",
+        "fdb"
+      ]
+    },
+    {
+      "finding": "开始准备答案和开始播放可以分开",
+      "meaning": "LiveKit已有确认结束前准备LLM/TTS、取消作废结果和误打断恢复机制，可做消融参考；有算力浪费及回复提前泄漏的风险，不能直接承诺更快。",
+      "ids": [
+        "livekit"
+      ]
+    },
+    {
+      "finding": "轻量网页不等于全模型源码可复建",
+      "meaning": "DH_live提供浏览器WASM及权重入口；MatesX明确应用层不含底层算法。FeatherTalk实际C++入口仍是离线，须避免仅按宣传选型。",
+      "ids": [
+        "dhlivemates",
+        "feathertalk"
+      ]
+    }
+  ],
+  "coverage_notes": [
+    {
+      "area": "固定人物与换人",
+      "gap": "人物专属模型/NeRF进入候选，准备与运行开销分开记录。",
+      "remaining": "获准人物素材、视觉checkpoint训练、H100兼容及实时集成尚未完成。"
+    },
+    {
+      "area": "摄像头与倾听",
+      "gap": "ASD/轮次预测与倾听动作/3D空间感知分别核查。",
+      "remaining": "中文、遮挡/低光、摄像头帧晚到及模型接续未实测；ReactFace主checkpoint未确认。"
+    },
+    {
+      "area": "端到端语音",
+      "gap": "补入NemotronLabs VoiceChat的公开分支/权重、硬件条件和限制。",
+      "remaining": "优化容器源码闭环、HPC3驱动兼容与长期会话仍未验证；不替代中文主线。"
+    },
+    {
+      "area": "现成系统公开完整性",
+      "gap": "检查DH_live树、MatesX说明、FeatherTalk C++接口，而非只看open-source字样。",
+      "remaining": "WASM构建源码、第三方权重/数据授权与镜像可重建性待逐件锁定。"
+    },
+    {
+      "area": "任务正确性",
+      "gap": "τ-Voice含改口/打断环境下任务完成，Talking Turns可补轮次行为分析。",
+      "remaining": "API与音色配置要自备；中文版裁判先人工校准；模拟时钟不代替物理端到端。"
+    },
+    {
+      "area": "播放器与测量",
+      "gap": "读LiveKit头像队列/runner，核对W3C播放缓冲及冻结统计。",
+      "remaining": "服务器推入时刻不等于浏览器可见帧；字幕、缓存姿态与最后实际播放内容仍需联合验收。"
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "project": "LiveKit Agents",
+      "path": "voice/avatar/_runner.py",
+      "observation": "AvatarRunner收到clear_buffer后调用VideoGenerator.clear_buffer并通知已播放进度。进度在向AVSynchronizer push音频后按时长累计；这不是浏览器实际可见帧的回执。该处理函数中未见同步器清空，不能据此断言端到端没有残留，也不能仅静态阅读判定实际故障。",
+      "url": "https://github.com/livekit/agents/blob/main/livekit-agents/livekit/agents/voice/avatar/_runner.py"
+    },
+    {
+      "project": "LiveKit Agents",
+      "path": "voice/avatar/_queue_io.py",
+      "observation": "QueueAudioOutput能力明确pause=False；flush发送AudioSegmentEnd，clear_buffer才清队列并发事件。通用框架支持恢复不代表所有头像输出都可暂停恢复，需逐个适配器验证。",
+      "url": "https://github.com/livekit/agents/blob/main/livekit-agents/livekit/agents/voice/avatar/_queue_io.py"
+    },
+    {
+      "project": "FeatherTalk",
+      "path": "FeatherTalk-CPP/README.md",
+      "observation": "API RunOffline读取完整WAV；基准将整段摊销与800ms窗口重算分开，明确排除回贴、编码、前视延迟。说明文档核实，不是本地性能测量。",
+      "url": "https://github.com/anliyuan/FeatherTalk/blob/main/FeatherTalk-CPP/README.md"
+    },
+    {
+      "project": "MuVAP",
+      "path": "DEMO.md",
+      "observation": "实时预测以音频样本时钟推进，画面采用最近人脸裁剪，避免两个时钟长期漂移；画面晚到可能重复旧裁剪，仍需记录帧龄。文档说明不证明中文或我们的摄像头已通过。",
+      "url": "https://github.com/Haotian-Qi/MuVAP/blob/main/DEMO.md"
+    },
+    {
+      "project": "τ-bench",
+      "path": "src/tau2/voice/README.md",
+      "observation": "语音模拟以0.2秒tick推进，默认调用外部实时服务与ElevenLabs；预置内部voice IDs外部不可用。适合任务正确性参考，不能与本机真实播放秒表混排。",
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/src/tau2/voice/README.md"
+    }
+  ],
+  "corrections_to_existing": [
+    {
+      "id": "livekit",
+      "change": "补明self-hosted也可显式调用adaptive，但仍需LiveKit Cloud认证且可能计费；区别于公开本地模型。加入预生成与头像pause能力边界。"
+    },
+    {
+      "id": "videofdb",
+      "change": "本次再次核对官方模型卡：门控、仅研究评测、自定义NVIDIA许可，11验证/226测试；未改为第三方汇总页误写的CC-BY-SA。"
+    },
+    {
+      "id": "aiortc",
+      "change": "测量检查补充接收/解码/显示差异、缓冲、冻结、帧龄和发送者时钟；不把统计字段当物理首帧。"
+    }
+  ],
+  "measurement_risks": [
+    "准备LLM/TTS可以与结束判断重叠，但只有确认可提交后才播放；记录取消率、浪费GPU时及误开口，不只看成功样本的中位数。",
+    "打断要区分有意改问、附和、背景人声、回声和ASR漏识别；误打断恢复与真正新问题不能混成同一个耗时。",
+    "加入语义验收：只按已经播放给用户的内容维护上下文；用户改口后采用新要求，不重复未播放的旧答案。具体实现是否已由上游解决要测试确认。",
+    "W3C jitterBufferDelay是累计停留时间，窗口平均用增量除以jitterBufferEmittedCount增量；freezeCount描述渲染间隔，不表示任何静止姿态都卡顿。",
+    "estimatedPlayoutTimestamp属于发送端NTP映射时间，不能直接减本机performance.now；浏览器字段缺失记录unknown而非0。",
+    "摄像头理解、活跃说话者识别与人物视频生成分别设置任务；声音固定时可做视频开启/关闭配对，考查新增价值和成本。",
+    "冻结模型版本、测试集、人物素材与回答长度；自然回答内容不同的整机比较不能替代相同音频的渲染器消融。"
+  ],
+  "screened_existing_options": [
+    {
+      "name": "INFP",
+      "decision": "保留论文参考",
+      "reason": "官方页展示双方音频驱动听说切换；本轮Code/Data仍无可用链接，未确认作者公开的匹配实现与权重。",
+      "url": "https://grisoon.github.io/INFP/"
+    },
+    {
+      "name": "SARAH / Embody 3D",
+      "decision": "3D倾听与空间反应参考",
+      "reason": "SARAH官方页链接数据但未确认匹配模型代码/权重；Embody 3D数据需申请、XRCIA许可，不等于可复现其写实VR Demo。300FPS为动作生成口径。",
+      "url": "https://evonneng.github.io/sarah/"
+    },
+    {
+      "name": "Duix Avatar（原HeyGem）",
+      "decision": "不作为现成实时打断基线",
+      "reason": "核实迁移后的duixcom/Duix-Avatar官方README：公开工具定位非实时视频合成，实时体验另指向商业平台。不能混同同品牌服务。",
+      "url": "https://github.com/duixcom/Duix-Avatar"
+    },
+    {
+      "name": "Wav2Lip / SadTalker / MultiTalk",
+      "decision": "保留上一轮筛选理由",
+      "reason": "上一轮已核对，当前不重复扩充；分别涉及研究限制、离线生成或非实时要求，不能仅凭知名度进入首轮。",
+      "url": "https://github.com/Rudrabha/Wav2Lip"
+    }
+  ],
+  "next_screening_order": [
+    "先用公开原版接口核查FlashHead的OAC/OpenSpline/Mynah，并保留LiveAct、MuseTalk主对照。",
+    "若要增加架构差异，挑一个真正可重建的轻量/固定人物候选；先验证权重和流式接口，避免GPU上才发现缺件。",
+    "将预生成、误打断恢复或播放进度一致性作为可测候选改进，先复用已有实现，再对未解决缺口设计消融。",
+    "摄像头暂先选一项具体收益，例如降低背景人声误打断；不同时扩张空间VR、全身生成、多人物训练等全部方向。",
+    "以现有HumDial/FDB/StreamEval为基础，补少量任务正确性与真实播放器故障用例；不把缩减协议冒充官方榜单。"
+  ],
+  "claim_boundary": "本轮增加9个项目/家族/评测条目，同时补核现有框架与3条未进入部署的路线。117是资料目录数，不是117个可运行开源Demo。没有安装、权重下载、GPU/API付费运行或旧版修改，不能据此报告实测延迟改善。",
+  "gpu_submitted": false,
+  "new_compute_cost_CNY": 0,
+  "source_audit": [
+    {
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/README.md",
+      "blob_sha": "9c0f4f74fec6fdca94f1f48e12ab72e538b80a7d",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "sierra-research/tau2-bench",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/src/tau2/voice/README.md",
+      "blob_sha": "41e0d81748359f0a0a912f89496e78ae273bed59",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "sierra-research/tau2-bench",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/LICENSE",
+      "blob_sha": "f0323a32227c1327820da33d2fb9d3338a27ac84",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "sierra-research/tau2-bench",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/lingjivoo/ReactFace/blob/main/README.md",
+      "blob_sha": "763789b85114bbeede936ba5b8188ed2c927af6c",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "lingjivoo/ReactFace",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/facebookresearch/embody-3d/blob/main/README.md",
+      "blob_sha": "e1cbaa86447137f927f0f8805719d5c1f098301a",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "facebookresearch/embody-3d",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/livekit/agents/blob/main/livekit-agents/livekit/agents/voice/avatar/_runner.py",
+      "blob_sha": "bf0f0133ec17354377b43766a73fd1b052804b02",
+      "path": "_runner.py",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "livekit/agents",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/anliyuan/Ultralight-Digital-Human/blob/master/README.md",
+      "blob_sha": "3f6f7e31975b510778ceada5cd660c7abc513365",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "anliyuan/Ultralight-Digital-Human",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/yerfor/GeneFacePlusPlus/blob/main/README.md",
+      "blob_sha": "0abfd29792bf3fed0401a1099e44bbd478af00ba",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "yerfor/GeneFacePlusPlus",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Haotian-Qi/MuVAP/blob/main/README.md",
+      "blob_sha": "97d152d2877d3f845514ca5db39866ae54b0e9a5",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "Haotian-Qi/MuVAP",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/anliyuan/FeatherTalk/blob/main/README.md",
+      "blob_sha": "143a97d1f9a85ed09cc5c5510276ab70cd6a1d10",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "anliyuan/FeatherTalk",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Haotian-Qi/MuVAP/blob/main/DEMO.md",
+      "blob_sha": "e3a36cbd0459083c18eb327fe91d116380966160",
+      "path": "DEMO.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "Haotian-Qi/MuVAP",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/Haotian-Qi/MuVAP/blob/main/LICENSE",
+      "blob_sha": "7d6b13bfabfc6dbf7474d27139a387a3fbd81786",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "Haotian-Qi/MuVAP",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/yerfor/GeneFacePlusPlus/blob/main/LICENSE",
+      "blob_sha": "ff625085cf0dfdfd39a0a890cb3654a848349712",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "yerfor/GeneFacePlusPlus",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/lingjivoo/ReactFace/blob/main/LICENSE",
+      "blob_sha": "2320c5b3e68f1c0326cce295aba8646ec73179af",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "lingjivoo/ReactFace",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/livekit/agents/blob/main/livekit-agents/livekit/agents/voice/avatar/_types.py",
+      "blob_sha": "e5b93762347b93cfde7214382e07702dde8de1db",
+      "path": "_types.py",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "livekit/agents",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/kleinlee/DH_live/blob/main/README_en.md",
+      "blob_sha": "4ca59e203e44c6e425c45af72e4ebe4c7a4271b0",
+      "path": "README_en.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "kleinlee/DH_live",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/anliyuan/FeatherTalk/blob/main/docs/WEIGHTS.md",
+      "blob_sha": "2dbc06e6bc67d589525a94e9c2255b57d71d8c43",
+      "path": "WEIGHTS.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "anliyuan/FeatherTalk",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/anliyuan/FeatherTalk/blob/main/FeatherTalk-CPP/README.md",
+      "blob_sha": "783e4a608fbfe2defb04853b66fb6697f3a0b4fd",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "anliyuan/FeatherTalk",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/anliyuan/FeatherTalk/blob/main/LICENSE",
+      "blob_sha": "8d968b6cb081a9917169ffda16e60e0f56e453f3",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "anliyuan/FeatherTalk",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/dc3ea9f/vico_challenge_baseline/blob/main/README.md",
+      "blob_sha": "ff6083dccc99ffdfba29826e55d095d40be2de93",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "dc3ea9f/vico_challenge_baseline",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/Speech/blob/nemotron-labs-voicechat/voicechat_realtime_instructions/README.md",
+      "blob_sha": "cd8e301aa86941f24eedc46b62bb59033b1c3420",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "NVIDIA-NeMo/Speech",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/kleinlee/DH_live/blob/main/web_demo/README.md",
+      "blob_sha": "35a964cd0ea9c8a868267b58fdad6a6a68842512",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "kleinlee/DH_live",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/kleinlee/MatesX/blob/main/README.md",
+      "blob_sha": "e70c0c02378ef6cea182d5443bd87f3f272841ae",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "kleinlee/MatesX",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/Speech/blob/nemotron-labs-voicechat/voicechat_realtime_instructions/prerequisites.md",
+      "blob_sha": "e89e9037e17eeccd419416785bd8dc5cc0db4058",
+      "path": "prerequisites.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "NVIDIA-NeMo/Speech",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/Speech/blob/nemotron-labs-voicechat/voicechat_realtime_instructions/deploy.md",
+      "blob_sha": "a490639818523052d9b834e10998abbae69f4f4c",
+      "path": "deploy.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "NVIDIA-NeMo/Speech",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/yerfor/GeneFacePlusPlus/blob/main/docs/train_and_infer/guide.md",
+      "blob_sha": "47e57ee38b1429d8026cff906b916d45337f1e96",
+      "path": "guide.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "yerfor/GeneFacePlusPlus",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/livekit/agents/blob/main/livekit-agents/livekit/agents/voice/avatar/_queue_io.py",
+      "blob_sha": "eeb2eed4adaaf5e904f1a1c46ec098bbacf2ca3b",
+      "path": "_queue_io.py",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "livekit/agents",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/Speech/blob/nemotron-labs-voicechat/README.md",
+      "blob_sha": "20eba6e4a0aed4238824ff75422db5102ab1110a",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "NVIDIA-NeMo/Speech",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/espnet/espnet/blob/master/egs2/swbd/slu1/README.md",
+      "blob_sha": "a5385be32725506a101634e5d352e6065c80c0bf",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "espnet/espnet",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/NVIDIA-NeMo/Speech/blob/nemotron-labs-voicechat/LICENSE",
+      "blob_sha": "919a2d94fe9cb1c246e7d335d0ea55b57efc7f8a",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "NVIDIA-NeMo/Speech",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/kleinlee/MatesX/blob/main/LICENSE",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "kleinlee/MatesX",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/yerfor/GeneFacePlusPlus/blob/main/docs/prepare_env/install_guide.md",
+      "blob_sha": "7fc1f0550537412158e84dbd4e8dad2f89c2221d",
+      "path": "install_guide.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "yerfor/GeneFacePlusPlus",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/duixcom/Duix-Avatar/blob/main/README.md",
+      "blob_sha": "417625fd32c2825c913d93953976fbba63ed2db9",
+      "path": "README.md",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "duixcom/Duix-Avatar",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    },
+    {
+      "url": "https://github.com/espnet/espnet/blob/master/LICENSE",
+      "blob_sha": "6afea95e3feee6ed39ecd4840662576c1f513173",
+      "path": "LICENSE",
+      "round": 4,
+      "checked_date": "2026-10-27",
+      "repository": "espnet/espnet",
+      "scope": "Official document or selected source file; blob hash is not a complete installation pin"
+    }
+  ],
+  "web_sources": [
+    "https://evonneng.github.io/sarah/",
+    "https://grisoon.github.io/INFP/",
+    "https://project.mhzhou.com/vico/",
+    "https://machinelearning.apple.com/research/talking-turns",
+    "https://huggingface.co/datasets/nvidia/video-full-duplex-benchmark/blob/main/README.md",
+    "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B",
+    "https://huggingface.co/Haotian-Qi/MuVAP",
+    "https://huggingface.co/espnet/Turn_taking_prediction_SWBD",
+    "https://docs.livekit.io/agents/logic/turns/tuning/",
+    "https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/",
+    "https://www.w3.org/TR/webrtc-stats/"
+  ],
+  "stop_rule": "本轮按固定人物、摄像头/倾听、原生语音、评测与完整性五类缺口筛选；不宣称穷尽。除影响中文/H100/全链路复现/测量有效性的明确新证据外，不为凑数量继续扩充。"
+}

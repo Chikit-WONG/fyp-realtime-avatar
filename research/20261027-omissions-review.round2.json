@@ -1,0 +1,480 @@
+{
+  "date": "2026-10-27",
+  "round": 2,
+  "previous_entries": 63,
+  "added_entries": 29,
+  "total_entries": 92,
+  "added_ids": [
+    "klingavatarforcing",
+    "avatarforever",
+    "leaptalk",
+    "hallolive",
+    "taomate",
+    "aptavatar",
+    "omniliveavatar",
+    "nanoavatar",
+    "livetalk",
+    "a2f",
+    "talkinghead",
+    "liveportrait",
+    "longlive",
+    "venus",
+    "lycheefd",
+    "mossrealtime",
+    "mossnano",
+    "mossttsd",
+    "glmtts",
+    "fireredtts",
+    "mynah",
+    "linlystream",
+    "openllmvtuber",
+    "fastrtc",
+    "localvqe",
+    "webrtcaec",
+    "streameval",
+    "humdial",
+    "dive"
+  ],
+  "key_changes": [
+    {
+      "finding": "评测不必从零搭一套",
+      "meaning": "StreamEval和HumDial-FDBench更接近当前题目；先核查小型子集与本地测量可靠性。",
+      "ids": [
+        "streameval",
+        "humdial",
+        "dive"
+      ]
+    },
+    {
+      "finding": "补上长期稳定和同系列加速对照",
+      "meaning": "Avatar-Forever针对长时间漂移；LeapTalk基于FlashHead，可共享同一语音/传输链路筛选。",
+      "ids": [
+        "avatarforever",
+        "leaptalk",
+        "klingavatarforcing"
+      ]
+    },
+    {
+      "finding": "有更完整的双工与3D替代路线",
+      "meaning": "Lychee-FD/Realtime-Venus处理听说时机；Audio2Face/TalkingHead控制3D表情。这些不是同一个模块。",
+      "ids": [
+        "lycheefd",
+        "venus",
+        "a2f",
+        "talkinghead"
+      ]
+    },
+    {
+      "finding": "补足回声与增量语音",
+      "meaning": "将等整句、TTS首音、扬声器回声导致的误打断分成不同实验变量。",
+      "ids": [
+        "mossrealtime",
+        "mossnano",
+        "localvqe",
+        "webrtcaec"
+      ]
+    },
+    {
+      "finding": "先借鉴已有取消与关键帧实现",
+      "meaning": "Mynah取消轮次且清空声画队列；TalkingHead保留会话停止嘴型。后续贡献须建立在它们尚未解决的证据上。",
+      "ids": [
+        "mynah",
+        "talkinghead"
+      ]
+    },
+    {
+      "finding": "修正README与实际发布的差异",
+      "meaning": "AptAvatar已看到权重，不能按旧文字说没有；MOSS-TTS-Nano已有Apache根许可；LiveTalk公开脚本仍非流式；Omni-LiveAvatar尚未发代码/权重。",
+      "ids": [
+        "aptavatar",
+        "mossnano",
+        "livetalk",
+        "omniliveavatar"
+      ]
+    }
+  ],
+  "coverage_notes": [
+    {
+      "area": "人物与全身生成",
+      "gap": "添加了一步扩散、长期恢复、联合声画和轻量口型；模型FPS与整机延迟分开。",
+      "remaining": "候选未完成安装，具体H100显存、中文驱动、完整麦克风入口和漂移曲线待测。"
+    },
+    {
+      "area": "ASR/LLM/VAD",
+      "gap": "第一轮已有6种ASR、小语言/视觉模型和4种轮次组件；本轮未因更新清单重复更换它们。",
+      "remaining": "先固定同一语音栈作公平对照；含中文/口音和视觉事件的正式数据尚未录制。"
+    },
+    {
+      "area": "TTS/原生双工",
+      "gap": "补齐MOSS实时/CPU路线、GLM/FireRed长篇语音、Lychee/Venus双工。",
+      "remaining": "逐token输入与分句输入、生成缓存与实际已播历史必须区分；GPU需求仍需预检查。"
+    },
+    {
+      "area": "媒体取消/重连/回声",
+      "gap": "已检查Mynah和TalkingHead关键源码，补回声消除与浏览器API依据。",
+      "remaining": "旧包迟到、编解码参考、网络抖动、后台绘制、会话到期等应作为故障注入变量；未证明旧Demo某个根因。"
+    },
+    {
+      "area": "评测与可复现性",
+      "gap": "新增真实中英双工与交互视频benchmark；读取协议而非只看排行榜。",
+      "remaining": "StreamEval裁判校准未随仓库提供，部分默认组件用云服务；需要人工抽检和本地测量验证。"
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "project": "Mynah",
+      "path": "internal/session/session.go",
+      "observation": "Interrupt取消当前生成、通知avatar worker、调用音视频Flush；没有以关闭整个WebRTC会话代替打断。",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/session/session.go"
+    },
+    {
+      "project": "Mynah",
+      "path": "internal/mediaenc/video.go",
+      "observation": "Flush清队列并重新开启关键帧门控；预烘焙待机与关键帧返回有助于避免残缺参考帧，但是否仍有姿势跳变需测试。",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/video.go"
+    },
+    {
+      "project": "TalkingHead",
+      "path": "modules/talkinghead.mjs",
+      "observation": "streamInterrupt向AudioWorklet发停止，清嘴型及相关动画队列；streamStop另负责断开。",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/modules/talkinghead.mjs"
+    },
+    {
+      "project": "StreamEval",
+      "path": "docs/protocol.md",
+      "observation": "默认接收回调时间代替呈现时间，并明确物理设备不在其中；目录叫browser不意味着就测了真实浏览器显示。",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/protocol.md"
+    }
+  ],
+  "measurement_risks": [
+    "浏览器requestVideoFrameCallback表示提交合成器及预期显示时刻，不能替代拍摄屏幕/录扬声器的物理端到端。",
+    "ICE restart只恢复传输连接，不能恢复已经被后端销毁的会话；网络断开与会话超时分别测。",
+    "API键、默认云TTS/识别和闭源任务后端需单独标注，不能因为框架代码公开就称整机完全开源。",
+    "同一GPU显存能装下不保证生成速度跟得上；模型前视、分块积累和启动编译都需分别记。"
+  ],
+  "browser_sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/restartIce",
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback",
+    "https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation"
+  ],
+  "claim_boundary": "这是公开资料与关键代码阅读结果，未安装运行、下载权重或复测任何Demo；不是性能排行榜或已完成修复证明。",
+  "gpu_submitted": false,
+  "new_compute_cost_CNY": 0,
+  "source_audit": [
+    {
+      "repository": "KlingAIResearch/AvatarForcing",
+      "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/README.md",
+      "blob_sha": "98e25a180fcff0c31448260bb93c9678df25dc67",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "leeruibin/avatarforever",
+      "url": "https://github.com/leeruibin/avatarforever/blob/main/README.md",
+      "blob_sha": "85cea8c0e00ea8b09cbea8b251620acc4431234a",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "zhangrongxiang/LeapTalk",
+      "url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/README.md",
+      "blob_sha": "9635dba1a087aafb0f9b5a35a88319b7d8aba02e",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "fudan-generative-vision/Hallo-Live",
+      "url": "https://github.com/fudan-generative-vision/Hallo-Live/blob/main/README.md",
+      "blob_sha": "de17434e88bf88ed1d4a535506a3fe2dc959d4b5",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "TaoLiveAIGC/TaoMate",
+      "url": "https://github.com/TaoLiveAIGC/TaoMate/blob/main/README.md",
+      "blob_sha": "46f8fc28bb8f7c73cbf3ad87e51055d1c69e7335",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "TaoLiveAIGC/AptAvatar",
+      "url": "https://github.com/TaoLiveAIGC/AptAvatar/blob/main/README.md",
+      "blob_sha": "47757fc28fe2e93ab598f7807f57fd1f8a2547c4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "Aoko955/Omni-LiveAvatar",
+      "url": "https://github.com/Aoko955/Omni-LiveAvatar/blob/main/README.md",
+      "blob_sha": "6a1d6920e208f017368eacaae870a209033da58d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "wpydcr/NanoAvatar",
+      "url": "https://github.com/wpydcr/NanoAvatar/blob/main/README.md",
+      "blob_sha": "b2b66799a3b0fcdb69540216b16aef402678b31f",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "GAIR-NLP/LiveTalk",
+      "url": "https://github.com/GAIR-NLP/LiveTalk/blob/main/README.md",
+      "blob_sha": "8dd285a4eb7b05c616bbda2820a5aee037f13c00",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "NVIDIA/Audio2Face-3D-SDK",
+      "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/README.md",
+      "blob_sha": "78dd7a9c75e1842f76e2321a2cdba7248c5bbf00",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/README.md",
+      "blob_sha": "778e9fda512f0165b33b7e0f157d78fb00314c53",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "KlingAIResearch/LivePortrait",
+      "url": "https://github.com/KlingAIResearch/LivePortrait/blob/main/readme.md",
+      "blob_sha": "436a2aae0d0d3f5afd3c3f44c45f5724f5c3985b",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "NVlabs/LongLive",
+      "url": "https://github.com/NVlabs/LongLive/blob/main/README.md",
+      "blob_sha": "e4ca249292cdd1b0a7e032a7a8d0b576b7faa446",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "inclusionAI/Realtime-Venus",
+      "url": "https://github.com/inclusionAI/Realtime-Venus/blob/main/README.md",
+      "blob_sha": "fb54c3c5dc2822baa677cd7d71eda207f504138f",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "HITSZ-TMG/Lychee-FD",
+      "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/README.md",
+      "blob_sha": "c5a9d574b871271fd83b4973b5dff0fea0e2c1b3",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md",
+      "blob_sha": "3195898ed0b7074401ddec4abfc7ea790a368468",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS-Nano",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/README.md",
+      "blob_sha": "4b5f9e27dcfabd546201ee5b02b5514a9b96d4a8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTSD",
+      "url": "https://github.com/OpenMOSS/MOSS-TTSD/blob/main/README.md",
+      "blob_sha": "5c8ca7a80c89d3a9b094d96b36818264683427a5",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "zai-org/GLM-TTS",
+      "url": "https://github.com/zai-org/GLM-TTS/blob/main/README.md",
+      "blob_sha": "6e37948a2d4f61ead2ff3a6e73543b82bd02e312",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "FireRedTeam/FireRedTTS2",
+      "url": "https://github.com/FireRedTeam/FireRedTTS2/blob/main/README.md",
+      "blob_sha": "077d180697f7069a6f72d42ce6cd46d90f57c3ab",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/README.md",
+      "blob_sha": "e19169a47b9ce82d59244464a1257a66514da0c8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "Kedreamix/Linly-Talker-Stream",
+      "url": "https://github.com/Kedreamix/Linly-Talker-Stream/blob/main/README.md",
+      "blob_sha": "795309f234b501cf91b1b8c957e1fc230cf081b4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "Open-LLM-VTuber/Open-LLM-VTuber",
+      "url": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/blob/main/README.md",
+      "blob_sha": "d5453728cd9b9c405ccf6dcfb75b9dfde7d530ae",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "gradio-app/fastrtc",
+      "url": "https://github.com/gradio-app/fastrtc/blob/main/README.md",
+      "blob_sha": "f31fa1014479c3e3018e6d2409ba5dc1ff8c7829",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "localai-org/LocalVQE",
+      "url": "https://github.com/localai-org/LocalVQE/blob/main/README.md",
+      "blob_sha": "b5e3e8a5052157902d068ab8a1ad405230bd9885",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/README.md",
+      "blob_sha": "e0a43531dd83f30475a7246779f99f605d165e5a",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "ASLP-lab/HumDial-FDBench",
+      "url": "https://github.com/ASLP-lab/HumDial-FDBench/blob/main/README.md",
+      "blob_sha": "c47430ad46cf5de2b7b1f0f0706b13bd441c3796",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "HITSZ-TMG/Lychee-FD",
+      "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/FAQ.md",
+      "blob_sha": "85ac942ccd9f2217e8302a84f4ded8863349f96c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "leeruibin/avatarforever",
+      "url": "https://github.com/leeruibin/avatarforever/blob/main/LICENSE",
+      "blob_sha": "b0d79e2e318e8931fbdad112136372ec28603d2d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "zhangrongxiang/LeapTalk",
+      "url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/LICENSE",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS-Nano",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/LICENSE",
+      "blob_sha": "f95ac2d6ec3449e33a18b54792e733a1701d6482",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "KlingAIResearch/AvatarForcing",
+      "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/inference.py",
+      "blob_sha": "836a11d4d160e53628b08c58ec65d22cc402879c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/modules/talkinghead.mjs",
+      "blob_sha": "939078ccf064ff4b755d00d7468310e74166d125",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/LICENSE",
+      "blob_sha": "183221df3d801fc7f1a4d03682a186ccfdbceab3",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/session/session.go",
+      "blob_sha": "bd90042142aa71727b7e07311313bb8f3bac0e0d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/gate.go",
+      "blob_sha": "cad1f3fb988689c397e4205e94710b14e131c445",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/video.go",
+      "blob_sha": "80b9c3a90be2e480761e5864c498982042e92310",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/audio.go",
+      "blob_sha": "3ca968e6c5ad99aa9450dcb20151d64547978c30",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "gradio-app/fastrtc",
+      "url": "https://github.com/gradio-app/fastrtc/blob/main/LICENSE",
+      "blob_sha": "b16f82910e6be73baae8a3f18a26d7ec387fa3c8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/moss_tts_realtime/README.md",
+      "blob_sha": "f64005d1d584bffccb1ac81559036616c328851f",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/evaluation.md",
+      "blob_sha": "740df78b1e601250b1fd1e81e90d87a631c7600c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/protocol.md",
+      "blob_sha": "11e56bc29cac521bfb72a030906004f190d92fe4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/models/README.md",
+      "blob_sha": "cf200d85e67c378a2d80844619eedef78b2bd80b",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "NVIDIA/Audio2Face-3D-SDK",
+      "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/docs/README.md",
+      "blob_sha": "04b5c65570b5976f3ba944b4a79addeea11671c4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/docs/moss_tts_realtime_model_card.md",
+      "blob_sha": "dc115cbdcc4039d306835f6b38a4f8013430043e",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    }
+  ]
+}

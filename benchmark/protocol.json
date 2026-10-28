@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "protocol_id": "public-avatar-interaction-v1-draft",
+  "status": "draft_not_formal_results",
+  "primary_question": "Can a transferable interaction policy reduce interruption stop/recovery latency without worsening false interruptions or audiovisual quality?",
+  "initial_renderers": [
+    "official-SoulX-LiveAct/public-adapter-pending",
+    "OpenAvatarChat/FlashHead-Lite",
+    "OpenAvatarChat/MuseTalk-1.5-runtime-review-pending"
+  ],
+  "tracks": [
+    "full_interaction",
+    "renderer_fixed_output_audio"
+  ],
+  "measurement_levels": [
+    "browser_recording",
+    "browser_clock_estimate",
+    "acoustic_capture"
+  ],
+  "excluded_from_summary_phases": [
+    "unit_test",
+    "warmup",
+    "startup",
+    "pilot",
+    "calibration"
+  ],
+  "primary_metrics": [
+    "response_audio_ms",
+    "response_video_ms",
+    "interrupt_audio_stop_ms",
+    "interrupt_video_stop_ms",
+    "recovery_audio_ms",
+    "recovery_video_ms",
+    "interruption_recall",
+    "false_interruption_rate",
+    "attempt_success_rate"
+  ],
+  "quality_guardrails": [
+    "lip_sync",
+    "identity_consistency",
+    "jump_ghost_frame_review",
+    "visible_delivery_gaps",
+    "black_screen_review",
+    "long_session_drift",
+    "replacement_request_correctness",
+    "unplayed_content_history_consistency",
+    "visual_counterfactual_consistency"
+  ],
+  "visible_gap_threshold_ms": 250,
+  "same_condition_controls": [
+    "fixture_sha256",
+    "asr",
+    "llm_vlm",
+    "tts",
+    "voice",
+    "client_build",
+    "transport",
+    "network_profile",
+    "gpu_count_and_type",
+    "renderer_weights",
+    "resolution",
+    "fps",
+    "superresolution",
+    "prompt",
+    "reply_length_policy",
+    "reference_asset_type_and_hash",
+    "face_crop_and_pixel_coverage"
+  ],
+  "sample_plan_status": "provisional_for_three_candidate_renderers_until_pilot_variance_and_separate_budget_review",
+  "formal_scenarios_per_primary_class": 20,
+  "repetitions_per_scenario": 3,
+  "analysis_unit": "scenario_block",
+  "freeze_before_test": true,
+  "company_data_included": false,
+  "gpu_execution_authorized_by_this_file": false,
+  "draft_revision": 2,
+  "renderer_selection_status": "three_candidates_pending_public_runtime_qualification_not_three_accepted_demos",
+  "renderer_qualification_required_before_formal_test": true,
+  "additional_quality_review_status": "planned_manual_annotations_not_implemented_in_metrics_py"
+}

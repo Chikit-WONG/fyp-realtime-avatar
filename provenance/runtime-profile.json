@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "profile": "public-pytorch-baselines-py311",
+  "environment_manager": "Conda with distinct renderer, speech and VLM prefixes",
+  "runtime_os": "Debian Bookworm glibc 2.36; container supplies OS libraries, selected Conda Python remains 3.11.13",
+  "runtime_libraries": ["libgl1", "libglvnd0", "libglx0", "libopus0"],
+  "environment": {"USE_TF": "0", "USE_TORCH": "1", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"},
+  "reason": "The selected model implementations use PyTorch. An observed cold MuseTalk import traversed an unused TensorFlow backend and exceeded the CPU import deadline; explicitly select the intended Transformers backend without changing upstream source or installed packages.",
+  "gpu_qualified": false,
+  "container_reproduction_status": "Public OS image history inspected; exact redistributable image recipe/digest still to be finalized before release",
+  "measurements": "CPU compatibility only; not avatar generation, physical playback, or end-to-end latency"
+}

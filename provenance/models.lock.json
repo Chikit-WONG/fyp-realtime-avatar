@@ -1,0 +1,576 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "repo": "Soul-AILab/SoulX-FlashHead-1_3B",
+      "revision": "5fbd2e44ba08ab2deb28bd55cff2c15523e51ba5",
+      "model_subdir": "SoulX-FlashHead-1_3B",
+      "private": false,
+      "gated": false,
+      "license_metadata": "other",
+      "model_card_url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B/blob/5fbd2e44ba08ab2deb28bd55cff2c15523e51ba5/README.md",
+      "selected_bytes": 7784341614,
+      "files": [
+        {
+          "path": "Model_Lite/config.json",
+          "size": 357,
+          "git_blob_sha1": "8d54568d78e315a926d48136c8a6f6aa5286b005"
+        },
+        {
+          "path": "Model_Lite/diffusion_pytorch_model.safetensors",
+          "size": 6107542048,
+          "sha256": "aaf1cde6e80ca23f740aae236c47954249f65b151db133cc0f77d3a138ccdf6e"
+        },
+        {
+          "path": "VAE_LTX/config.json",
+          "size": 501,
+          "git_blob_sha1": "3a9d81963b21d0c4cfba102fff93676852b52588"
+        },
+        {
+          "path": "VAE_LTX/diffusion_pytorch_model.safetensors",
+          "size": 1676798532,
+          "sha256": "265ca87cb5dff5e37f924286e957324e282fe7710a952a7dafc0df43883e2010"
+        },
+        {
+          "path": "config.json",
+          "size": 99,
+          "git_blob_sha1": "75ecfcb904b614fd12edeaa66bcddbcbc425b043"
+        },
+        {
+          "path": "model_index.json",
+          "size": 77,
+          "git_blob_sha1": "32dfa9a8714bacb4779761b00b41f3441a23cbb1"
+        }
+      ],
+      "component_licenses": {
+        "Model_Lite": "Apache-2.0",
+        "VAE_LTX": "LTX-Video 0.9 RAIL-M (2024-11-22); academic/research purpose restriction; retain terms, do not label entire stack Apache-2.0"
+      },
+      "license_review_status": "exact_0.9_terms_archived_for_academic_research; downstream_release_review_required",
+      "vae_license_file": "provenance/licenses/LTX-Video-0.9-LICENSE.txt",
+      "vae_license_sha256": "dec004198b977478897006d2646aec31d8bcec1715cb25134e815922d5b04fe4"
+    },
+    {
+      "repo": "facebook/wav2vec2-base-960h",
+      "revision": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156",
+      "model_subdir": "wav2vec2-base-960h",
+      "private": false,
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "model_card_url": "https://huggingface.co/facebook/wav2vec2-base-960h/blob/22aad52d435eb6dbaf354bdad9b0da84ce7d6156/README.md",
+      "selected_bytes": 377610353,
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1596,
+          "git_blob_sha1": "8ca9cc7496e145e37d09cec17d0c3bf9b8523c8e"
+        },
+        {
+          "path": "feature_extractor_config.json",
+          "size": 158,
+          "git_blob_sha1": "52fdd74dc06f40033506e402269fbde5e7adc21d"
+        },
+        {
+          "path": "model.safetensors",
+          "size": 377607901,
+          "sha256": "8aa76ab2243c81747a1f832954586bc566090c83a0ac167df6f31f0fa917d74a"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 159,
+          "git_blob_sha1": "3f24dc078fcba55ee1d417a413847ead40c093a3"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 85,
+          "git_blob_sha1": "25bc39604f72700b3b8e10bd69bb2f227157edd1"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 163,
+          "git_blob_sha1": "978a15a96dbb2d23e2afbc70137cae6c5ce38c8d"
+        },
+        {
+          "path": "vocab.json",
+          "size": 291,
+          "git_blob_sha1": "88181b954aa14df68be9b444b3c36585f3078c0a"
+        }
+      ],
+      "license_review_status": "model_card_terms_recorded_dependency_review_pending"
+    },
+    {
+      "repo": "FunAudioLLM/SenseVoiceSmall",
+      "revision": "3847d57b6bdf2dd8875cb1508d2af43d80a16bf7",
+      "model_subdir": "SenseVoiceSmall",
+      "private": false,
+      "gated": false,
+      "license_metadata": "other",
+      "model_card_url": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall/blob/3847d57b6bdf2dd8875cb1508d2af43d80a16bf7/README.md",
+      "selected_bytes": 936682260,
+      "files": [
+        {
+          "path": "am.mvn",
+          "size": 11203,
+          "git_blob_sha1": "681910cd1ab6458b61474cdbf0d1ac5e810f7b0d"
+        },
+        {
+          "path": "chn_jpn_yue_eng_ko_spectok.bpe.model",
+          "size": 377341,
+          "sha256": "aa87f86064c3730d799ddf7af3c04659151102cba548bce325cf06ba4da4e6a8"
+        },
+        {
+          "path": "config.yaml",
+          "size": 1855,
+          "git_blob_sha1": "26bb9d3d20a09ff389c1ddb24865771d2312fc0f"
+        },
+        {
+          "path": "configuration.json",
+          "size": 396,
+          "git_blob_sha1": "264d8171d2d6bfebf3c48d04bd325b34d9be1d9a"
+        },
+        {
+          "path": "model.pt",
+          "size": 936291369,
+          "sha256": "833ca2dcfdf8ec91bd4f31cfac36d6124e0c459074d5e909aec9cabe6204a3ea"
+        },
+        {
+          "path": "requirements.txt",
+          "size": 96,
+          "git_blob_sha1": "e820ebedd088f8aded6e56810fdb61fcb8038baa"
+        }
+      ],
+      "license_review_status": "custom_terms_recorded_not_OSI_claim",
+      "license_url": "https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE",
+      "license_git_blob_sha1": "d5cc52aad23a88da10b8cffbd9b56d43ac7398fa"
+    },
+    {
+      "repo": "FunAudioLLM/CosyVoice-300M-SFT",
+      "revision": "fbb71de2afe387ed854eebd80b9f3d078c6b9869",
+      "model_subdir": "CosyVoice-300M-SFT",
+      "private": false,
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "model_card_url": "https://huggingface.co/FunAudioLLM/CosyVoice-300M-SFT/blob/fbb71de2afe387ed854eebd80b9f3d078c6b9869/README.md",
+      "selected_bytes": 2295734428,
+      "files": [
+        {
+          "path": "campplus.onnx",
+          "size": 28303423,
+          "sha256": "a6ac6a63997761ae2997373e2ee1c47040854b4b759ea41ec48e4e42df0f4d73"
+        },
+        {
+          "path": "config.json",
+          "size": 2,
+          "git_blob_sha1": "9e26dfeeb6e641a33dae4961196235bdb965b21b"
+        },
+        {
+          "path": "configuration.json",
+          "size": 47,
+          "git_blob_sha1": "5e812fae901c12933ac69ebf3eb79d0eb49bbab4"
+        },
+        {
+          "path": "cosyvoice.yaml",
+          "size": 6421,
+          "git_blob_sha1": "b52528953ffbf9155bf79b0668f6ab49611bd887"
+        },
+        {
+          "path": "flow.pt",
+          "size": 419900943,
+          "sha256": "21eae78c105b5e1c6c337b04f667843377651b4bcfb2d43247ed3ad7fd0a3470"
+        },
+        {
+          "path": "hift.pt",
+          "size": 81896716,
+          "sha256": "91e679b6ca1eff71187ffb4f3ab0444935594cdcc20a9bd12afad111ef8d6012"
+        },
+        {
+          "path": "llm.pt",
+          "size": 1242994835,
+          "sha256": "d198ce56636e1eb1c9d0cb0d6e3529de8fdfd3fd45075c346296b0d6dcfc54ea"
+        },
+        {
+          "path": "speech_tokenizer_v1.onnx",
+          "size": 522624269,
+          "sha256": "23b5a723ed9143aebfd9ffda14ac4c21231f31c35ef837b6a13bb9e5488abb1e"
+        },
+        {
+          "path": "spk2info.pt",
+          "size": 7772,
+          "sha256": "e3b1d62ca87cdcb25a9003fa0c8f2cba5c94f55b0d5f80f0b63ef8c22d919cfc"
+        }
+      ],
+      "license_review_status": "model_card_terms_recorded_dependency_review_pending"
+    },
+    {
+      "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "model_subdir": "Qwen2.5-VL-7B-Instruct",
+      "private": false,
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct/blob/cc594898137f460bfe9f0759e9844b3ce807cfb5/README.md",
+      "selected_bytes": 16595961188,
+      "files": [
+        {
+          "path": "chat_template.json",
+          "size": 1050,
+          "git_blob_sha1": "732bd68bc5427d1fb6c06a59b3bf2456b2155d24"
+        },
+        {
+          "path": "config.json",
+          "size": 1374,
+          "git_blob_sha1": "58ee12a9fb3d8708a1e41e49cb9aa5ac5017b6a6"
+        },
+        {
+          "path": "generation_config.json",
+          "size": 216,
+          "git_blob_sha1": "1088c9865dbf2e8152485664bb07495e89a14efb"
+        },
+        {
+          "path": "merges.txt",
+          "size": 1671839,
+          "git_blob_sha1": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        {
+          "path": "model-00001-of-00005.safetensors",
+          "size": 3900233256,
+          "sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e"
+        },
+        {
+          "path": "model-00002-of-00005.safetensors",
+          "size": 3864726320,
+          "sha256": "a9a300a43b4724eee2abe7c18ceb26768d0ab011eb0cad19d9bfd2476a24d024"
+        },
+        {
+          "path": "model-00003-of-00005.safetensors",
+          "size": 3864726424,
+          "sha256": "111223d173e00bbee81cba1216fad28668df3476706b7fd26f4d5b50f8b3a507"
+        },
+        {
+          "path": "model-00004-of-00005.safetensors",
+          "size": 3864733680,
+          "sha256": "ef47f634fa57d46ee134edcc09f34085a47da1e16c12a2abe0d67118be6d72ed"
+        },
+        {
+          "path": "model-00005-of-00005.safetensors",
+          "size": 1089994880,
+          "sha256": "0c859795ad3a627a9b95bcb762e059d5b768a4a36fdd4affeff269d93fdecc67"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 57619,
+          "git_blob_sha1": "f0c9e9b8e043f5de0ac99fd8b2ea75515d811e7b"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 350,
+          "git_blob_sha1": "7f3b746825e5eef53ed8ed57a91df9e86ee62c0a"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 7031645,
+          "git_blob_sha1": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 5702,
+          "git_blob_sha1": "91684ea3dc135a7d815e2c932054ce88c1aab41f"
+        },
+        {
+          "path": "vocab.json",
+          "size": 2776833,
+          "git_blob_sha1": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      ],
+      "license_review_status": "model_card_terms_recorded_dependency_review_pending"
+    },
+    {
+      "repo": "pipecat-ai/smart-turn-v3",
+      "revision": "f766f81d3cfdf7737ac64aad813d91bbfd56bf93",
+      "model_subdir": "smart_turn",
+      "private": false,
+      "gated": false,
+      "license_metadata": "bsd-2-clause",
+      "model_card_url": "https://huggingface.co/pipecat-ai/smart-turn-v3/blob/f766f81d3cfdf7737ac64aad813d91bbfd56bf93/README.md",
+      "selected_bytes": 8679180,
+      "files": [
+        {
+          "path": "smart-turn-v3.1-cpu.onnx",
+          "size": 8679180,
+          "sha256": "fb68d55c2d542ce79e44b12013bfd571e90df8594ab096d757198e851b0c6594"
+        }
+      ],
+      "license_review_status": "model_card_terms_recorded_dependency_review_pending"
+    },
+    {
+      "repo": "TMElyralab/MuseTalk",
+      "revision": "2bcb936e2fddb4d86db4c62fd45b387d0c061571",
+      "model_subdir": "musetalk",
+      "private": false,
+      "gated": false,
+      "license_metadata": "mit",
+      "model_card_url": "https://huggingface.co/TMElyralab/MuseTalk/blob/2bcb936e2fddb4d86db4c62fd45b387d0c061571/README.md",
+      "selected_bytes": 3400075672,
+      "files": [
+        {
+          "path": "musetalkV15/musetalk.json",
+          "size": 748,
+          "git_blob_sha1": "b822db87e503a283fbbee73617f89dcd294cb91c"
+        },
+        {
+          "path": "musetalkV15/unet.pth",
+          "size": 3400074924,
+          "sha256": "7ebf6c98c181e20838e4c0054e96e944ac60d5d692cc01db42839fe11b787007"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights"
+    },
+    {
+      "repo": "stabilityai/sd-vae-ft-mse",
+      "revision": "31f26fdeee1355a5c34592e401dd41e45d25a493",
+      "model_subdir": "sd-vae",
+      "private": false,
+      "gated": false,
+      "license_metadata": "mit",
+      "model_card_url": "https://huggingface.co/stabilityai/sd-vae-ft-mse/blob/31f26fdeee1355a5c34592e401dd41e45d25a493/README.md",
+      "selected_bytes": 334643823,
+      "files": [
+        {
+          "path": "config.json",
+          "size": 547,
+          "git_blob_sha1": "0db26717579be63eb0ddbf15b43faa43700dfe5a"
+        },
+        {
+          "path": "diffusion_pytorch_model.safetensors",
+          "size": 334643276,
+          "sha256": "a1d993488569e928462932c8c38a0760b874d166399b14414135bd9c42df5815"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights"
+    },
+    {
+      "repo": "openai/whisper-tiny",
+      "revision": "169d4a4341b33bc18d8881c4b69c2e104e1cc0af",
+      "model_subdir": "musetalk/whisper",
+      "private": false,
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "model_card_url": "https://huggingface.co/openai/whisper-tiny/blob/169d4a4341b33bc18d8881c4b69c2e104e1cc0af/README.md",
+      "selected_bytes": 151282000,
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1983,
+          "git_blob_sha1": "417aa9de49a132dd3eb6a56d3be2718b15f08917"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 151095027,
+          "sha256": "9607f98a2b22d9e229ae43c52ecea79dcede9e0c5cfae67e8da6eda86d8aac1d"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 184990,
+          "git_blob_sha1": "c2048dfa9fd94a052e62e908d2c4dfb18534b4d2"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights"
+    },
+    {
+      "repo": "yzd-v/DWPose",
+      "revision": "1a7144101628d69ee7a3768d1ee3a094070dc388",
+      "model_subdir": "musetalk/dwpose",
+      "private": false,
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "model_card_url": "https://huggingface.co/yzd-v/DWPose/blob/1a7144101628d69ee7a3768d1ee3a094070dc388/README.md",
+      "selected_bytes": 134399116,
+      "files": [
+        {
+          "path": "dw-ll_ucoco_384.onnx",
+          "size": 134399116,
+          "sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights"
+    },
+    {
+      "repo": "ManyOtherFunctions/face-parse-bisent",
+      "revision": "0073b233a5a3c4b1377d4dbf49245017938a72b5",
+      "model_subdir": "face-parse-bisent",
+      "private": false,
+      "gated": false,
+      "license_metadata": "wtfpl",
+      "model_card_url": "https://huggingface.co/ManyOtherFunctions/face-parse-bisent/blob/0073b233a5a3c4b1377d4dbf49245017938a72b5/README.md",
+      "selected_bytes": 100116983,
+      "files": [
+        {
+          "path": "79999_iter.pth",
+          "size": 53289463,
+          "sha256": "468e13ca13a9b43cc0881a9f99083a430e9c0a38abd935431d1c28ee94b26567"
+        },
+        {
+          "path": "resnet18-5c106cde.pth",
+          "size": 46827520,
+          "sha256": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights",
+      "license_caveat": "Third-party mirror metadata is not proof of all underlying training-data or pretrained-weight permissions; evaluation only, no checkpoint redistribution."
+    },
+    {
+      "repo": "Soul-AILab/LiveAct",
+      "revision": "1bcdef1d8941edf2a9a6e1d21f5657f0a69fcd37",
+      "model_subdir": "LiveAct",
+      "private": false,
+      "gated": false,
+      "license_metadata": "apache-2.0",
+      "model_card_url": "https://huggingface.co/Soul-AILab/LiveAct/blob/1bcdef1d8941edf2a9a6e1d21f5657f0a69fcd37/README.md",
+      "selected_bytes": 54454031291,
+      "files": [
+        {
+          "path": "Wan2.1_VAE.pth",
+          "size": 507609880,
+          "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+        },
+        {
+          "path": "config.json",
+          "size": 511,
+          "git_blob_sha1": "0799017d8bc4c0523dcc101d6d0dcf2b2643d54a"
+        },
+        {
+          "path": "configuration.json",
+          "size": 64,
+          "git_blob_sha1": "159097fc100ff04bb89c78e628886d9f49bf1b81"
+        },
+        {
+          "path": "diffusion_pytorch_model-00001-of-00004.safetensors",
+          "size": 9959864176,
+          "sha256": "13f67d7fb1299ea57377e79e104e4b6b6b5d0dc6169996de150603718c50903c"
+        },
+        {
+          "path": "diffusion_pytorch_model-00002-of-00004.safetensors",
+          "size": 9987013400,
+          "sha256": "bb0093088a6f6ff6cfe6a3d96cdeb308a1c9c707174d703140dd228d244482a4"
+        },
+        {
+          "path": "diffusion_pytorch_model-00003-of-00004.safetensors",
+          "size": 9966299200,
+          "sha256": "11dc45940b21e438959da11ef2f4a35d844d433715361d32c74373748d312ea8"
+        },
+        {
+          "path": "diffusion_pytorch_model-00004-of-00004.safetensors",
+          "size": 7855197520,
+          "sha256": "4f56758049531a0dbc2c375b6a0b6a84818888d15e617c15c2e85e8cab26a67f"
+        },
+        {
+          "path": "diffusion_pytorch_model.safetensors.index.json",
+          "size": 160585,
+          "git_blob_sha1": "c47c6a40286688539ae412a9e3c0f0e05a5bcf5b"
+        },
+        {
+          "path": "google/umt5-xxl/special_tokens_map.json",
+          "size": 6623,
+          "git_blob_sha1": "14855e7052ffbb595057dfd791d293c1c940db2c"
+        },
+        {
+          "path": "google/umt5-xxl/spiece.model",
+          "size": 4548313,
+          "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+        },
+        {
+          "path": "google/umt5-xxl/tokenizer.json",
+          "size": 16837417,
+          "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b"
+        },
+        {
+          "path": "google/umt5-xxl/tokenizer_config.json",
+          "size": 61728,
+          "git_blob_sha1": "4e1cc1cd85599ce0b47fd0a746af188fe4043ff2"
+        },
+        {
+          "path": "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth",
+          "size": 4772359047,
+          "sha256": "628c9998b613391f193eb67ff68da9667d75f492911e4eb3decf23460a158c38"
+        },
+        {
+          "path": "models_t5_umt5-xxl-enc-bf16.pth",
+          "size": 11361920418,
+          "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+        },
+        {
+          "path": "xlm-roberta-large/sentencepiece.bpe.model",
+          "size": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "path": "xlm-roberta-large/special_tokens_map.json",
+          "size": 280,
+          "git_blob_sha1": "d5698132694f4f1bcff08fa7d937b1701812598e"
+        },
+        {
+          "path": "xlm-roberta-large/tokenizer.json",
+          "size": 17082660,
+          "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626"
+        },
+        {
+          "path": "xlm-roberta-large/tokenizer_config.json",
+          "size": 418,
+          "git_blob_sha1": "6de1940d16d38be9877bf7cc228c9377841b311f"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights",
+      "license_caveat": "Weights metadata says Apache-2.0. This does not assign a license to the separately fetched source code or bundled text/image encoders."
+    },
+    {
+      "repo": "TencentGameMate/chinese-wav2vec2-base",
+      "revision": "3991242c806928916fff4a8c0e4f76acf661b743",
+      "model_subdir": "chinese-wav2vec2-base",
+      "private": false,
+      "gated": false,
+      "license_metadata": "mit",
+      "model_card_url": "https://huggingface.co/TencentGameMate/chinese-wav2vec2-base/blob/3991242c806928916fff4a8c0e4f76acf661b743/README.md",
+      "selected_bytes": 380263948,
+      "files": [
+        {
+          "path": "config.json",
+          "size": 1951,
+          "git_blob_sha1": "74fe6760e497a3ce7647338c725395d7b2f7e63a"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 160,
+          "git_blob_sha1": "7d03dfc4ecba260febb718eb2ed6bb0d2da4f0f9"
+        },
+        {
+          "path": "pytorch_model.bin",
+          "size": 380261837,
+          "sha256": "be2da40c9e7ae26bfc904a3ed79ebb9e8f060bec6dba85d6a6ae86114bc38901"
+        }
+      ],
+      "license_review_status": "metadata_recorded_primary_notices_preserved; do_not_republish_weights"
+    },
+    {
+      "repo": "HaveAnApplePie/s3fd-619a316812",
+      "source_provider": "modelscope",
+      "revision": "49dc052ccf661ddcbc651a4d05631e6eb92ec60d",
+      "model_subdir": "musetalk/s3fd-619a316812",
+      "private": false,
+      "gated": false,
+      "license_metadata": null,
+      "license_review_status": "pending: original OAC download-script dependency; underlying pretrained license not yet established; do not redistribute checkpoint",
+      "selected_bytes": 89843225,
+      "files": [
+        {
+          "path": "s3fd-619a316812.pth",
+          "size": 89843225,
+          "sha256": "619a31681264d3f7f7fc7a16a42cbbe8b23f31a256f75a366e5a1bcd59b33543"
+        }
+      ]
+    }
+  ],
+  "selected_bytes": 86953821856,
+  "weights_downloaded": false,
+  "archive_redistribution": false,
+  "selected_bytes_total": 87043665081
+}

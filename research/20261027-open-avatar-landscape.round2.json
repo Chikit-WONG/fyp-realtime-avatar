@@ -1,0 +1,3852 @@
+{
+  "title": "数字人全流程公开方案调研",
+  "checked_date": "2026-10-27",
+  "scope": "面向AIAA4490 FYP的资料级初筛与遗漏复核；覆盖12个模块、92项项目/组件/评测资源。不是全部可部署项目，也不承诺穷尽所有新工作。",
+  "research_only": true,
+  "gpu_submitted": false,
+  "new_compute_cost_CNY": 0,
+  "evidence_note": "本轮核对官方仓库、模型卡与论文。未下载权重、未接受门控许可、未做推理或延迟实测。速度均为明确标注口径的上游报告，不构成统一性能排行榜。README blob SHA只是检索证据，不是完整仓库与模型的可复现锁。",
+  "availability_note": "清单包含宽松开源、公开权重/研究用途受限、框架与数据、以及尚未确认官方实现的论文观察项。用途许可不等于全部组件已经审计；后续对入选方案做完整清单。",
+  "recommended_shortlist": [
+    "liveact",
+    "flashhead",
+    "musetalk",
+    "leaptalk",
+    "avatarforever",
+    "klingavatarforcing",
+    "lam",
+    "a2f",
+    "minicpmo",
+    "lycheefd",
+    "venus",
+    "mossrealtime",
+    "mossnano",
+    "cosyvoice",
+    "qwen3asr",
+    "smartturn",
+    "oac",
+    "pipecat",
+    "mynah",
+    "localvqe",
+    "streameval",
+    "humdial",
+    "turnbench",
+    "videofdb"
+  ],
+  "major_findings": [
+    {
+      "title": "已有更贴近任务的benchmark",
+      "detail": "StreamEval已经覆盖流式数字人及长期画面；HumDial-FDBench含真实中英双声道交互。先复用/缩减适用部分，再增加浏览器旧声画停止与恢复测量。"
+    },
+    {
+      "title": "长期失真已有针对性公开模型",
+      "detail": "Avatar-Forever针对误差累积，LeapTalk可与FlashHead配对筛选。Kling的AvatarForcing与KAIST同名方案不同，需分别列项。"
+    },
+    {
+      "title": "原生双工不只MiniCPM-o",
+      "detail": "Lychee-FD和Realtime-Venus都已提供公开模型及服务代码。它们负责听说判断，生成头像仍需另一模型；先选一个架构对照即可。"
+    },
+    {
+      "title": "声音积累和回声是两个独立变量",
+      "detail": "MOSS-TTS-Realtime支持增量文字输入；LocalVQE/WebRTC AEC处理回声。前者可减少等整句的等待，后者可能减少误打断，均需实验证明。"
+    },
+    {
+      "title": "打断工程已有可读实现",
+      "detail": "Mynah同时取消轮次、清声画队列并做关键帧门控；TalkingHead区分停声/嘴型与关闭会话。可以借鉴，不把这些已有功能包装为新算法。"
+    },
+    {
+      "title": "模型公开不等于完整Demo开源",
+      "detail": "LeapTalk网页默认用豆包；Realtime-Venus任务后端示例用Codex；NanoAvatar网页对话默认用DashScope。模型、对话栈、交互接口分别核对。"
+    }
+  ],
+  "decision_tracks": [
+    {
+      "name": "A 模块化基线与针对性改进",
+      "status": "建议，未部署",
+      "stack": "共享公开语音/传输栈 + LiveAct、FlashHead Lite、MuseTalk；LeapTalk和Avatar-Forever进入小样本筛选",
+      "purpose": "拆开首声等待、生成、播放、取消/恢复，做到同条件比较；仅有证据后扩充正式基线。",
+      "risk": "不能只比FPS；LeapTalk改变模型权重，Avatar-Forever缺完整对话Demo，整合代价需先检查。"
+    },
+    {
+      "name": "B 原生双工架构对照",
+      "status": "从3项选1，不是全部部署",
+      "stack": "MiniCPM-o 4.5 / Lychee-FD / Realtime-Venus + 与A相同的头像渲染器",
+      "purpose": "检验边听边说的模型是否比ASR→LLM→TTS串联更好地处理停顿、附和和打断。",
+      "risk": "模型、音色和语义能力均变化，按架构对照报告；示例任务执行/云服务须与纯本地模式分开。"
+    },
+    {
+      "name": "C 轻量与可控人物",
+      "status": "先选LAM或一个轻量方案",
+      "stack": "LAM / Ditto / NanoAvatar；Audio2Face-3D + 有rig人物作为另一类表现",
+      "purpose": "检验轻量运动/口型/3D表示能否降低算力与视觉恢复成本。",
+      "risk": "3D、嘴部重绘和全身生成表达能力不同，不能混为同等画质；A2F前视和rig适配仍有成本。"
+    },
+    {
+      "name": "D 联合声画的后续路线",
+      "status": "保留候选，暂非首轮主线",
+      "stack": "TaoMate或Hallo-Live；Omni-LiveAvatar等权重未发布项仅跟踪",
+      "purpose": "观察同时生成声音与画面能否改善同步与人物表现，必要时改变整个架构。",
+      "risk": "TaoMate完整Demo当前4卡；Hallo-Live主要是推理脚本；不以增加部署数量作为FYP目标。"
+    }
+  ],
+  "research_gap": {
+    "existing": "StreamEval已覆盖交互数字人稳定性/身份/声画，HumDial-FDBench已覆盖真实中英双工；Mynah/TalkingHead等已有取消和清队列。不能再称这些概念本身是本项目新发明。",
+    "candidate_contribution": "先复现适用的小型公开评测并验证时间戳可靠性，再针对观察到的残留旧画面、误打断或恢复不连续，独立设计跨渲染器状态/播放进度处理策略。通过配对消融、失败统计和跨模型迁移证明价值；若上游已解决则直接复用并转向剩余问题。",
+    "evaluation": "分别报告说完→首声/首帧、打断→旧声/旧画面停止、新回答恢复；同时记成功覆盖率、误打断、重连黑屏、跳变、长期漂移、GPU时和显存。真实麦克风扬声器、浏览器录音回放与接收回调不可混为同口径。"
+  },
+  "next_gates": [
+    "先审阅本轮新增项，按现成Demo完整度、中文适配和算力筛小样本；保留三主对照，但不把92项全部部署。",
+    "复核StreamEval/HumDial适用子集及裁判可靠性。修改场景、重复数、端点或评分后明确叫FYP派生协议；冻结开发/测试划分。",
+    "入选组合逐项固定代码commit、权重revision、依赖、Conda配置及可公开人物/声音；先核实流式输入、取消、迟到旧包、重连和实际输出接口。",
+    "CPU契约/媒体回环通过后再提出受监督HPC3小试及实际预算；保留旧Demo，不能复用765656的18元超分预留来运行新方案。",
+    "先验证画面/声画同步/打断恢复，再跑同条件语音和视频；调参和正式样本分开，失败不能删掉；观察证据决定唯一主要改进。",
+    "完成主要改进的消融与跨渲染器验证；模型、声音、传输同时改变的结果作为系统比较，不宣称单技术加速。"
+  ],
+  "entries": [
+    {
+      "id": "liveact",
+      "name": "SoulX-LiveAct",
+      "category": "人物画面",
+      "kind": "生成式人物视频",
+      "priority": "主对照",
+      "role": "生成嘴型、表情和较完整身体动作；研究长期连续性。",
+      "availability": "官方推理代码及权重已发布",
+      "streaming": "流式；完整对话要另接语音栈",
+      "resource": "官方：2×H100/H200，FP8，720×416或512²约20 FPS；是渲染性能",
+      "license": "权重标注Apache-2.0；本轮延续此前代码根LICENSE缺失待澄清记录",
+      "limitation": "官方版与公司dh-engine适配版分开；20 FPS不等于说完到回答的总延迟。",
+      "sources": [
+        {
+          "url": "https://github.com/Soul-AILab/SoulX-LiveAct"
+        },
+        {
+          "url": "https://huggingface.co/Soul-AILab/LiveAct"
+        }
+      ],
+      "repo": "Soul-AILab/SoulX-LiveAct",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "36f69355391cd5db6b61da88be3ba7b6b177124a",
+      "evidence_url": "https://github.com/Soul-AILab/SoulX-LiveAct/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "flashhead",
+      "name": "SoulX-FlashHead Lite / Pro",
+      "category": "人物画面",
+      "kind": "生成式说话头",
+      "priority": "主对照",
+      "role": "低算力生成说话头；Lite与Pro做速度/画质取舍。",
+      "availability": "Lite、Pro代码和权重已发布；Pretrained未发布",
+      "streaming": "官方流式推理与Gradio；OAC有双工集成",
+      "resource": "官方：Lite单4090约96 FPS；Pro单4090约10.8 FPS、双5090实时；不含语音栈",
+      "license": "主模型Apache-2.0；Lite所用LTX VAE另有OpenRAIL-M条款",
+      "limitation": "不能把Lite吞吐、Pro画质或完整聊天性能混成同一配置。",
+      "sources": [
+        {
+          "url": "https://github.com/Soul-AILab/SoulX-FlashHead"
+        },
+        {
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B"
+        }
+      ],
+      "repo": "Soul-AILab/SoulX-FlashHead",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "6d3420e0cd33b1e97c83781d6e6bf3d59d16d342",
+      "evidence_url": "https://github.com/Soul-AILab/SoulX-FlashHead/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "musetalk",
+      "name": "MuseTalk 1.5",
+      "category": "人物画面",
+      "kind": "口型驱动",
+      "priority": "主对照",
+      "role": "在预备视频/人物素材上修改脸部口型；身体动作主要继承素材。",
+      "availability": "推理、训练代码和权重已发布",
+      "streaming": "支持实时推理；OAC/LiveTalking可组成完整Demo",
+      "resource": "官方：V100上30 FPS以上；人脸区域256²；不代表整张视频只256²",
+      "license": "官方声明代码MIT、训练权重可商用；第三方模型另遵条款，测试素材限非商用研究",
+      "limitation": "预处理时间单列；动作自由度与生成式LiveAct不同，不拿静态背景稳定性直接判其生成更强。",
+      "sources": [
+        {
+          "url": "https://github.com/TMElyralab/MuseTalk"
+        },
+        {
+          "url": "https://huggingface.co/TMElyralab/MuseTalk"
+        }
+      ],
+      "repo": "TMElyralab/MuseTalk",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "49e76c449c13ec29daef1bdf9b48457cb8909d33",
+      "evidence_url": "https://github.com/TMElyralab/MuseTalk/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "ditto",
+      "name": "Ditto",
+      "category": "人物画面",
+      "kind": "运动空间驱动",
+      "priority": "优先小试",
+      "role": "先生成脸部运动，再渲染人物；适合作为轻量照片驱动对照。",
+      "availability": "官方代码、ONNX/TRT模型和训练分支已发布",
+      "streaming": "在线/离线流式pipeline；还需对话与打断接入",
+      "resource": "官方在A100测试；TRT提供Ampere+兼容模型，需核对H100构建",
+      "license": "主仓库Apache-2.0；依赖检测/对齐模型授权另核",
+      "limitation": "不是完整语音助手；不能把每帧渲染速度当整体延迟。",
+      "sources": [
+        {
+          "url": "https://github.com/antgroup/ditto-talkinghead"
+        },
+        {
+          "url": "https://huggingface.co/digital-avatar/ditto-talkinghead"
+        }
+      ],
+      "repo": "antgroup/ditto-talkinghead",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "bf18455fbea08e68485a396538e8a97e08c64417",
+      "evidence_url": "https://github.com/antgroup/ditto-talkinghead/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "lam",
+      "name": "LAM + Audio2Expression",
+      "category": "人物画面",
+      "kind": "3D重建与表情",
+      "priority": "优先小试",
+      "role": "照片重建3D人物，声音驱动表情，浏览器WebGL画面；适合人物/背景切换。",
+      "availability": "重建、音频表情代码与模型；OAC/WebGL集成公开",
+      "streaming": "表情与渲染可实时；重建是离线准备",
+      "resource": "重建、表情、浏览器渲染是不同资源项；未确认整机最低显存",
+      "license": "主要代码/模型Apache-2.0；素材与第三方依赖单独核实",
+      "limitation": "3D观感与视频生成不同；停止音频并不自动让表情平滑恢复，仍需控制。",
+      "sources": [
+        {
+          "url": "https://github.com/aigc3d/LAM"
+        },
+        {
+          "url": "https://github.com/aigc3d/LAM_Audio2Expression"
+        },
+        {
+          "url": "https://github.com/aigc3d/LAM_WebRender"
+        },
+        {
+          "url": "https://huggingface.co/3DAIGC/LAM_audio2exp"
+        }
+      ],
+      "repo": "aigc3d/LAM",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "fa6dc144493bb7867b7e58841870717d7a9f495c",
+      "evidence_url": "https://github.com/aigc3d/LAM/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "liteavatar",
+      "name": "LiteAvatar",
+      "category": "人物画面",
+      "kind": "2D人物驱动",
+      "priority": "专项对照",
+      "role": "用预先准备的人物素材和音频特征合成画面，作为低资源完整对话参考。",
+      "availability": "推理代码、下载脚本、样例人物与OAC集成公开",
+      "streaming": "作者报告CPU实时30 FPS",
+      "resource": "CPU渲染是作者口径；ASR/LLM/TTS需另外计入",
+      "license": "项目代码、声学特征模型及人物素材分别核查",
+      "limitation": "任意照片切换不等于已有预制人物切换；CPU实时不等于整机无需GPU。",
+      "sources": [
+        {
+          "url": "https://github.com/HumanAIGC/lite-avatar"
+        },
+        {
+          "url": "https://modelscope.cn/models/HumanAIGC-Engineering/LiteAvatarGallery"
+        }
+      ],
+      "repo": "HumanAIGC/lite-avatar",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "d4c891081e7867cdf178cdaa132f1e73019e4a22",
+      "evidence_url": "https://github.com/HumanAIGC/lite-avatar/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "avatarforcing",
+      "name": "KAIST Avatar Forcing",
+      "category": "人物画面",
+      "kind": "交互式人物生成",
+      "priority": "优先小试",
+      "role": "参考图、人物语音、用户视频共同驱动；特别适合听别人说话时的表情反应。",
+      "availability": "官方最小PyTorch推理及下载脚本公开",
+      "streaming": "论文实时系统；仓库明确不含完整实时语音Demo及全部加速",
+      "resource": "项目报告单H100、约14GB模型占用；不是完整系统显存",
+      "license": "仓库CC-BY-NC-4.0；权重下载与第三方组件逐项保留条款",
+      "limitation": "集成工作较多；不能宣称把论文演示完整复现。 本轮另加入KlingAIResearch/AvatarForcing，勿混同论文、代码和资源数字。",
+      "sources": [
+        {
+          "url": "https://github.com/TaekyungKi/AvatarForcing"
+        },
+        {
+          "url": "https://taekyungki.github.io/AvatarForcing/"
+        }
+      ],
+      "repo": "TaekyungKi/AvatarForcing",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "9f3751f03910bb208528162a0272625b9fc3d092",
+      "evidence_url": "https://github.com/TaekyungKi/AvatarForcing/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "avtr1",
+      "name": "AVTR-1",
+      "category": "人物画面",
+      "kind": "说话/倾听运动生成",
+      "priority": "优先小试",
+      "role": "同时输入双方声音，生成讲话和倾听反应，另有无声待机；对我们听说切换问题很贴切。",
+      "availability": "源码、门控权重、交互流式Demo公开；生产后端仍列Coming soon",
+      "streaming": "5帧一块生成；官方称单卡25 FPS",
+      "resource": "官方5帧生成：A100 91ms、L40 84ms；不是首帧或全对话延迟",
+      "license": "权重/工具Community；渲染器和streamer为PolyForm非商用，属研究可用源码，不是宽松开源",
+      "limitation": "需接受权重条款；TensorRT和依赖许可核对；生产就绪不能只看README开头宣传。",
+      "sources": [
+        {
+          "url": "https://github.com/avaturn-live/avtr-1"
+        },
+        {
+          "url": "https://huggingface.co/avaturn-live/avtr-1"
+        }
+      ],
+      "repo": "avaturn-live/avtr-1",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "9077b75c32566dbe8165bc4beaa8f351024a6963",
+      "evidence_url": "https://github.com/avaturn-live/avtr-1/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "lipforcing",
+      "name": "Lip Forcing",
+      "category": "人物画面",
+      "kind": "扩散式视频口型",
+      "priority": "专项对照",
+      "role": "把已有视频按新语音改口型，少步自回归；适合与MuseTalk比较唇部质量。",
+      "availability": "14B student、训练/推理代码已公开；1.3B student仍未发布",
+      "streaming": "流式视频口型推理；不是完整对话Demo",
+      "resource": "推理单GPU；小模型31 FPS宣传不能套到已发布14B；最低显存本轮未核实",
+      "license": "模型卡Apache-2.0；预处理InsightFace及其他组件另核",
+      "limitation": "不把尚未发布的小模型或README的极低TTFF说法当已可复现端到端结果。",
+      "sources": [
+        {
+          "url": "https://github.com/cvlab-kaist/LipForcing"
+        },
+        {
+          "url": "https://huggingface.co/JinhyukJang/lipforcing"
+        }
+      ],
+      "repo": "cvlab-kaist/LipForcing",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "077fb87918897b4b7ab7d8437e82b63375e65e04",
+      "evidence_url": "https://github.com/cvlab-kaist/LipForcing/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "liveavatar",
+      "name": "LiveAvatar（Alibaba-Quark）",
+      "category": "人物画面",
+      "kind": "长视频扩散生成",
+      "priority": "专项对照",
+      "role": "少步扩散和流式生成，作为高质量、长时稳定性参考。",
+      "availability": "代码及匹配权重公开",
+      "streaming": "多GPU实时，单GPU离线配置",
+      "resource": "当前公开实时流程5GPU；FP8可用于48GB卡；单卡80GB路径不代表实时",
+      "license": "代码/权重Apache-2.0；基础模型依赖另列",
+      "limitation": "完整语音对话不是默认交付；卡数与成本较高，先不作为FYP首轮。",
+      "sources": [
+        {
+          "url": "https://github.com/Alibaba-Quark/LiveAvatar"
+        },
+        {
+          "url": "https://huggingface.co/Quark-Vision/Live-Avatar"
+        }
+      ],
+      "repo": "Alibaba-Quark/LiveAvatar",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "b8d7c2b13b55ff962b7c2b63690d5c7c07a75912",
+      "evidence_url": "https://github.com/Alibaba-Quark/LiveAvatar/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "flashtalk",
+      "name": "SoulX-FlashTalk",
+      "category": "人物画面",
+      "kind": "生成式人物视频",
+      "priority": "专项对照",
+      "role": "14B生成式人物视频，作为多卡质量参考。",
+      "availability": "代码及14B权重公开；4卡方案展示与公开脚本状态须区分",
+      "streaming": "公开命令标注8×H800及以上实时",
+      "resource": "单卡>64GB，可offload降至40GB；实时脚本8×H800，不能据此承诺4卡复现",
+      "license": "主要代码与模型Apache-2.0",
+      "limitation": "不因README有4卡演示就称公开4卡完整部署已就绪。",
+      "sources": [
+        {
+          "url": "https://github.com/Soul-AILab/SoulX-FlashTalk"
+        },
+        {
+          "url": "https://huggingface.co/Soul-AILab/SoulX-FlashTalk-14B"
+        }
+      ],
+      "repo": "Soul-AILab/SoulX-FlashTalk",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "1defabc362225fe34931b4a85c2fbb4447ea6397",
+      "evidence_url": "https://github.com/Soul-AILab/SoulX-FlashTalk/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "echomimic",
+      "name": "EchoMimicV3 / Flash",
+      "category": "人物画面",
+      "kind": "音频驱动扩散",
+      "priority": "专项对照",
+      "role": "用于人像/身体运动的离线质量和少步生成参考。",
+      "availability": "官方代码与权重已发布，Flash有更新",
+      "streaming": "有离线/Gradio生成；未确认可直接打断的完整实时通话",
+      "resource": "官方测试A100、4090D、V100；低显存能运行不等于实时",
+      "license": "主项目与模型条款在固定版本时复核",
+      "limitation": "少步、较小模型是潜力，不把Flash名称当成低首包证明。",
+      "sources": [
+        {
+          "url": "https://github.com/antgroup/echomimic_v3"
+        },
+        {
+          "url": "https://huggingface.co/BadToBest/EchoMimicV3"
+        }
+      ],
+      "repo": "antgroup/echomimic_v3",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ef432793b348501904f5f2b220c38e720f51ed1f",
+      "evidence_url": "https://github.com/antgroup/echomimic_v3/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "infinitetalk",
+      "name": "InfiniteTalk",
+      "category": "人物画面",
+      "kind": "长时音频驱动",
+      "priority": "专项对照",
+      "role": "以图或视频为条件，生成可延长人物视频；适合质量/动作保持对照。",
+      "availability": "代码、权重、Gradio公开",
+      "streaming": "可长视频生成；不是默认低延迟全双工会话",
+      "resource": "Wan2.1-I2V-14B基础模型，需匹配音频编码器；实际显存随offload变化",
+      "license": "基础模型、条件权重和代码分别核验",
+      "limitation": "无限长度不等于能随时快速打断或低延迟重新开口。",
+      "sources": [
+        {
+          "url": "https://github.com/MeiGen-AI/InfiniteTalk"
+        },
+        {
+          "url": "https://huggingface.co/MeiGen-AI/InfiniteTalk"
+        }
+      ],
+      "repo": "MeiGen-AI/InfiniteTalk",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "8a8b242a496f3e7722194e1a6e04d686e953dd00",
+      "evidence_url": "https://github.com/MeiGen-AI/InfiniteTalk/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "longcat",
+      "name": "LongCat-Video-Avatar 1.5",
+      "category": "人物画面",
+      "kind": "高质量人物视频",
+      "priority": "专项对照",
+      "role": "音频、文字、图片和续写，关注动作自然、口型与长期质量。",
+      "availability": "当前1.5代码/权重在LongCat-Video主仓库，旧Avatar仓库说明较旧",
+      "streaming": "多任务生成；未确认完整实时打断Demo",
+      "resource": "较大生成模型；不引用离线吞吐作为对话响应指标",
+      "license": "代码MIT；1.5权重及依赖须按模型卡条款固定",
+      "limitation": "采用当前1.5来源，避免错把2025旧说明当最新版。",
+      "sources": [
+        {
+          "url": "https://github.com/meituan-longcat/LongCat-Video"
+        },
+        {
+          "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5"
+        }
+      ],
+      "repo": "meituan-longcat/LongCat-Video",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "9d6e54ad0c5ad07e66840f23349efca828f5b86f",
+      "evidence_url": "https://github.com/meituan-longcat/LongCat-Video/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "hunyuanavatar",
+      "name": "HunyuanVideo-Avatar",
+      "category": "人物画面",
+      "kind": "情绪/多人物视频",
+      "priority": "专项对照",
+      "role": "情绪控制、多人物音频驱动；更适合短片和画质参考。",
+      "availability": "官方推理和权重公开",
+      "streaming": "主要为生成任务；没有核实低延迟可打断对话",
+      "resource": "官方建议96GB；低显存路径/offload可更低但较慢",
+      "license": "Hunyuan专门许可；不笼统标Apache/MIT",
+      "limitation": "多人物视频生成与实时单人对话需求不同，暂不作为首轮低延迟方案。",
+      "sources": [
+        {
+          "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Avatar"
+        }
+      ],
+      "repo": "Tencent-Hunyuan/HunyuanVideo-Avatar",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "a9ab2d4ec6b2b0d280f2489ff2f2d8c17cb27146",
+      "evidence_url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Avatar/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "latentsync",
+      "name": "LatentSync 1.6",
+      "category": "人物画面",
+      "kind": "离线精细口型",
+      "priority": "专项对照",
+      "role": "扩散模型改善口型与局部时间一致性；可作为离线质量参照。",
+      "availability": "代码和模型公开",
+      "streaming": "文件式视频改口型，不直接当实时聊天",
+      "resource": "官方1.6推理约18GB；1.5约8GB，设置不同",
+      "license": "主仓库/模型及第三方人脸工具需分别列明",
+      "limitation": "高质量离线结果不能与实时系统的首声延迟并排排行。",
+      "sources": [
+        {
+          "url": "https://github.com/bytedance/LatentSync"
+        },
+        {
+          "url": "https://huggingface.co/ByteDance/LatentSync-1.6"
+        }
+      ],
+      "repo": "bytedance/LatentSync",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ba11769ec6c43b58b686d2033d98998cdbe38c36",
+      "evidence_url": "https://github.com/bytedance/LatentSync/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "ltx",
+      "name": "LTX-2.5 / 保留LTX-2.3",
+      "category": "人物画面",
+      "kind": "通用音视频生成",
+      "priority": "专项对照",
+      "role": "用于离线画质、音视频生成、编辑或续写；不是专门轮次管理器。",
+      "availability": "LTX-2代码和2.5公开模型；2.3仍是历史对照",
+      "streaming": "分阶段生成；未确认原样实时会话与打断",
+      "resource": "2.5为22B系列；还需文本编码器、解码器等，不能只算主权重",
+      "license": "LTX模型许可有专门条件，部分权重门控",
+      "limitation": "保留已跑过的2.3结果；新版本值得查，但不据此直接替换聊天主线。",
+      "sources": [
+        {
+          "url": "https://github.com/Lightricks/LTX-2"
+        },
+        {
+          "url": "https://huggingface.co/Lightricks/LTX-2.5"
+        }
+      ],
+      "repo": "Lightricks/LTX-2",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "15cbfeeb85aa0473e12a6cf2d37fe829c0b1ecbc",
+      "evidence_url": "https://github.com/Lightricks/LTX-2/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "echotorrent",
+      "name": "EchoTorrent",
+      "category": "人物画面",
+      "kind": "流式生成研究",
+      "priority": "跟踪",
+      "role": "论文处理长时间生成中的身份、颜色漂移及细节退化，和此前失真现象相关。",
+      "availability": "已核实论文；未确认官方配套代码和匹配权重发布",
+      "streaming": "论文流式生成",
+      "resource": "14B研究模型；部署资源未核实",
+      "license": "论文公开不等于实现/权重开源",
+      "limitation": "可借鉴长尾训练与解码细化思路；不能把EchoMimicV3权重当作EchoTorrent。",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2602.13669"
+        }
+      ],
+      "repo": null,
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": null,
+      "evidence_url": "https://arxiv.org/abs/2602.13669",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "streamavatar",
+      "name": "StreamAvatar（论文项目）",
+      "category": "人物画面",
+      "kind": "交互人物生成研究",
+      "priority": "跟踪",
+      "role": "实时人物生成和长期一致性研究。",
+      "availability": "官方项目与论文已核实；未确认官方代码/匹配权重",
+      "streaming": "论文实时，不等于已公开可部署",
+      "resource": "论文模型速度不能直接对比完整语音端到端",
+      "license": "未确认代码/权重许可",
+      "limitation": "网上同名CXP-2024仓库为另一AROD/DyStream项目，不冒充论文官方实现。",
+      "sources": [
+        {
+          "url": "https://streamavatar.github.io/"
+        },
+        {
+          "url": "https://arxiv.org/abs/2512.22065"
+        }
+      ],
+      "repo": null,
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": null,
+      "evidence_url": "https://streamavatar.github.io/",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "edenlive",
+      "name": "EdenLive / LightX2V适配",
+      "category": "人物画面",
+      "kind": "代理视频控制生成",
+      "priority": "跟踪",
+      "role": "用户代理动作视频控制生成，可探索摄像头驱动与虚拟形象。",
+      "availability": "LightX2V已公开适配文档并链接模型；原始代码/权重发布边界尚需补查",
+      "streaming": "双向与4步自回归配置；非现成语音助手",
+      "resource": "适配文档含RTX5090/H100/H200性能配置",
+      "license": "底座、适配与模型分开核查",
+      "limitation": "新发布；不是音频驱动头像的直接替代。",
+      "sources": [
+        {
+          "url": "https://github.com/ModelTC/LightX2V/blob/main/scripts/edenlive/README.md"
+        },
+        {
+          "url": "https://huggingface.co/VAST-AI/EdenLive"
+        }
+      ],
+      "repo": "ModelTC/LightX2V",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "e5052f1c42c9c75f3d8252729e510cd9972a396b",
+      "evidence_url": "https://github.com/ModelTC/LightX2V/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "h3",
+      "name": "MiniMax H3 / TaoMate-H3适配",
+      "category": "人物画面",
+      "kind": "联合音视频生成",
+      "priority": "跟踪",
+      "role": "生成同步音视频；作为新一代联合生成路线观察。",
+      "availability": "vLLM-Omni公开部署recipe与模型链接；LightX2V有TaoMate脚本",
+      "streaming": "不能据通用音视频生成接口认定全双工真人对话",
+      "resource": "recipe提示BF16权重约135GiB、双卡offload仍需大量主存；是容量方案而非低延迟保证",
+      "license": "模型条款与变体来源待完整核对",
+      "limitation": "资源较重，先核验原始模型/匹配变体，不列为首轮HPC实验。",
+      "sources": [
+        {
+          "url": "https://github.com/vllm-project/vllm-omni/blob/main/recipes/MiniMaxAI/MiniMax-H3.md"
+        },
+        {
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+        },
+        {
+          "url": "https://github.com/ModelTC/LightX2V/blob/main/scripts/taomate_h3/run_t2av_3step.sh"
+        }
+      ],
+      "repo": "vllm-project/vllm-omni",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ca155cd425a944ff8857c420bfefe6ab0e6ec4b7",
+      "evidence_url": "https://github.com/vllm-project/vllm-omni/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "qwen3asr",
+      "name": "Qwen3-ASR 0.6B / 1.7B",
+      "category": "语音识别",
+      "kind": "ASR模型",
+      "priority": "优先小试",
+      "role": "边听边转文字；中文、粤语及多语种，减少等完整录音才识别的等待。",
+      "availability": "官方代码、权重、流式示例发布",
+      "streaming": "流式只在vLLM后端提供；不支持流式批量/时间戳",
+      "resource": "0.6B/1.7B；额外GPU占用及分块窗口需同机测",
+      "license": "权重Apache-2.0；代码与运行依赖一并固定",
+      "limitation": "ASR识别快不等于用户话轮已经结束；还需轮次判断。",
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/Qwen3-ASR"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B"
+        }
+      ],
+      "repo": "QwenLM/Qwen3-ASR",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "11cb7f061dd669e8a1024a030a7e668bd389bef3",
+      "evidence_url": "https://github.com/QwenLM/Qwen3-ASR/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "funasr",
+      "name": "FunASR / Paraformer-streaming",
+      "category": "语音识别",
+      "kind": "工具包与流式模型",
+      "priority": "主对照",
+      "role": "中文在线识别，带VAD、标点等部署能力；可作成熟流式ASR基线。",
+      "availability": "公开工具包与模型下载路径",
+      "streaming": "应明确选online模型；离线/2pass/流式不是同一延迟口径",
+      "resource": "CPU/GPU与ONNX部署按所选模型确认",
+      "license": "代码许可与各ASR权重条款分别记录",
+      "limitation": "末尾离线纠错可提高准确率但增加最终文本等待；必须记增量与final时刻。",
+      "sources": [
+        {
+          "url": "https://github.com/modelscope/FunASR"
+        }
+      ],
+      "repo": "modelscope/FunASR",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "df4c3cfde905ae1e0583673b5ee4d9610d1af36f",
+      "evidence_url": "https://github.com/modelscope/FunASR/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "sensevoice",
+      "name": "SenseVoiceSmall",
+      "category": "语音识别",
+      "kind": "非流式短语音模型",
+      "priority": "专项对照",
+      "role": "短音频多语言识别及语音事件信息；现有OAC配置使用较多。",
+      "availability": "公开代码/权重；已有项目锁定记录",
+      "streaming": "模型非原生流式；VAD切块封装不改变这个事实",
+      "resource": "较小模型；适合低资源分句ASR对照",
+      "license": "权重使用FunASR专门模型许可",
+      "limitation": "可保留作基线，不应默认是实时延迟最优ASR。",
+      "sources": [
+        {
+          "url": "https://github.com/FunAudioLLM/SenseVoice"
+        },
+        {
+          "url": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall"
+        }
+      ],
+      "repo": null,
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": null,
+      "evidence_url": "https://github.com/FunAudioLLM/SenseVoice",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "sherpa",
+      "name": "sherpa-onnx + Zipformer",
+      "category": "语音识别",
+      "kind": "端侧推理工具包",
+      "priority": "优先小试",
+      "role": "把流式识别搬到CPU/本机，减少服务器模型争用与上传后处理。",
+      "availability": "代码及多种预训练模型公开",
+      "streaming": "有中英实时Zipformer/Paraformer；按具体模型选择",
+      "resource": "可CPU/端侧运行；吞吐和准确率依具体量化模型",
+      "license": "工具包与每个模型许可分别确认",
+      "limitation": "sherpa-onnx是运行工具，不是一个统一精度/延迟模型。",
+      "sources": [
+        {
+          "url": "https://github.com/k2-fsa/sherpa-onnx"
+        }
+      ],
+      "repo": "k2-fsa/sherpa-onnx",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "1164e4573f9026974b275451d73c3b818b7d7c01",
+      "evidence_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "moonshine",
+      "name": "Moonshine Streaming",
+      "category": "语音识别",
+      "kind": "轻量端侧ASR",
+      "priority": "优先小试",
+      "role": "小模型边听边识别，适合作为CPU中文识别对照。",
+      "availability": "当前官方模型表已有Mandarin Tiny Streaming",
+      "streaming": "原生流式；中文34M模型已列出",
+      "resource": "34M中文Tiny；英文可选34M/123M/245M，不能混报准确率",
+      "license": "新版流式模型MIT；旧非英语非流式模型仍为Community非商用",
+      "limitation": "中文实际口音/专业词/中英混说需同录音测试，不根据英文榜单选型。",
+      "sources": [
+        {
+          "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/models/available-models.md"
+        }
+      ],
+      "repo": "moonshine-ai/moonshine",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "71a63b052e18093c297ea8ce7d6b601dd5e98a79",
+      "evidence_url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/models/available-models.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "firered",
+      "name": "FireRedASR2S",
+      "category": "语音识别",
+      "kind": "ASR/VAD/LID工具组",
+      "priority": "专项对照",
+      "role": "中文、方言与中英混说识别；适合准确率和噪声鲁棒性参考。",
+      "availability": "ASR2-AED/LLM、VAD等权重与推理代码已公开",
+      "streaming": "VAD有流式；不由此推断ASR2也具备同样的低延迟流式接口",
+      "resource": "不同子模型资源不同；本轮未确认整机最低配置",
+      "license": "下载前核对各子模型及代码条款",
+      "limitation": "不能将ASR准确率榜单或流式VAD当成完整会话延迟证明。",
+      "sources": [
+        {
+          "url": "https://github.com/FireRedTeam/FireRedASR2S"
+        }
+      ],
+      "repo": "FireRedTeam/FireRedASR2S",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "fd0de2f25c7f38e5f2911c9b9b3b46fc488ce959",
+      "evidence_url": "https://github.com/FireRedTeam/FireRedASR2S/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "silero",
+      "name": "Silero VAD",
+      "category": "轮次与打断",
+      "kind": "语音活动检测",
+      "priority": "主对照",
+      "role": "判断有无语音，为用户开口检测与本地提前暂停提供信号。",
+      "availability": "代码和轻量模型已公开",
+      "streaming": "逐块CPU推理",
+      "resource": "作者报告单CPU线程处理约30ms音频小于1ms；只是计算耗时",
+      "license": "MIT",
+      "limitation": "有声音不等于用户真要打断；不能单独区分附和/完整句意。",
+      "sources": [
+        {
+          "url": "https://github.com/snakers4/silero-vad"
+        }
+      ],
+      "repo": "snakers4/silero-vad",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "88db3cf16beba65e88a5a2486fe1fc9d1f3f0cd2",
+      "evidence_url": "https://github.com/snakers4/silero-vad/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "smartturn",
+      "name": "Smart Turn v3",
+      "category": "轮次与打断",
+      "kind": "语义/韵律结束检测",
+      "priority": "优先小试",
+      "role": "区别句中停顿与真正说完，降低固定静音等待和误接话。",
+      "availability": "代码、训练资料与权重公开",
+      "streaming": "面向话轮结束判断；不是播放队列取消器",
+      "resource": "量化CPU模型约8MB，GPU版约32MB；包含中文等23种语言",
+      "license": "BSD-2-Clause",
+      "limitation": "降低结束等待的同时，要报告抢话、错误结束率，不能只比平均延迟。",
+      "sources": [
+        {
+          "url": "https://github.com/pipecat-ai/smart-turn"
+        },
+        {
+          "url": "https://huggingface.co/pipecat-ai/smart-turn-v3"
+        }
+      ],
+      "repo": "pipecat-ai/smart-turn",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "a92eb39d443e71be403f63bbb0ec0973ffc539d4",
+      "evidence_url": "https://github.com/pipecat-ai/smart-turn/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "tenvad",
+      "name": "TEN VAD",
+      "category": "轮次与打断",
+      "kind": "轻量VAD",
+      "priority": "专项对照",
+      "role": "作为Silero替代，比较开口检测与噪声误触发。",
+      "availability": "代码、库与公开模型材料可获取",
+      "streaming": "低延迟流式VAD",
+      "resource": "CPU/多平台；本项目实测资源未验证",
+      "license": "Apache-2.0附加条件，不简写为纯Apache",
+      "limitation": "检测出语音后仍需确认真实打断与同步清除旧媒体。",
+      "sources": [
+        {
+          "url": "https://github.com/TEN-framework/ten-vad"
+        }
+      ],
+      "repo": "TEN-framework/ten-vad",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "313e1d84e0bc287bac813641854d9add7dbafa56",
+      "evidence_url": "https://github.com/TEN-framework/ten-vad/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "tenturn",
+      "name": "TEN Turn Detection",
+      "category": "轮次与打断",
+      "kind": "话轮完成检测",
+      "priority": "专项对照",
+      "role": "中英文话轮结束与完成信号判断，作为Smart Turn替代。",
+      "availability": "代码、权重及中英测试集公开",
+      "streaming": "话轮判断模块；完整双工需框架集成",
+      "resource": "资源按权重及推理实现测量",
+      "license": "Apache-2.0附加条件；测试集与模型另核",
+      "limitation": "不能把测试集完成率直接当我们的抢话率；保持相同输入和因果窗口。",
+      "sources": [
+        {
+          "url": "https://github.com/TEN-framework/ten-turn-detection"
+        },
+        {
+          "url": "https://huggingface.co/TEN-framework/TEN_Turn_Detection"
+        }
+      ],
+      "repo": "TEN-framework/ten-turn-detection",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "b24b0fa8d6e9e66886a5e551f4ffc57f95d57a96",
+      "evidence_url": "https://github.com/TEN-framework/ten-turn-detection/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "cosyvoice",
+      "name": "CosyVoice 2 / Fun-CosyVoice 3",
+      "category": "语音合成",
+      "kind": "流式TTS",
+      "priority": "优先小试",
+      "role": "边收LLM文字边生成语音，减少等整句全部合成的等待。",
+      "availability": "官方代码、0.5B模型和双流式接口公开；仓库迁至QwenAudio",
+      "streaming": "文本输入与音频输出双流式",
+      "resource": "3.0为0.5B；官方150ms是合成路径宣传，不是完整对话延迟",
+      "license": "主要代码/权重Apache-2.0；声音素材与前端另列",
+      "limitation": "先选择公开许可音色；检查分句、EOS、取消和长文本稳定性。",
+      "sources": [
+        {
+          "url": "https://github.com/QwenAudio/CosyVoice"
+        },
+        {
+          "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+        }
+      ],
+      "repo": "QwenAudio/CosyVoice",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ef8829e0e981678cd95cb1d4c88465ae97804b88",
+      "evidence_url": "https://github.com/QwenAudio/CosyVoice/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "qwen3tts",
+      "name": "Qwen3-TTS + vLLM-Omni",
+      "category": "语音合成",
+      "kind": "流式TTS",
+      "priority": "优先小试",
+      "role": "中英等多语种、内置音色；作为CosyVoice的新对照。",
+      "availability": "代码/0.6B与1.7B权重公开；vLLM-Omni现有在线PCM流式recipe",
+      "streaming": "已核实音频输出流式；持续追加文本的双流式能力另验",
+      "resource": "recipe含单4090 24GB 0.6B配置；不是最低显存承诺",
+      "license": "权重Apache-2.0；服务端依赖按固定版本",
+      "limitation": "Qwen README仍写vLLM仅离线，但当前vLLM-Omni recipe已支持在线：要锁定实际实现，不照旧说明推断。",
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/Qwen3-TTS"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm-omni/blob/main/recipes/Qwen/Qwen3-TTS.md"
+        }
+      ],
+      "repo": "QwenLM/Qwen3-TTS",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "8287bac4e611b907688a74b90a1d39cf7dbeec58",
+      "evidence_url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro 82M",
+      "category": "语音合成",
+      "kind": "轻量TTS",
+      "priority": "专项对照",
+      "role": "小模型合成，作为CPU/低显存成本对照。",
+      "availability": "代码及82M权重公开，库含中文接口",
+      "streaming": "可分段返回；不能默认等同任意增量文本输入的原生双流",
+      "resource": "82M；本机CPU的RTF与首声需实测",
+      "license": "权重Apache许可；语言前端和音色分别核对",
+      "limitation": "自然度、中文前端和音色可控性可能有取舍。",
+      "sources": [
+        {
+          "url": "https://github.com/hexgrad/kokoro"
+        },
+        {
+          "url": "https://huggingface.co/hexgrad/Kokoro-82M"
+        }
+      ],
+      "repo": "hexgrad/kokoro",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "765dcc77ff656885225fd882d3e7c3c67545325b",
+      "evidence_url": "https://github.com/hexgrad/kokoro/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "f5tts",
+      "name": "F5-TTS",
+      "category": "语音合成",
+      "kind": "流匹配TTS",
+      "priority": "专项对照",
+      "role": "自然度和音色相似度质量参照，可用于固定评测录音准备。",
+      "availability": "代码与预训练权重公开",
+      "streaming": "支持多种推理/服务封装；分句切块不自动等于双流输入",
+      "resource": "GPU/CPU配置影响RTF；不据快速离线生成断言低首声",
+      "license": "代码MIT；官方预训练权重CC-BY-NC-4.0",
+      "limitation": "更适合质量副线；素材有权使用，不能复制公司参考人声到公开仓库。",
+      "sources": [
+        {
+          "url": "https://github.com/SWivid/F5-TTS"
+        }
+      ],
+      "repo": "SWivid/F5-TTS",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "e0903aea55ae3e02c0cfa77407dcf7a49940633d",
+      "evidence_url": "https://github.com/SWivid/F5-TTS/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "indextts",
+      "name": "IndexTTS 2 / 2.5",
+      "category": "语音合成",
+      "kind": "情绪/时长可控TTS",
+      "priority": "专项对照",
+      "role": "可控情绪和语速/时长，适合表达力与语音质量对照。",
+      "availability": "当前已发布2.5代码和权重；2仍可作历史质量对照",
+      "streaming": "2.5有vLLM部署recipe；增量文本、首声和取消仍需实测",
+      "resource": "按公开checkpoint与推理配置测试",
+      "license": "bilibili Model Use License Agreement，非简单MIT/Apache",
+      "limitation": "新2.5支持中英等多语言和更快推理；语音表现力优势需与首声/取消开销一起评估。",
+      "sources": [
+        {
+          "url": "https://github.com/index-tts/index-tts"
+        },
+        {
+          "url": "https://huggingface.co/IndexTeam/IndexTTS-2.5"
+        }
+      ],
+      "repo": "index-tts/index-tts",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "f3872be31d28987982d9417e241674c6c57ca3b0",
+      "evidence_url": "https://github.com/index-tts/index-tts/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen3 4B / 8B；4B-Instruct-2507",
+      "category": "语言与视觉",
+      "kind": "对话LLM",
+      "priority": "主对照",
+      "role": "生成回答内容；小模型或关闭思考可缩短首段文本等待。",
+      "availability": "官方多尺寸代码/权重公开",
+      "streaming": "文字流式；选非思考配置避免长时间内部推理",
+      "resource": "4B/8B；额外KV cache与服务预留单计",
+      "license": "所选Qwen3模型按Apache-2.0模型卡固定",
+      "limitation": "回答正确率、长度、TTFT一起测；不能靠变短/变差来宣称系统优化。",
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/Qwen3"
+        },
+        {
+          "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507"
+        }
+      ],
+      "repo": "QwenLM/Qwen3",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "d0b77b3169e32c9977e1df71eab589895507bc5e",
+      "evidence_url": "https://github.com/QwenLM/Qwen3/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "qwen3vl",
+      "name": "Qwen3-VL 小模型",
+      "category": "语言与视觉",
+      "kind": "视觉语言模型",
+      "priority": "专项对照",
+      "role": "理解摄像头画面与用户问题；同一文本LLM基线之外的视觉能力扩展。",
+      "availability": "代码和多尺寸模型公开",
+      "streaming": "可流式输出文字；摄像头帧采样/编码开销额外计入",
+      "resource": "按2B/4B等具体权重与分辨率选择；视频token会占用显存",
+      "license": "模型卡与运行依赖分别锁定",
+      "limitation": "能理解视频不等于能生成数字人视频，也不自动具有原生双工语音。",
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/Qwen3-VL"
+        }
+      ],
+      "repo": "QwenLM/Qwen3-VL",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ec5ca7603d9c88ce2d2480190fe57a1f463904ef",
+      "evidence_url": "https://github.com/QwenLM/Qwen3-VL/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "minicpmo",
+      "name": "MiniCPM-o 4.5 + 官方Demo",
+      "category": "原生双工语音",
+      "kind": "音视频理解与语音输出",
+      "priority": "优先小试",
+      "role": "同时听、看、说；可替换ASR→LLM→TTS串联，测试另一种整体架构。",
+      "availability": "9B权重、代码及官方完整音视频/音频双工Demo已公开",
+      "streaming": "连续音视频输入，文字/语音输出；支持中英",
+      "resource": "官方Demo建议单GPU>28GB；角色渲染需另算，H100可作试验规划",
+      "license": "模型卡Apache-2.0；Demo、依赖和音色分别固定",
+      "limitation": "没有人物视频输出；仍需接渲染器。与串联方案比较属于系统架构实验，不是纯渲染器消融。",
+      "sources": [
+        {
+          "url": "https://github.com/OpenBMB/MiniCPM-o-Demo"
+        },
+        {
+          "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/minicpm_o4dot5_en.md"
+        },
+        {
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-4_5"
+        }
+      ],
+      "repo": "OpenBMB/MiniCPM-o-Demo",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "9c87ddc4428b39016c49ac3ec1ed2927a6c4bc1d",
+      "evidence_url": "https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "personaplex",
+      "name": "NVIDIA PersonaPlex",
+      "category": "原生双工语音",
+      "kind": "语音到语音模型",
+      "priority": "专项对照",
+      "role": "原生同时听说，角色提示与音色控制；可学习打断、附和和话轮行为。",
+      "availability": "7B门控权重、推理与浏览器语音Demo公开",
+      "streaming": "原生双工；主要英语",
+      "resource": "7B；CPU offload可减显存但未承诺实时；人物渲染另算",
+      "license": "代码MIT，模型NVIDIA Open Model License，需接受下载条款",
+      "limitation": "不默认能稳定中文，不生成头像视频；适合作为英语交互对照。",
+      "sources": [
+        {
+          "url": "https://github.com/NVIDIA/personaplex"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/personaplex-7b-v1"
+        }
+      ],
+      "repo": "NVIDIA/personaplex",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "3ee2cfb812193b0ce4d21a4195ea797e7610bd6b",
+      "evidence_url": "https://github.com/NVIDIA/personaplex/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "moshi",
+      "name": "Moshi / Mimi",
+      "category": "原生双工语音",
+      "kind": "语音到语音与音频codec",
+      "priority": "专项对照",
+      "role": "同时建模双方音频；用于研究双工语音的原生状态与低延迟编码。",
+      "availability": "代码、7B权重与Web UI公开",
+      "streaming": "原生双工；以英语为主",
+      "resource": "README PyTorch路径约24GB；160ms是理论模型/codec延迟",
+      "license": "模型CC-BY-4.0，代码按仓库条款",
+      "limitation": "理论声学延迟不是语义回答等待，更不是数字人浏览器端到端。",
+      "sources": [
+        {
+          "url": "https://github.com/kyutai-labs/moshi"
+        }
+      ],
+      "repo": "kyutai-labs/moshi",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "36ec8a5f46c18bf048a4ba225a30430eeffe110a",
+      "evidence_url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "qwenomni",
+      "name": "Qwen3-Omni",
+      "category": "原生双工语音",
+      "kind": "多模态语音生成",
+      "priority": "专项对照",
+      "role": "输入文字、音频、图像、视频，输出文字和语音；作为多模态路线备选。",
+      "availability": "代码及30B-A3B系列公开权重",
+      "streaming": "有流式语音输出；持续双方同时说话的控制需按具体运行路径验证",
+      "resource": "总参数约30B；不能把3B激活参数当仅需3B存储",
+      "license": "具体模型卡及运行依赖核查",
+      "limitation": "流式输出不自动等同MiniCPM-o式原生全双工，也没有人物画面输出。",
+      "sources": [
+        {
+          "url": "https://github.com/QwenLM/Qwen3-Omni"
+        }
+      ],
+      "repo": "QwenLM/Qwen3-Omni",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "8fdaea48adec3f507dff2878e7356a422ecec8eb",
+      "evidence_url": "https://github.com/QwenLM/Qwen3-Omni/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "stepaudio",
+      "name": "Step-Audio 2 mini",
+      "category": "原生双工语音",
+      "kind": "语音对话模型",
+      "priority": "专项对照",
+      "role": "语音理解、生成和表现力的公开模型备选。",
+      "availability": "mini/Base/Think权重及代码公开",
+      "streaming": "vLLM流式推理；完整打断/双方同时听说路径另验",
+      "resource": "较大语音模型；本轮未做容量测量",
+      "license": "主项目Apache-2.0；权重/依赖按模型卡固定",
+      "limitation": "不因语音生成支持streaming就宣称原生双工或低浏览器延迟。",
+      "sources": [
+        {
+          "url": "https://github.com/stepfun-ai/Step-Audio2"
+        }
+      ],
+      "repo": "stepfun-ai/Step-Audio2",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "3ec3ddabbdac14f65776a6553b2cbeb1aff69fcc",
+      "evidence_url": "https://github.com/stepfun-ai/Step-Audio2/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "oac",
+      "name": "OpenAvatarChat",
+      "category": "对话框架",
+      "kind": "完整模块化数字人框架",
+      "priority": "主对照",
+      "role": "接入ASR、轮次判断、LLM、TTS与LAM/LiteAvatar/MuseTalk/FlashHead。",
+      "availability": "官方完整框架与多种配置公开，已有独立固定版本源码准备",
+      "streaming": "含FlashHead双工配置；具体模型与云端API依配置",
+      "resource": "框架启动需求不等于全部本地模型资源",
+      "license": "主框架与每个模型独立核验；云API示例不视作全栈开源",
+      "limitation": "优先复用完整基线；官方默认部分配置调用云服务，改全本地需明确适配并做验收。",
+      "sources": [
+        {
+          "url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat"
+        }
+      ],
+      "repo": "HumanAIGC-Engineering/OpenAvatarChat",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "de5353874fdc82b9ceb8aad250386bbd455ff694",
+      "evidence_url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "pipecat",
+      "name": "Pipecat",
+      "category": "对话框架",
+      "kind": "流式语音/多模态框架",
+      "priority": "优先小试",
+      "role": "组织音频帧、轮次策略、打断和服务取消；可接本地模型及WebRTC。",
+      "availability": "公开框架、示例与文档",
+      "streaming": "支持VAD/文字/最少词数等开口策略，Smart Turn结束判断",
+      "resource": "框架CPU为主；ASR/LLM/TTS/头像资源另计",
+      "license": "代码BSD-2-Clause；插件模型、第三方服务独立授权",
+      "limitation": "清掉框架音频队列不自动清掉外部渲染器及浏览器视频缓冲；需要跨模块验收。",
+      "sources": [
+        {
+          "url": "https://github.com/pipecat-ai/pipecat"
+        },
+        {
+          "url": "https://docs.pipecat.ai/pipecat/learn/speech-input"
+        },
+        {
+          "url": "https://docs.pipecat.ai/pipecat/fundamentals/interruptions"
+        }
+      ],
+      "repo": "pipecat-ai/pipecat",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "8b029f05b5bf27fdc46c24fcadec0890a077bbca",
+      "evidence_url": "https://github.com/pipecat-ai/pipecat/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "livekit",
+      "name": "LiveKit Agents",
+      "category": "对话框架",
+      "kind": "实时会话与媒体框架",
+      "priority": "优先小试",
+      "role": "复用会话管理、话轮检测、误打断后恢复与已播放内容同步思路。",
+      "availability": "框架开源可自托管；部分增强功能为云服务",
+      "streaming": "可打断/恢复；需音频输出支持pause，不能假设头像插件全兼容",
+      "resource": "服务器媒体转发CPU/网络另计；模型资源另算",
+      "license": "Agents Apache-2.0；轮次模型自有许可；adaptive interruption依赖LiveKit Cloud",
+      "limitation": "最新智能打断分类不能直接当可下载本地开源模型。全本地实验使用公开组件并单独标配置。",
+      "sources": [
+        {
+          "url": "https://github.com/livekit/agents"
+        },
+        {
+          "url": "https://docs.livekit.io/agents/logic/turns/tuning/"
+        },
+        {
+          "url": "https://docs.livekit.io/agents/logic/turns/adaptive-interruption-handling/"
+        }
+      ],
+      "repo": "livekit/agents",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "f4c93c272707df3af964b95c47cb9d757be41f97",
+      "evidence_url": "https://github.com/livekit/agents/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "ten",
+      "name": "TEN Framework",
+      "category": "对话框架",
+      "kind": "实时语音Agent框架",
+      "priority": "专项对照",
+      "role": "组件化音视频和语音处理，带VAD/Turn Detection生态，适合完整工程对照。",
+      "availability": "框架与多种示例公开",
+      "streaming": "实时管线；头像示例也有商业供应商",
+      "resource": "README低CPU/RAM要求仅指框架，不含本地大模型",
+      "license": "Apache-2.0附加限制；内置扩展与头像服务许可各异",
+      "limitation": "不要把接了Tavus/HeyGen等云头像的示例称为全栈开源。",
+      "sources": [
+        {
+          "url": "https://github.com/TEN-framework/ten-framework"
+        }
+      ],
+      "repo": "TEN-framework/ten-framework",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "781565d67cc8f1022ee1a1c8f2da594847a2859e",
+      "evidence_url": "https://github.com/TEN-framework/ten-framework/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "livetalking",
+      "name": "LiveTalking 社区版",
+      "category": "对话框架",
+      "kind": "完整流式数字人Demo",
+      "priority": "专项对照",
+      "role": "现成口型模型、语音链和WebRTC组织方式，可学习取消/播放/并发实现。",
+      "availability": "社区代码公开，提供多模型接法和运行说明",
+      "streaming": "社区版实时推流；商业版另外区分",
+      "resource": "官方区分inferfps与finalfps；编码CPU、说话GPU分开限制",
+      "license": "社区代码Apache-2.0；Wav2Lip等所接权重仍受各自条款约束",
+      "limitation": "商业高性能版不视为已开源；用MuseTalk等公开匹配模型做可复现对照。",
+      "sources": [
+        {
+          "url": "https://github.com/lipku/LiveTalking"
+        }
+      ],
+      "repo": "lipku/LiveTalking",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "1c0116056ed754eb61de8b66f1352e3ae943cbeb",
+      "evidence_url": "https://github.com/lipku/LiveTalking/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "aiortc",
+      "name": "aiortc / WebRTC",
+      "category": "音视频传输",
+      "kind": "实时通信库",
+      "priority": "主对照",
+      "role": "音视频轨道、时间戳、反馈与网络连接；建立真实浏览器路径测量。",
+      "availability": "Python WebRTC库公开",
+      "streaming": "实时音视频传输，不做语义回答或头像生成",
+      "resource": "CPU编解码/带宽/浏览器显示状态会影响总延迟",
+      "license": "BSD",
+      "limitation": "仍需应用层generation ID、旧帧丢弃、队列上限和断线恢复；WebRTC本身不解决过期视频续播。",
+      "sources": [
+        {
+          "url": "https://github.com/aiortc/aiortc"
+        },
+        {
+          "url": "https://webrtc.org/"
+        }
+      ],
+      "repo": "aiortc/aiortc",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "43680f57d15af149c8dbbbc51d09c1ac985d4ca8",
+      "evidence_url": "https://github.com/aiortc/aiortc/blob/main/README.rst",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "coturn",
+      "name": "coturn",
+      "category": "音视频传输",
+      "kind": "TURN/STUN中继",
+      "priority": "专项对照",
+      "role": "解决NAT/防火墙导致的媒体连通性问题，可替代外部中继依赖。",
+      "availability": "开源中继服务",
+      "streaming": "传输层服务",
+      "resource": "CPU/带宽；不是GPU模型；经中继可能多一段网络时延",
+      "license": "项目许可按固定版本保留",
+      "limitation": "不能修复模型生成慢或视频跳变；HPC网络端口和学校策略需先核实。",
+      "sources": [
+        {
+          "url": "https://github.com/coturn/coturn"
+        }
+      ],
+      "repo": "coturn/coturn",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "f8d4bc89e25c6d227c068113b50859eef3735f1f",
+      "evidence_url": "https://github.com/coturn/coturn/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "rnnoise",
+      "name": "RNNoise",
+      "category": "音频前处理",
+      "kind": "轻量降噪",
+      "priority": "专项对照",
+      "role": "抑制环境噪声，减少VAD误触发；与关闭降噪形成可控对照。",
+      "availability": "源代码与模型训练/使用材料公开",
+      "streaming": "实时音频块处理",
+      "resource": "CPU低资源；增加的处理延迟实测",
+      "license": "Xiph项目条款，固定版本时保存许可",
+      "limitation": "降噪不是回声消除；扬声器漏音仍需WebRTC AEC，耳机/扬声器分别测。",
+      "sources": [
+        {
+          "url": "https://gitlab.xiph.org/xiph/rnnoise"
+        },
+        {
+          "url": "https://github.com/xiph/rnnoise"
+        }
+      ],
+      "repo": "xiph/rnnoise",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "b8b2c461c38856525cb85262104f9788461e4a17",
+      "evidence_url": "https://github.com/xiph/rnnoise/blob/main/README",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "deepfilter",
+      "name": "DeepFilterNet",
+      "category": "音频前处理",
+      "kind": "神经语音增强",
+      "priority": "专项对照",
+      "role": "全频段降噪，可用于嘈杂语音与误打断鲁棒性。",
+      "availability": "训练、推理、预训练权重及实时插件公开",
+      "streaming": "实时处理路径公开",
+      "resource": "CPU/嵌入式实时是官方目标；在本机测延迟和音质",
+      "license": "项目按MIT/Apache相关许可文件核对",
+      "limitation": "可能损伤弱语音或增加延迟；不是AEC，也不能直接证明误打断减少。",
+      "sources": [
+        {
+          "url": "https://github.com/Rikorose/DeepFilterNet"
+        }
+      ],
+      "repo": "Rikorose/DeepFilterNet",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "148e9dfb41bb3b527d69769278701a968639f190",
+      "evidence_url": "https://github.com/Rikorose/DeepFilterNet/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM / SGLang",
+      "category": "推理服务",
+      "kind": "LLM推理运行时",
+      "priority": "主对照",
+      "role": "提高LLM服务效率，提供流式token、缓存和调度；按所选模型二选一。",
+      "availability": "公开代码与模型适配文档",
+      "streaming": "文字流式与批处理；取消请求需实际调用路径验证",
+      "resource": "KV cache和预留显存必须计入；吞吐优化可能损害单会话首token",
+      "license": "各自Apache-2.0；模型许可另列",
+      "limitation": "不同时更换运行时、精度和模型再声称是单项改进；小并发以TTFT优先。",
+      "sources": [
+        {
+          "url": "https://github.com/vllm-project/vllm"
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang"
+        }
+      ],
+      "repo": "vllm-project/vllm",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ff92fface4421933f1056f53d736c0840eac4728",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "vllmomni",
+      "name": "vLLM-Omni",
+      "category": "推理服务",
+      "kind": "多阶段音视频服务",
+      "priority": "优先小试",
+      "role": "服务Qwen3-TTS、MiniCPM-o等，组织模型阶段、流式音频和双工会话。",
+      "availability": "当前recipe与双工/在线服务文档公开",
+      "streaming": "有语音流式和特定模型双工；每个模型支持面不同",
+      "resource": "多阶段显存/缓存/预热开销单计",
+      "license": "项目Apache-2.0；模型分别授权",
+      "limitation": "不是一装就支持所有模型的低延迟；有README与recipe新旧差异，要固定版本并跑最小CPU契约检查。",
+      "sources": [
+        {
+          "url": "https://github.com/vllm-project/vllm-omni"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm-omni/blob/main/recipes/Qwen/Qwen3-TTS.md"
+        }
+      ],
+      "repo": "vllm-project/vllm-omni",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "ca155cd425a944ff8857c420bfefe6ab0e6ec4b7",
+      "evidence_url": "https://github.com/vllm-project/vllm-omni/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "lightx2v",
+      "name": "LightX2V",
+      "category": "推理服务",
+      "kind": "视频推理加速",
+      "priority": "专项对照",
+      "role": "量化、attention、编译、并行、offload；观察是否真正缩短人物生成关键路径。",
+      "availability": "代码与多模型脚本公开",
+      "streaming": "因模型而异，可有流式路径",
+      "resource": "Hopper FP8与Blackwell FP4不同；CPU offload主要省显存，不保证变快",
+      "license": "主项目Apache-2.0；各模型和加速依赖独立",
+      "limitation": "精度/解码一致性先做小型对照；不再把GPU2的FP4配置直接搬到H100。",
+      "sources": [
+        {
+          "url": "https://github.com/ModelTC/LightX2V"
+        }
+      ],
+      "repo": "ModelTC/LightX2V",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "e5052f1c42c9c75f3d8252729e510cd9972a396b",
+      "evidence_url": "https://github.com/ModelTC/LightX2V/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "rvm",
+      "name": "Robust Video Matting",
+      "category": "画面后处理",
+      "kind": "视频抠像",
+      "priority": "专项对照",
+      "role": "分离人物与背景，支持导师提的背景切换；利用时序信息减少边缘抖动。",
+      "availability": "官方代码、MobileNet/ResNet权重及推理文档公开",
+      "streaming": "有逐帧/时序推理路径",
+      "resource": "额外CPU/GPU开销；选MobileNet再测",
+      "license": "代码GPL-3.0；集成与发布需保留相应义务",
+      "limitation": "不能修复人体动作跳变；头发、手指边缘和背景闪烁要独立验收。",
+      "sources": [
+        {
+          "url": "https://github.com/PeterL1n/RobustVideoMatting"
+        }
+      ],
+      "repo": "PeterL1n/RobustVideoMatting",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "03e2c7156dbc618987a28079ffad58281eeb31a3",
+      "evidence_url": "https://github.com/PeterL1n/RobustVideoMatting/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "realesrgan",
+      "name": "Real-ESRGAN",
+      "category": "画面后处理",
+      "kind": "超分辨率",
+      "priority": "专项对照",
+      "role": "低分辨率生成后放大细节，接续已有2倍超分对照问题。",
+      "availability": "代码及多种预训练模型公开",
+      "streaming": "每帧超分可接实时管线；需测整体吞吐",
+      "resource": "增加GPU计算和媒体编码/带宽；不自动改善首帧",
+      "license": "BSD-3-Clause主项目；具体checkpoint许可确认",
+      "limitation": "高像素数不等于真实细节恢复；检查脸部身份、牙齿伪纹理与逐帧闪烁。",
+      "sources": [
+        {
+          "url": "https://github.com/xinntao/Real-ESRGAN"
+        }
+      ],
+      "repo": "xinntao/Real-ESRGAN",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "f2fa0c1aeba686bded41c11e006bc5960d16e176",
+      "evidence_url": "https://github.com/xinntao/Real-ESRGAN/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "fdb",
+      "name": "Full-Duplex-Bench v1.5 / v2 / v3",
+      "category": "评测与数据",
+      "kind": "语音交互benchmark",
+      "priority": "优先小试",
+      "role": "v1.5适合打断/附和/停顿；v2多轮交互；v3偏工具使用与不流畅语音。",
+      "availability": "框架及相应版本数据发布；需选适合的版本和子集",
+      "streaming": "可通过实时WebRTC/WS评测部分系统",
+      "resource": "自动考官/判分可能调用商业模型，费用与版本单列",
+      "license": "代码、数据、第三方调用分别核查",
+      "limitation": "FYP先选v1.5场景和v2少量多轮；不要为追最新版被v3工具调用带偏。改写子集叫FYP评测集，不冒充官方全榜成绩。",
+      "sources": [
+        {
+          "url": "https://github.com/DanielLin94144/Full-Duplex-Bench"
+        }
+      ],
+      "repo": "DanielLin94144/Full-Duplex-Bench",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "5964b7c6c8814bcb0aacff531c1865b1e50f7263",
+      "evidence_url": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "turnbench",
+      "name": "TurnBench",
+      "category": "评测与数据",
+      "kind": "话轮检测benchmark",
+      "priority": "优先小试",
+      "role": "衡量结束/打断检测的召回、误触发与检测时延；帮助分析快但乱抢话的问题。",
+      "availability": "代码MIT；开发/测试数据门控；开发集可本地评分",
+      "streaming": "时间戳必须只使用当时已听到的音频，lookahead算入延迟",
+      "resource": "数据下载/模型运行成本另计；不必先训练新模型",
+      "license": "数据非商用且禁止语音克隆；只用于评测，不复制进公开仓库",
+      "limitation": "英文双人录音，需另补中文场景；只测检测器，不能代替浏览器旧声画停止的测量。",
+      "sources": [
+        {
+          "url": "https://github.com/SesameAILabs/turnbench"
+        },
+        {
+          "url": "https://huggingface.co/datasets/mundo-ai/turn-benchmark-dev"
+        }
+      ],
+      "repo": "SesameAILabs/turnbench",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "618753be3cfb7a85ef9a50bfacdf5a9429e37ce3",
+      "evidence_url": "https://github.com/SesameAILabs/turnbench/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "videofdb",
+      "name": "VideoFDB",
+      "category": "评测与数据",
+      "kind": "音视频双工benchmark",
+      "priority": "优先小试",
+      "role": "评估用户非语言信号理解与数字人相应表现；补足只用语音benchmark的遗漏。",
+      "availability": "官方数据已在HF发布，需申请；论文旧版预告不代表现在未发布",
+      "streaming": "英语言视频通话数据，11类互动行为",
+      "resource": "本项目可先借鉴分类；申请获批再下载评测，不作训练",
+      "license": "NVIDIA研究评测专门许可，门控；不是可随便再分发的数据",
+      "limitation": "感知、表情生成、时序流畅性分开；借鉴行为分类仍要另测跳帧/黑屏/画面恢复。",
+      "sources": [
+        {
+          "url": "https://huggingface.co/datasets/nvidia/video-full-duplex-benchmark"
+        },
+        {
+          "url": "https://arxiv.org/abs/2605.30256"
+        }
+      ],
+      "repo": null,
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": null,
+      "evidence_url": "https://huggingface.co/datasets/nvidia/video-full-duplex-benchmark",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "mudusi",
+      "name": "MuDuSi",
+      "category": "评测与数据",
+      "kind": "双工声学模拟工具",
+      "priority": "专项对照",
+      "role": "固定混音、重叠与声学条件，比较不同语音系统的双工行为。",
+      "availability": "MIT代码，PersonaPlex/Moshi等适配公开",
+      "streaming": "独立输入输出流与可重复模拟",
+      "resource": "多模型并行耗GPU；FYP不必运行大型多房间矩阵",
+      "license": "工具MIT；各模型和素材许可仍各自生效",
+      "limitation": "仿真麦克风不是物理麦克风；模型端点共享会串行，必须避免伪并发比较。",
+      "sources": [
+        {
+          "url": "https://github.com/kyudan1/MuDuSi"
+        }
+      ],
+      "repo": "kyudan1/MuDuSi",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "3b4c4a31fe4df540b0f2d19c156928528d8e0d77",
+      "evidence_url": "https://github.com/KyuDan1/MuDuSi/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "vbench",
+      "name": "VBench / VBench++",
+      "category": "评测与数据",
+      "kind": "视频质量评估",
+      "priority": "专项对照",
+      "role": "借用身份/主体一致性、运动平滑等维度，辅助观察长时漂移。",
+      "availability": "代码和评测组件公开",
+      "streaming": "离线质量评价",
+      "resource": "多个评测模型可能额外占GPU；采用小型相关子集",
+      "license": "评测代码与辅助模型权重分别核对",
+      "limitation": "不能直接用通用文生视频总分衡量数字人打断恢复；静止画面也可能得到某些维度高分。",
+      "sources": [
+        {
+          "url": "https://github.com/Vchitect/VBench"
+        }
+      ],
+      "repo": "Vchitect/VBench",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "738f1ff9908b3351ba8aefd2edc3384929b0de8a",
+      "evidence_url": "https://github.com/Vchitect/VBench/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "syncnet",
+      "name": "SyncNet",
+      "category": "评测与数据",
+      "kind": "嘴型同步工具",
+      "priority": "专项对照",
+      "role": "测音画时差与口型一致性，配合人工盲评。",
+      "availability": "评测代码及模型下载方式公开",
+      "streaming": "离线分析",
+      "resource": "CPU/GPU可运行；人脸轨迹/裁剪/帧率必须一致",
+      "license": "代码/预训练模型按原项目许可核对",
+      "limitation": "不代表整个人物画质；表情、动作跳变、重影、黑屏仍需独立指标。",
+      "sources": [
+        {
+          "url": "https://github.com/joonson/syncnet_python"
+        }
+      ],
+      "repo": "joonson/syncnet_python",
+      "evidence_level": "官方文档/模型卡核实；本轮未运行",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "b2e2772e04e139111b37b11bc1a8c14a2abdf3d0",
+      "evidence_url": "https://github.com/joonson/syncnet_python/blob/master/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 1
+    },
+    {
+      "id": "klingavatarforcing",
+      "name": "AvatarForcing（KlingAIResearch，非KAIST）",
+      "category": "人物画面",
+      "kind": "一步扩散人物",
+      "priority": "优先小试",
+      "role": "用局部前视窗口和双锚点减少生成步骤、稳定人物。",
+      "availability": "推理代码及ODE/DMD权重公开；已读inference.py",
+      "streaming": "算法分块流式；公开CLI仍以音频文件生成MP4，完整麦克风对话需集成",
+      "resource": "1.3B；README报告832×480、25 FPS配置和34ms/帧；不作为端到端对话延迟",
+      "license": "README写Apache-2.0；本次未取得根LICENSE，模型卡未明确整体许可，发布前核对",
+      "limitation": "与KAIST同名项目完全不同；前视窗口也会增加等待，不能只看单帧计算速度。",
+      "repo": "KlingAIResearch/AvatarForcing",
+      "sources": [
+        {
+          "url": "https://github.com/KlingAIResearch/AvatarForcing"
+        },
+        {
+          "url": "https://huggingface.co/lycui/AvatarForcing"
+        },
+        {
+          "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/inference.py"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "98e25a180fcff0c31448260bb93c9678df25dc67",
+      "evidence_url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "avatarforever",
+      "name": "Avatar-Forever",
+      "category": "人物画面",
+      "kind": "长期流式人物",
+      "priority": "优先小试",
+      "role": "专门处理长序列误差累积、身份漂移；包含恢复训练和历史特征缓存。",
+      "availability": "推理代码和46.2GB主检查点已公开；训练代码/数据/交互Demo尚未发布",
+      "streaming": "当前官方入口为音频文件到视频；流式算法不等于现成通话页面",
+      "resource": "作者报告1×H100、768×512、27.2 FPS，含DiT与VAE；46.2GB主权重外还需Gemma等",
+      "license": "仓库为LTX-2 Community；Gemma另有条款，HF检查点未附完整独立模型卡",
+      "limitation": "值得筛长期失真；单H100吞吐不是用户说完到回答的时延，默认CLI未提供完整交互。",
+      "repo": "leeruibin/avatarforever",
+      "sources": [
+        {
+          "url": "https://github.com/leeruibin/avatarforever"
+        },
+        {
+          "url": "https://huggingface.co/LetsThink/AvatarForever/tree/main"
+        },
+        {
+          "url": "https://github.com/leeruibin/avatarforever/blob/main/LICENSE"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "85cea8c0e00ea8b09cbea8b251620acc4431234a",
+      "evidence_url": "https://github.com/leeruibin/avatarforever/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "leaptalk",
+      "name": "LeapTalk",
+      "category": "人物画面",
+      "kind": "FlashHead衍生一步模型",
+      "priority": "优先小试",
+      "role": "基于FlashHead减少去噪步骤，适合与FlashHead在相同语音栈下比较。",
+      "availability": "代码、LoRA/audio projection/Lite TAE权重公开；有网页对话代码",
+      "streaming": "提供分块生成和麦克风/文字页面；网页Demo默认依赖豆包服务",
+      "resource": "README宣传Lite最高200 FPS，但该段未给完整硬件和链路口径；暂不用于性能排名",
+      "license": "项目代码及自身权重Apache-2.0；FlashHead及VAE等上游条款仍适用",
+      "limitation": "开源渲染器与含云端服务的整套Demo要分开；比较它会改变权重，不是纯调度消融。",
+      "repo": "zhangrongxiang/LeapTalk",
+      "sources": [
+        {
+          "url": "https://github.com/zhangrongxiang/LeapTalk"
+        },
+        {
+          "url": "https://huggingface.co/z-rx/leaptalk"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "9635dba1a087aafb0f9b5a35a88319b7d8aba02e",
+      "evidence_url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "hallolive",
+      "name": "Hallo-Live",
+      "category": "人物画面",
+      "kind": "联合声画生成",
+      "priority": "专项对照",
+      "role": "从文本同时生成声音和人物视频，研究声画联合生成的架构取舍。",
+      "availability": "官方推理/训练代码及模型已公开",
+      "streaming": "公开脚本分块生成并保存视频；未据此确认完整可打断语音聊天服务",
+      "resource": "作者报告2×H200约20.38 FPS、0.94秒生成延迟；训练阶段2另需至少8×H200",
+      "license": "主代码/模型标注MIT；Ovi、VAE、文本编码器等依赖逐项核对",
+      "limitation": "不能把生成首块延迟当真人说完到首声；更换声画架构，无法直接照搬同音频驱动消融。",
+      "repo": "fudan-generative-vision/Hallo-Live",
+      "sources": [
+        {
+          "url": "https://github.com/fudan-generative-vision/Hallo-Live"
+        },
+        {
+          "url": "https://huggingface.co/fudan-generative-ai/Hallo-Live"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "de17434e88bf88ed1d4a535506a3fe2dc959d4b5",
+      "evidence_url": "https://github.com/fudan-generative-vision/Hallo-Live/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "taomate",
+      "name": "TaoMate（LTX-2.3版）",
+      "category": "人物画面",
+      "kind": "完整联合声画Demo",
+      "priority": "专项对照",
+      "role": "长时间联合声画生成，锚点记忆连接当前状态与参考状态。",
+      "availability": "代码、模型和常驻worker完整浏览器Demo公开；不同于TaoMate-H3",
+      "streaming": "官方互动Demo含本地对话模型、Whisper及声画模型，需匹配其指定权重",
+      "resource": "当前交互Demo要求4卡；作者在72GB卡验证。批处理1/2卡不代表完整交互也只需1/2卡",
+      "license": "主项目Apache-2.0；LTX、Gemma 3、Gemma 4和其它依赖各保留条款",
+      "limitation": "完整度较高但更重；此次未部署、未测打断、未核验在H100上的资源和中文表现。",
+      "repo": "TaoLiveAIGC/TaoMate",
+      "sources": [
+        {
+          "url": "https://github.com/TaoLiveAIGC/TaoMate"
+        },
+        {
+          "url": "https://huggingface.co/TaoLiveAIGC/TaoMate"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "46f8fc28bb8f7c73cbf3ad87e51055d1c69e7335",
+      "evidence_url": "https://github.com/TaoLiveAIGC/TaoMate/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "aptavatar",
+      "name": "AptAvatar",
+      "category": "人物画面",
+      "kind": "长视频音频驱动",
+      "priority": "专项对照",
+      "role": "以历史重放训练减轻分块生成的误差累积。",
+      "availability": "GitHub仍残留“权重待发布”文字，但HF现有约54.5GB文件与分片；不能据旧README判定未发布",
+      "streaming": "公开推理入口；端到端对话、打断接口未确认",
+      "resource": "HF仓库总大小约54.5GB；不是显存需求或完整磁盘预算",
+      "license": "源码Apache-2.0；HF有LICENSE，依赖与素材需逐项固定",
+      "limitation": "发布说明不一致，需先匹配具体代码/检查点和完成导入检查，再申请GPU。",
+      "repo": "TaoLiveAIGC/AptAvatar",
+      "sources": [
+        {
+          "url": "https://github.com/TaoLiveAIGC/AptAvatar"
+        },
+        {
+          "url": "https://huggingface.co/TaoLiveAIGC/AptAvatar/tree/main"
+        },
+        {
+          "url": "https://huggingface.co/TaoLiveAIGC/AptAvatar/blob/main/LICENSE"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "47757fc28fe2e93ab598f7807f57fd1f8a2547c4",
+      "evidence_url": "https://github.com/TaoLiveAIGC/AptAvatar/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "omniliveavatar",
+      "name": "Omni-LiveAvatar",
+      "category": "人物画面",
+      "kind": "联合声画论文观察",
+      "priority": "跟踪",
+      "role": "研究分钟级声画生成、长短期记忆和参考状态重锚定。",
+      "availability": "当前官方README明确写推理代码和检查点尚未发布",
+      "streaming": "论文流式；本轮不能自部署",
+      "resource": "论文报告单H200 21.99 FPS；未复现",
+      "license": "未取得可部署代码/权重许可；论文公开不等于实现可用",
+      "limitation": "适合借鉴长期稳定思路，暂不列入部署承诺。",
+      "repo": "Aoko955/Omni-LiveAvatar",
+      "sources": [
+        {
+          "url": "https://github.com/Aoko955/Omni-LiveAvatar"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "6a1d6920e208f017368eacaae870a209033da58d",
+      "evidence_url": "https://github.com/Aoko955/Omni-LiveAvatar/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "nanoavatar",
+      "name": "NanoAvatar",
+      "category": "人物画面",
+      "kind": "轻量口型视频",
+      "priority": "专项对照",
+      "role": "轻量嘴型驱动，可作为算力/质量取舍对照。",
+      "availability": "Web推理源码及量化TorchScript权重公开；全精度权重表仍写coming soon；Android源码与发布APK未同步",
+      "streaming": "Web支持本地音频、停止与重连；对话例子调用DashScope",
+      "resource": "作者手机计算首帧122/153ms不含音频积累与实际显示；旧CUDA DLL 333 FPS不能代表当前Web版",
+      "license": "自有源码MIT；口型权重及演示视频CC-BY-NC-4.0；HuBERT保留上游MIT",
+      "limitation": "需要预处理人物视频，不是任意照片生成全身动作；没有完整训练复现证明。",
+      "repo": "wpydcr/NanoAvatar",
+      "sources": [
+        {
+          "url": "https://github.com/wpydcr/NanoAvatar"
+        },
+        {
+          "url": "https://huggingface.co/wpydcr/NanoAvatar"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "b2b66799a3b0fcdb69540216b16aef402678b31f",
+      "evidence_url": "https://github.com/wpydcr/NanoAvatar/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "livetalk",
+      "name": "LiveTalk（GAIR）",
+      "category": "人物画面",
+      "kind": "蒸馏人物模型",
+      "priority": "专项对照",
+      "role": "以因果分块和少步蒸馏生成多轮人物视频。",
+      "availability": "代码及1.3B权重公开；README明确当前推理脚本不支持流式输入输出",
+      "streaming": "论文系统描述流式；公开入口目前需补工程集成",
+      "resource": "推理约20GB；推荐至少24GB GPU、64GB主存；0.33秒首帧属于作者模型/系统口径",
+      "license": "README标注Apache-2.0；发布前核对文件级及依赖声明",
+      "limitation": "不能把论文的完整实时系统等同于现成公开Demo；不排到即装即用首位。",
+      "repo": "GAIR-NLP/LiveTalk",
+      "sources": [
+        {
+          "url": "https://github.com/GAIR-NLP/LiveTalk"
+        },
+        {
+          "url": "https://huggingface.co/GAIR/LiveTalk-1.3B-V0.1"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "8dd285a4eb7b05c616bbda2820a5aee037f13c00",
+      "evidence_url": "https://github.com/GAIR-NLP/LiveTalk/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "a2f",
+      "name": "NVIDIA Audio2Face-3D SDK / 模型",
+      "category": "人物画面",
+      "kind": "3D表情驱动",
+      "priority": "专项对照",
+      "role": "由声音产生面部几何和blendshape，再驱动三维人物。",
+      "availability": "SDK、模型和训练框架公开；部分Audio2Emotion权重门控",
+      "streaming": "支持流式音频；回归/情绪窗口需未来音频，扩散分块也保留状态",
+      "resource": "SDK推荐CUDA12.8+、4GB以上显存、8GB主存；这是表情模块，非完整对话Demo",
+      "license": "SDK MIT；模型NVIDIA Open Model，训练/插件/情绪模型条款独立核对",
+      "limitation": "需人物rig、映射和渲染器；不能直接替换任意照片模型，也不能忽略前视窗口等待。",
+      "repo": "NVIDIA/Audio2Face-3D-SDK",
+      "sources": [
+        {
+          "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK"
+        },
+        {
+          "url": "https://github.com/NVIDIA/Audio2Face-3D"
+        },
+        {
+          "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/docs/README.md"
+        },
+        {
+          "url": "https://huggingface.co/nvidia/Audio2Face-3D-v3.0"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "78dd7a9c75e1842f76e2321a2cdba7248c5bbf00",
+      "evidence_url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "talkinghead",
+      "name": "TalkingHead",
+      "category": "人物画面",
+      "kind": "浏览器3D人物SDK",
+      "priority": "专项对照",
+      "role": "浏览器渲染有骨骼的人物，按声音时间轴驱动嘴型和表情。",
+      "availability": "MIT源码；已读streamInterrupt实现，另有HeadTTS开源语音示例",
+      "streaming": "streamInterrupt停止音频、清嘴型/字幕/表情队列，保留会话；streamStop才结束流",
+      "resource": "WebGL/浏览器GPU负责画面，语音模型资源另算",
+      "license": "SDK MIT；示例人物、字体和第三方服务单独授权",
+      "limitation": "内置文本到嘴型模块不直接覆盖中文；可用外部viseme，但需映射。3D画风和真实视频分开比较。",
+      "repo": "met4citizen/TalkingHead",
+      "sources": [
+        {
+          "url": "https://github.com/met4citizen/TalkingHead"
+        },
+        {
+          "url": "https://github.com/met4citizen/TalkingHead/blob/main/modules/talkinghead.mjs"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "778e9fda512f0165b33b7e0f157d78fb00314c53",
+      "evidence_url": "https://github.com/met4citizen/TalkingHead/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "liveportrait",
+      "name": "LivePortrait",
+      "category": "人物画面",
+      "kind": "姿态/表情重演",
+      "priority": "专项对照",
+      "role": "用驱动视频或运动模板控制参考人物，可研究换人和姿态衔接。",
+      "availability": "官方代码及模型下载说明公开；当前仓库KlingAIResearch/LivePortrait",
+      "streaming": "原生是运动/视频驱动，不自带语音理解、TTS或音频到运动模型",
+      "resource": "轻量重演路线；本轮不引用未复核的帧率或整机显存",
+      "license": "代码/权重及InsightFace等第三方模型须分别核对；未完成本轮许可锁",
+      "limitation": "不能把它直接列作与LiveAct相同的音频驱动即用Demo。",
+      "repo": "KlingAIResearch/LivePortrait",
+      "sources": [
+        {
+          "url": "https://github.com/KlingAIResearch/LivePortrait"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "436a2aae0d0d3f5afd3c3f44c45f5724f5c3985b",
+      "evidence_url": "https://github.com/KlingAIResearch/LivePortrait/blob/main/readme.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "longlive",
+      "name": "LongLive 1.0 / 2.0 / Plug",
+      "category": "人物画面",
+      "kind": "通用流式视频方法",
+      "priority": "跟踪",
+      "role": "注意力锚点、KV重算与长序列训练可为漂移、缓存和背景变化提供方法参考。",
+      "availability": "官方代码/权重分多个独立目录发布，具体版本需锁定",
+      "streaming": "通用交互视频生成；不是自带精确嘴型和语音打断的数字人",
+      "resource": "2.0 README FPS表按GB200且不含VAE；NVFP4配置不能直接用于HPC3 H100",
+      "license": "主代码Apache-2.0，模型依对应版本和上游条款",
+      "limitation": "仅作为算法参考；不能因通用视频生成快就替代音频驱动头像。",
+      "repo": "NVlabs/LongLive",
+      "sources": [
+        {
+          "url": "https://github.com/NVlabs/LongLive"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "e4ca249292cdd1b0a7e032a7a8d0b576b7faa446",
+      "evidence_url": "https://github.com/NVlabs/LongLive/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "venus",
+      "name": "Realtime-Venus",
+      "category": "原生双工语音",
+      "kind": "原生音视频对话",
+      "priority": "优先小试",
+      "role": "在说话时继续接收麦克风/摄像头，区分真正打断、附和与背景声。",
+      "availability": "9B Audio/Omni权重、推理代码、网页Demo已公开",
+      "streaming": "模型音视频理解→文字/声音；不是生成数字人画面。网页示例还有异步任务Harness",
+      "resource": "官方在线Demo至少1×A100；未公布可直接引用的最小显存/完整磁盘需求",
+      "license": "源码及HF主权重Apache-2.0；示例Codex任务后端不等于全栈本地开源",
+      "limitation": "需要另接人物渲染器；纯语音模式与Audio/Omni配置说明需按实际代码核对，任务后端可用性另查。",
+      "repo": "inclusionAI/Realtime-Venus",
+      "sources": [
+        {
+          "url": "https://github.com/inclusionAI/Realtime-Venus"
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Realtime-Venus"
+        },
+        {
+          "url": "https://realtime-venus.github.io/"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "fb54c3c5dc2822baa677cd7d71eda207f504138f",
+      "evidence_url": "https://github.com/inclusionAI/Realtime-Venus/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "lycheefd",
+      "name": "Lychee-FD",
+      "category": "原生双工语音",
+      "kind": "原生双工语音模型",
+      "priority": "优先小试",
+      "role": "把听、说和停说控制放在模型中，控制头可早于完整语音生成作出决定。",
+      "availability": "中英权重、定制vLLM、在线服务/网页与训练代码已公开",
+      "streaming": "官方推荐实时前端，单次Gradio页不能代表持续通话/打断体验",
+      "resource": "HF约12.8B；默认主模型与Token2Wav分2卡，支持调缓存共用1卡但最低显存待测",
+      "license": "主代码/权重Apache-2.0；Token2Wav来自Step-Audio-2-mini，独立固定",
+      "limitation": "降低Start factor等待可能增加抢话；后端ready也不等于所有模型预热完成，必须验收。",
+      "repo": "HITSZ-TMG/Lychee-FD",
+      "sources": [
+        {
+          "url": "https://github.com/HITSZ-TMG/Lychee-FD"
+        },
+        {
+          "url": "https://huggingface.co/HIT-TMG/Lychee-FD"
+        },
+        {
+          "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/FAQ.md"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "c5a9d574b871271fd83b4973b5dff0fea0e2c1b3",
+      "evidence_url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "mossrealtime",
+      "name": "MOSS-TTS-Realtime",
+      "category": "语音合成",
+      "kind": "增量文字与语音",
+      "priority": "优先小试",
+      "role": "LLM文字边来边合成语音，支持多轮上下文和缓存复用。",
+      "availability": "源码、权重及push_text/end_text流式例子公开",
+      "streaming": "已核实不仅流式输出，也有增量文字输入；不负责理解用户或判断打断",
+      "resource": "作者L20预热后TTFB180ms；另加LLM首12token197ms。377ms不含ASR、头像、网络和播放",
+      "license": "官方模型家族及HF主权重Apache-2.0；codec依赖固定",
+      "limitation": "值得对比完整分句后才发TTS的等待；需检查取消后缓存一致性与中文音质。",
+      "repo": "OpenMOSS/MOSS-TTS",
+      "sources": [
+        {
+          "url": "https://github.com/OpenMOSS/MOSS-TTS"
+        },
+        {
+          "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/docs/moss_tts_realtime_model_card.md"
+        },
+        {
+          "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Realtime"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "3195898ed0b7074401ddec4abfc7ea790a368468",
+      "evidence_url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "mossnano",
+      "name": "MOSS-TTS-Nano",
+      "category": "语音合成",
+      "kind": "CPU轻量语音",
+      "priority": "优先小试",
+      "role": "约100M多语种语音模型，降低GPU常驻资源。",
+      "availability": "源码、PyTorch及独立ONNX版本公开，支持本地网页和流式解码",
+      "streaming": "音频增量输出、长文本分块；不将其自动等同Realtime的逐token文字输入",
+      "resource": "作者称4核CPU可流式；ONNX在M4单核可用，为上游报告，需本机测中文RTF/首音",
+      "license": "已读取根LICENSE为Apache-2.0，HF主权重也标注Apache-2.0；README许可占位文字滞后，依赖仍需核对",
+      "limitation": "CPU能运行不等于一定更快；显存节省与声音质量、CPU竞争需一起测。",
+      "repo": "OpenMOSS/MOSS-TTS-Nano",
+      "sources": [
+        {
+          "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano"
+        },
+        {
+          "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano-100M"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "4b5f9e27dcfabd546201ee5b02b5514a9b96d4a8",
+      "evidence_url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "mossttsd",
+      "name": "MOSS-TTSD v1.0",
+      "category": "语音合成",
+      "kind": "长篇多角色语音",
+      "priority": "专项对照",
+      "role": "将多角色台词生成连贯长篇语音，更适合短剧/长回答的声音对照。",
+      "availability": "代码、权重和SGLang推理路径公开",
+      "streaming": "多角色语音合成；不是能边听边判断打断的全双工对话模型",
+      "resource": "整机资源待按v1.0及codec核查；不引用旧v0.5/v0.7配置",
+      "license": "主项目Apache-2.0，依赖与参考人声需独立授权",
+      "limitation": "名称有dialogue不代表具备实时用户交互；不作为当前低延迟主线。",
+      "repo": "OpenMOSS/MOSS-TTSD",
+      "sources": [
+        {
+          "url": "https://github.com/OpenMOSS/MOSS-TTSD"
+        },
+        {
+          "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "5c8ca7a80c89d3a9b094d96b36818264683427a5",
+      "evidence_url": "https://github.com/OpenMOSS/MOSS-TTSD/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "glmtts",
+      "name": "GLM-TTS",
+      "category": "语音合成",
+      "kind": "中文语音候选",
+      "priority": "专项对照",
+      "role": "中文及中英混合语音合成、音色复现。",
+      "availability": "基础权重和推理代码公开；README中的RL优化权重仍列coming soon",
+      "streaming": "宣称流式架构，但本轮未核实其公开接口支持持续文字输入与中途取消",
+      "resource": "本轮未取得可比首音/显存实测",
+      "license": "HF模型MIT；完整依赖许可与版本待锁定",
+      "limitation": "不能用未发布RL权重的质量替代公开版本结果；需CPU接口检查后再决定。",
+      "repo": "zai-org/GLM-TTS",
+      "sources": [
+        {
+          "url": "https://github.com/zai-org/GLM-TTS"
+        },
+        {
+          "url": "https://huggingface.co/zai-org/GLM-TTS"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "6e37948a2d4f61ead2ff3a6e73543b82bd02e312",
+      "evidence_url": "https://github.com/zai-org/GLM-TTS/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "fireredtts",
+      "name": "FireRedTTS2",
+      "category": "语音合成",
+      "kind": "长篇流式多角色语音",
+      "priority": "专项对照",
+      "role": "兼顾长文本、多音色一致性与流式首包。",
+      "availability": "代码、模型和流式对话合成入口公开",
+      "streaming": "分句流式TTS；不等于原生双工Agent",
+      "resource": "作者L20首包最低140ms，BF16约9GB显存；不是完整数字人端到端延迟",
+      "license": "项目/主权重Apache-2.0，依赖单独核对",
+      "limitation": "低首包也需持续生成跟上播放；更适合长回答稳定性专项对照。",
+      "repo": "FireRedTeam/FireRedTTS2",
+      "sources": [
+        {
+          "url": "https://github.com/FireRedTeam/FireRedTTS2"
+        },
+        {
+          "url": "https://huggingface.co/FireRedTeam/FireRedTTS2"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "077d180697f7069a6f72d42ce6cd46d90f57c3ab",
+      "evidence_url": "https://github.com/FireRedTeam/FireRedTTS2/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "mynah",
+      "name": "Mynah",
+      "category": "对话框架",
+      "kind": "多渲染器完整框架",
+      "priority": "优先小试",
+      "role": "含WebRTC、角色切换、对话调度与多种avatar worker，可优先参考现成工程。",
+      "availability": "源码公开；已读Session.Interrupt、音视频Flush及关键帧门控代码",
+      "streaming": "取消LLM/TTS当前轮、通知worker、清空声画队列；默认闲置播放预烘焙循环",
+      "resource": "作者1×4090级GPU头像配置；6/12/24GB档位依渲染器及云/本地语音而变，不是统一整机最低需求",
+      "license": "框架Apache-2.0；每个后端、权重和示例素材另审",
+      "limitation": "默认EdgeTTS/可选云脑不是全本地；关键帧门控不证明迟到旧包完全隔离或恢复无跳变，需实测。",
+      "repo": "honwee/mynah",
+      "sources": [
+        {
+          "url": "https://github.com/honwee/mynah"
+        },
+        {
+          "url": "https://github.com/honwee/mynah/blob/main/internal/session/session.go"
+        },
+        {
+          "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/video.go"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "e19169a47b9ce82d59244464a1257a66514da0c8",
+      "evidence_url": "https://github.com/honwee/mynah/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "linlystream",
+      "name": "Linly-Talker-Stream",
+      "category": "对话框架",
+      "kind": "可换模块完整框架",
+      "priority": "专项对照",
+      "role": "WebRTC数字人整机，支持MuseTalk等后端和人物选择。",
+      "availability": "代码/下载脚本公开",
+      "streaming": "当前全双工主要依浏览器SpeechRecognition的VAD/端点；服务端VAD仍在TODO",
+      "resource": "整机随LLM/TTS/头像配置变化；未测HPC3资源",
+      "license": "主框架Apache-2.0，各模型独立许可",
+      "limitation": "浏览器识别可能调用外部服务；不能直接称全链路本地开源，完整性需先验证。",
+      "repo": "Kedreamix/Linly-Talker-Stream",
+      "sources": [
+        {
+          "url": "https://github.com/Kedreamix/Linly-Talker-Stream"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "795309f234b501cf91b1b8c957e1fc230cf081b4",
+      "evidence_url": "https://github.com/Kedreamix/Linly-Talker-Stream/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "openllmvtuber",
+      "name": "Open-LLM-VTuber",
+      "category": "对话框架",
+      "kind": "Live2D整机对话",
+      "priority": "专项对照",
+      "role": "可体验本地语音、视觉输入、人物切换和打断的另一种展示形态。",
+      "availability": "项目源码公开，可配置本地模型；Live2D资源另有条件",
+      "streaming": "README支持无需耳机的语音打断；本轮未运行核验",
+      "resource": "CPU/GPU需求取决于语音和LLM；Live2D画面不需扩散GPU",
+      "license": "项目MIT；Live2D SDK、示例人物及声音分别核对，不能整体称全部MIT",
+      "limitation": "适合对比交互设计，不与写实生成视频混排画质；不用README承诺替代误打断测试。",
+      "repo": "Open-LLM-VTuber/Open-LLM-VTuber",
+      "sources": [
+        {
+          "url": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "d5453728cd9b9c405ccf6dcfb75b9dfde7d530ae",
+      "evidence_url": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "fastrtc",
+      "name": "FastRTC",
+      "category": "音视频传输",
+      "kind": "WebRTC测试与接入",
+      "priority": "专项对照",
+      "role": "用Python接入实时浏览器音视频，简化独立测量/服务原型。",
+      "availability": "MIT代码与WebRTC/WebSocket示例公开",
+      "streaming": "ReplyOnPause等辅助器是具体话轮策略；按需使用原始流接口",
+      "resource": "传输框架自身无需生成模型GPU；编码和模型资源另算",
+      "license": "根LICENSE已核对MIT；示例调用的API不自动成为开源模型",
+      "limitation": "不是数字人模型；选择它仍要实现声画取消、观测时间戳与真实重连验收。",
+      "repo": "gradio-app/fastrtc",
+      "sources": [
+        {
+          "url": "https://github.com/gradio-app/fastrtc"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "f31fa1014479c3e3018e6d2409ba5dc1ff8c7829",
+      "evidence_url": "https://github.com/gradio-app/fastrtc/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "localvqe",
+      "name": "LocalVQE",
+      "category": "音频前处理",
+      "kind": "回声消除/降噪",
+      "priority": "优先小试",
+      "role": "从麦克风信号中去掉扬声器播回的声音，减少自听自答和误打断。",
+      "availability": "C++/ggml代码及模型公开；需要远端播放声音作为参考",
+      "streaming": "16kHz、256sample处理块；不同于只做降噪的RNNoise/DeepFilterNet",
+      "resource": "v1.3约4.8M/19MB；作者Ryzen7900四线程约3.2ms/16ms块，无需专用GPU",
+      "license": "主代码/模型Apache-2.0；底层依赖保留各自条款",
+      "limitation": "必须检查参考音频时钟和延迟；浏览器AEC与外置AEC叠加可能损伤用户语音。尚未证明是旧Demo根因。",
+      "repo": "localai-org/LocalVQE",
+      "sources": [
+        {
+          "url": "https://github.com/localai-org/LocalVQE"
+        },
+        {
+          "url": "https://huggingface.co/LocalAI-io/LocalVQE"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "b5e3e8a5052157902d068ab8a1ad405230bd9885",
+      "evidence_url": "https://github.com/localai-org/LocalVQE/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "webrtcaec",
+      "name": "WebRTC AEC3 / 浏览器回声消除",
+      "category": "音频前处理",
+      "kind": "通话回声处理",
+      "priority": "专项对照",
+      "role": "先确认浏览器采集的echoCancellation实际启用和效果，必要时再比较外置AEC。",
+      "availability": "WebRTC官方APM/AEC3源码与浏览器约束接口公开",
+      "streaming": "处理麦克风与播放参考；浏览器具体实现/模式需看getSettings和兼容性",
+      "resource": "CPU处理；不能从开关状态推断回声抑制效果",
+      "license": "WebRTC采用BSD式许可；浏览器API不是新的模型权重",
+      "limitation": "头戴耳机、扬声器、纯录音注入是不同实验条件；先验证再判断误打断原因。",
+      "repo": null,
+      "sources": [
+        {
+          "url": "https://webrtc.googlesource.com/src/+/refs/heads/lkgr/modules/audio_processing/aec3/echo_canceller3.cc"
+        },
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": null,
+      "evidence_url": "https://webrtc.googlesource.com/src/+/refs/heads/lkgr/modules/audio_processing/aec3/echo_canceller3.cc",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "streameval",
+      "name": "StreamEval",
+      "category": "评测与数据",
+      "kind": "交互流式视频评测",
+      "priority": "优先小试",
+      "role": "已有数字人对话/表演与15–300秒会话，可借鉴身份、稳定性、声画同步和响应窗口。",
+      "availability": "代码、约3.1GB数据、协议和适配器公开；此次读到评测/传输文档",
+      "streaming": "支持共享语音栈的组合头像；默认运行器接收回调与浏览器播放是不同观测端点",
+      "resource": "完整五任务/三重复过大，不建议FYP全跑；模型/裁判费用另算",
+      "license": "代码Apache-2.0；自有数据CC-BY4，第三方片段保留各自授权",
+      "limitation": "官方明确未捆绑评测结果和历史裁判校准；默认部分裁判/语音栈用云API。缩减/修改后应叫本地派生协议。",
+      "repo": "StreamEval/StreamEval",
+      "sources": [
+        {
+          "url": "https://github.com/StreamEval/StreamEval"
+        },
+        {
+          "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/evaluation.md"
+        },
+        {
+          "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/protocol.md"
+        },
+        {
+          "url": "https://huggingface.co/datasets/StreamEval/StreamEval"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "e0a43531dd83f30475a7246779f99f605d165e5a",
+      "evidence_url": "https://github.com/StreamEval/StreamEval/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "humdial",
+      "name": "HumDial-FDBench",
+      "category": "评测与数据",
+      "kind": "真实中英双工语音",
+      "priority": "优先小试",
+      "role": "真实双声道录音，覆盖打断、纠正、附和、停顿、旁人说话等九类情景。",
+      "availability": "官方代码与HF数据已发布；论文说明覆盖中文和英文",
+      "streaming": "在FDBv1.5上扩展行为与延迟评测；头像画面仍需额外检查",
+      "resource": "数据下载/裁判与推理成本后续按选定子集核算；未下载",
+      "license": "代码和HF数据标注Apache-2.0；数据使用仍遵守标注/人声约束",
+      "limitation": "HF预览有解析报错，不能据此判定原始文件失效；需核实具体发布分割，不直接用排行榜Delay比浏览器端到端。",
+      "repo": "ASLP-lab/HumDial-FDBench",
+      "sources": [
+        {
+          "url": "https://github.com/ASLP-lab/HumDial-FDBench"
+        },
+        {
+          "url": "https://huggingface.co/datasets/ASLP-lab/HumDial-FDBench"
+        },
+        {
+          "url": "https://arxiv.org/html/2604.21406v1"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": "c47430ad46cf5de2b7b1f0f0706b13bd441c3796",
+      "evidence_url": "https://github.com/ASLP-lab/HumDial-FDBench/blob/main/README.md",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    },
+    {
+      "id": "dive",
+      "name": "DIVE（2026-10预印本）",
+      "category": "评测与数据",
+      "kind": "视觉参与双工评测",
+      "priority": "跟踪",
+      "role": "把回答质量、该不该回答、何时回答分开；含主动视觉反应和说话协调。",
+      "availability": "已读官方论文；本轮未确认官方可下载代码/数据仓库",
+      "streaming": "525音视频样本的论文方案；可借鉴事件类型，不能当现成已安装benchmark",
+      "resource": "未执行，资源与数据可用性待核实",
+      "license": "论文公开；实现/数据授权未确认",
+      "limitation": "理解摄像头内容和生成头像是不同任务；适合后续视觉输入扩展。",
+      "repo": null,
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2610.28405"
+        }
+      ],
+      "evidence_level": "第二轮：官方资料及部分关键源码核查；未安装、未实测",
+      "measured_in_this_survey": false,
+      "readme_blob_sha": null,
+      "evidence_url": "https://arxiv.org/abs/2610.28405",
+      "checked_date": "2026-10-27",
+      "research_round": 2
+    }
+  ],
+  "source_audit": [
+    {
+      "repository": "Soul-AILab/SoulX-LiveAct",
+      "url": "https://github.com/Soul-AILab/SoulX-LiveAct/blob/main/README.md",
+      "blob_sha": "36f69355391cd5db6b61da88be3ba7b6b177124a",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Soul-AILab/SoulX-FlashHead",
+      "url": "https://github.com/Soul-AILab/SoulX-FlashHead/blob/main/README.md",
+      "blob_sha": "6d3420e0cd33b1e97c83781d6e6bf3d59d16d342",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "TMElyralab/MuseTalk",
+      "url": "https://github.com/TMElyralab/MuseTalk/blob/main/README.md",
+      "blob_sha": "49e76c449c13ec29daef1bdf9b48457cb8909d33",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "antgroup/ditto-talkinghead",
+      "url": "https://github.com/antgroup/ditto-talkinghead/blob/main/README.md",
+      "blob_sha": "bf18455fbea08e68485a396538e8a97e08c64417",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "aigc3d/LAM",
+      "url": "https://github.com/aigc3d/LAM/blob/master/README.md",
+      "blob_sha": "fa6dc144493bb7867b7e58841870717d7a9f495c",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "HumanAIGC/lite-avatar",
+      "url": "https://github.com/HumanAIGC/lite-avatar/blob/main/README.md",
+      "blob_sha": "d4c891081e7867cdf178cdaa132f1e73019e4a22",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "TaekyungKi/AvatarForcing",
+      "url": "https://github.com/TaekyungKi/AvatarForcing/blob/main/README.md",
+      "blob_sha": "9f3751f03910bb208528162a0272625b9fc3d092",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "avaturn-live/avtr-1",
+      "url": "https://github.com/avaturn-live/avtr-1/blob/main/README.md",
+      "blob_sha": "9077b75c32566dbe8165bc4beaa8f351024a6963",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "cvlab-kaist/LipForcing",
+      "url": "https://github.com/cvlab-kaist/LipForcing/blob/main/README.md",
+      "blob_sha": "077fb87918897b4b7ab7d8437e82b63375e65e04",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Alibaba-Quark/LiveAvatar",
+      "url": "https://github.com/Alibaba-Quark/LiveAvatar/blob/main/README.md",
+      "blob_sha": "b8d7c2b13b55ff962b7c2b63690d5c7c07a75912",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Soul-AILab/SoulX-FlashTalk",
+      "url": "https://github.com/Soul-AILab/SoulX-FlashTalk/blob/main/README.md",
+      "blob_sha": "1defabc362225fe34931b4a85c2fbb4447ea6397",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "antgroup/echomimic_v3",
+      "url": "https://github.com/antgroup/echomimic_v3/blob/main/README.md",
+      "blob_sha": "ef432793b348501904f5f2b220c38e720f51ed1f",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "MeiGen-AI/InfiniteTalk",
+      "url": "https://github.com/MeiGen-AI/InfiniteTalk/blob/main/README.md",
+      "blob_sha": "8a8b242a496f3e7722194e1a6e04d686e953dd00",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "meituan-longcat/LongCat-Video",
+      "url": "https://github.com/meituan-longcat/LongCat-Video/blob/main/README.md",
+      "blob_sha": "9d6e54ad0c5ad07e66840f23349efca828f5b86f",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Tencent-Hunyuan/HunyuanVideo-Avatar",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-Avatar/blob/main/README.md",
+      "blob_sha": "a9ab2d4ec6b2b0d280f2489ff2f2d8c17cb27146",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "bytedance/LatentSync",
+      "url": "https://github.com/bytedance/LatentSync/blob/main/README.md",
+      "blob_sha": "ba11769ec6c43b58b686d2033d98998cdbe38c36",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Lightricks/LTX-2",
+      "url": "https://github.com/Lightricks/LTX-2/blob/main/README.md",
+      "blob_sha": "15cbfeeb85aa0473e12a6cf2d37fe829c0b1ecbc",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "ModelTC/LightX2V",
+      "url": "https://github.com/ModelTC/LightX2V/blob/main/README.md",
+      "blob_sha": "e5052f1c42c9c75f3d8252729e510cd9972a396b",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "vllm-project/vllm-omni",
+      "url": "https://github.com/vllm-project/vllm-omni/blob/main/README.md",
+      "blob_sha": "ca155cd425a944ff8857c420bfefe6ab0e6ec4b7",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "QwenLM/Qwen3-ASR",
+      "url": "https://github.com/QwenLM/Qwen3-ASR/blob/main/README.md",
+      "blob_sha": "11cb7f061dd669e8a1024a030a7e668bd389bef3",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "modelscope/FunASR",
+      "url": "https://github.com/modelscope/FunASR/blob/main/README.md",
+      "blob_sha": "df4c3cfde905ae1e0583673b5ee4d9610d1af36f",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "k2-fsa/sherpa-onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/README.md",
+      "blob_sha": "1164e4573f9026974b275451d73c3b818b7d7c01",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "moonshine-ai/moonshine",
+      "url": "https://github.com/moonshine-ai/moonshine/blob/main/docs/models/available-models.md",
+      "blob_sha": "71a63b052e18093c297ea8ce7d6b601dd5e98a79",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "FireRedTeam/FireRedASR2S",
+      "url": "https://github.com/FireRedTeam/FireRedASR2S/blob/main/README.md",
+      "blob_sha": "fd0de2f25c7f38e5f2911c9b9b3b46fc488ce959",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "snakers4/silero-vad",
+      "url": "https://github.com/snakers4/silero-vad/blob/master/README.md",
+      "blob_sha": "88db3cf16beba65e88a5a2486fe1fc9d1f3f0cd2",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "pipecat-ai/smart-turn",
+      "url": "https://github.com/pipecat-ai/smart-turn/blob/main/README.md",
+      "blob_sha": "a92eb39d443e71be403f63bbb0ec0973ffc539d4",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "TEN-framework/ten-vad",
+      "url": "https://github.com/TEN-framework/ten-vad/blob/main/README.md",
+      "blob_sha": "313e1d84e0bc287bac813641854d9add7dbafa56",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "TEN-framework/ten-turn-detection",
+      "url": "https://github.com/TEN-framework/ten-turn-detection/blob/main/README.md",
+      "blob_sha": "b24b0fa8d6e9e66886a5e551f4ffc57f95d57a96",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "QwenAudio/CosyVoice",
+      "url": "https://github.com/QwenAudio/CosyVoice/blob/main/README.md",
+      "blob_sha": "ef8829e0e981678cd95cb1d4c88465ae97804b88",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "QwenLM/Qwen3-TTS",
+      "url": "https://github.com/QwenLM/Qwen3-TTS/blob/main/README.md",
+      "blob_sha": "8287bac4e611b907688a74b90a1d39cf7dbeec58",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "hexgrad/kokoro",
+      "url": "https://github.com/hexgrad/kokoro/blob/main/README.md",
+      "blob_sha": "765dcc77ff656885225fd882d3e7c3c67545325b",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "SWivid/F5-TTS",
+      "url": "https://github.com/SWivid/F5-TTS/blob/main/README.md",
+      "blob_sha": "e0903aea55ae3e02c0cfa77407dcf7a49940633d",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "index-tts/index-tts",
+      "url": "https://github.com/index-tts/index-tts/blob/main/README.md",
+      "blob_sha": "f3872be31d28987982d9417e241674c6c57ca3b0",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "QwenLM/Qwen3",
+      "url": "https://github.com/QwenLM/Qwen3/blob/main/README.md",
+      "blob_sha": "d0b77b3169e32c9977e1df71eab589895507bc5e",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "QwenLM/Qwen3-VL",
+      "url": "https://github.com/QwenLM/Qwen3-VL/blob/main/README.md",
+      "blob_sha": "ec5ca7603d9c88ce2d2480190fe57a1f463904ef",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "OpenBMB/MiniCPM-o-Demo",
+      "url": "https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/README.md",
+      "blob_sha": "9c87ddc4428b39016c49ac3ec1ed2927a6c4bc1d",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "NVIDIA/personaplex",
+      "url": "https://github.com/NVIDIA/personaplex/blob/main/README.md",
+      "blob_sha": "3ee2cfb812193b0ce4d21a4195ea797e7610bd6b",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "kyutai-labs/moshi",
+      "url": "https://github.com/kyutai-labs/moshi/blob/main/README.md",
+      "blob_sha": "36ec8a5f46c18bf048a4ba225a30430eeffe110a",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "QwenLM/Qwen3-Omni",
+      "url": "https://github.com/QwenLM/Qwen3-Omni/blob/main/README.md",
+      "blob_sha": "8fdaea48adec3f507dff2878e7356a422ecec8eb",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "stepfun-ai/Step-Audio2",
+      "url": "https://github.com/stepfun-ai/Step-Audio2/blob/main/README.md",
+      "blob_sha": "3ec3ddabbdac14f65776a6553b2cbeb1aff69fcc",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "HumanAIGC-Engineering/OpenAvatarChat",
+      "url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat/blob/main/README.md",
+      "blob_sha": "de5353874fdc82b9ceb8aad250386bbd455ff694",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "pipecat-ai/pipecat",
+      "url": "https://github.com/pipecat-ai/pipecat/blob/main/README.md",
+      "blob_sha": "8b029f05b5bf27fdc46c24fcadec0890a077bbca",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "livekit/agents",
+      "url": "https://github.com/livekit/agents/blob/main/README.md",
+      "blob_sha": "f4c93c272707df3af964b95c47cb9d757be41f97",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "TEN-framework/ten-framework",
+      "url": "https://github.com/TEN-framework/ten-framework/blob/main/README.md",
+      "blob_sha": "781565d67cc8f1022ee1a1c8f2da594847a2859e",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "lipku/LiveTalking",
+      "url": "https://github.com/lipku/LiveTalking/blob/main/README.md",
+      "blob_sha": "1c0116056ed754eb61de8b66f1352e3ae943cbeb",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "aiortc/aiortc",
+      "url": "https://github.com/aiortc/aiortc/blob/main/README.rst",
+      "blob_sha": "43680f57d15af149c8dbbbc51d09c1ac985d4ca8",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "coturn/coturn",
+      "url": "https://github.com/coturn/coturn/blob/master/README.md",
+      "blob_sha": "f8d4bc89e25c6d227c068113b50859eef3735f1f",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "xiph/rnnoise",
+      "url": "https://github.com/xiph/rnnoise/blob/main/README",
+      "blob_sha": "b8b2c461c38856525cb85262104f9788461e4a17",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Rikorose/DeepFilterNet",
+      "url": "https://github.com/Rikorose/DeepFilterNet/blob/main/README.md",
+      "blob_sha": "148e9dfb41bb3b527d69769278701a968639f190",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm/blob/main/README.md",
+      "blob_sha": "ff92fface4421933f1056f53d736c0840eac4728",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "PeterL1n/RobustVideoMatting",
+      "url": "https://github.com/PeterL1n/RobustVideoMatting/blob/master/README.md",
+      "blob_sha": "03e2c7156dbc618987a28079ffad58281eeb31a3",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "xinntao/Real-ESRGAN",
+      "url": "https://github.com/xinntao/Real-ESRGAN/blob/master/README.md",
+      "blob_sha": "f2fa0c1aeba686bded41c11e006bc5960d16e176",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "DanielLin94144/Full-Duplex-Bench",
+      "url": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/README.md",
+      "blob_sha": "5964b7c6c8814bcb0aacff531c1865b1e50f7263",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "SesameAILabs/turnbench",
+      "url": "https://github.com/SesameAILabs/turnbench/blob/main/README.md",
+      "blob_sha": "618753be3cfb7a85ef9a50bfacdf5a9429e37ce3",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "kyudan1/MuDuSi",
+      "url": "https://github.com/KyuDan1/MuDuSi/blob/main/README.md",
+      "blob_sha": "3b4c4a31fe4df540b0f2d19c156928528d8e0d77",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "Vchitect/VBench",
+      "url": "https://github.com/Vchitect/VBench/blob/master/README.md",
+      "blob_sha": "738f1ff9908b3351ba8aefd2edc3384929b0de8a",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "joonson/syncnet_python",
+      "url": "https://github.com/joonson/syncnet_python/blob/master/README.md",
+      "blob_sha": "b2e2772e04e139111b37b11bc1a8c14a2abdf3d0",
+      "checked_date": "2026-10-27",
+      "scope": "README or cited documentation; not an installation pin"
+    },
+    {
+      "repository": "KlingAIResearch/AvatarForcing",
+      "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/README.md",
+      "blob_sha": "98e25a180fcff0c31448260bb93c9678df25dc67",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "leeruibin/avatarforever",
+      "url": "https://github.com/leeruibin/avatarforever/blob/main/README.md",
+      "blob_sha": "85cea8c0e00ea8b09cbea8b251620acc4431234a",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "zhangrongxiang/LeapTalk",
+      "url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/README.md",
+      "blob_sha": "9635dba1a087aafb0f9b5a35a88319b7d8aba02e",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "fudan-generative-vision/Hallo-Live",
+      "url": "https://github.com/fudan-generative-vision/Hallo-Live/blob/main/README.md",
+      "blob_sha": "de17434e88bf88ed1d4a535506a3fe2dc959d4b5",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "TaoLiveAIGC/TaoMate",
+      "url": "https://github.com/TaoLiveAIGC/TaoMate/blob/main/README.md",
+      "blob_sha": "46f8fc28bb8f7c73cbf3ad87e51055d1c69e7335",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "TaoLiveAIGC/AptAvatar",
+      "url": "https://github.com/TaoLiveAIGC/AptAvatar/blob/main/README.md",
+      "blob_sha": "47757fc28fe2e93ab598f7807f57fd1f8a2547c4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "Aoko955/Omni-LiveAvatar",
+      "url": "https://github.com/Aoko955/Omni-LiveAvatar/blob/main/README.md",
+      "blob_sha": "6a1d6920e208f017368eacaae870a209033da58d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "wpydcr/NanoAvatar",
+      "url": "https://github.com/wpydcr/NanoAvatar/blob/main/README.md",
+      "blob_sha": "b2b66799a3b0fcdb69540216b16aef402678b31f",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "GAIR-NLP/LiveTalk",
+      "url": "https://github.com/GAIR-NLP/LiveTalk/blob/main/README.md",
+      "blob_sha": "8dd285a4eb7b05c616bbda2820a5aee037f13c00",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "NVIDIA/Audio2Face-3D-SDK",
+      "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/README.md",
+      "blob_sha": "78dd7a9c75e1842f76e2321a2cdba7248c5bbf00",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/README.md",
+      "blob_sha": "778e9fda512f0165b33b7e0f157d78fb00314c53",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "KlingAIResearch/LivePortrait",
+      "url": "https://github.com/KlingAIResearch/LivePortrait/blob/main/readme.md",
+      "blob_sha": "436a2aae0d0d3f5afd3c3f44c45f5724f5c3985b",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "NVlabs/LongLive",
+      "url": "https://github.com/NVlabs/LongLive/blob/main/README.md",
+      "blob_sha": "e4ca249292cdd1b0a7e032a7a8d0b576b7faa446",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "inclusionAI/Realtime-Venus",
+      "url": "https://github.com/inclusionAI/Realtime-Venus/blob/main/README.md",
+      "blob_sha": "fb54c3c5dc2822baa677cd7d71eda207f504138f",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "HITSZ-TMG/Lychee-FD",
+      "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/README.md",
+      "blob_sha": "c5a9d574b871271fd83b4973b5dff0fea0e2c1b3",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md",
+      "blob_sha": "3195898ed0b7074401ddec4abfc7ea790a368468",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS-Nano",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/README.md",
+      "blob_sha": "4b5f9e27dcfabd546201ee5b02b5514a9b96d4a8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTSD",
+      "url": "https://github.com/OpenMOSS/MOSS-TTSD/blob/main/README.md",
+      "blob_sha": "5c8ca7a80c89d3a9b094d96b36818264683427a5",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "zai-org/GLM-TTS",
+      "url": "https://github.com/zai-org/GLM-TTS/blob/main/README.md",
+      "blob_sha": "6e37948a2d4f61ead2ff3a6e73543b82bd02e312",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "FireRedTeam/FireRedTTS2",
+      "url": "https://github.com/FireRedTeam/FireRedTTS2/blob/main/README.md",
+      "blob_sha": "077d180697f7069a6f72d42ce6cd46d90f57c3ab",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/README.md",
+      "blob_sha": "e19169a47b9ce82d59244464a1257a66514da0c8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "Kedreamix/Linly-Talker-Stream",
+      "url": "https://github.com/Kedreamix/Linly-Talker-Stream/blob/main/README.md",
+      "blob_sha": "795309f234b501cf91b1b8c957e1fc230cf081b4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "Open-LLM-VTuber/Open-LLM-VTuber",
+      "url": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/blob/main/README.md",
+      "blob_sha": "d5453728cd9b9c405ccf6dcfb75b9dfde7d530ae",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "gradio-app/fastrtc",
+      "url": "https://github.com/gradio-app/fastrtc/blob/main/README.md",
+      "blob_sha": "f31fa1014479c3e3018e6d2409ba5dc1ff8c7829",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "localai-org/LocalVQE",
+      "url": "https://github.com/localai-org/LocalVQE/blob/main/README.md",
+      "blob_sha": "b5e3e8a5052157902d068ab8a1ad405230bd9885",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/README.md",
+      "blob_sha": "e0a43531dd83f30475a7246779f99f605d165e5a",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "ASLP-lab/HumDial-FDBench",
+      "url": "https://github.com/ASLP-lab/HumDial-FDBench/blob/main/README.md",
+      "blob_sha": "c47430ad46cf5de2b7b1f0f0706b13bd441c3796",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 README screening; not an installation pin"
+    },
+    {
+      "repository": "HITSZ-TMG/Lychee-FD",
+      "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/FAQ.md",
+      "blob_sha": "85ac942ccd9f2217e8302a84f4ded8863349f96c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "leeruibin/avatarforever",
+      "url": "https://github.com/leeruibin/avatarforever/blob/main/LICENSE",
+      "blob_sha": "b0d79e2e318e8931fbdad112136372ec28603d2d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "zhangrongxiang/LeapTalk",
+      "url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/LICENSE",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS-Nano",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/LICENSE",
+      "blob_sha": "f95ac2d6ec3449e33a18b54792e733a1701d6482",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "KlingAIResearch/AvatarForcing",
+      "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/inference.py",
+      "blob_sha": "836a11d4d160e53628b08c58ec65d22cc402879c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/modules/talkinghead.mjs",
+      "blob_sha": "939078ccf064ff4b755d00d7468310e74166d125",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead/blob/main/LICENSE",
+      "blob_sha": "183221df3d801fc7f1a4d03682a186ccfdbceab3",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/session/session.go",
+      "blob_sha": "bd90042142aa71727b7e07311313bb8f3bac0e0d",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/gate.go",
+      "blob_sha": "cad1f3fb988689c397e4205e94710b14e131c445",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/video.go",
+      "blob_sha": "80b9c3a90be2e480761e5864c498982042e92310",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "honwee/mynah",
+      "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/audio.go",
+      "blob_sha": "3ca968e6c5ad99aa9450dcb20151d64547978c30",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "gradio-app/fastrtc",
+      "url": "https://github.com/gradio-app/fastrtc/blob/main/LICENSE",
+      "blob_sha": "b16f82910e6be73baae8a3f18a26d7ec387fa3c8",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/moss_tts_realtime/README.md",
+      "blob_sha": "f64005d1d584bffccb1ac81559036616c328851f",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/evaluation.md",
+      "blob_sha": "740df78b1e601250b1fd1e81e90d87a631c7600c",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/protocol.md",
+      "blob_sha": "11e56bc29cac521bfb72a030906004f190d92fe4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "StreamEval/StreamEval",
+      "url": "https://github.com/StreamEval/StreamEval/blob/main/models/README.md",
+      "blob_sha": "cf200d85e67c378a2d80844619eedef78b2bd80b",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "NVIDIA/Audio2Face-3D-SDK",
+      "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/docs/README.md",
+      "blob_sha": "04b5c65570b5976f3ba944b4a79addeea11671c4",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    },
+    {
+      "repository": "OpenMOSS/MOSS-TTS",
+      "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/docs/moss_tts_realtime_model_card.md",
+      "blob_sha": "dc115cbdcc4039d306835f6b38a4f8013430043e",
+      "checked_date": "2026-10-27",
+      "scope": "Round 2 protocol / interface source check"
+    }
+  ],
+  "omission_review": {
+    "date": "2026-10-27",
+    "round": 2,
+    "previous_entries": 63,
+    "added_entries": 29,
+    "total_entries": 92,
+    "added_ids": [
+      "klingavatarforcing",
+      "avatarforever",
+      "leaptalk",
+      "hallolive",
+      "taomate",
+      "aptavatar",
+      "omniliveavatar",
+      "nanoavatar",
+      "livetalk",
+      "a2f",
+      "talkinghead",
+      "liveportrait",
+      "longlive",
+      "venus",
+      "lycheefd",
+      "mossrealtime",
+      "mossnano",
+      "mossttsd",
+      "glmtts",
+      "fireredtts",
+      "mynah",
+      "linlystream",
+      "openllmvtuber",
+      "fastrtc",
+      "localvqe",
+      "webrtcaec",
+      "streameval",
+      "humdial",
+      "dive"
+    ],
+    "key_changes": [
+      {
+        "finding": "评测不必从零搭一套",
+        "meaning": "StreamEval和HumDial-FDBench更接近当前题目；先核查小型子集与本地测量可靠性。",
+        "ids": [
+          "streameval",
+          "humdial",
+          "dive"
+        ]
+      },
+      {
+        "finding": "补上长期稳定和同系列加速对照",
+        "meaning": "Avatar-Forever针对长时间漂移；LeapTalk基于FlashHead，可共享同一语音/传输链路筛选。",
+        "ids": [
+          "avatarforever",
+          "leaptalk",
+          "klingavatarforcing"
+        ]
+      },
+      {
+        "finding": "有更完整的双工与3D替代路线",
+        "meaning": "Lychee-FD/Realtime-Venus处理听说时机；Audio2Face/TalkingHead控制3D表情。这些不是同一个模块。",
+        "ids": [
+          "lycheefd",
+          "venus",
+          "a2f",
+          "talkinghead"
+        ]
+      },
+      {
+        "finding": "补足回声与增量语音",
+        "meaning": "将等整句、TTS首音、扬声器回声导致的误打断分成不同实验变量。",
+        "ids": [
+          "mossrealtime",
+          "mossnano",
+          "localvqe",
+          "webrtcaec"
+        ]
+      },
+      {
+        "finding": "先借鉴已有取消与关键帧实现",
+        "meaning": "Mynah取消轮次且清空声画队列；TalkingHead保留会话停止嘴型。后续贡献须建立在它们尚未解决的证据上。",
+        "ids": [
+          "mynah",
+          "talkinghead"
+        ]
+      },
+      {
+        "finding": "修正README与实际发布的差异",
+        "meaning": "AptAvatar已看到权重，不能按旧文字说没有；MOSS-TTS-Nano已有Apache根许可；LiveTalk公开脚本仍非流式；Omni-LiveAvatar尚未发代码/权重。",
+        "ids": [
+          "aptavatar",
+          "mossnano",
+          "livetalk",
+          "omniliveavatar"
+        ]
+      }
+    ],
+    "coverage_notes": [
+      {
+        "area": "人物与全身生成",
+        "gap": "添加了一步扩散、长期恢复、联合声画和轻量口型；模型FPS与整机延迟分开。",
+        "remaining": "候选未完成安装，具体H100显存、中文驱动、完整麦克风入口和漂移曲线待测。"
+      },
+      {
+        "area": "ASR/LLM/VAD",
+        "gap": "第一轮已有6种ASR、小语言/视觉模型和4种轮次组件；本轮未因更新清单重复更换它们。",
+        "remaining": "先固定同一语音栈作公平对照；含中文/口音和视觉事件的正式数据尚未录制。"
+      },
+      {
+        "area": "TTS/原生双工",
+        "gap": "补齐MOSS实时/CPU路线、GLM/FireRed长篇语音、Lychee/Venus双工。",
+        "remaining": "逐token输入与分句输入、生成缓存与实际已播历史必须区分；GPU需求仍需预检查。"
+      },
+      {
+        "area": "媒体取消/重连/回声",
+        "gap": "已检查Mynah和TalkingHead关键源码，补回声消除与浏览器API依据。",
+        "remaining": "旧包迟到、编解码参考、网络抖动、后台绘制、会话到期等应作为故障注入变量；未证明旧Demo某个根因。"
+      },
+      {
+        "area": "评测与可复现性",
+        "gap": "新增真实中英双工与交互视频benchmark；读取协议而非只看排行榜。",
+        "remaining": "StreamEval裁判校准未随仓库提供，部分默认组件用云服务；需要人工抽检和本地测量验证。"
+      }
+    ],
+    "implementation_evidence": [
+      {
+        "project": "Mynah",
+        "path": "internal/session/session.go",
+        "observation": "Interrupt取消当前生成、通知avatar worker、调用音视频Flush；没有以关闭整个WebRTC会话代替打断。",
+        "url": "https://github.com/honwee/mynah/blob/main/internal/session/session.go"
+      },
+      {
+        "project": "Mynah",
+        "path": "internal/mediaenc/video.go",
+        "observation": "Flush清队列并重新开启关键帧门控；预烘焙待机与关键帧返回有助于避免残缺参考帧，但是否仍有姿势跳变需测试。",
+        "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/video.go"
+      },
+      {
+        "project": "TalkingHead",
+        "path": "modules/talkinghead.mjs",
+        "observation": "streamInterrupt向AudioWorklet发停止，清嘴型及相关动画队列；streamStop另负责断开。",
+        "url": "https://github.com/met4citizen/TalkingHead/blob/main/modules/talkinghead.mjs"
+      },
+      {
+        "project": "StreamEval",
+        "path": "docs/protocol.md",
+        "observation": "默认接收回调时间代替呈现时间，并明确物理设备不在其中；目录叫browser不意味着就测了真实浏览器显示。",
+        "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/protocol.md"
+      }
+    ],
+    "measurement_risks": [
+      "浏览器requestVideoFrameCallback表示提交合成器及预期显示时刻，不能替代拍摄屏幕/录扬声器的物理端到端。",
+      "ICE restart只恢复传输连接，不能恢复已经被后端销毁的会话；网络断开与会话超时分别测。",
+      "API键、默认云TTS/识别和闭源任务后端需单独标注，不能因为框架代码公开就称整机完全开源。",
+      "同一GPU显存能装下不保证生成速度跟得上；模型前视、分块积累和启动编译都需分别记。"
+    ],
+    "browser_sources": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/restartIce",
+      "https://developer.mozilla.org/en-US/docs/Web/API/HTMLVideoElement/requestVideoFrameCallback",
+      "https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints/echoCancellation"
+    ],
+    "claim_boundary": "这是公开资料与关键代码阅读结果，未安装运行、下载权重或复测任何Demo；不是性能排行榜或已完成修复证明。",
+    "gpu_submitted": false,
+    "new_compute_cost_CNY": 0,
+    "source_audit": [
+      {
+        "repository": "KlingAIResearch/AvatarForcing",
+        "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/README.md",
+        "blob_sha": "98e25a180fcff0c31448260bb93c9678df25dc67",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "leeruibin/avatarforever",
+        "url": "https://github.com/leeruibin/avatarforever/blob/main/README.md",
+        "blob_sha": "85cea8c0e00ea8b09cbea8b251620acc4431234a",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "zhangrongxiang/LeapTalk",
+        "url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/README.md",
+        "blob_sha": "9635dba1a087aafb0f9b5a35a88319b7d8aba02e",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "fudan-generative-vision/Hallo-Live",
+        "url": "https://github.com/fudan-generative-vision/Hallo-Live/blob/main/README.md",
+        "blob_sha": "de17434e88bf88ed1d4a535506a3fe2dc959d4b5",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "TaoLiveAIGC/TaoMate",
+        "url": "https://github.com/TaoLiveAIGC/TaoMate/blob/main/README.md",
+        "blob_sha": "46f8fc28bb8f7c73cbf3ad87e51055d1c69e7335",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "TaoLiveAIGC/AptAvatar",
+        "url": "https://github.com/TaoLiveAIGC/AptAvatar/blob/main/README.md",
+        "blob_sha": "47757fc28fe2e93ab598f7807f57fd1f8a2547c4",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "Aoko955/Omni-LiveAvatar",
+        "url": "https://github.com/Aoko955/Omni-LiveAvatar/blob/main/README.md",
+        "blob_sha": "6a1d6920e208f017368eacaae870a209033da58d",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "wpydcr/NanoAvatar",
+        "url": "https://github.com/wpydcr/NanoAvatar/blob/main/README.md",
+        "blob_sha": "b2b66799a3b0fcdb69540216b16aef402678b31f",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "GAIR-NLP/LiveTalk",
+        "url": "https://github.com/GAIR-NLP/LiveTalk/blob/main/README.md",
+        "blob_sha": "8dd285a4eb7b05c616bbda2820a5aee037f13c00",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "NVIDIA/Audio2Face-3D-SDK",
+        "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/README.md",
+        "blob_sha": "78dd7a9c75e1842f76e2321a2cdba7248c5bbf00",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "met4citizen/TalkingHead",
+        "url": "https://github.com/met4citizen/TalkingHead/blob/main/README.md",
+        "blob_sha": "778e9fda512f0165b33b7e0f157d78fb00314c53",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "KlingAIResearch/LivePortrait",
+        "url": "https://github.com/KlingAIResearch/LivePortrait/blob/main/readme.md",
+        "blob_sha": "436a2aae0d0d3f5afd3c3f44c45f5724f5c3985b",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "NVlabs/LongLive",
+        "url": "https://github.com/NVlabs/LongLive/blob/main/README.md",
+        "blob_sha": "e4ca249292cdd1b0a7e032a7a8d0b576b7faa446",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "inclusionAI/Realtime-Venus",
+        "url": "https://github.com/inclusionAI/Realtime-Venus/blob/main/README.md",
+        "blob_sha": "fb54c3c5dc2822baa677cd7d71eda207f504138f",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "HITSZ-TMG/Lychee-FD",
+        "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/README.md",
+        "blob_sha": "c5a9d574b871271fd83b4973b5dff0fea0e2c1b3",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "OpenMOSS/MOSS-TTS",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/README.md",
+        "blob_sha": "3195898ed0b7074401ddec4abfc7ea790a368468",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "OpenMOSS/MOSS-TTS-Nano",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/README.md",
+        "blob_sha": "4b5f9e27dcfabd546201ee5b02b5514a9b96d4a8",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "OpenMOSS/MOSS-TTSD",
+        "url": "https://github.com/OpenMOSS/MOSS-TTSD/blob/main/README.md",
+        "blob_sha": "5c8ca7a80c89d3a9b094d96b36818264683427a5",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "zai-org/GLM-TTS",
+        "url": "https://github.com/zai-org/GLM-TTS/blob/main/README.md",
+        "blob_sha": "6e37948a2d4f61ead2ff3a6e73543b82bd02e312",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "FireRedTeam/FireRedTTS2",
+        "url": "https://github.com/FireRedTeam/FireRedTTS2/blob/main/README.md",
+        "blob_sha": "077d180697f7069a6f72d42ce6cd46d90f57c3ab",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "honwee/mynah",
+        "url": "https://github.com/honwee/mynah/blob/main/README.md",
+        "blob_sha": "e19169a47b9ce82d59244464a1257a66514da0c8",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "Kedreamix/Linly-Talker-Stream",
+        "url": "https://github.com/Kedreamix/Linly-Talker-Stream/blob/main/README.md",
+        "blob_sha": "795309f234b501cf91b1b8c957e1fc230cf081b4",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "Open-LLM-VTuber/Open-LLM-VTuber",
+        "url": "https://github.com/Open-LLM-VTuber/Open-LLM-VTuber/blob/main/README.md",
+        "blob_sha": "d5453728cd9b9c405ccf6dcfb75b9dfde7d530ae",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "gradio-app/fastrtc",
+        "url": "https://github.com/gradio-app/fastrtc/blob/main/README.md",
+        "blob_sha": "f31fa1014479c3e3018e6d2409ba5dc1ff8c7829",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "localai-org/LocalVQE",
+        "url": "https://github.com/localai-org/LocalVQE/blob/main/README.md",
+        "blob_sha": "b5e3e8a5052157902d068ab8a1ad405230bd9885",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "StreamEval/StreamEval",
+        "url": "https://github.com/StreamEval/StreamEval/blob/main/README.md",
+        "blob_sha": "e0a43531dd83f30475a7246779f99f605d165e5a",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "ASLP-lab/HumDial-FDBench",
+        "url": "https://github.com/ASLP-lab/HumDial-FDBench/blob/main/README.md",
+        "blob_sha": "c47430ad46cf5de2b7b1f0f0706b13bd441c3796",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 README screening; not an installation pin"
+      },
+      {
+        "repository": "HITSZ-TMG/Lychee-FD",
+        "url": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/FAQ.md",
+        "blob_sha": "85ac942ccd9f2217e8302a84f4ded8863349f96c",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "leeruibin/avatarforever",
+        "url": "https://github.com/leeruibin/avatarforever/blob/main/LICENSE",
+        "blob_sha": "b0d79e2e318e8931fbdad112136372ec28603d2d",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "zhangrongxiang/LeapTalk",
+        "url": "https://github.com/zhangrongxiang/LeapTalk/blob/main/LICENSE",
+        "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "OpenMOSS/MOSS-TTS-Nano",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano/blob/main/LICENSE",
+        "blob_sha": "f95ac2d6ec3449e33a18b54792e733a1701d6482",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "KlingAIResearch/AvatarForcing",
+        "url": "https://github.com/KlingAIResearch/AvatarForcing/blob/main/inference.py",
+        "blob_sha": "836a11d4d160e53628b08c58ec65d22cc402879c",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "met4citizen/TalkingHead",
+        "url": "https://github.com/met4citizen/TalkingHead/blob/main/modules/talkinghead.mjs",
+        "blob_sha": "939078ccf064ff4b755d00d7468310e74166d125",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "met4citizen/TalkingHead",
+        "url": "https://github.com/met4citizen/TalkingHead/blob/main/LICENSE",
+        "blob_sha": "183221df3d801fc7f1a4d03682a186ccfdbceab3",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "honwee/mynah",
+        "url": "https://github.com/honwee/mynah/blob/main/internal/session/session.go",
+        "blob_sha": "bd90042142aa71727b7e07311313bb8f3bac0e0d",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "honwee/mynah",
+        "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/gate.go",
+        "blob_sha": "cad1f3fb988689c397e4205e94710b14e131c445",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "honwee/mynah",
+        "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/video.go",
+        "blob_sha": "80b9c3a90be2e480761e5864c498982042e92310",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "honwee/mynah",
+        "url": "https://github.com/honwee/mynah/blob/main/internal/mediaenc/audio.go",
+        "blob_sha": "3ca968e6c5ad99aa9450dcb20151d64547978c30",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "gradio-app/fastrtc",
+        "url": "https://github.com/gradio-app/fastrtc/blob/main/LICENSE",
+        "blob_sha": "b16f82910e6be73baae8a3f18a26d7ec387fa3c8",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "OpenMOSS/MOSS-TTS",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/moss_tts_realtime/README.md",
+        "blob_sha": "f64005d1d584bffccb1ac81559036616c328851f",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 exact file reading; not a whole-repository installation pin"
+      },
+      {
+        "repository": "StreamEval/StreamEval",
+        "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/evaluation.md",
+        "blob_sha": "740df78b1e601250b1fd1e81e90d87a631c7600c",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 protocol / interface source check"
+      },
+      {
+        "repository": "StreamEval/StreamEval",
+        "url": "https://github.com/StreamEval/StreamEval/blob/main/docs/protocol.md",
+        "blob_sha": "11e56bc29cac521bfb72a030906004f190d92fe4",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 protocol / interface source check"
+      },
+      {
+        "repository": "StreamEval/StreamEval",
+        "url": "https://github.com/StreamEval/StreamEval/blob/main/models/README.md",
+        "blob_sha": "cf200d85e67c378a2d80844619eedef78b2bd80b",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 protocol / interface source check"
+      },
+      {
+        "repository": "NVIDIA/Audio2Face-3D-SDK",
+        "url": "https://github.com/NVIDIA/Audio2Face-3D-SDK/blob/main/docs/README.md",
+        "blob_sha": "04b5c65570b5976f3ba944b4a79addeea11671c4",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 protocol / interface source check"
+      },
+      {
+        "repository": "OpenMOSS/MOSS-TTS",
+        "url": "https://github.com/OpenMOSS/MOSS-TTS/blob/main/docs/moss_tts_realtime_model_card.md",
+        "blob_sha": "dc115cbdcc4039d306835f6b38a4f8013430043e",
+        "checked_date": "2026-10-27",
+        "scope": "Round 2 protocol / interface source check"
+      }
+    ]
+  },
+  "research_rounds": [
+    {
+      "round": 1,
+      "entries_added": 63,
+      "scope": "全流程初筛"
+    },
+    {
+      "round": 2,
+      "entries_added": 29,
+      "scope": "遗漏复核、关键源码与发布状态核查"
+    }
+  ]
+}

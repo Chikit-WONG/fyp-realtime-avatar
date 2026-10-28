@@ -1,0 +1,618 @@
+{
+  "date": "2026-10-27",
+  "round": 6,
+  "previous_entries": 129,
+  "added_entries": 2,
+  "total_entries": 131,
+  "added_ids": [
+    "xtalk",
+    "xturnix"
+  ],
+  "key_changes": [
+    {
+      "finding": "主路线可以收敛，名称覆盖不等于运行完成",
+      "meaning": "通过两种综述分类与12模块核对，保留三个画面主对照；新发现只补一个语音框架和文字轮次候选，不新增主实验组。",
+      "ids": [
+        "liveact",
+        "flashhead",
+        "musetalk"
+      ]
+    },
+    {
+      "finding": "中文文字轮次还有XTurnix备选",
+      "meaning": "0.6B中文模型根据转写历史作开始/继续/停止决策；要把ASR等待计入总体时延。",
+      "ids": [
+        "xturnix",
+        "xtalk",
+        "duplug"
+      ]
+    },
+    {
+      "finding": "三个主候选尚未接入同一公开系统",
+      "meaning": "OAC固定检出有FlashHead与MuseTalk处理器，无LiveAct；当前锁文件只覆盖前期FlashHead栈，不能用公司封装冒充公开复现。",
+      "ids": [
+        "oac",
+        "flashhead",
+        "musetalk",
+        "liveact"
+      ]
+    },
+    {
+      "finding": "上游代码仍存在需验证的参考图回退路径",
+      "meaning": "所查OAC FlashHead队列无可用帧时会输出静态参考图；这提示需要测清空到倾听帧的过渡，不是已复现卡顿或跳变。",
+      "ids": [
+        "oac",
+        "flashhead"
+      ]
+    },
+    {
+      "finding": "公平画质比较要分脸部和身体能力",
+      "meaning": "MuseTalk主要修改脸部，LiveAct可生成更多动作；相同音频不等于相同任务。统一公共脸部检查，动作能力另报。",
+      "ids": [
+        "musetalk",
+        "liveact",
+        "flashhead"
+      ]
+    },
+    {
+      "finding": "实验草案存在版本落后与质量检查缺项",
+      "meaning": "把旧两渲染器草案同步为三候选；补语音改口是否被理解、未播放内容是否误记、视觉输入是否真正影响回答。仍是未冻结草案。",
+      "ids": [
+        "fdb",
+        "tauvoice",
+        "videofdb"
+      ]
+    }
+  ],
+  "implementation_evidence": [
+    {
+      "project": "OpenAvatarChat 固定检出",
+      "path": "src/handlers/avatar 与 .gitmodules",
+      "url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat/blob/8b7b3b45bca28ae9ab5fa72ee31bc03c5a99b08b/.gitmodules",
+      "observation": "本地处理器目录为flashhead/lam/liteavatar/musetalk/without_avatar；未见LiveAct。只有子模块入口也不代表其完整模型和依赖已准备。"
+    },
+    {
+      "project": "OpenAvatarChat / FlashHead",
+      "path": "flashhead_processor.py::_frame_collector_worker, interrupt",
+      "url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat/blob/8b7b3b45bca28ae9ab5fa72ee31bc03c5a99b08b/src/handlers/avatar/flashhead/flashhead_processor.py",
+      "observation": "interrupt会清输出队列，collector无有效帧时输出_idle_frame；倾听生成另在线程。静态回退可能导致姿态差异，但本轮没有运行证据，不能称已确认缺陷或修复。"
+    },
+    {
+      "project": "MuseTalk",
+      "path": "scripts/realtime_inference.py",
+      "url": "https://github.com/TMElyralab/MuseTalk/blob/main/scripts/realtime_inference.py",
+      "observation": "预处理来源视频/帧并提取脸部区域，不能把沿用来源视频的身体自然度都归功于实时口型模型。"
+    },
+    {
+      "project": "Covo-Audio",
+      "path": "example.py",
+      "url": "https://github.com/Tencent/Covo-Audio/blob/main/example.py",
+      "observation": "所查入口为文件音频与整段生成/写wav；没有据此确认论文FD版本可直接用于浏览器打断。"
+    }
+  ],
+  "coverage_notes": [
+    {
+      "area": "人物画面",
+      "gap": "生成视频、局部口型、个性化神经渲染与浏览器3D均有代表",
+      "remaining": "三主对照保留；头部公共区域与身体动作分开评分。"
+    },
+    {
+      "area": "语音识别",
+      "gap": "分块ASR与整段识别的接口区别已列出",
+      "remaining": "固定一个中文ASR；记录partial/final文字到达，避免把文字轮次判断耗时误当总耗时。"
+    },
+    {
+      "area": "轮次与打断",
+      "gap": "声学、文字、声文及视觉辅助轮次已有代表",
+      "remaining": "先做真打断/附和/句中停顿；同时报告误暂停和恢复。"
+    },
+    {
+      "area": "语音合成",
+      "gap": "完整文字后输出音频块、增量文字输入已分列",
+      "remaining": "固定音色和文本分段；验证cancel后迟到音频是否被丢弃。"
+    },
+    {
+      "area": "语言与视觉",
+      "gap": "本地文字模型和VLM路线已覆盖",
+      "remaining": "视频理解单独固定VLM；设置仅改变视觉内容的配对题，不能只检查摄像头已连接。"
+    },
+    {
+      "area": "原生语音与双工",
+      "gap": "原生语音交互已与级联方案分开",
+      "remaining": "只保留一个后续探索位；不和固定ASR/LLM/TTS的渲染器消融混算。"
+    },
+    {
+      "area": "对话框架",
+      "gap": "完整公开管线与取消机制有多个参考",
+      "remaining": "OAC固定版本有FlashHead/MuseTalk接口，无LiveAct接口；不能称三者已接通。"
+    },
+    {
+      "area": "音视频传输",
+      "gap": "WebRTC、信令、中继及客户端统计已覆盖",
+      "remaining": "验证实际播放而非收包；统一网络、前台可见性、重连与录制出口。"
+    },
+    {
+      "area": "音频前处理",
+      "gap": "回声消除与降噪已分开",
+      "remaining": "耳机/扬声器分层；固定AEC配置，检查数字人自己的声音是否引发误打断。"
+    },
+    {
+      "area": "推理服务",
+      "gap": "LLM服务、多模态服务与视频加速已有代表",
+      "remaining": "冷启动/编译与热对话分开；记录H100精度、CPU卸载和真实资源费用。"
+    },
+    {
+      "area": "画面后处理",
+      "gap": "超分和抠像/背景切换已覆盖",
+      "remaining": "主实验固定关闭或相同设置；超分、背景、人物切换另做功能对照。"
+    },
+    {
+      "area": "评测与数据",
+      "gap": "语音、中文、视听、稳定性与质量已有来源",
+      "remaining": "采用派生协议；保留失败，补内容正确性与未播放内容的历史一致性。"
+    }
+  ],
+  "screened_existing_options": [
+    {
+      "name": "Covo-Audio / Chat-FD",
+      "url": "https://github.com/Tencent/Covo-Audio",
+      "decision": "语音模型背景参考，暂不替换现有主线",
+      "reason": "实际发布说明为Covo-Audio-Chat，所查example读取音频文件后生成；不能从论文Chat-FD能力推定公开实时打断Demo已就绪。代码/模型条款限定学术用途。"
+    },
+    {
+      "name": "Step-Audio-R1 / R1.5",
+      "url": "https://github.com/stepfun-ai/Step-Audio-R1",
+      "decision": "音频推理专项，暂不增加完整系统组",
+      "reason": "R1.1有推理和权重；R1.5发布了报告/benchmark但推理仍列TODO。作者配置使用四路张量并行，非当前轻量语音基线的直接替换。"
+    },
+    {
+      "name": "InteractionBench",
+      "url": "https://github.com/avera-labs/InteractionBench",
+      "decision": "借鉴内容正确性和长对话一致性检查",
+      "reason": "各系统提示与下一轮释放条件有差异，且带API裁判；不把其排名并入同条件表。README声明BSL及学术用途附加授权。"
+    },
+    {
+      "name": "Duplex-MPE",
+      "url": "https://arxiv.org/abs/2609.31948",
+      "decision": "多方会议扩展留作后续",
+      "reason": "三/四人加助手的场景超出当前单人数字人范围；先保留背景人声/旁话误触发测试。"
+    },
+    {
+      "name": "双工系统综述 / 视觉头像综述",
+      "url": "https://github.com/MM-Speech/DuplexSurvey",
+      "decision": "用于核对覆盖范围，不拿综述代替可运行证据",
+      "reason": "按控制架构和视觉表示交叉检查；新名字不自动新增部署，许可证、接口与作者性能仍回到原始来源核实。"
+    }
+  ],
+  "corrections_to_existing": [
+    {
+      "id": "oac",
+      "change": "固定版本存在两个主候选处理器，不存在LiveAct处理器；接入工作明确为待完成。"
+    },
+    {
+      "id": "flashhead",
+      "change": "目录公开能力与本机完整权重/环境验收分开；记录上游静态参考图回退为待测假设。"
+    },
+    {
+      "id": "musetalk",
+      "change": "脸部区域生成和来源视频身体动作分开评分；不能据身体稳定性直接判其生成更强。"
+    }
+  ],
+  "measurement_risks": [
+    "延迟变短若以抢话、误停、答错改口为代价，不能直接判改善；行为正确性与速度共同报告。",
+    "每种渲染器保留原生输出分辨率、脸部像素与裁切信息；统一展示缩放不等于原始分辨率相同。",
+    "同一授权人物可提供照片与视频，但须披露MuseTalk使用预录身体动作，LiveAct/FlashHead生成动作；输入资产类型不是可忽略变量。",
+    "只改变视觉内容的配对题用来检查VLM是否真正利用视频；摄像头动作驱动、视觉轮次和视觉问答是三种任务。",
+    "上游队列清空、cancel回执与本地源码推断不是浏览器旧声画停止的实测证明。",
+    "模型卡链接/README不构成文件下载成功；核心模型、依赖、人物/声音素材及测量工具分别记来源。"
+  ],
+  "coverage_matrix": [
+    {
+      "area": "人物画面",
+      "ids": [
+        "liveact",
+        "flashhead",
+        "musetalk",
+        "lam",
+        "genefacepp",
+        "talkinghead"
+      ],
+      "covered": "生成视频、局部口型、个性化神经渲染与浏览器3D均有代表",
+      "remaining": "三主对照保留；头部公共区域与身体动作分开评分。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "语音识别",
+      "ids": [
+        "qwen3asr",
+        "sensevoice",
+        "funasr",
+        "sherpa"
+      ],
+      "covered": "分块ASR与整段识别的接口区别已列出",
+      "remaining": "固定一个中文ASR；记录partial/final文字到达，避免把文字轮次判断耗时误当总耗时。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "轮次与打断",
+      "ids": [
+        "silero",
+        "smartturn",
+        "duplug",
+        "maai",
+        "muvap",
+        "xturnix"
+      ],
+      "covered": "声学、文字、声文及视觉辅助轮次已有代表",
+      "remaining": "先做真打断/附和/句中停顿；同时报告误暂停和恢复。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "语音合成",
+      "ids": [
+        "cosyvoice",
+        "mossrealtime",
+        "qwen3tts",
+        "voxcpm"
+      ],
+      "covered": "完整文字后输出音频块、增量文字输入已分列",
+      "remaining": "固定音色和文本分段；验证cancel后迟到音频是否被丢弃。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "语言与视觉",
+      "ids": [
+        "qwen3",
+        "qwen3vl"
+      ],
+      "covered": "本地文字模型和VLM路线已覆盖",
+      "remaining": "视频理解单独固定VLM；设置仅改变视觉内容的配对题，不能只检查摄像头已连接。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "原生语音与双工",
+      "ids": [
+        "minicpmo",
+        "moshi",
+        "lycheefd",
+        "nvvoicechat"
+      ],
+      "covered": "原生语音交互已与级联方案分开",
+      "remaining": "只保留一个后续探索位；不和固定ASR/LLM/TTS的渲染器消融混算。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "对话框架",
+      "ids": [
+        "oac",
+        "openspline",
+        "mynah",
+        "fireredchat",
+        "xtalk"
+      ],
+      "covered": "完整公开管线与取消机制有多个参考",
+      "remaining": "OAC固定版本有FlashHead/MuseTalk接口，无LiveAct接口；不能称三者已接通。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "音视频传输",
+      "ids": [
+        "aiortc",
+        "coturn",
+        "fastrtc"
+      ],
+      "covered": "WebRTC、信令、中继及客户端统计已覆盖",
+      "remaining": "验证实际播放而非收包；统一网络、前台可见性、重连与录制出口。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "音频前处理",
+      "ids": [
+        "webrtcaec",
+        "localvqe",
+        "rnnoise"
+      ],
+      "covered": "回声消除与降噪已分开",
+      "remaining": "耳机/扬声器分层；固定AEC配置，检查数字人自己的声音是否引发误打断。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "推理服务",
+      "ids": [
+        "vllm",
+        "vllmomni",
+        "lightx2v"
+      ],
+      "covered": "LLM服务、多模态服务与视频加速已有代表",
+      "remaining": "冷启动/编译与热对话分开；记录H100精度、CPU卸载和真实资源费用。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "画面后处理",
+      "ids": [
+        "realesrgan",
+        "rvm"
+      ],
+      "covered": "超分和抠像/背景切换已覆盖",
+      "remaining": "主实验固定关闭或相同设置；超分、背景、人物切换另做功能对照。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    },
+    {
+      "area": "评测与数据",
+      "ids": [
+        "fdb",
+        "duplugeval",
+        "humdial",
+        "turnbench",
+        "streameval",
+        "videofdb"
+      ],
+      "covered": "语音、中文、视听、稳定性与质量已有来源",
+      "remaining": "采用派生协议；保留失败，补内容正确性与未播放内容的历史一致性。",
+      "status": "代表路线已覆盖；运行效果未验收"
+    }
+  ],
+  "shortlist_readiness": [
+    {
+      "id": "flashhead",
+      "role": "轻量生成头像主对照",
+      "public_route": "官方Lite权重及OAC接口已定位；所选源码和模型文件清单已有锁。",
+      "local_state": "7个源码锁/43个模型文件清单属于FlashHead与共用语音栈，不是三个渲染器都已锁完；43个权重文件未下载。",
+      "next": "完成Conda、VAE条款归属及素材、接口资格检查，再提出独立HPC3小试。"
+    },
+    {
+      "id": "musetalk",
+      "role": "局部口型主对照",
+      "public_route": "官方1.5训练/推理及模型可用；OAC有处理器与子模块入口。",
+      "local_state": "本项目尚未完成MuseTalk本体及依赖的源/权重锁与运行验收；MIT代码不等于官方示例人物都能再分发。",
+      "next": "同人授权参考图/参考视频；口型人脸公共区域对照，素材预处理耗时另报。"
+    },
+    {
+      "id": "liveact",
+      "role": "连续动作生成主对照",
+      "public_route": "官方推理与权重公开；H100路径有文档。权重卡标Apache-2.0，所查源码页未确认根LICENSE。",
+      "local_state": "固定OAC检出没有LiveAct处理器；不能使用公司封装来补公开基线。",
+      "next": "独立公开适配与来源声明；先验证分块输入/取消接口，必要时先跑固定音频轨道并说明限制。"
+    }
+  ],
+  "closure": {
+    "decision": "结束当前FYP范围的广泛目录扩充，进入定向资格核查",
+    "scope": "中文单人交互、可公开复现、HPC3预算约束、端到端延迟与打断/画面连续性",
+    "basis": "12模块均有代表；已按级联/原生双工及多种头像表示交叉复核；本轮没有发现必须替换三个主要画面对照的新证据。",
+    "not_claimed": "不宣称找齐全球所有项目、不保证没有新模型、不代表三个基线已经运行验收。",
+    "reopen_when": [
+      "主候选公开代码/权重或H100接口不满足要求",
+      "基线实测暴露现有候选无法覆盖的新瓶颈",
+      "出现证据表明会改变资源或质量取舍的可复现新方案",
+      "导师改变单人交互与公开发布的范围"
+    ],
+    "execution_order": [
+      "先完成公开FlashHead与MuseTalk的共同语音/测量链路资格检查",
+      "为官方LiveAct准备独立公开适配，未完成前不纳入完整系统因果比较",
+      "基线实测后选一个瓶颈：轮次决策、TTS流式或浏览器声画取消",
+      "一个系统深入消融，再检验策略跨渲染器效果"
+    ]
+  },
+  "source_audit": [],
+  "web_source_audit": [
+    {
+      "url": "https://github.com/MM-Speech/DuplexSurvey",
+      "scope": "控制架构、互动场景和状态机覆盖参照",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://www.arnabdey.co/publication/avatar-generation-survey/",
+      "scope": "头像视觉表示分类；未复核该综述全部100项",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-LiveAct",
+      "scope": "公开H100推理路径与训练发布状态",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://huggingface.co/Soul-AILab/LiveAct",
+      "scope": "权重Apache-2.0元数据",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/Soul-AILab/SoulX-FlashHead",
+      "scope": "Lite/Pro公开路径",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://huggingface.co/Soul-AILab/SoulX-FlashHead-1_3B",
+      "scope": "DiT与VAE组件许可差别",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/TMElyralab/MuseTalk",
+      "scope": "1.5、256脸部区域及许可说明",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TMElyralab/MuseTalk/main/scripts/realtime_inference.py",
+      "scope": "输入视频预处理与脸部合成范围",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/HumanAIGC-Engineering/OpenAvatarChat",
+      "scope": "框架入口",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/HumanAIGC-Engineering/OpenAvatarChat/main/.gitmodules",
+      "scope": "头像子模块列表",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/xcc-zach/xtalk",
+      "scope": "语音框架与云/本地快速开始区别",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/xcc-zach/xturnix",
+      "scope": "文字轮次接口与中文权重链接",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/xcc-zach/xturnix/blob/main/LICENSE",
+      "scope": "源码Apache-2.0",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.04400",
+      "scope": "文字条件轮次模型论文",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/Tencent/Covo-Audio",
+      "scope": "已发布Chat与论文FD的区分",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tencent/Covo-Audio/main/example.py",
+      "scope": "公开文件音频推理入口",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Tencent/Covo-Audio/main/LICENSE",
+      "scope": "学术用途条款",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/stepfun-ai/Step-Audio-R1",
+      "scope": "R1.1与R1.5发布区别",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://github.com/avera-labs/InteractionBench",
+      "scope": "任务正确性、历史一致性与评测限制",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    },
+    {
+      "url": "https://arxiv.org/abs/2609.31948",
+      "scope": "多方对话范围，与单人任务分开",
+      "round": 6,
+      "checked_date": "2026-10-27",
+      "retrieval": "web primary source",
+      "blob_sha": null
+    }
+  ],
+  "local_source_audit": [
+    {
+      "path": "public-avatar-fyp/provenance/sources.lock.json",
+      "sha256": "880753276345be73ace0cdd87eef56e7a65e0ba4d37006a6628c8a5de711755b",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "public-avatar-fyp/provenance/models.lock.json",
+      "sha256": "1c63e1121ca25d3b4fe8f4176e95ff40aab202f754a8dd3b20fb4dd21251b20f",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "public-avatar-fyp/benchmark/protocol.json",
+      "sha256": "a0d91ac75dbdc2943edbe56b1dca93e14d218d0ac0f8fca57854b6c3b9e79ca6",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "public-avatar-fyp/benchmark/PROTOCOL.md",
+      "sha256": "3be03456a049a66e061a61dfa7311758777c1aa73ad053d5c63b4eab0f18d803",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "public-avatar-fyp/benchmark/cases.dev.jsonl",
+      "sha256": "077e1dd944ca1f9760dc3995e58879861a3045c7519f0f0a5d36725d9a2c6e85",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "output/public-avatar-fyp-20261027/runtime_readiness_check.log",
+      "sha256": "ae595187233b5ff46aa7f9bc7224b5375c251872f5286f3a22b584389e370b0e",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "deployment/public-avatar-fyp-20261027/upstream/OpenAvatarChat/.gitmodules",
+      "sha256": "3a874de3bbcbcf53c0571c1a833bd81775f41726203a51330b92bfb85f52ee70",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "deployment/public-avatar-fyp-20261027/upstream/OpenAvatarChat/src/handlers/avatar/flashhead/flashhead_processor.py",
+      "sha256": "b72196b8f3117f38a94ca490480a557199f8a6d6a08771d56e1eba4662c9e4ba",
+      "phase": "before_round6_draft_updates"
+    },
+    {
+      "path": "deployment/public-avatar-fyp-20261027/upstream/OpenAvatarChat/src/handlers/avatar/musetalk/musetalk_processor.py",
+      "sha256": "83e84309b973faeb762e8ec4897753b2fb7dd970472de0e024ac7660c3bfd33e",
+      "phase": "before_round6_draft_updates"
+    }
+  ],
+  "unresolved_reads": [
+    {
+      "source": "GitHub connector",
+      "status": "本轮返回Unknown tool；改用官方网页和已有固定本地检出。"
+    },
+    {
+      "source": "XTurnix中文HF模型卡/权重",
+      "status": "网页不可读取；仅确认官方README链接，尚未下载或核对文件/独立权重许可。"
+    }
+  ],
+  "claim_boundary": "本轮只有资料/代码阅读与研究草案修订；没有安装、模型下载、GPU、实际浏览器对话或新的延迟结论。",
+  "stop_rule": "已经达到为当前FYP确定主线所需的路线覆盖。下一步补可复现和测量闭环；仅在明确触发条件出现时重开定向调研。"
+}
