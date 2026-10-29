@@ -1,18 +1,18 @@
-# 简要项目介绍
+# 项目介绍
 
 [English](README.md) | 简体中文
 
-[8页可编辑中文 PPT](FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF](FYP-Realtime-Avatar-Introduction-ZH.pdf)
+[PowerPoint](FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF 预览](FYP-Realtime-Avatar-Introduction-ZH.pdf)
 
-介绍项目目标、r13/r6b/R8c、现存问题、同用例评测和 FYP 独立贡献，不是已完成的 benchmark 报告。第2–3页用可编辑架构图说明 r13 对话通路、生成模型、GPU 分工和打断处理分支，源码依据在演讲者备注中。
+共8页，介绍项目目标、系统架构、现有 Demo 和下一步计划。以 dh-engine r13 为主线，重点改善回答延迟和打断后的画面衔接。
 
-## 播放视频
+## 看演示
 
-用 PowerPoint 打开 PPTX，进入“幻灯片放映”，点击第5或6页的视频画面。两段 MP4 已内嵌，设为点击播放、声音开启，保留原有输入和回答声音。可以单独移动或转发 PPTX，播放不需要额外的视频文件夹或联网。
+用 PowerPoint 进入“幻灯片放映”，点击第5或6页的视频。视频已内嵌，包含提问和回答声音，可离线播放。
 
-- 第5页：r13，约68秒，包含回答、语音打断和恢复，仍能看到姿态跳变。
-- 第6页：LiveAct r6b，约18秒正常对话，用例不同且没有打断，不能视为同条件对比。
+- **第5页：r13，68秒。** 展示对话、打断和恢复，仍有姿态跳变。
+- **第6页：LiveAct r6b，18秒。** 展示正常对话和人物动作，同用例打断测试待完成。
 
-PDF 是静态预览，点击视频画面或“网页版播放”链接可打开 GitHub 播放器，需要有本私有仓库的访问权限。[原始 MP4](../assets/demos/) 也保留在仓库中。
+PDF 中可点击链接打开 GitHub 播放器。也可查看[单独的视频](../assets/demos/)和[录制说明](../docs/MEETING_DEMOS.zh-CN.md)。
 
-已检查文件结构、内嵌媒体、播放设置和逐页渲染；尚未在桌面版 PowerPoint/WPS 中实际播放。部分预览器不支持内嵌视频，可使用 PowerPoint 幻灯片放映或单独播放 MP4。
+播放检查（2026-10-29）：两段视频已在桌面 PowerPoint 播放，声音因系统静音暂未试听。
