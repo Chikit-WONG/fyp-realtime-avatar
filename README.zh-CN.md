@@ -28,7 +28,7 @@ GPU 数量是曾用配置，不是最低要求。见[证据与测量口径](docs
 
 ## 看看实际效果
 
-在 GitHub 的这份 README 中，点击下方播放器即可观看，需要有本私有仓库的访问权限。原始 MP4 下载入口仍保留，可下载后离线观看。两段录像都能听见输入问题与实际回答，维持原速并保留等待。
+在 GitHub 的这份 README 中，点击下方播放器即可观看；如果开始时没有声音，点击喇叭图标取消静音。需要有本私有仓库的访问权限。原始 MP4 下载入口仍保留，可下载后离线观看。两段录像都能听见输入问题与实际回答，维持原速并保留等待。
 
 ### dh-engine r13：回答、语音打断与恢复
 
@@ -103,7 +103,7 @@ FYP 贡献是自己的设计、实现、受控实验和分析。上游功能、�
 
 ## 简要项目介绍 PPT
 
-[6页中文介绍（PPTX）](presentations/FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF](presentations/FYP-Realtime-Avatar-Introduction-ZH.pdf)。配套视频在 `assets/demos/`，见[使用说明](presentations/README.zh-CN.md)。
+[8页中文介绍（PPTX）](presentations/FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF](presentations/FYP-Realtime-Avatar-Introduction-ZH.pdf)。包含可编辑的 r13 架构图，第5–6页已内嵌视频；用 PowerPoint 幻灯片放映，点击视频即可带声音播放，见[使用说明](presentations/README.zh-CN.md)。
 
 ## 仓库内容
 

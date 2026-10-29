@@ -28,7 +28,7 @@ GPU allocations above are working configurations, not minimum requirements. See 
 
 ## Watch the demos
 
-Use the play buttons below to watch directly in this README on GitHub. Access to this private repository is required. The original MP4 download links remain available for offline playback. Both excerpts include the input question and actual generated answer, at original speed with recorded waiting retained.
+Use the play buttons below to watch directly in this README on GitHub. Click the speaker icon if playback starts muted. Access to this private repository is required. The original MP4 download links remain available for offline playback. Both excerpts include the input question and actual generated answer, at original speed with recorded waiting retained.
 
 ### dh-engine r13 — answer, speech interruption and recovery
 
@@ -103,7 +103,7 @@ Independent design, implementation, controlled evaluation and analysis are the F
 
 ## Brief project presentation
 
-[Six-slide Chinese introduction (PPTX)](presentations/FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF](presentations/FYP-Realtime-Avatar-Introduction-ZH.pdf). Videos referenced by the deck are under `assets/demos/`; see [presentation instructions](presentations/README.md).
+[Eight-slide Chinese introduction (PPTX)](presentations/FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF](presentations/FYP-Realtime-Avatar-Introduction-ZH.pdf). Includes editable r13 architecture diagrams and embedded videos on slides 5–6. In PowerPoint Slide Show, click the video to play with sound; see [presentation instructions](presentations/README.md).
 
 ## Repository map
 
