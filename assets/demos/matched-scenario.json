@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "legacy-answer-interrupt-recover-v1",
+  "source": "Original retained prerecorded speech fixtures",
+  "input_type": "prerecorded speech through actual speech/VAD path",
+  "physical_microphone_measurement": false,
+  "camera_input": null,
+  "camera_input_comparison": false,
+  "fixtures": [
+    {
+      "prompt_id": "p01",
+      "text": "请用一句话介绍你自己。",
+      "sha256": "9c0c09d713261a06cb6156e807bb1f87eeb497bc9611a4143426526976bdde5c",
+      "bytes": 113534,
+      "sample_rate": 16000,
+      "duration_s": 3.5465625,
+      "last_speech_sample": 40744
+    },
+    {
+      "prompt_id": "p02",
+      "text": "请用一句话解释什么是人工智能。",
+      "sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+      "bytes": 131962,
+      "sample_rate": 16000,
+      "duration_s": 4.1224375,
+      "last_speech_sample": 49958
+    },
+    {
+      "prompt_id": "p10",
+      "text": "请用三句话介绍做小组项目的步骤。",
+      "sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+      "bytes": 142634,
+      "sample_rate": 16000,
+      "duration_s": 4.4559375,
+      "last_speech_sample": 55294
+    },
+    {
+      "prompt_id": "p03",
+      "text": "请用一句话推荐一种早餐。",
+      "sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+      "bytes": 107508,
+      "sample_rate": 16000,
+      "duration_s": 3.35825,
+      "last_speech_sample": 37731
+    }
+  ],
+  "warmup": "p01",
+  "sequence": [
+    {
+      "step": 1,
+      "input": "p02",
+      "action": "Normal answer; retain actual wait and complete reply"
+    },
+    {
+      "step": 2,
+      "input": "p10",
+      "action": "Request a longer answer"
+    },
+    {
+      "step": 3,
+      "input": "p03",
+      "action": "Start speech during the longer answer, target 1.2s after first answer audio onset"
+    },
+    {
+      "step": 4,
+      "input": "p02",
+      "action": "After the replacement answer completes, test another normal answer"
+    }
+  ],
+  "interruption_trigger": {
+    "target_after_answer_audio_onset_seconds": 1.2,
+    "reused_r13_observed_seconds": 1.2422,
+    "rule": "Record actual onset and offset. Keep failed/late attempts; do not relabel button cancellation as speech interruption."
+  },
+  "comparison_scope": "Same input scenario; historical whole-system configurations differ. Not a controlled latency ablation."
+}

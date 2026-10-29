@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "updated_date": "2026-10-29",
+  "audience": "Existing private project repository and internal meeting",
+  "publication_scope": "Only these requested finished excerpts; not raw voice references, runtime snapshots or a public-release permission",
+  "new_model_inference": false,
+  "gpu_used": false,
+  "original_media_modified": false,
+  "clips": [
+    {
+      "id": "dh-engine-r13",
+      "target": "dh-engine-r13-answer-interrupt-recover.mp4",
+      "preview": "dh-engine-r13-preview.jpg",
+      "preview_second": 12,
+      "sha256": "e4a45ccfc870ad0e84d119c0b4e3fccc556f75446fa59befc224c25d24181eb5",
+      "duration_seconds": 68.0106667,
+      "source_start_seconds": 45,
+      "source_end_seconds": 113,
+      "source_recording_sha256": "b40f7669f13bff4e57efc33ac992d25ec6315dc9fef35f4a32c1ef35b97e8f32",
+      "matched_case": true,
+      "speech_interruption": true,
+      "input_audio": "Original prerecorded WAVs restored using saved event timestamps",
+      "limitations": [
+        "Pose jumps remain visible",
+        "Not a fresh live microphone recording",
+        "Not a physical speaker/display latency measurement"
+      ],
+      "bytes": 10615593,
+      "full_audio_video_decode_passed": true,
+      "preview_sha256": "ae19cfb8019cf8ca4d1e6ae06a890de1a1e089565b7a7f10fabb8fbcad66a097",
+      "speed": 1,
+      "internal_waits_removed": false,
+      "frame_interpolation": false,
+      "transition_repair": false,
+      "includes_actual_generated_output": true
+    },
+    {
+      "id": "liveact-r6b",
+      "target": "liveact-r6b-normal-conversation.mp4",
+      "preview": "liveact-r6b-preview.jpg",
+      "preview_second": 11,
+      "sha256": "e1b86e3d05096ec1727ac26cb38ccb0586fbbdf255d7aa4c97422450fc476e0b",
+      "duration_seconds": 18.013,
+      "source_start_seconds": 72.8,
+      "source_end_seconds": 90.8,
+      "source_recording_sha256": "d851f3d3f41234d763beaf92764da4618e5457689b2a7ba5cabf8b69b526d2da",
+      "matched_case": false,
+      "speech_interruption": false,
+      "input_audio": "Original prerecorded question restored with approximate browser-clock alignment",
+      "limitations": [
+        "Different blue-card normal-conversation scenario",
+        "No interruption in this excerpt",
+        "Native avatar is 320x544 inside a presentation layout",
+        "Precise wall-to-container alignment was not calibrated"
+      ],
+      "bytes": 2187481,
+      "full_audio_video_decode_passed": true,
+      "preview_sha256": "8e4783481f71c9f2cd242ed918af1e204b0595c9cdf23ca76aaafc6385df0c60",
+      "speed": 1,
+      "internal_waits_removed": false,
+      "frame_interpolation": false,
+      "transition_repair": false,
+      "includes_actual_generated_output": true
+    }
+  ],
+  "pending": [
+    {
+      "id": "liveact-r6b-matched",
+      "reason": "Matching speech-interruption/recovery recording not yet collected"
+    },
+    {
+      "id": "musetalk-r8c-matched",
+      "reason": "Matching speech-interruption/recovery recording not yet collected"
+    }
+  ]
+}

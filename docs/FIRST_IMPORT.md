@@ -29,6 +29,8 @@ The owner created and cloned `Chikit-WONG/fyp-realtime-avatar`. On 2026-10-28, p
 
 ## Status after import
 
+Subsequent update on 2026-10-29: the owner requested a version catalogue, r13 as the engineering mainline, operation instructions and finished demo videos in the private repository. Two explicitly reviewed excerpts and previews were added; their allowlist and hashes are in `assets/demos/manifest.json`. The original import exclusion remains the record of what was excluded on 2026-10-28. Complete historical code, weights and raw reference voices remain separate.
+
 This repository supports team development. It does not claim that the three models have passed complete browser acceptance. Historical r13 work is a separate engineering branch retained in its original location. Before importing any part of it, review permission to use and share it, repository membership and dependency provenance.
 
 No blanket open-source license has been assigned to the project code. Private collaboration does not change upstream licenses. Confirm ownership, licensing and the release file list before any future public release.

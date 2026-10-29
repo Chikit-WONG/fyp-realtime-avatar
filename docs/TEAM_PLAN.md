@@ -2,62 +2,39 @@
 
 English | [简体中文](TEAM_PLAN.zh-CN.md)
 
-Updated: 2026-10-28. This is a proposed work sequence, not experimental results or authorization for additional GPU use.
+Updated 2026-10-29. **Engineering mainline: dh-engine r13.** Preserve the accepted baseline and develop independent candidates. Public-source model comparisons remain a supporting reproducibility/transfer track.
 
-Suggested title: **End-to-End Evaluation and Interruption Recovery for Real-Time Conversational Avatars**.
+## Main result to pursue
 
-The main deliverables are verifiable individual design, implementation and experiments. Credit models, frameworks and existing external work separately. The supervisor and course staff will confirm the final engineering or research classification.
+Reduce visible discontinuity and recovery delay when a person interrupts a conversational avatar, without making normal replies slower, false interruptions more frequent or visual quality worse. Improve voice naturalness as a separately evaluated feature.
 
-## 1. Establish the private collaboration repository
+The contribution is the team's verified design, implementation, evaluation and analysis. Credit the underlying models, framework, earlier engineering and AI assistance separately. Deployment count or a demonstration alone is not the research contribution; no grade is guaranteed.
 
-- The owner has created and cloned `Chikit-WONG/fyp-realtime-avatar`. Private visibility and repository ownership have been verified.
-- The initial files were imported according to [FIRST_IMPORT.md](FIRST_IMPORT.md). Continue checking existing files, the remote and the branch before updates to avoid overwriting teammates' work.
-- The initial content includes project-authored interfaces, measurement tools, scenario definitions, CPU tests, public-source and environment locks, and collaboration documents.
-- Team members will be specified later; task ownership and invitation permissions will then be confirmed.
-- Do not initialize or push Git from the parent project directory, overwrite other demos or include private server material in the initial import.
+## Work order
 
-Acceptance: teammates can clone the repository, understand its status, run CPU checks, and find their tasks and the rules for storing results.
+1. **Baseline and documentation.** Freeze r13 and original evidence; keep r6b, v8 and R8c unchanged. Maintain the bilingual version catalogue, honest run guide and reviewed video provenance.
+2. **Matched demonstrations.** Reuse the r13 normal/interrupt/recovery clip; collect r6b and R8c with the exact same WAVs and spoken trigger. Qualify the browser and fresh launcher first. Preserve actual waiting and failures. See [recording protocol](MEETING_DEMOS.md).
+3. **Targeted r13 diagnosis.** Align input, end-of-turn, cancellation, queue, displayed-frame and generator-state events. Review answer onset/end and interruption/recovery separately. Determine whether obsolete queued frames, a pose reset, reference conditioning or idle handoff caused each jump.
+4. **Independent continuity candidate.** Choose one mechanism after the diagnosis. Candidate changes can include synchronized obsolete-media cancellation and continuing from the last actually displayed state. A crossfade that hides a jump while producing ghosting does not pass acceptance. Preserve a switchable unchanged baseline and per-change evidence.
+5. **Voice candidate.** Add permitted auditionable voices and session-bound selection; compare fixed sentences and latency. Keep this separate from continuity ablations. See [voices](VOICES.md).
+6. **Ablation and transfer.** Run unchanged r13, each intervention and their combination using identical inputs and observation endpoints. Transfer the applicable project-authored method to public LiveAct / FlashHead Lite / MuseTalk once those runtimes qualify.
+7. **FYP delivery.** Preserve code revisions, environment/model/input hashes, raw events, matched recordings, failures, costs and contribution statements. Summarise the latency–quality–resource tradeoff and remaining limits.
 
-## 2. Establish comparable baselines
+These are planned work packages, not claims that the fixes or three-model GPU acceptance are complete.
 
-- Continue the prepared LiveAct, FlashHead Lite and MuseTalk pilot with a shared speech stack, inputs and measurement methods.
-- Qualify each runnable system before formal comparison. CPU tests, calibration recordings and failed runs are not model-performance results.
-- Use existing authorized HPC3 jobs and budgets. The current stage cap remains CNY 220. Notify the project owner before an expected overrun and confirm GPU release after each run.
-- Fix scenarios covering normal short answers, long answers, speech interruptions, recovery, camera-grounded questions and false interruptions caused by backchannels.
-- Treat the first small samples as a pilot. Freeze the formal repetition count and order later, using pilot duration, variability and the remaining budget.
+## Roles and review
 
-Acceptance: each system has actual browser audio/video, raw records, failure explanations and resource records. Missing metrics remain explicitly missing.
+- Systems: reproducible runtime preparation, exact-job supervision and teardown.
+- Measurement: common inputs, timestamp boundaries, audiovisual evidence and statistical analysis.
+- Continuity: diagnosed intervention, baseline switches and negative-case tests.
+- Voice/quality: listening criteria, lip sync, pose jumps, black frames and matched showcase recordings.
 
-## 3. Diagnose discontinuities and select one main improvement
+Assign owners/reviewers when team members are added. Use issues and pull requests for student contribution evidence; do not attribute upstream behaviour or unverified AI-produced work to an individual.
 
-- Keep historical r13 recordings and acceptance records as an internal reference. It passed full browser speech-function checks, but pose jumps and long-session stability are not fully resolved.
-- Distinguish four stages: answer onset, answer completion, interruption, and the next answer after interruption.
-- Examine the reference pose, obsolete-frame queues, audio/video synchronization and generation-state continuity separately. These are candidate explanations, not established root causes.
-- Narrow the problem using logs and existing recordings before targeted GPU verification.
-- r13 may serve as an engineering baseline where permission to use, modify and provide necessary review materials is established. Private repository visibility does not replace those permissions. Restricted code and media are outside the current import scope.
-- Keep project-authored improvements modular where possible and reproduce them on public-source baselines. Choose one main direction from evidence; changing models, voices, buffers and portraits together would obscure the cause of any improvement.
+## Execution and acceptance
 
-Acceptance: explain when the problem occurs, what changed, what should improve and what may get worse.
+GPU work remains HPC3-only with independent Conda environments, approved budget, all outstanding reservations counted, no unattended pending starts and confirmed GPU release. Current stage ceiling is CNY 220; notify the owner before a projected overrun. Do not restart cancelled allocations or replace existing held jobs without authorization.
 
-## 4. Compare versions and run ablations
+Require speech-end → first answer audio/video, interruption → old audio/video stop, replacement-answer delay, false interruptions, stalls/jumps/black frames, naturalness and resource use. Keep warmup, pilot, formal and demonstration results separate. Browser decoding, actual presentation and physical playback are separate endpoints.
 
-- Preserve the unchanged baseline, individual interventions and final combination, using identical inputs and comparable hardware.
-- Measure speech-end to first answer audio/video, interruption to obsolete audio/video stopping, recovery delay, stalls, jumps, black screens, false interruptions and resource use.
-- Browser presentation, browser decoding, server first packets and physical playback are different measurement levels; do not mix them.
-- Preserve both native-size quality recordings and demonstration recordings containing input audio. Selected clips are for illustration only.
-- Perform detailed ablations on one system, then test whether the main method transfers to the others. Retain negative results.
-
-Acceptance: every conclusion is traceable to fixed revisions, configurations, raw records and statistical methods.
-
-## 5. Allocate work and prepare the final deliverables
-
-These are work packages, not assignments or claims of individual contribution:
-
-- Systems and integration: model interfaces, environments, HPC startup/shutdown and fault diagnosis.
-- Measurement and evaluation: audio/video inputs, timing boundaries, scenarios, raw records and statistics.
-- Continuity method: implement an evidence-driven intervention and maintain switches and ablation configurations.
-- Quality and reporting: inspect lip sync, motion, jumps and black screens using fixed criteria; prepare comparison videos and report figures.
-
-Assign an owner and reviewer to each task; roles may be combined if necessary. Each member should retain evidence through issues, pull requests, experiment records and an individual contribution statement. Record AI assistance and the human checks applied to it.
-
-Before the final presentation, deliver runnable code and instructions, source and license records, frozen configurations, raw metrics, comparison videos, limitations and individual contribution statements. Confirm public-release scope and reviewer access separately.
+A mechanism is accepted only if its intended improvement is supported and regressions are checked. Teammates must be able to locate the exact tested version and evidence. Private repository visibility does not by itself permit importing every historical dependency. Keep the mainline documentation and permitted original modules shareable while completing runtime access/provenance review.

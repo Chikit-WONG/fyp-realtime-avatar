@@ -2,7 +2,11 @@
 
 English | [简体中文](RELEASE_BOUNDARY.zh-CN.md)
 
-This private collaboration repository is a public-source candidate, not a public release or an accepted full runtime. A valid source inventory is not permission to share unreviewed restricted material with repository members or publish it publicly.
+This private collaboration repository now documents the historical r13 engineering mainline alongside a public-source comparison candidate. It is not a public release or a complete runtime distribution. A valid source inventory is not permission to share unreviewed restricted material or publish it publicly.
+
+## Reviewed presentation additions — 2026-10-29
+
+At the owner's explicit request, two finished historical demonstration excerpts and their previews are included under `assets/demos/` for this private project and its internal meeting. The exact allowlist, hashes, input-audio restoration and limits are recorded in `assets/demos/manifest.json`. This addition does not include raw reference voices, private runtime snapshots, credentials or unreviewed recordings. A future public release needs a separate media/dependency review; do not infer public redistribution permission from this private inclusion.
 
 ## Included candidates
 
