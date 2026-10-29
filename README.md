@@ -28,17 +28,17 @@ GPU allocations above are working configurations, not minimum requirements. See 
 
 ## Watch the demos
 
-Click a preview to open its MP4 on GitHub. If no inline player appears, download the file and play it locally. Both excerpts include the input question and actual generated answer, at original speed with recorded waiting retained.
+Use the play buttons below to watch directly in this README on GitHub. Access to this private repository is required. The original MP4 download links remain available for offline playback. Both excerpts include the input question and actual generated answer, at original speed with recorded waiting retained.
 
 ### dh-engine r13 — answer, speech interruption and recovery
 
-[![dh-engine r13: 68-second interruption and recovery demo](assets/demos/dh-engine-r13-preview.jpg)](assets/demos/dh-engine-r13-answer-interrupt-recover.mp4)
+https://github.com/user-attachments/assets/0a76001a-7156-41fa-8bad-64d9ae0aa6e6
 
 [Open / download the 68-second video](assets/demos/dh-engine-r13-answer-interrupt-recover.mp4). Reused from an actual browser session. Exact prerecorded input speech was restored using saved input timestamps; generated output is from that session. Pose jumps remain visible. This is not a new microphone recording or evidence that continuity is fixed.
 
 ### LiveAct r6b — selected normal conversation
 
-[![LiveAct r6b: 18-second normal conversation](assets/demos/liveact-r6b-preview.jpg)](assets/demos/liveact-r6b-normal-conversation.mp4)
+https://github.com/user-attachments/assets/2adecf61-52e7-4003-86d7-22ff166f058a
 
 [Open / download the 18-second video](assets/demos/liveact-r6b-normal-conversation.mp4). A visually steadier exchange about a blue card, including the original question, waiting and reply. **Different scenario, no interruption: this is not the matched comparison below.**
 

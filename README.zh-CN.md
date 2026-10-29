@@ -28,17 +28,17 @@ GPU 数量是曾用配置，不是最低要求。见[证据与测量口径](docs
 
 ## 看看实际效果
 
-点击预览图打开 GitHub 中的 MP4；若未显示播放器，可从文件页下载后本地播放。两段录像都能听见输入问题与实际回答，维持原速并保留等待。
+在 GitHub 的这份 README 中，点击下方播放器即可观看，需要有本私有仓库的访问权限。原始 MP4 下载入口仍保留，可下载后离线观看。两段录像都能听见输入问题与实际回答，维持原速并保留等待。
 
 ### dh-engine r13：回答、语音打断与恢复
 
-[![dh-engine r13：68秒打断恢复演示](assets/demos/dh-engine-r13-preview.jpg)](assets/demos/dh-engine-r13-answer-interrupt-recover.mp4)
+https://github.com/user-attachments/assets/0a76001a-7156-41fa-8bad-64d9ae0aa6e6
 
 [打开／下载68秒视频](assets/demos/dh-engine-r13-answer-interrupt-recover.mp4)。复用真实网页会话；输入声音使用当时的原始固定录音，依据保存的时间戳补回，输出是当时实际生成的结果。跳变仍可见，不是新录的真人麦克风测试，也不表示连续性问题已经修复。
 
 ### LiveAct r6b：正常对话精选片段
 
-[![LiveAct r6b：18秒正常对话](assets/demos/liveact-r6b-preview.jpg)](assets/demos/liveact-r6b-normal-conversation.mp4)
+https://github.com/user-attachments/assets/2adecf61-52e7-4003-86d7-22ff166f058a
 
 [打开／下载18秒视频](assets/demos/liveact-r6b-normal-conversation.mp4)。画面相对稳定的蓝卡问答，包含原问题、等待和回答。**它使用不同用例，也没有打断，不能当作下面要求的同条件对照。**
 
