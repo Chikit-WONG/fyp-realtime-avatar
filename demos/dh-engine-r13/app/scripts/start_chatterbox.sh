@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+: "${CHATTERBOX_PYTHON:?set CHATTERBOX_PYTHON}"
+: "${CHATTERBOX_SOURCE:?set CHATTERBOX_SOURCE}"
+: "${CHATTERBOX_MODEL_DIR:?set CHATTERBOX_MODEL_DIR}"
+: "${CHATTERBOX_REF_WAV:?set CHATTERBOX_REF_WAV}"
+export CUDA_VISIBLE_DEVICES="${CHATTERBOX_GPU:-1}"
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}" TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
+export PYTHONPATH="$CHATTERBOX_SOURCE${PYTHONPATH:+:$PYTHONPATH}"
+
+exec "$CHATTERBOX_PYTHON" scripts/chatterbox_server.py \
+  --host "${CHATTERBOX_HOST:-127.0.0.1}" --port "${CHATTERBOX_PORT:-8005}" --device cuda \
+  --model-dir "$CHATTERBOX_MODEL_DIR" --t3-model "${CHATTERBOX_T3_MODEL:-t3_mtl23ls_v3.safetensors}" \
+  --reference-wav "$CHATTERBOX_REF_WAV"

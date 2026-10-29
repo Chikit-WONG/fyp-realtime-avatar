@@ -6,7 +6,7 @@ This private collaboration repository now documents the historical r13 engineeri
 
 ## Reviewed presentation additions — 2026-10-29
 
-At the owner's explicit request, two finished historical demonstration excerpts and their previews are included under `assets/demos/` for this private project and its internal meeting. The exact allowlist, hashes, input-audio restoration and limits are recorded in `assets/demos/manifest.json`. This addition does not include raw reference voices, private runtime snapshots, credentials or unreviewed recordings. A future public release needs a separate media/dependency review; do not infer public redistribution permission from this private inclusion.
+At the owner's explicit request, two finished historical demonstration excerpts and their previews are included under `assets/demos/` for this private project and its internal meeting. The exact allowlist, hashes, input-audio restoration and limits are recorded in `assets/demos/manifest.json`. This addition does not include raw reference voices, credentials or unreviewed recordings. A future public release needs a separate media/dependency review; do not infer public redistribution permission from this private inclusion.
 
 ## Included candidates
 
@@ -26,3 +26,7 @@ Only explicit reviewed files may be staged for a future public release. Do not i
 - LiveAct, FlashHead Lite and MuseTalk are the three renderer candidates. The complete runtimes and all transitive dependencies still need qualification/release review.
 
 The model selection and integration are still under preparation. There are no formal latency or video-quality results for this new candidate.
+
+## Reviewed source addition — 2026-10-29
+
+The repository owner explicitly requested versioned demo source for teammate development in this private repository. `demos/` now includes reviewed historical applications, HPC3 adaptation references and file-level source locks. Original server deployments are preserved. Weights, Conda directories, private reference audio, credentials and live state remain excluded. Historical deployment locations are configuration dependencies, not reusable credentials. This private import does not authorize public redistribution or make upstream code an original student contribution.

@@ -22,18 +22,20 @@
 
 标注 **CPU校准／固定录音** 的页面用于可复现测试。“输入这段录音”发送固定语音，并不是启用真实麦克风。
 
-## 3. 找到已有运行包
+## 3. 从仓库开始开发
 
-下列位置相对于单独保存的 FYP 父工作区，**不在此 Git 克隆内**：
+实际源码已经在 [demos/](../demos/README.zh-CN.md)，无需向另一台机器索取应用代码。每版都有开发入口、依赖说明和来源锁定记录。
 
-| 版本 | 冻结运行包／操作记录 |
-| --- | --- |
-| r13 已验收基线 | `deployment/dh-engine-hpc3-live041-fp8-candidate-20261026-r1/full-demo-r13/` |
-| r13 后续录屏包装 | `deployment/dh-engine-r13-recording-20261028-r1/` |
-| r6b 体验包装 | `deployment/liveact-r6b-experience-20261025-r8/`；操作记录在 `tmp/liveact-r6b-experience-r8-ops-v2/` |
-| MuseTalk R8c | `deployment/musetalk-interactive-20261025-r8c/`；操作记录在 `tmp/r8c-ops/` |
+```bash
+conda env create -f environment-cpu.yml
+conda activate fyp-avatar-cpu
+python -B tools/check_demo_sources.py
+git switch -c feature/continuity-change
+```
 
-r13 需要匹配的应用快照、Hopper／SDPA 适配、模型、参考人声、独立 Conda、容器和编译缓存依赖。r6b／R8c 也依赖之前的共享语音及模型目录。只复制网页或一份 Python 文件不构成部署。
+这一步核对源码，不启动模型。修改 r13 时从 `demos/dh-engine-r13/app/engine/`、`app/web/`、`app/third_party/liveact/` 入手；HPC3 适配在其 `hpc3/` 下。r6b 和 R8c 也有独立目录。
+
+原服务器冻结运行目录仍用于复现和验收。模型、Conda、容器、获准使用的参考图／人声需要另行安装或配置。历史脚本保留原路径及严格作业身份检查；新机器不能照搬旧作业绑定。原运行环境的冷安装、缓存重建和新分配自助入口尚未完成独立验收，这与缺少源码是不同的问题。
 
 ## 4. 操作员新开一轮的流程
 
@@ -45,7 +47,7 @@ r13 需要匹配的应用快照、Hopper／SDPA 适配、模型、参考人声�
 6. 启动监督程序，等待模型预热和真实服务就绪，建立该作业专属隧道。实际声画验收后才开放上面的麦克风体验页。
 7. 录像和事件保存到项目，停止准确作业，确认 Slurm 终态及队列为空，再结算实际时间，只关闭该作业隧道。
 
-**目前缺项：**此 Git 克隆尚无经过审核的新开历史作业自助入口。旧操作员脚本绑定过往作业、预算预留和旧额度，不能把它们复制成 README 的“一键启动”，也不能关闭检查硬跑。新开／补录仍需操作员准备独立绑定。版本介绍不表示组员只靠此克隆就能部署 r13。
+**目前缺项：**此 Git 克隆尚无经过审核的新开历史作业自助入口。旧操作员脚本绑定过往作业、预算预留和旧额度，不能把它们复制成 README 的“一键启动”，也不能关闭检查硬跑。新开／补录仍需操作员准备独立绑定。组员可以基于已入库源码修改；新部署仍需配置外部依赖及本轮作业。
 
 ### 在原操作电脑上的安全查询示例
 

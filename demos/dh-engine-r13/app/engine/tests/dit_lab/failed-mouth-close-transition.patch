@@ -1,0 +1,202 @@
+diff --git a/engine/listen_prefetch.py b/engine/listen_prefetch.py
+index bb6023f..c125d37 100644
+--- a/engine/listen_prefetch.py
++++ b/engine/listen_prefetch.py
+@@ -19,6 +19,48 @@ log = logging.getLogger("engine.listen_prefetch")
+
+ _installed = False
+
++CLOSE_PROMPT = (
++    "The person gently closes their mouth once, bringing the lips together "
++    "until no teeth are visible, then listens with relaxed closed lips. "
++    "Keep the current head position and body pose. No hand gesture or scene change."
++)
++
++
++async def _close_transition(live, turn, expected):
++    if os.environ.get('DH_LISTEN_CLOSE_TRANSITION') != '1':
++        return
++    from . import avatar_actions, avatar_scene, av_trace
++    owner = (getattr(live, 'sid', None), live.run_id)
++    key = (turn, owner)
++    lock = getattr(live, '_dh_gesture_lock', None)
++    if lock is None:
++        lock = live._dh_gesture_lock = asyncio.Lock()
++    async with lock:
++        previous = getattr(live, '_dh_mouth_close_for', None)
++        if (not _valid(live, turn) or not live.run_id or live._prompt != expected
++                or owner != (getattr(live, 'sid', None), live.run_id)
++                or (previous is not None and previous[0] is turn and previous[1] == owner)
++                or avatar_actions.busy(live) or avatar_scene.cue_busy(live)):
++            return
++        # Mark before awaiting: an ambiguous/cancelled acknowledgement must
++        # not replay the same motion. Numeric plan IDs fence a late request
++        # behind newer commands using the existing bounded-plan protocol.
++        live._dh_mouth_close_for = key
++        command_id = str(time.time_ns())
++        prompt = avatar_scene.compose(live, CLOSE_PROMPT)
++        response = await asyncio.wait_for(live.client.client.post(
++            f'{live.client.base_url}/api/runs/{live.run_id}/prompt', json={
++                'prompt': prompt, 'phases': [{'prompt': prompt, 'stages': 1}],
++                'after': expected, 'command_id': command_id,
++            }), 1.0)
++        response.raise_for_status()
++        result = response.json()
++        if (not isinstance(result, dict) or type(result.get('plan_version')) is not int
++                or result['plan_version'] != 1 or result.get('command_id') != command_id):
++            raise RuntimeError('worker did not acknowledge mouth closing plan')
++        av_trace.event('mouth_close_plan', run=live.run_id, command_id=command_id,
++                       real_end_ms=turn.real_end_sec * 1000)
++
+
+ def enabled() -> bool:
+     raw = os.getenv("DH_LISTEN_PREFETCH", "1")
+@@ -96,6 +138,7 @@ async def _switch_after_tail(live, turn) -> None:
+                 if before != expected:
+                     await live.reset_listen_prompt(delay=0.0, force=True)
+                 if getattr(live, "_prompt", None) == expected:
++                    await _close_transition(live, turn, expected)
+                     switched = True
+                     await live._keep_idle_audio(force=True)
+                     break
+diff --git a/engine/tests/dit_lab/opening_wait_remote.py b/engine/tests/dit_lab/opening_wait_remote.py
+index c17b493..2fd1598 100644
+--- a/engine/tests/dit_lab/opening_wait_remote.py
++++ b/engine/tests/dit_lab/opening_wait_remote.py
+@@ -103,6 +103,7 @@ def main():
+                         'DH_LIVEACT_PRESERVE_CLAIMED_IDLE',
+                         'DH_LIVEACT_RECOVER_PROVEN_IDLE',
+                         'DH_AV_ALIGN_SPEECH_TICKS',
++                        'DH_LISTEN_CLOSE_TRANSITION',
+                         'DH_DRAFT_MIN_PAUSE_MS', 'DH_DRAFT_MIN_INTERVAL_MS',
+                         'DH_SPEC_OPEN_WINDOW_MS', 'DH_SPEC_OPEN_FULL_CHUNK',
+                         'LIPS_FIRST_LOOKAHEAD_SEC', 'DH_AV_START_LEAD_SEC'}
+@@ -145,7 +146,8 @@ def main():
+         cfg['HostConfig']['Binds'].append(str(ROOT / 'spec_open.py') + ':/app/engine/spec_open.py:ro')
+     if (ROOT / 'idle_pacing.py').exists():
+         cfg['HostConfig']['Binds'].append(str(ROOT / 'idle_pacing.py') + ':/app/engine/idle_pacing.py:ro')
+-    for name in ('turn_endpoint.py', 'listening_feedback.py', 'claimed_idle.py'):
++    for name in ('turn_endpoint.py', 'listening_feedback.py', 'claimed_idle.py',
++                 'listen_prefetch.py'):
+         if (ROOT / name).exists():
+             destination = '/app/engine/' + name
+             cfg['HostConfig']['Binds'] = [b for b in cfg['HostConfig'].get('Binds', [])
+diff --git a/engine/tests/test_mouth_close_transition.py b/engine/tests/test_mouth_close_transition.py
+new file mode 100644
+index 0000000..10b7ded
+--- /dev/null
++++ b/engine/tests/test_mouth_close_transition.py
+@@ -0,0 +1,113 @@
++import asyncio
++from types import SimpleNamespace as NS
++
++import pytest
++
++from engine import listen_prefetch
++from engine.tests.test_listen_prefetch import PrefetchLive
++
++
++def fixture():
++    live = PrefetchLive()
++    live.sid = 'session'
++    live._prompt = live.LISTEN_PROMPT
++    live.turn = NS(ended=True, aborted=False, real_end_sec=2)
++    calls = []
++
++    async def post(url, *, json):
++        calls.append(json)
++        return NS(raise_for_status=lambda: None, json=lambda: dict(
++            plan_version=1, command_id=json['command_id']))
++
++    live.client = NS(base_url='http://worker', client=NS(post=post))
++    return live, calls
++
++
++@pytest.mark.asyncio
++async def test_closing_is_one_finite_stage_and_never_reissued_for_same_turn(monkeypatch):
++    monkeypatch.setenv('DH_LISTEN_CLOSE_TRANSITION', '1')
++    live, calls = fixture()
++    await listen_prefetch._close_transition(live, live.turn, live.LISTEN_PROMPT)
++    await listen_prefetch._close_transition(live, live.turn, live.LISTEN_PROMPT)
++    assert len(calls) == 1
++    assert calls[0]['phases'] == [{'prompt': listen_prefetch.CLOSE_PROMPT, 'stages': 1}]
++    assert calls[0]['after'] == live.LISTEN_PROMPT
++    assert calls[0]['command_id'].isdecimal()
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize('change', ['off', 'new_turn', 'aborted', 'prompt', 'action', 'release', 'cue'])
++async def test_closing_cannot_override_current_voice_or_action_ownership(monkeypatch, change):
++    monkeypatch.setenv('DH_LISTEN_CLOSE_TRANSITION', '1')
++    live, calls = fixture()
++    turn = live.turn
++    task = None
++    if change == 'off': monkeypatch.delenv('DH_LISTEN_CLOSE_TRANSITION')
++    if change == 'new_turn': live.turn = NS(ended=False)
++    if change == 'aborted': turn.aborted = True
++    if change == 'prompt': live._prompt = 'speak'
++    if change == 'action': live._pending_action = 'wave'
++    if change == 'release': live._dh_release_hold = True
++    if change == 'cue':
++        task = asyncio.create_task(asyncio.Event().wait())
++        live._dh_finite_prompt_task = task
++        live._dh_finite_prompt_owner = ('session', live.run_id)
++    try:
++        await listen_prefetch._close_transition(live, turn, live.LISTEN_PROMPT)
++        assert calls == []
++    finally:
++        if task:
++            task.cancel()
++            await asyncio.gather(task, return_exceptions=True)
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize('change', ['turn', 'sid', 'run'])
++async def test_waiting_for_action_lock_rechecks_turn_before_sending(monkeypatch, change):
++    monkeypatch.setenv('DH_LISTEN_CLOSE_TRANSITION', '1')
++    live, calls = fixture()
++    live._dh_gesture_lock = asyncio.Lock()
++    await live._dh_gesture_lock.acquire()
++    task = asyncio.create_task(listen_prefetch._close_transition(live, live.turn, live.LISTEN_PROMPT))
++    await asyncio.sleep(0)
++    if change == 'turn': live.turn = NS(ended=False)
++    if change == 'sid': live.sid = 'other'
++    if change == 'run': live.run_id = 'other'
++    live._dh_gesture_lock.release()
++    await task
++    assert calls == []
++
++
++@pytest.mark.asyncio
++async def test_failed_ack_does_not_replay_motion_or_keep_action_lock(monkeypatch):
++    monkeypatch.setenv('DH_LISTEN_CLOSE_TRANSITION', '1')
++    live, calls = fixture()
++
++    async def failed(url, **kwargs):
++        calls.append(kwargs)
++        raise RuntimeError('acknowledgement unavailable')
++
++    live.client.client.post = failed
++    with pytest.raises(RuntimeError):
++        await listen_prefetch._close_transition(live, live.turn, live.LISTEN_PROMPT)
++    assert not live._dh_gesture_lock.locked()
++    await listen_prefetch._close_transition(live, live.turn, live.LISTEN_PROMPT)
++    assert len(calls) == 1
++
++
++def test_late_numeric_closing_plan_is_rejected_after_new_speaking_command(tmp_path):
++    import json
++    import threading
++    import time
++    from engine.action_plan import write_prompt_command
++
++    old_id = str(time.time_ns())
++    lock = threading.Lock()
++    newer = write_prompt_command(tmp_path, {'prompt': 'new speech'}, lock)
++    with pytest.raises(ValueError, match='stale prompt plan'):
++        write_prompt_command(tmp_path, {
++            'prompt': listen_prefetch.CLOSE_PROMPT,
++            'phases': [{'prompt': listen_prefetch.CLOSE_PROMPT, 'stages': 1}],
++            'after': 'rest', 'command_id': old_id,
++        }, lock)
++    assert json.loads((tmp_path / 'stream_prompt.txt').read_text())['command_id'] == newer['command_id']

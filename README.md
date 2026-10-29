@@ -6,7 +6,7 @@ Real-time conversational avatars: speech, generated video, interruption and reco
 
 **The engineering mainline is dh-engine r13.** Keep r13 frozen and improve pose continuity, interruption recovery and voice naturalness in independently versioned candidates. LiveAct r6b and MuseTalk R8c remain historical comparisons. The public-source LiveAct / FlashHead Lite / MuseTalk track supports reproducibility and transfer tests.
 
-This private team repository contains project-authored interfaces, evaluation tools, version documentation and selected demonstration videos. Complete historical runtime bundles, Conda environments, weights and reference-voice recordings remain in separate project storage. **A fresh clone does not yet launch the historical demos.** The [run guide](docs/RUN_DEMOS.md) explains the prepared-runtime workflow and missing standalone-installation pieces.
+This private team repository contains **editable historical demo sources under [demos/](demos/README.md)**, alongside the public comparison interfaces, evaluation tools and demonstration videos. Teammates can clone, inspect and change the r13 gateway, generator, browser and HPC3 adaptation, plus the historical comparison applications. Conda installations, model weights, private reference voices and live job state stay outside Git. Follow the [source guide](demos/README.md) and [run guide](docs/RUN_DEMOS.md); source availability does not remove the need to install dependencies and validate a fresh GPU allocation.
 
 ## Demo versions
 
@@ -14,7 +14,7 @@ Status reviewed on **2026-10-29**. “Ran previously” means actual browser ses
 
 | Demo | Behaviour and strengths | Known limitations | Role / readiness |
 | --- | --- | --- | --- |
-| **dh-engine r13** | Complete speech conversation with generated face/body motion. Normal replies, speech interruption and subsequent replies were demonstrated. Short checks no longer showed earlier noisy frames or black screens. | Pose jumps remain; first reply can be slow; long-session stability and voice naturalness need work. HPC3 FP8 + SDPA adaptation, not identical FP4 deployment. | **Main baseline.** Ran on 3 × H100; frozen runtime outside this clone. |
+| **dh-engine r13** | Complete speech conversation with generated face/body motion. Normal replies, speech interruption and subsequent replies were demonstrated. Short checks no longer showed earlier noisy frames or black screens. | Pose jumps remain; first reply can be slow; long-session stability and voice naturalness need work. HPC3 FP8 + SDPA adaptation, not identical FP4 deployment. | **Main baseline.** Ran on 3 × H100; [editable source in this clone](demos/dh-engine-r13/README.md); deployed baseline preserved. |
 | **r13 + 2× super-resolution candidate** | Intended output increase from 352 × 608 to 704 × 1216. | GPU quality/delay/interruption comparison pending. Upscaling does not solve pose jumps. | Prepared candidate, not a better validated release. |
 | **LiveAct r6b** | Some natural normal-conversation clips with face, hand and body motion; sampled clips had no obvious ghosting or progressive colour drift. | Longer reply waits; old motion continuing after interruption was reported; stalls and prolonged stability remain unresolved. | Historical visual comparison. Ran on 3 × H100; r8 is its later launch wrapper. |
 | **LiveAct v8** | Earlier complete demo with idle animation and pose handoff. | Early continuity/interrupt issues; incomplete comparable browser measurements. | Preserved original baseline. r6b is the selected LiveAct showcase version. |
@@ -101,8 +101,14 @@ The [team plan](docs/TEAM_PLAN.md) makes **r13 the primary engineering baseline*
 
 Independent design, implementation, controlled evaluation and analysis are the FYP contribution. Credit upstream behaviour, pretrained models and AI assistance separately. A good-looking selected clip is not a benchmark result. This documentation update does not establish a new continuity or latency improvement.
 
+## Brief project presentation
+
+[Six-slide Chinese introduction (PPTX)](presentations/FYP-Realtime-Avatar-Introduction-ZH.pptx) · [PDF](presentations/FYP-Realtime-Avatar-Introduction-ZH.pdf). Videos referenced by the deck are under `assets/demos/`; see [presentation instructions](presentations/README.md).
+
 ## Repository map
 
+- `demos/`: versioned historical gateway, generator, web clients and HPC3 source references.
+- `presentations/`: concise teacher-facing introduction.
 - `adapters/`, `services/`, `tools/`: project-authored public-track interfaces and preparation tools.
 - `benchmark/`: shared scenarios, browser recordings, timing definitions and analysis.
 - `tests/`, `integration_tests/`: CPU and framework-contract checks.

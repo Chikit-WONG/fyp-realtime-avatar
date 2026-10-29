@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "role": "LLM",
+      "repo": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../runtime-model-pins.json",
+      "download_note": "The historical revision was not recorded. Do not treat main/latest as the pinned runtime. Obtain the listed files from this official source and verify the recorded file hashes before use."
+    },
+    {
+      "role": "ASR",
+      "repo": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../runtime-model-pins.json",
+      "download_note": "The historical revision was not recorded. Do not treat main/latest as the pinned runtime. Obtain the listed files from this official source and verify the recorded file hashes before use."
+    },
+    {
+      "role": "TTS",
+      "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../runtime-model-pins.json",
+      "download_note": "The historical revision was not recorded. Do not treat main/latest as the pinned runtime. Obtain the listed files from this official source and verify the recorded file hashes before use."
+    },
+    {
+      "role": "renderer / feature encoder",
+      "repo": "TMElyralab/MuseTalk",
+      "url": "https://huggingface.co/TMElyralab/MuseTalk",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../app/muse_core/weights.json",
+      "download_note": "Fixed historical revision unavailable; verify the listed exact file hashes, do not assume current main matches."
+    },
+    {
+      "role": "renderer / feature encoder",
+      "repo": "stabilityai/sd-vae-ft-mse",
+      "url": "https://huggingface.co/stabilityai/sd-vae-ft-mse",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../app/muse_core/weights.json",
+      "download_note": "Fixed historical revision unavailable; verify the listed exact file hashes, do not assume current main matches."
+    },
+    {
+      "role": "renderer / feature encoder",
+      "repo": "openai/whisper-tiny",
+      "url": "https://huggingface.co/openai/whisper-tiny",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../app/muse_core/weights.json",
+      "download_note": "Fixed historical revision unavailable; verify the listed exact file hashes, do not assume current main matches."
+    }
+  ],
+  "downloaded_by_this_import": false,
+  "weights_in_repository": false,
+  "not_yet_vendored": [
+    "Full external LiveAct / CosyVoice / Matcha-TTS repositories and their build dependencies (r6b).",
+    "TTS WeText FST assets: pinned local hashes exist, historical source revision still needs confirmation.",
+    "Authorized reference voice/image assets and benchmark WAV fixtures."
+  ],
+  "support_source": "../support/e_base/deployment",
+  "claim": "Application source and exact small support files are available. This is not a portable, fully installed demo; historical paths/guards are preserved."
+}

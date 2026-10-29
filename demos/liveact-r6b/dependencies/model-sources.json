@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "role": "LLM",
+      "repo": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../runtime-model-pins.json",
+      "download_note": "The historical revision was not recorded. Do not treat main/latest as the pinned runtime. Obtain the listed files from this official source and verify the recorded file hashes before use."
+    },
+    {
+      "role": "ASR",
+      "repo": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../runtime-model-pins.json",
+      "download_note": "The historical revision was not recorded. Do not treat main/latest as the pinned runtime. Obtain the listed files from this official source and verify the recorded file hashes before use."
+    },
+    {
+      "role": "TTS",
+      "repo": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "url": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "revision": null,
+      "pin_kind": "per-file SHA256 in ../runtime-model-pins.json",
+      "download_note": "The historical revision was not recorded. Do not treat main/latest as the pinned runtime. Obtain the listed files from this official source and verify the recorded file hashes before use."
+    },
+    {
+      "role": "renderer / audio feature encoder",
+      "repo": "Soul-AILab/LiveAct",
+      "url": "https://huggingface.co/Soul-AILab/LiveAct",
+      "revision": "1bcdef1d8941edf2a9a6e1d21f5657f0a69fcd37",
+      "source_manifest": "../../dh-engine-r13/dependencies/required-renderer-assets-plan.json",
+      "claim": "Public source locator from r13 asset inventory; must separately verify compatibility with historical r6b before inference."
+    },
+    {
+      "role": "renderer / audio feature encoder",
+      "repo": "TencentGameMate/chinese-wav2vec2-base",
+      "url": "https://huggingface.co/TencentGameMate/chinese-wav2vec2-base",
+      "revision": "3991242c806928916fff4a8c0e4f76acf661b743",
+      "source_manifest": "../../dh-engine-r13/dependencies/required-renderer-assets-plan.json",
+      "claim": "Public source locator from r13 asset inventory; must separately verify compatibility with historical r6b before inference."
+    },
+    {
+      "role": "renderer / audio feature encoder",
+      "repo": "ZhengPeng7/BiRefNet_lite-matting",
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet_lite-matting",
+      "revision": "99c33412e3f58e1f33187abdc8c435c645243690",
+      "source_manifest": "../../dh-engine-r13/dependencies/required-renderer-assets-plan.json",
+      "claim": "Public source locator from r13 asset inventory; must separately verify compatibility with historical r6b before inference."
+    }
+  ],
+  "downloaded_by_this_import": false,
+  "weights_in_repository": false,
+  "not_yet_vendored": [
+    "Full external LiveAct / CosyVoice / Matcha-TTS repositories and their build dependencies (r6b).",
+    "TTS WeText FST assets: pinned local hashes exist, historical source revision still needs confirmation.",
+    "Authorized reference voice/image assets and benchmark WAV fixtures."
+  ],
+  "support_source": "../support/e_base/deployment",
+  "claim": "Application source and exact small support files are available. This is not a portable, fully installed demo; historical paths/guards are preserved."
+}

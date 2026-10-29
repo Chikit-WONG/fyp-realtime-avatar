@@ -22,18 +22,20 @@ Use headphones for controlled tests and keep the browser visible. A refused loca
 
 The **CPU校准 / 固定录音** client is for deterministic testing. Its “输入这段录音” button sends a prerecorded test input; it does not enable your physical microphone.
 
-## 3. Locate the prepared historical runtime
+## 3. Start development from the clone
 
-These paths are relative to the separate parent FYP workspace, **not this Git clone**:
+The application source is now in [demos/](../demos/README.md). Teammates do not need a separate machine to obtain it. Each version has development entry points, dependency notes and source locks.
 
-| Version | Frozen runtime / operation records |
-| --- | --- |
-| r13 accepted baseline | `deployment/dh-engine-hpc3-live041-fp8-candidate-20261026-r1/full-demo-r13/` |
-| r13 later recording wrapper | `deployment/dh-engine-r13-recording-20261028-r1/` |
-| r6b experience wrapper | `deployment/liveact-r6b-experience-20261025-r8/`; operation records under `tmp/liveact-r6b-experience-r8-ops-v2/` |
-| MuseTalk R8c | `deployment/musetalk-interactive-20261025-r8c/`; operation records under `tmp/r8c-ops/` |
+```bash
+conda env create -f environment-cpu.yml
+conda activate fyp-avatar-cpu
+python -B tools/check_demo_sources.py
+git switch -c feature/continuity-change
+```
 
-The r13 bundle needs the matched application snapshot, Hopper/SDPA overlay, model files, voice references, independent Conda prefixes, container and compiled-cache dependencies. The r6b/R8c bundles also depend on their earlier shared speech/model directories. Moving only an HTML file or a single Python script is not a deployment.
+This verifies source without starting models. For r13, edit `demos/dh-engine-r13/app/engine/`, `app/web/` or `app/third_party/liveact/`; HPC3 adaptations are under its `hpc3/` directory. r6b and R8c have separate application directories.
+
+Existing frozen server runtimes remain available for reproduction and acceptance. Models, Conda, containers and permitted reference media must still be installed/configured. Historical scripts retain original paths and strict job identity checks; old job bindings cannot be copied to a new allocation. A fresh-machine cold install, cache rebuild and self-service allocation have not been independently qualified; that is distinct from missing application source.
 
 ## 4. Operator workflow for a fresh launch
 
@@ -45,7 +47,7 @@ The r13 bundle needs the matched application snapshot, Hopper/SDPA overlay, mode
 6. Once running, start the run's supervisor, wait for model warmup plus real service readiness, and establish its verified tunnel. Use the microphone URL above only after actual audio/video acceptance.
 7. Save recordings/events inside the project, stop that exact job, verify terminal accounting plus empty queue, settle actual time and close only that job's tunnel.
 
-**Current limitation:** this clone does not contain a reviewed self-service launcher for a fresh historical allocation. The retained operators are bound to earlier job/reservation identities and old ceilings; they must not be copied into a README “one-click start” recipe or have their safeguards disabled. Fresh launch/re-recording preparation remains an operator task. The version overview is not a claim that teammates can deploy r13 from this clone alone.
+**Current limitation:** this clone does not contain a reviewed self-service launcher for a fresh historical allocation. The retained operators are bound to earlier job/reservation identities and old ceilings; they must not be copied into a README “one-click start” recipe or have their safeguards disabled. Fresh launch/re-recording preparation remains an operator task. Teammates can now edit the imported application source; a fresh deployment still needs configured external dependencies and a current allocation.
 
 ### Safe inspection example on the original operator machine
 

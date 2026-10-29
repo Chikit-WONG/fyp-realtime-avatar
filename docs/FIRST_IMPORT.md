@@ -34,3 +34,7 @@ Subsequent update on 2026-10-29: the owner requested a version catalogue, r13 as
 This repository supports team development. It does not claim that the three models have passed complete browser acceptance. Historical r13 work is a separate engineering branch retained in its original location. Before importing any part of it, review permission to use and share it, repository membership and dependency provenance.
 
 No blanket open-source license has been assigned to the project code. Private collaboration does not change upstream licenses. Confirm ownership, licensing and the release file list before any future public release.
+
+## Subsequent source inclusion — 2026-10-29
+
+The owner subsequently requested the actual versioned demo source in this private repository. See [demos](../demos/README.md) and its file-level source manifest for current contents. Initial exclusions above record the first import, not a continuing decision to withhold application source. Weights, environment installations and private reference voices remain external.

@@ -1,0 +1,738 @@
+# One service per runtime, so a crash or an upgrade of the LLM, the TTS backend
+# or the gateway no longer restarts the other two. The gateway runs uvicorn
+# directly, with no in-container process supervisor.
+#
+# GPU allocation:
+#   llm, VoxCPM, engine -> GPU 1     liveact -> GPU 0 + 1 (VAE worker on GPU 1)
+# Host ports: llm 8001, VoxCPM 8105 (facade) + 8106 (vLLM-Omni engine),
+#             engine 8080, liveact 5010, caddy 443.
+#
+# Startup order: vLLM healthy -> warmup -> VoxCPM engine healthy -> facade
+# healthy -> gateway.
+name: dh5-webrtc
+
+# 每个服务有自己的 tag 变量（默认都是当前 VERSION）。改哪个服务就只动哪个服务的默认值，
+# 其余服务保持旧 tag 不动 —— 共享一个镜像体，但「谁被重建」由 tag 决定，不要一次把所有服务
+# 都推到新版本。部署也只用 `up -d --no-build --no-deps <service>`。
+services:
+  llm:
+    image: ${DH_LLM_TAG:-dh5-webrtc:0.9.0}
+    network_mode: host
+    env_file:
+      - network.env
+      # Optional CUDA MPS client settings; the shipped file is all comments,
+      # so an unedited checkout runs without MPS. See deploy/README.md.
+      - mps.env
+    entrypoint: ["/bin/bash", "/app/deploy/entrypoints/llm.sh"]
+    environment:
+      LLM_MODEL_DIR: /data/models/gemma-4-26B-A4B-it
+      LLM_MODEL: gemma-4-26B-A4B-it
+      DH_LLM_PYTHON: /mnt/datadisk0/roadmap-ref2-migration-20260914/RoadmapDemo/.venv-vllm/bin/python
+      LLM_QUANT: fp8
+      LLM_GPU_UTIL: "0.70"
+      LLM_MAX_MODEL_LEN: "8192"
+      LLM_KV_CACHE_BYTES: "4294967296"
+      LLM_REASONING_PARSER: gemma4
+      LLM_LANGUAGE_MODEL_ONLY: "1"
+      LLM_CHAT_TEMPLATE_KWARGS: '{"enable_thinking": false}'
+      DH_LLM_CUDA_HOME: /usr/local/cuda-13.0
+      VLLM_USE_FLASHINFER_SAMPLER: "0"
+      HF_HOME: /cache/huggingface
+      CUDA_HOME: /usr/local/cuda
+      TORCH_HOME: /cache/torch
+      XDG_CACHE_HOME: /cache
+    volumes:
+      - ./entrypoints:/app/deploy/entrypoints:ro
+      - /data/models:/data/models:ro
+      - /data/cache/dh-engine:/cache
+      - /data/dh-engine-cache/runtime:/runtime-cache
+      # The daemon's control socket. CUDA_MPS_PIPE_DIRECTORY (mps.env) must
+      # point at the same path inside and outside the container.
+      - /data/dh-engine-cache/mps:/data/dh-engine-cache/mps
+      - /usr/local/cuda-13.0:/usr/local/cuda-13.0:ro
+      - /data/runtime-envs/gpu2/.venv-vllm:/mnt/datadisk0/roadmap-ref2-migration-20260914/RoadmapDemo/.venv-vllm:ro
+      - /data/runtime-envs/gpu2/system-python/usr/bin/python3.10:/usr/bin/python3.10:ro
+      - /data/runtime-envs/gpu2/system-python/usr/lib/python3.10:/usr/lib/python3.10:ro
+      - /data/runtime-envs/gpu2/system-python/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0:/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0:ro
+    gpus:
+      - driver: nvidia
+        device_ids: ["1"]
+        capabilities: [gpu]
+    shm_size: 4gb
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "/opt/engine/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/v1/models', timeout=2)"]
+      interval: 15s
+      start_period: 300s
+      retries: 20
+
+  warmup:
+    image: ${DH_WARMUP_TAG:-dh5-webrtc:0.13.2}
+    network_mode: host
+    entrypoint: ["/bin/bash", "/app/deploy/entrypoints/warmup.sh"]
+    environment:
+      LLM_MODEL: gemma-4-26B-A4B-it
+    volumes:
+      - ./entrypoints:/app/deploy/entrypoints:ro
+      - /data/models:/data/models:ro
+    init: true
+    restart: "no"
+    depends_on:
+      llm:
+        condition: service_healthy
+
+  # VoxCPM2 behind vLLM-Omni (Roadmap 9a33aff): the engine serves the OpenAI
+  # surface on 8106, voxcpm-tts below keeps the CosyVoice surface our session
+  # pipeline calls on 8105. Two containers instead of upstream's one
+  # (scripts/start_voxcpm_omni.sh keeps both in a single shell), because this
+  # stack runs one process per runtime: the facade can then restart without
+  # reloading ~13 GB of weights, and the GPU split stays readable.
+  voxcpm-omni:
+    image: ${DH_VOXCPM_TAG:-dh5-webrtc:0.20.0}
+    network_mode: host
+    env_file:
+      - network.env
+      - mps.env
+    entrypoint: ["/bin/bash", "/app/deploy/entrypoints/voxcpm-omni.sh"]
+    environment:
+      # device_ids: ["1"] already renumbers the container GPU to 0.
+      CUDA_VISIBLE_DEVICES: "0"
+      # The vLLM-Omni environment (python 3.12, vllm/vllm-omni 0.30.0,
+      # voxcpm 2.0.3) is a snapshot under /data/runtime-envs/gpu2, mounted at
+      # the path it was created at. Weights stay in /data/models.
+      VOXCPM_OMNI_VENV: /mnt/datadisk0/longman/venvs/voxcpm-omni
+      VOXCPM_OMNI_MODEL: /data/models/VoxCPM2
+      VOXCPM_OMNI_PORT: "8106"
+      # Same two knobs as the Python backend, applied through Roadmap's overlay
+      # patch when overriding the default 10 steps / cfg 2.0.
+      VOXCPM_STEPS: ${VOXCPM_STEPS:-10}
+      VOXCPM_CFG: "2.0"
+      # 0.30 of GPU 1 (~22 GB): resident weights are ~13 GB, and the card also
+      # carries the LLM, the gateway's ASR and LiveAct's VAE worker. Raise it
+      # only after measuring; the KV budget lives in the engine's voxcpm2.yaml.
+      VOXCPM_OMNI_GPU_MEMORY_UTILIZATION: "0.30"
+      # 单序列：VoxCPM2 talker 对每个 batch 形状做一次惰性 torch.compile + CUDA
+      # Graph 捕获（unified / scaffold / residual 三套），启动只预热了 batch=1。
+      # 一旦两条 TTS 请求重叠（网关投机合成取消重试的窗口），首个 batch=2 的解码
+      # 会在推理线程里现场编译并捕获，gpu2 实测 37.5 s，正在播报的回复被一起卡住
+      # 约 40 s（2026-10-13 会话 c44251a3）。线上从不并发合成，钉在 1 让引擎始终
+      # 落在已预热的形状里；要放开并发必须先解决惰性捕获（deploy/README.md）。
+      VOXCPM_OMNI_MAX_NUM_SEQS: "1"
+      # 保留已有音色容量；Omni 新音色不再注册重复的情绪 speaker。
+      SPEAKER_MAX_UPLOADED: ${SPEAKER_MAX_UPLOADED:-10000}
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      TORCH_HOME: /runtime-cache/voxcpm-omni/torch
+      CUDA_HOME: /usr/local/cuda
+    volumes:
+      - ./entrypoints:/app/deploy/entrypoints:ro
+      - /data/models:/data/models:ro
+      # Compile caches (torch.compile, triton) and the engine-side copy of the
+      # registered voices. Warm start is ~30-45 s against ~3.5 min cold.
+      - /data/dh-engine-cache/runtime:/runtime-cache
+      - /data/dh-engine-cache/mps:/data/dh-engine-cache/mps
+      - /data/runtime-envs/gpu2/voxcpm-omni/venv:/mnt/datadisk0/longman/venvs/voxcpm-omni:ro
+      # The venv's bin/python is a symlink into this uv-managed interpreter.
+      - /data/runtime-envs/gpu2/voxcpm-omni/python:/mnt/datadisk0/longman/.uv-python:ro
+      - /usr/local/cuda-13.0:/usr/local/cuda:ro
+    gpus:
+      - driver: nvidia
+        device_ids: ["1"]
+        capabilities: [gpu]
+    shm_size: 8gb
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      # /health is the engine's readiness probe; /v1/models covers builds that
+      # do not answer it yet (same pair upstream waits on).
+      test: ["CMD", "/opt/engine/bin/python", "-c", "import urllib.error, urllib.request\nfor url in ('http://127.0.0.1:8106/health', 'http://127.0.0.1:8106/v1/models'):\n    try:\n        urllib.request.urlopen(url, timeout=3)\n        raise SystemExit(0)\n    except urllib.error.URLError:\n        continue\nraise SystemExit(1)"]
+      interval: 15s
+      # Cold start compiles the denoiser and captures CUDA graphs (~3.5 min on a
+      # cold cache, less with /runtime-cache warm).
+      start_period: 900s
+      retries: 20
+
+  # The CosyVoice-shaped facade on 8105. VOXCPM_BACKEND=python switches this one
+  # service back to the in-image VoxCPM2 server (previous deployment) without
+  # touching the rest of the stack; see deploy/README.md for the A/B recipe.
+  voxcpm-tts:
+    image: ${DH_VOXCPM_TAG:-dh5-webrtc:0.20.0}
+    network_mode: host
+    env_file:
+      - network.env
+      - mps.env
+    entrypoint: ["/bin/bash", "/app/deploy/entrypoints/voxcpm-tts.sh"]
+    environment:
+      # device_ids: ["1"] already renumbers the container GPU to 0.
+      CUDA_VISIBLE_DEVICES: "0"
+      VOXCPM_BACKEND: ${VOXCPM_BACKEND:-omni}
+      VOXCPM_STEPS: ${VOXCPM_STEPS:-10}
+      VOXCPM_CFG: "2.0"
+      VOXCPM_PORT: "8105"
+      VOXCPM_OMNI_VENV: /mnt/datadisk0/longman/venvs/voxcpm-omni
+      VOXCPM_OMNI_PORT: "8106"
+      VOXCPM_MODEL_DIR: /data/models/VoxCPM2
+      VOXCPM_REF_WAV: /data/models/chatterbox-20260921/reference/reference_female_50_60_clean.wav
+      # The facade's own default voice when a request carries no spk_id. Keep it
+      # on the Hindi built-in, which is what the Python server defaulted to.
+      VOXCPM_SPEAKER_ID: spk_hindi_video_783e
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      TORCH_HOME: /cache/torch
+      XDG_CACHE_HOME: /cache
+      # Reuse the existing voice registry so selected cloned voices remain valid.
+      # Both backends read and write the same directory.
+      VOXCPM_VOICES_DIR: /cache/chatterbox-voices
+      # Warm the facade's engine client once at startup (the Python backend's
+      # equivalent is VOXCPM_PREWARM).
+      VOXCPM_OMNI_PREWARM: "1"
+      # --- Python backend only --------------------------------------------
+      VOXCPM_OPTIMIZE: "0"
+      VOXCPM_PREWARM: "1"
+      # The Hindi built-in voice is conditioned on the reference audio alone.
+      # With a transcript set the speaker becomes an "ultimate cloning"
+      # continuation voice, and VoxCPM2 then reads a leading style description
+      # out loud instead of treating it as control (engine/tts_emotion.py), so
+      # the reference text stays out of the default deployment. Set
+      # VOXCPM_REF_TEXT in deploy/.env to go back to continuation cloning; the
+      # Hindi voice then keeps today's neutral reading, without emotion.
+      VOXCPM_REF_TEXT: ${VOXCPM_REF_TEXT:-}
+      VOXCPM_STICKY_SEC: "6"
+      # --------------------------------------------------------------------
+      CUDA_HOME: /usr/local/cuda
+    volumes:
+      - ./entrypoints:/app/deploy/entrypoints:ro
+      - /data/models:/data/models:ro
+      - /data/cache/dh-engine:/cache
+      - /data/dh-engine-cache/mps:/data/dh-engine-cache/mps
+      - /data/runtime-envs/gpu2/chatterbox/.venv-auk:/mnt/datadisk0/roadmap-ref2-migration-20260914/migration-assets/chatterbox-20260919/.venv-auk:ro
+      - /data/runtime-envs/gpu2/voxcpm-omni/venv:/mnt/datadisk0/longman/venvs/voxcpm-omni:ro
+      - /data/runtime-envs/gpu2/voxcpm-omni/python:/mnt/datadisk0/longman/.uv-python:ro
+      - /usr/local/cuda-13.0:/usr/local/cuda:ro
+      - /data/runtime-envs/gpu2/system-python/usr/bin/python3.10:/usr/bin/python3.10:ro
+      - /data/runtime-envs/gpu2/system-python/usr/lib/python3.10:/usr/lib/python3.10:ro
+      - /data/runtime-envs/gpu2/system-python/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0:/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0:ro
+    gpus:
+      - driver: nvidia
+        device_ids: ["1"]
+        capabilities: [gpu]
+    shm_size: 2gb
+    init: true
+    restart: unless-stopped
+    # The facade needs the engine up; with VOXCPM_BACKEND=python stop
+    # voxcpm-omni and start this service with `--no-deps`.
+    depends_on:
+      voxcpm-omni:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/opt/engine/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8105/info', timeout=2)"]
+      interval: 15s
+      start_period: 300s
+      retries: 20
+
+  engine:
+    image: ${DH_ENGINE_TAG:-dh5-webrtc:0.40.10}
+    network_mode: host
+    env_file:
+      - network.env
+      - mps.env
+    entrypoint: ["/bin/bash", "/app/deploy/entrypoints/engine.sh"]
+    environment:
+      # Self-registration with the platform; the gateway reports itself on start.
+      DH_PLATFORM_BASE_URL: ${DH_PLATFORM_BASE_URL:-https://dhlive.0xii.com}
+      DH_PLATFORM_API_KEY: ${DH_PLATFORM_API_KEY:-}
+      DH_ENGINE_ID: ${DH_ENGINE_ID:-eng_gpu5}
+      DH_ENGINE_NAME: ${DH_ENGINE_NAME:-GPU5}
+      ASR_IMPL: firered
+      # VP8 by default; h264 for audiences that still include Safari 12.1 or older.
+      AGORA_VIDEO_CODEC: ${AGORA_VIDEO_CODEC:-vp8}
+      # Agora 发布端 pump 恒定落后源的深度（engine/agora_publisher.py 的 AUDIO_CUSHION_MS，
+      # 代码默认同样已是 100；这行是运维显式覆盖/回退的入口）。它不是"只在启动垫一次"，
+      # 而是每一段回复的可听时刻都晚 cushion ms。
+      # 2026-10-17 gpu2 实测 200 → 100：三组/四组会话的"末字→出声"中位 2594 对 2718 ms
+      # （单轮噪声 ±150 ms，证据是分组），5 轮真人+脚本会话里补静音 `silence=0`、
+      # `underruns=0`、待发缓冲最低 60 ms。回退＝设回 200（或删掉这行）。
+      # 保留判据：`docker logs <engine> | grep "agora audio frames="` 的 silence 必须一直是 0，
+      # 一旦出现补静音就退回 200（那是"气泡音"的老故障模式）。
+      AGORA_AUDIO_CUSHION_MS: ${AGORA_AUDIO_CUSHION_MS:-100}
+      DH_INTERNAL_API_KEY: ${DH_INTERNAL_API_KEY:-}
+      DH_ENGINE_PYTHON: /mnt/datadisk0/roadmap-ref2-migration-20260914/RoadmapDemo/.venv/bin/python
+      DH_AGENT_API_KEY: ${DH_AGENT_API_KEY:-}
+      DH_LOCAL_TIMEZONE: ${DH_LOCAL_TIMEZONE:-Asia/Kolkata}
+      PYTHONPATH: /opt/gateway-site
+      ASR_DEVICE: cuda:0
+      # The host has 64 CPUs; uncapped Torch opens 32 compute threads in this
+      # container and starves Agora audio under unrelated host CPU load.
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_WAIT_POLICY: PASSIVE
+      CUDA_HOME: /usr/local/cuda
+      PATH: /usr/local/cuda/bin:/opt/engine/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      LD_LIBRARY_PATH: /usr/local/cuda/lib64
+      EXTRA_LANGS: ${EXTRA_LANGS:-hi}
+      ASR_WHISPER_MODEL: /data/models/hindi-hf/hub/models--openai--whisper-large-v3-turbo/snapshots
+      HI_TTS_IMPL: voxcpm
+      HI_TTS_BASE_URL: http://127.0.0.1:8105
+      HI_TTS_SPK_ID: spk_hindi_video_783e
+      DH_ENGINE_VERSION: ${DH_ENGINE_VERSION:-0.40.10}
+      # Semantic listener on by default; shadow only records new decisions.
+      DH_SEMANTIC_FEEDBACK: ${DH_SEMANTIC_FEEDBACK:-1}
+      DH_LISTEN_PREFETCH: ${DH_LISTEN_PREFETCH:-1}
+      DH_LISTEN_PREFETCH_TIMEOUT_SEC: ${DH_LISTEN_PREFETCH_TIMEOUT_SEC:-15}
+      # Listening presence: still rest pose + occasional one-shot micro-behaviour
+      # cues instead of one idle prompt that loops (engine/listen_style.py).
+      # 默认沿用静止肖像姿态；设为 1 可恢复独立说话姿态与回合感知动作策略。
+      DH_MOTION: ${DH_MOTION:-off}
+      # One bounded, non-gestural settle block after the audible reply ends.
+      DH_MOTION_REPLY_SETTLE: ${DH_MOTION_REPLY_SETTLE:-1}
+      DH_LISTEN_STYLE: ${DH_LISTEN_STYLE:-1}
+      # Face cues replace the persistent prompt and can reopen the mouth after
+      # speech. REST already carries the natural-blink direction.
+      DH_LISTEN_FACE_CUES: ${DH_LISTEN_FACE_CUES:-0}
+      DH_LISTEN_CUE_MIN_SEC: ${DH_LISTEN_CUE_MIN_SEC:-4.0}
+      DH_LISTEN_CUE_MAX_SEC: ${DH_LISTEN_CUE_MAX_SEC:-8.0}
+      DH_LISTEN_CUE_STAGES: ${DH_LISTEN_CUE_STAGES:-1}
+      DH_LISTEN_HOST_ACTIONS: ${DH_LISTEN_HOST_ACTIONS:-1}
+      DH_LISTEN_HOST_ACTION_MIN_SEC: ${DH_LISTEN_HOST_ACTION_MIN_SEC:-5.0}
+      DH_LISTEN_HOST_ACTION_MAX_SEC: ${DH_LISTEN_HOST_ACTION_MAX_SEC:-20.0}
+      DH_LISTEN_HOST_ACTION_STAGES: ${DH_LISTEN_HOST_ACTION_STAGES:-2}
+      # Global override for the gesture window, in 0.8 s generation blocks. 0
+      # (default) uses each gesture's measured budget: the bow needs four blocks
+      # or the palms never come together, while a held pose such as the cheek
+      # rest reads as stuck at four and is right at two.
+      DH_ACTION_MAX_HOLD_STAGES: ${DH_ACTION_MAX_HOLD_STAGES:-0}
+      # Blocks of "the hand is on its way down" played between a gesture and the
+      # speaking pose. 1 is the measured default; 2 measured 2.0 s of visible
+      # descent against 1.1 s, 0 restores the old pop.
+      DH_ACTION_RELEASE_STAGES: ${DH_ACTION_RELEASE_STAGES:-1}
+      # A small smile is natural while listening, but the host persona is
+      # written as a still-faced Chinese host; keep it opt-in.
+      DH_LISTEN_SMILE: ${DH_LISTEN_SMILE:-0}
+      # Paced interruption keeps real PCM until the listening splice; fade is
+      # optional. Never expose an uncommitted speculative mouth.
+      DH_AUDIO_INTERRUPT_FADE_MS: ${DH_AUDIO_INTERRUPT_FADE_MS:-100}
+      DH_AUDIO_INTERRUPT_MODE: ${DH_AUDIO_INTERRUPT_MODE:-boundary}
+      VAD_THRESHOLD: ${VAD_THRESHOLD:-0.5}
+      # A real interruption should register in about a third of a second.
+      # The Chinese balanced speaker filter releases a sustained high-VAD run
+      # immediately while the host is speaking; ordinary listening still uses
+      # its existing verification window.
+      INTERRUPT_MIN_SPEECH_MS: ${INTERRUPT_MIN_SPEECH_MS:-320}
+      INTERRUPT_VAD_THRESHOLD: ${INTERRUPT_VAD_THRESHOLD:-0.75}
+      # If VAD never reports silence, finish the turn from the audio already
+      # collected instead of leaving the microphone pipeline stuck forever.
+      DH_MAX_CONTINUOUS_USER_SPEECH_MS: ${DH_MAX_CONTINUOUS_USER_SPEECH_MS:-15000}
+      DH_AV_RETIRE_SEC: ${DH_AV_RETIRE_SEC:-0.8}
+      # VoxCPM2 reply emotion and delivery tags never become parenthesized text
+      # controls. Emotion may only select an offline-generated, reviewed base
+      # speaker; otherwise synthesis falls back to the original speaker.
+      DH_TTS_EMOTION: ${DH_TTS_EMOTION:-1}
+      DH_TTS_NATURAL_SPEECH: ${DH_TTS_NATURAL_SPEECH:-1}
+      DH_TTS_DEFAULT_CUE: ${DH_TTS_DEFAULT_CUE:-}
+      DH_TTS_SEGMENT_DELIVERY: ${DH_TTS_SEGMENT_DELIVERY:-0}
+      DH_TTS_LOUDNESS_SMOOTHING: ${DH_TTS_LOUDNESS_SMOOTHING:-1}
+      DH_TTS_EMOTION_HOT_SEC: ${DH_TTS_EMOTION_HOT_SEC:-7.0}
+      # Retained as a no-op compatibility setting; parenthesized descriptions
+      # are no longer sent to VoxCPM.
+      DH_TTS_EMOTION_STYLE_LANG: ${DH_TTS_EMOTION_STYLE_LANG:-native}
+      # Badcase guard. The deployed VoxCPM2 server runs with retry_badcase off
+      # and answers with an empty body, or with several times the audio a
+      # sentence can hold (measured: 0.00 s, 12.95 s for 9 characters, 21.13 s
+      # for 10). An empty answer is retried once; a fragment running past
+      # floor + per-char seconds is cut instead of being fed to the avatar.
+      DH_TTS_GUARD: ${DH_TTS_GUARD:-1}
+      DH_TTS_EMOTION_EMPTY_RETRIES: ${DH_TTS_EMOTION_EMPTY_RETRIES:-1}
+      DH_TTS_EMOTION_MAX_SEC_FLOOR: ${DH_TTS_EMOTION_MAX_SEC_FLOOR:-1.5}
+      DH_TTS_EMOTION_MAX_SEC_PER_CHAR: ${DH_TTS_EMOTION_MAX_SEC_PER_CHAR:-0.40}
+      # Voices the TTS server registers itself (TTS_SPK_ID / the VoxCPM
+      # built-in) have no uploaded asset, so the engine cannot clone their
+      # per-emotion speakers without being told where the reference is. Same
+      # reference the server was started with, read-only.
+      DH_BUILTIN_VOICE_REFS: ${DH_BUILTIN_VOICE_REFS:-hi:spk_hindi_video_783e:/data/models/chatterbox-20260921/reference/reference_female_50_60_clean.wav,zh:${TTS_SPK_ID:-spk_bcec238c7c9543fe}:/cache/chatterbox-voices/${TTS_SPK_ID:-spk_bcec238c7c9543fe}/reference.wav}
+      DH_AV_TRACE: ${DH_AV_TRACE:-0}
+      DH_ASR_DIAGNOSTICS_DIR: ${DH_ASR_DIAGNOSTICS_DIR:-}
+      DH_AV_DEFER_TURN: ${DH_AV_DEFER_TURN:-0}
+      # Open the LiveAct turn while the reply is still speculative, so the
+      # opening mouth chunk is generated during the turn-floor wait
+      # (engine/spec_open.py; gated by commit timing and idle reserves).
+      DH_SPEC_OPEN_TURN: ${DH_SPEC_OPEN_TURN:-1}
+      DH_SPEC_OPEN_TRACE: ${DH_SPEC_OPEN_TRACE:-0}
+      # Do not pay for a speculative LLM+TTS draft armed while the pause is
+      # still short: measured 10-11 drafts for 4-5 commits, and every draft is
+      # a GPU 1 burst that slows the renderer (engine/draft_gate.py).
+      DH_DRAFT_MIN_PAUSE_MS: ${DH_DRAFT_MIN_PAUSE_MS:-400}
+      DH_DRAFT_MIN_INTERVAL_MS: ${DH_DRAFT_MIN_INTERVAL_MS:-300}
+      DH_AV_IDLE_RESERVE_FRAMES: ${DH_AV_IDLE_RESERVE_FRAMES:-24}
+      DH_LIVEACT_PLAYBACK_PACING: ${DH_LIVEACT_PLAYBACK_PACING:-0}
+      DH_AV_IDLE_DROP_INTERVAL: ${DH_AV_IDLE_DROP_INTERVAL:-4}
+      DH_AV_IDLE_CAPACITY_FRAMES: ${DH_AV_IDLE_CAPACITY_FRAMES:-60}
+      DH_AV_STARTUP_WARM_TIMEOUT_SECONDS: ${DH_AV_STARTUP_WARM_TIMEOUT_SECONDS:-180}
+      ASR_MODEL: /data/models/FireRedASR-AED-L
+      ASR_FINAL_MODEL: ""
+      FIRERED_ASR_ROOT: /data/models/sources/FireRedASR
+      LLM_IMPL: openai
+      LLM_BASE_URL: http://127.0.0.1:8001/v1
+      LLM_MODEL: gemma-4-26B-A4B-it
+      LLM_TEMPERATURE: "0.7"
+      LLM_MAX_TOKENS: "256"
+      TTS_IMPL: voxcpm
+      TTS_BASE_URL: http://127.0.0.1:8105
+      TTS_SPK_ID: spk_bcec238c7c9543fe
+      # Keep the speaker lock and Hindi profile while selecting the new Chinese ASR.
+      SPEAKER_LOCK: "1"
+      # Chinese one-to-one calls quarantine uncertain speech before ASR.
+      DH_ZH_SPEAKER_FILTER: ${DH_ZH_SPEAKER_FILTER:-balanced}
+      # The image ships no /app/models; the reference resolves CAM++ from its own models dir.
+      SPEAKER_LOCK_MODEL: /data/models/campplus-3dspeaker-200k/campplus_cn_en_common_200k.onnx
+      ZH_SPEAKER_LOCK_THRESHOLD: "0.38"
+      EN_SPEAKER_LOCK_THRESHOLD: "0.30"
+      HI_SPEAKER_LOCK_THRESHOLD: "0.25"
+      BACKCHANNEL: "false"
+      TRANSLATION_DEFER_UNTIL_REPLY_DONE: "1"
+      TTS_REUSE_ALL_FRAGMENTS: "1"
+      WHISPER_REUSE_ENCODER: "1"
+      HI_REFRESH_SPEC_ON_EOT: "1"
+      HI_EARLY_ENDPOINT_PREVIEW: "1"
+      HI_TTS_PHRASE_STREAM: "1"
+      HI_SPECULATIVE: ${HI_SPECULATIVE:-0}
+      HI_SPECULATIVE_TTS: "false"
+      HI_ARMED_SPEC_TTS: ${HI_ARMED_SPEC_TTS:-0}
+      HI_STABLE_REPLY: "1"
+      HI_REUSE_ENDPOINT_TRANSCRIPT: "1"
+      HI_FIRST_PHRASE_MIN_CHARS: "12"
+      HI_FIRST_PHRASE_MIN_WORDS: "3"
+      HI_PHRASE_WORD_CUT: "1"
+      HI_ALLOW_EN: "1"
+      # Hindi endpoint detection, written out for visibility: these are the
+      # Roadmap defaults since bd56d3a (the gpu4 profile validated 2026-09-23 and
+      # the numbers the gpu2/3 capture carries), not the older
+      # 240/1000/0.82/160/0.9/0.98 set.
+      HI_VAD_SILENCE_MS: "160"
+      # Roadmap 1fc5c13 gates the fused fast path on the text score, so a
+      # mid-sentence breath falls through to the hard timeout instead of
+      # committing the fragment; upstream moved that timeout to 1 s and so do we
+      # (deploy/gpu2.env.example carries the same two values).
+      HI_HARD_TIMEOUT_MS: "1000"
+      HI_EOT_RECHECK_MS: "80"
+      HI_EOT_THRESHOLD: "0.68"
+      HI_EARLY_COMMIT_EOT: "0.68"
+      # A high audio-only threshold keeps a breath from ending a live turn.
+      # Scripted clips use an explicit audio_end command after their padding.
+      HI_SINGLE_EVIDENCE_EOT: "1.01"
+      HI_SINGLE_EVIDENCE_HOLD_MS: "800"
+      HI_INCOMPLETE_GRACE_MS: "1500"
+      HI_ARMED_MAX_MS: "2500"
+      VAD_IMPL: silero
+      # Match Roadmap a95be38: Chinese waits for both Smart Turn and FireRed.
+      VAD_START_MS: "120"
+      MIN_SPEECH_FOR_TURN_MS: "240"
+      VAD_SILENCE_MS: "80"
+      # Same 1 s hard timeout as the Hindi profile (Roadmap 1fc5c13).
+      HARD_TIMEOUT_MS: "1000"
+      EOT_THRESHOLD: "0.55"
+      EARLY_COMMIT_EOT: "0.72"
+      SINGLE_EVIDENCE_EOT: "1.01"
+      SETTLED_TEXT_EOT: "1.01"
+      SPECULATIVE: "0"
+      SPECULATIVE_TTS: "0"
+      ARMED_MAX_MS: "1600"
+      INCOMPLETE_GRACE_MS: "800"
+      EOT_RECHECK_MS: "80"
+      EOT_W_AUDIO: "0.55"
+      EOT_W_TEXT: "0.45"
+      SPECULATIVE_EARLY_MS: "40"
+      SMART_TURN_IMPL: onnx
+      SMART_TURN_MODEL: /data/models/smart-turn/smart-turn-v3.2-cpu.onnx
+      TEXT_EOT_IMPL: firered
+      FIRERED_EOT_DIR: /data/models/FireRedChat-turn-detector
+      HI_TEXT_EOT_IMPL: namo
+      NAMO_EOT_DIR: /data/models/Namo-Turn-Detector-v1-Hindi
+      LIVEACT_ENABLED: "true"
+      LIVEACT_BASE_URL: http://127.0.0.1:5010
+      LIVEACT_TRANSPORT: push
+      LIVEACT_PERSISTENT: "true"
+      LIVEACT_EXACT_AUDIO_BOUNDARY: "1"
+      # Default 0: never replace the parked run per turn. Restarting it (the
+      # old `first`) is what showed the model's dark opening on screen — a fresh
+      # run's first seconds render darker than the run it replaced.
+      LIVEACT_RESTART_EACH_TURN: "0"
+      # The gpu4 reference disabled turn bursts after measuring a slower reply.
+      # --- 首音提速：这四个变量是一组，必须一起改（谁改谁负责）------------
+      # 目的：把每轮"开口那一块口型"从 2 个 DiT step 降到 1 个。
+      #   LIVEACT_TURN_CHUNK_BURST + DH_LIVEACT_BURST_FIRST_STAGE_ONLY
+      #       → 只有开场那一块是 0.4 s（1 step），稳态仍是 0.8 s / 1.2 s 准入窗口；
+      #         shim 只存在于 engine >= 0.17.5 的代码里（缺它就只有 burst、会退化）。
+      #   LIVEACT_USER_SPEECH_BURST=1
+      #       → 用户还在说话时就把待机块切成 2 latent，提交时不用等一个 4-latent 块算完。
+      #   LIPS_FIRST_LOOKAHEAD_SEC=0.30
+      #       → 必须 <= 开场块时长(0.4 s)。放回默认(0.45)时 lips_ready 不满足，
+      #         音频会去等下一块，首音反而 +0.4 s。**别单独调小这一项**。
+      # 实测（gpu2，真实主播 + 真人 4 s 录音，ABAB）：提交→首块 中位 ~980 ms → ~570 ms；
+      #   gpu1 同机 A/B 938 → 486 ms。**别动 `LIVEACT_SPEECH_ADMIT_SEC`**：它是给 WAN 垫的
+      #   右侧上下文，抽掉会让块之间等音频（画面发卡），实测 pad 从 0.39 s 掉到 0.04 s、
+      #   开场"张嘴"了但整体变卡。
+      # ------------------------------------------------------------------
+      LIVEACT_TURN_CHUNK_BURST: ${LIVEACT_TURN_CHUNK_BURST:-1}
+      LIVEACT_TURN_CHUNK_BURST_PATTERN: ${LIVEACT_TURN_CHUNK_BURST_PATTERN:-2,4}
+      # Keep the 2-latent idle shape armed while the user talks, so the turn's
+      # opening stage does not wait out an in-flight 4-latent chunk.
+      # 见上面「首音提速」那组；缺它提交时可能仍等一个在飞的 4-latent 块。
+      LIVEACT_USER_SPEECH_BURST: ${LIVEACT_USER_SPEECH_BURST:-1}
+      # Narrow the burst stage to the opening chunk (engine/liveact_feed.py):
+      # the steady stage keeps its 1.2 s admit window and the opening keeps one
+      # DiT step instead of two.
+      # 见上面「首音提速」那组；这个 shim 是 engine >= 0.17.5 才有的一层。
+      DH_LIVEACT_BURST_FIRST_STAGE_ONLY: ${DH_LIVEACT_BURST_FIRST_STAGE_ONLY:-1}
+      DH_LIVEACT_PAUSE_BURST: ${DH_LIVEACT_PAUSE_BURST:-1}
+      # Experiment: clamp how much idle video the persistent run generates
+      # ahead of the picture (default 0 = upstream's 2.0 s / 2.4 s window).
+      # The reply truncates that idle anyway, and the same GPU makes the first
+      # speech chunk late. See engine/idle_ahead.py.
+      DH_LIVEACT_IDLE_AHEAD_SEC: ${DH_LIVEACT_IDLE_AHEAD_SEC:-0}
+      LIVEACT_SPEECH_REAL_MIN_SEC: "0.80"
+      LIVEACT_SPEECH_LOOKAHEAD_PAD: "1"
+      # gpu2 0.30.13 A/B 选择 400 ms 稳态；可由部署环境覆盖回 1,2,4。
+      LIVEACT_CHUNK_SCHEDULE: ${LIVEACT_CHUNK_SCHEDULE:-1,2}
+      # The engine's own silence floor on top of the Roadmap state machine.
+      # "adaptive" (default) starts fast and raises only after a confirmed
+      # pre-playback continuation invalidated an earlier commit. A long pause
+      # inside the current utterance protects that turn without ratcheting
+      # every later turn; clean turns decay the session floor gradually.
+      # "off" is the gpu4 reference behaviour; "hanging" keeps only the 1.5 s
+      # mid-clause guard; "legacy" is the fixed 480 ms/1000 ms floor.
+      DH_TURN_FLOOR: ${DH_TURN_FLOOR:-adaptive}
+      DH_TURN_FLOOR_MS: ${DH_TURN_FLOOR_MS:-700}
+      DH_TURN_FLOOR_ZH_MS: ${DH_TURN_FLOOR_ZH_MS:-700}
+      DH_TURN_FLOOR_EARLY_MS: ${DH_TURN_FLOOR_EARLY_MS:-100}
+      DH_TURN_FLOOR_MIN_MS: ${DH_TURN_FLOOR_MIN_MS:-300}
+      DH_TURN_FLOOR_MAX_MS: ${DH_TURN_FLOOR_MAX_MS:-1000}
+      DH_TURN_FLOOR_CURRENT_PAUSE_MAX_MS: ${DH_TURN_FLOOR_CURRENT_PAUSE_MAX_MS:-1400}
+      DH_TURN_FLOOR_LONG_SPEECH_MS: ${DH_TURN_FLOOR_LONG_SPEECH_MS:-1200}
+      DH_TURN_FLOOR_LONG_MS: ${DH_TURN_FLOOR_LONG_MS:-1200}
+      DH_TURN_FLOOR_HARD_GRACE_MS: ${DH_TURN_FLOOR_HARD_GRACE_MS:-500}
+      DH_TURN_FLOOR_STRONG_EOT_MS: ${DH_TURN_FLOOR_STRONG_EOT_MS:-450}
+      DH_TURN_FLOOR_LOW_TEXT_MAX_MS: ${DH_TURN_FLOOR_LOW_TEXT_MAX_MS:-750}
+      DH_TURN_FLOOR_STEP_MS: ${DH_TURN_FLOOR_STEP_MS:-250}
+      DH_TURN_FLOOR_DECAY_MS: ${DH_TURN_FLOOR_DECAY_MS:-100}
+      DH_TURN_FLOOR_PREMATURE_MS: ${DH_TURN_FLOOR_PREMATURE_MS:-900}
+      # Playback side of the same latency budget: the first sound of a turn
+      # waits for this much mouth video (Roadmap 1f587db starts at 0.6x and
+      # escalates to the full window only when the picture lags, f1815cd makes
+      # the five numbers deploy-time knobs). Explicit 0 disables the window.
+      DH_AV_START_LEAD_SEC: ${DH_AV_START_LEAD_SEC:-0.25}
+      DH_AV_START_CUSHION_MS: ${DH_AV_START_CUSHION_MS:-120}
+      # Only trim a bounded leading noise segment on speculative VoxCPM PCM;
+      # cached audio and LiveAct receive the same trimmed bytes; retain onset margin.
+      DH_TTS_NATURAL_GREETING: ${DH_TTS_NATURAL_GREETING:-1}
+      DH_TTS_TRIM_LEADING_MS: ${DH_TTS_TRIM_LEADING_MS:-200}
+      LIPS_LOOKAHEAD_SEC: ${LIPS_LOOKAHEAD_SEC:-0}
+      # 见上面「首音提速」那组；必须 <= 0.4 s（开场块时长），别单独改。
+      LIPS_FIRST_LOOKAHEAD_SEC: ${LIPS_FIRST_LOOKAHEAD_SEC:-0.30}
+      # --- 开场：等画面、等观众、不早听（三个独立开关，整段口型门限默认关闭）----------
+      # DH_AV_OPEN_READY_MS：可选的首轮整段口型门限，默认关闭。
+      #   首轮也可能是用户的长问题；开启会把流式首音拖到整段口型就绪，
+      #   或等待 DH_AV_OPEN_READY_MAX_SEC 超时。需要短问候整段预备时显式开启。
+      # DH_MIC_READY_FRAMES：画面推出去这么多帧之前丢弃用户麦克风输入。
+      #   会话刚开始时客户端还在入频道，主播会听到一个自己看不见的人。
+      # DH_GREETING_VIEWER_WAIT_SEC：开场白等到频道里真的出现观众再开口
+      #   （上限秒数）。手机端入频道要 2-4 s，不等就会丢掉问候的头几个字。
+      # 三个都可以设 0 关掉；实测见 AGENTS.md「开场：等画面、等观众、不早听」。
+      # ------------------------------------------------------------------
+      DH_AV_OPEN_READY_MS: ${DH_AV_OPEN_READY_MS:-0}
+      DH_AV_OPEN_READY_MAX_SEC: ${DH_AV_OPEN_READY_MAX_SEC:-4.0}
+      DH_MIC_READY_FRAMES: ${DH_MIC_READY_FRAMES:-8}
+      DH_GREETING_VIEWER_WAIT_SEC: ${DH_GREETING_VIEWER_WAIT_SEC:-5.0}
+      LIPS_LOOKAHEAD_STALL_MS: ${LIPS_LOOKAHEAD_STALL_MS:-0}
+      LIPS_LOOKAHEAD_CLEAN_MS: ${LIPS_LOOKAHEAD_CLEAN_MS:-0}
+      LIPS_LOOKAHEAD_DECAY_SEC: ${LIPS_LOOKAHEAD_DECAY_SEC:-0}
+      LIVEACT_VARIANT: V
+      LIVEACT_STAGE1_AUDIO_FRAMES: "29"
+      LIVEACT_RESOLUTION: 256x416
+      SINGLE_TENANT: "true"
+      DH_TURN_URL: ${DH_TURN_URL:-}
+      DH_TURN_USERNAME: ${DH_TURN_USERNAME:-}
+      DH_TURN_CREDENTIAL: ${DH_TURN_CREDENTIAL:-}
+      DH_PUBLIC_IP: ${DH_PUBLIC_IP:?Set DH_PUBLIC_IP in network.env}
+      DH_INTERNAL_IP: ${DH_INTERNAL_IP:?Set DH_INTERNAL_IP in network.env}
+      DH_TURN_HOST: ${DH_TURN_HOST:-}
+      DH_TURN_TRANSPORT: ${DH_TURN_TRANSPORT:-udp}
+      DH_TURN_LISTEN_PORT: ${DH_TURN_LISTEN_PORT:?Set DH_TURN_LISTEN_PORT in network.env}
+      DH_TURN_RELAY_MIN_PORT: ${DH_TURN_RELAY_MIN_PORT:?Set DH_TURN_RELAY_MIN_PORT in network.env}
+      DH_TURN_RELAY_MAX_PORT: ${DH_TURN_RELAY_MAX_PORT:?Set DH_TURN_RELAY_MAX_PORT in network.env}
+      DH_TURN_REALM: ${DH_TURN_REALM:-}
+      DH_ICE_TRANSPORT_POLICY: ${DH_ICE_TRANSPORT_POLICY:-relay}
+      HF_HOME: /cache/huggingface
+      TORCH_HOME: /cache/torch
+      XDG_CACHE_HOME: /cache
+    volumes:
+      - ./entrypoints:/app/deploy/entrypoints:ro
+      - /data/models:/data/models:ro
+      - /data/cache/dh-engine:/cache
+      - dh5_state:/state
+      - /data/dh-engine-cache/mps:/data/dh-engine-cache/mps
+      - /usr/local/cuda-13.0:/usr/local/cuda:ro
+      - /data/runtime-envs/gpu2/.venv:/mnt/datadisk0/roadmap-ref2-migration-20260914/RoadmapDemo/.venv:ro
+      - /data/runtime-envs/gpu2/system-python/usr/bin/python3.10:/usr/bin/python3.10:ro
+      - /data/runtime-envs/gpu2/system-python/usr/lib/python3.10:/usr/lib/python3.10:ro
+      - /data/runtime-envs/gpu2/system-python/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0:/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0:ro
+    gpus:
+      - driver: nvidia
+        device_ids: ["1"]
+        capabilities: [gpu]
+    shm_size: 4gb
+    init: true
+    restart: unless-stopped
+    depends_on:
+      voxcpm-tts:
+        condition: service_healthy
+      liveact:
+        condition: service_healthy
+      llm:
+        condition: service_healthy
+      warmup:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "/opt/engine/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 15s
+      start_period: 300s
+      retries: 20
+
+  liveact:
+    # 0.19.0 = Roadmap 3b127ff / liveact 591d511（torch.compile 图完整：网格元数据保持 int、
+    # 入参列表改下标索引、SageAttention 收敛成一次不透明调用）。纯 pin 构建，无本地补丁；
+    # 可选的字面零 break 版本见 deploy/liveact-compile/README.md。
+    image: ${DH_LIVEACT_TAG:-dh-engine-liveact:0.22.2}
+    network_mode: host
+    env_file:
+      # Same optional MPS client file as the GPU1 services. The worker's
+      # denoiser is on GPU 0 and its VAE on GPU 1, so both must join the
+      # daemon's device list (CUDA_VISIBLE_DEVICES=0,1 below).
+      - mps.env
+    entrypoint: ["/bin/bash", "-lc"]
+    command:
+      # This service overrides the image entrypoint and runs demo.py itself, so
+      # rule 9's checkpoint check runs through the entrypoint's --preflight mode
+      # (same implementation, kind- and variable-driven: LIVEACT_SR_SCALE /
+      # KIND / WEIGHTS / MIN_BYTES). The fork-safe torch.compile variables come
+      # from the service `environment` below, which the exec'd demo.py inherits.
+      - /usr/local/bin/start-liveact --preflight && mkdir -p /cache/runs /cache/compile/liveact-cuda /cache/liveact /state/runs /state/gallery && ln -sfn /state/runs/_avatars /cache/runs/_avatars && cd /opt/liveact && exec /home/longman/.venvs/soulx-liveact-exp/bin/python -u demo.py --ckpt_dir /data/models/liveact/LiveAct --wav2vec_dir /data/models/liveact/chinese-wav2vec2-base --mask_model_dir /data/models/liveact/BiRefNet_lite-matting --size '256*416' --host 0.0.0.0 --port 5010 --seed 42 --fp8_kv_cache --chunk-schedule '1,2,4' --mask_device cuda:1 --pipeline_vae_device cuda:1 --vae_mode flash_vae --artifact_root /state/runs --gallery_root /state/gallery
+    environment:
+      PYTHONNOUSERSITE: "1"
+      CUDA_VISIBLE_DEVICES: "0,1"
+      OMP_WAIT_POLICY: PASSIVE
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+      CUDA_HOME: /usr/local/cuda
+      LIVEACT_EXTRA_REFERENCE_LATENTS: "2"
+      LIVEACT_STREAM_AUDIO_INCREMENTAL: "1"
+      LIVEACT_STREAM_ARCHIVE: "0"
+      LIVEACT_VAE_STARTUP_TIMEOUT_SEC: "600"
+      LIVEACT_SR_SCALE: "2"
+      # 人脸/口腔微调 v2，与 gpu1 的同名权重逐字节一致。
+      # sha256: 425614115cc6f7d72f02ea053bebb089d7d0e49f3d5f30a79332e1bc79bba958
+      # SRVGGNetCompact 64/32，加载器优先取 params_ema。
+      # 权重只读挂载自 /data/models，不入镜像或 Git；v1 与出厂权重保留作回退。
+      # 高清方案：BasicVSR++（2026-10-13 起为默认，gpu1 已按这套跑）。
+      # 它把解码帧先缩到 0.5（128x208）再进 x4 网络，输出正好 512x832；
+      # 权重只读挂载自 /data/models，缺文件时 start_liveact.sh 直接拒绝启动（规则 9）。
+      LIVEACT_SR_WEIGHTS: /data/models/liveact/sr_weights/basicvsrpp_reds4_x4.pth
+      LIVEACT_SR_KIND: basicvsrpp
+      # 不混 bilinear：0.7 会把牙齿/唇缘抹软（实测张嘴帧嘴部锐度 85.7 → 59.4）。
+      LIVEACT_SR_BLEND: "1"
+      LIVEACT_SR_COMPILE: "1"
+      # 入口脚本 --preflight 的最小体积门槛（字节）：默认 1e6，这里按 BasicVSR++
+      # 权重的量级收紧到 2e7，用来识别"文件在但被截断"。
+      LIVEACT_SR_MIN_BYTES: "20000000"
+      # 编译在 worker 进程里必须避开 fork：PyTorch 出错时默认 popen(addr2line) 符号化
+      # C++ 栈，在这个 162 线程的 worker 里会死锁（CPU 冻结、父进程阻塞在 socket 读）；
+      # dladdr 是进程内符号化。另两个确保编译池不在进程里提前预热（submit 走进程内）。
+      TORCH_SYMBOLIZE_MODE: dladdr
+      TORCH_WARM_POOL: "0"
+      TORCHINDUCTOR_COMPILE_THREADS: "1"
+      # 回退到旧方案：把上面几行改回
+      #   LIVEACT_SR_KIND: compact
+      #   LIVEACT_SR_WEIGHTS: .../realesr-finetune-v2.pth
+      #   LIVEACT_SR_BLEND: "0.7"   并把 DH_LIVEACT_TAG 退回 dh-engine-liveact:0.19.0
+      # 跨回合 prompt 编码缓存：worker 侧默认关闭（关闭＝历史行为，每回合重编），
+      # 这里显式打开。映射动作 / 外壳 / 倾听 cue / 基础 prompt 都是逐字常量，打开后
+      # 每条只付一次 miss（实测 60.5 ms）就永久命中；只有 LLM 现写的自定义动作描述
+      # 继续每条 miss 一次。改动已合并进 liveact main（9de92e7，经 Roadmap
+      # a30d886 引过来），所以按新 pin 重建的 worker 自带这个开关；现役
+      # dh-engine-liveact:0.22.2 还没有它，多出来的变量无害。细节与实测见 AGENTS.md。
+      LIVEACT_PROMPT_CACHE: ${LIVEACT_PROMPT_CACHE:-1}
+      # Original torso/clothing K/V tokens added to the native face identity
+      # bank during shot relocation. 0 disables the clothing anchor.
+      LIVEACT_SHOT_CLOTHING_TOKENS_MAX: ${LIVEACT_SHOT_CLOTHING_TOKENS_MAX:-64}
+      LIVEACT_PROMPT_CACHE_ENTRIES: "128"
+      LIVEACT_PROMPT_CACHE_LOG: "1"
+      # The live reference worker (gpu2:5011) runs with the lock on, and the
+      # lock is not what a viewer sees: the dark opening belongs to a freshly
+      # started run, which LIVEACT_RESTART_EACH_TURN avoids below.
+      LIVEACT_BG_LOCK: "1"
+      # Prune oldest completed runs when the worker ledger fills up; without
+      # this the 80 GiB artifact budget rejects every new live run.
+      LIVEACT_AUTO_EVICT_RUNS: "1"
+      SOULX_MODEL_ROOT: /data/models
+      SOULX_MODEL_CACHE_ROOT: /data/models/.cache/soulx-liveact
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HOME: /data/models/.cache/soulx-liveact/huggingface
+      HF_HUB_CACHE: /data/models/.cache/soulx-liveact/huggingface/hub
+      HF_XET_CACHE: /data/models/.cache/soulx-liveact/huggingface/xet
+      HF_ASSETS_CACHE: /data/models/.cache/soulx-liveact/huggingface/assets
+      HF_MODULES_CACHE: /data/models/.cache/soulx-liveact/huggingface/modules
+      TRANSFORMERS_CACHE: /data/models/.cache/soulx-liveact/transformers
+      SENTENCE_TRANSFORMERS_HOME: /data/models/.cache/soulx-liveact/sentence-transformers
+      TORCH_HOME: /data/models/.cache/soulx-liveact/torch
+      TORCH_EXTENSIONS_DIR: /data/models/.cache/soulx-liveact/torch-extensions
+      TORCHINDUCTOR_CACHE_DIR: /data/models/.cache/soulx-liveact/torchinductor
+      TRITON_CACHE_DIR: /data/models/.cache/soulx-liveact/triton
+      MODELSCOPE_CACHE: /data/models/.cache/soulx-liveact/modelscope
+      HUGGINGFACE_HUB_CACHE: /data/models/.cache/soulx-liveact/huggingface/hub
+      DIFFUSERS_CACHE: /data/models/.cache/soulx-liveact/diffusers
+      CUDA_CACHE_PATH: /cache/compile/liveact-cuda
+      XDG_CACHE_HOME: /cache/liveact
+    volumes:
+      - /data/models:/data/models:ro
+      - /data/models/.cache:/data/models/.cache
+      - /data/cache/dh-engine:/cache
+      - /data/dh-engine-cache/mps:/data/dh-engine-cache/mps
+      - /data/dh-engine-cache/runtime/liveact:/state
+      - /data/runtime-envs/gpu2/liveact/soulx-liveact-exp:/home/longman/.venvs/soulx-liveact-exp:ro
+      - /usr/local/cuda-13.0:/usr/local/cuda:ro
+    gpus:
+      - driver: nvidia
+        device_ids: ["0", "1"]
+        capabilities: [gpu]
+    shm_size: 8gb
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1',5010),2).close()"]
+      interval: 15s
+      # First boot compiles all flash VAE temporal shapes and can exceed 20 min.
+      start_period: 1800s
+      retries: 20
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    ports:
+      - "443:443"
+    environment:
+      DH_DOMAIN: dh5.0xii.com
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on:
+      engine:
+        condition: service_healthy
+
+volumes:
+  dh5_state:
+  caddy_data:
+  caddy_config:
