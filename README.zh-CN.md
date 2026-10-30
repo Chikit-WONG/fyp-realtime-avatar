@@ -91,6 +91,8 @@ LiveAct r6b、MuseTalk R8c 使用固定的 **CosyVoice3** 参考音色。公开�
 
 ## 改进主线与 FYP
 
+新增 [ELLSA2／Pika H3 Flex 调研](research/20261030-ellsa2-pika.zh-CN.md)：优先借鉴听／说动作连续性及交互评测，暂缓大型离线生成模型。
+
 [团队计划](docs/TEAM_PLAN.zh-CN.md)明确以 **r13 为主要工程基线**：
 
 1. 冻结 r13 和证据，补齐同用例展示录像。

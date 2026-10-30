@@ -91,6 +91,8 @@ The r13 voice work will add a small set of permitted, auditionable voices and se
 
 ## Improvement and FYP plan
 
+Latest [ELLSA2 / Pika H3 Flex review](research/20261030-ellsa2-pika.md): prioritize listening-aware motion continuity and interaction evaluation; defer heavyweight offline generation.
+
 The [team plan](docs/TEAM_PLAN.md) makes **r13 the primary engineering baseline**:
 
 1. Freeze r13 and its evidence; complete missing matched demonstration recordings.

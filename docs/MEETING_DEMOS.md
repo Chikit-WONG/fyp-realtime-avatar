@@ -26,6 +26,8 @@ There is no camera-grounded question in this historical r13 case. Do not claim c
 
 ## Current delivery
 
+2026-10-30: browser calibration passed at 19.9 displayed FPS, with input/output audio, saved recording and reconnection verified. HPC3 resources were unavailable; the recording job is held without an allocation. No new matched clips were recorded in this check; existing PPT videos remain unchanged.
+
 - r13: verified 68-second same-case excerpt reused; question and generated audio included.
 - r6b: 18-second normal-answer showcase available, but different input and no interruption. Matched recording pending.
 - R8c: short normal-turn metrics exist; matched interruption recording pending.
