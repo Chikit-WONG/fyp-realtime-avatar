@@ -4,6 +4,22 @@
   "baseline": {"id": "A", "gateway_overrides": {}},
   "first_candidate": {"id": "B", "gateway_overrides": {"DH_LIVEACT_PLAYBACK_PACING": "1"}},
   "first_comparison": "B enables the existing pacing and handoff implementation as a whole. Its difference from A cannot isolate the effect of browser acknowledgements alone.",
+  "paired_run": {
+    "worker": "HPC3 r13, 352x608, FP8 + SDPA, 1/2/4 chunks, SR scale 1, seed 42",
+    "capture": "Headless Chromium on the HPC3 node sends prerecorded audio over WebRTC and records both audio tracks in one mix. Only the incoming track feeds the answer meter.",
+    "sessions_per_arm": "One separate p01 warmup call and three formal calls. Each formal call plays p02, p10, spoken p03 interruption and p02 recovery.",
+    "controls_in_both_arms": {
+      "DH_AV_TRACE": "1",
+      "DH_LISTEN_CUE_MIN_SEC": "6",
+      "DH_LISTEN_CUE_MAX_SEC": "6",
+      "DH_LISTEN_HOST_ACTION_MIN_SEC": "12.5",
+      "DH_LISTEN_HOST_ACTION_MAX_SEC": "12.5",
+      "cue_bag_seeds": {"ordinary": 4242, "host": 4243}
+    },
+    "cue_scope": "Separate deterministic shuffle bags and fixed dwell intervals retain ordinary gestures. Realized prompts and timings can still differ when the user interrupts. Compare their traces.",
+    "frame_clock": "Decode the same diagnostic corner stamp in A and B. Vote on the random RTP timestamp origin within a call and use unique exact matches. Leave ambiguous or unstamped frames unmatched. Only B uses native playback feedback for scheduling.",
+    "run_order": "A followed by B on the same checked GPU UUIDs. Fixed order and shared startup caches limit causal claims about cold startup."
+  },
   "controls": [
     "Keep the audio fixtures, voice, portrait, inference settings, resolution, transport and hardware identical.",
     "Pair seeds and listening gesture sequences. Log the actual prompts and order, since equal input speech alone does not fix idle gestures.",
