@@ -1,0 +1,16 @@
+diff --git a/engine/media.py b/engine/media.py
+--- a/engine/media.py
++++ b/engine/media.py
+@@ -1477,7 +1477,11 @@
+         if self._interruption_only and interrupted_reply:
+             self.video.set_continuous_handoff(True)
+         self._reply_committed = False
+-        if self.idle_pacer is not None and self.video._retiring_epoch is not None:
++        if (self._interrupt_boundary and message.get("type") == "interrupt"
++                and os.environ.get("FYP_SHORT_INTERRUPT_TAIL") == "1"):
++            # A confirmed interruption may have arrived after an earlier boundary notification.
++            self.audio.fade_out(duration_ms=80)
++        elif self.idle_pacer is not None and self.video._retiring_epoch is not None:
+             pass  # The fade is already in progress; do not restart its attack.
+         elif (self.idle_pacer is not None and self.video._epoch is not None
+               and self.video._drawn_pts is not None):

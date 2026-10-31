@@ -109,7 +109,14 @@ def session(path, trace, fixtures=None):
         audio_end=new["first_decoded_ms"] or new["speech_end_ms"]
         old_levels=[l for l in levels if old["first_decoded_ms"] is not None and old["first_decoded_ms"]<=l["t_ms"]<audio_end-200 and l["rms"]>.008]
         limit=new["first_attributed_ms"] or new["speech_end_ms"]
-        seen=[frame_time(f) for f,e in frames if e and old["trace_turn"] and e.get("turn")==old["trace_turn"] and old["speech_end_ms"]<=frame_time(f)<limit]
+        # A held picture may be labelled idle after the server changes state. Keep counting the same
+        # source picture until a different one is presented, including repeats after the state change.
+        def identity(e):
+            return (e.get("run"),e.get("generation"),e.get("index"))
+        old_images={identity(e) for e in trace if e.get("stage")=="emitted" and old["trace_turn"] and e.get("turn")==old["trace_turn"]}
+        seen=[frame_time(f) for f,e in frames if e and identity(e) in old_images and old["speech_end_ms"]<=frame_time(f)<limit]
+        first_different=next((frame_time(f) for f,e in frames if seen and e and frame_time(f)>seen[-1]
+                              and identity(e) not in old_images),None)
         missing_after=sum(e is None for f,e in frames if (seen[-1] if seen else onset)<=frame_time(f)<limit)
         if new["first_decoded_ms"] is None:old_levels=[]
         barge=dict(scheduled_start_ms=onset,old_trace_turn=old["trace_turn"],interrupt_message_ms=cut["t_ms"] if cut else None,
@@ -122,7 +129,8 @@ def session(path, trace, fixtures=None):
         if acoustic_onset is not None:
             barge.update(estimated_spoken_start_ms=acoustic_onset,spoken_to_interrupt_notice_s=seconds(cut["t_ms"],acoustic_onset) if cut else None,
                          spoken_to_last_old_decoded_estimate_s=seconds(old_levels[-1]["t_ms"],acoustic_onset) if cut and old_levels else None,
-                         spoken_to_last_matched_old_picture_s=seconds(seen[-1],acoustic_onset) if cut and seen else None)
+                         spoken_to_last_matched_old_picture_s=seconds(seen[-1],acoustic_onset) if cut and seen else None,
+                         spoken_to_next_distinct_picture_s=seconds(first_different,acoustic_onset) if cut else None)
     states=[dict(t_ms=e["t_ms"],state=e.get("state"),turn_seq=e.get("turn_seq"),splice=e.get("splice",False)) for e in events("avatar_status")]
     return dict(run=data["run_id"],recording_origin_ms=recording,coverage=coverage,generated_maps=len(data["generated_frame_maps"]),
         turns=turns,barge=barge,avatar_states=states,errors=errors,

@@ -1,0 +1,1612 @@
+{
+  "scenario": "legacy-answer-interrupt-recover-v1",
+  "source_job": "784799",
+  "measurement": "HPC3 headless Chromium, actual WebRTC, prerecorded speech",
+  "sample_count": "One warmup and three independent formal calls per arm. Six regular p02 answers and three spoken interruptions per arm.",
+  "video_sha256": "59af965980bfa39c0dfab9a592332d7af5b1f15840cb0984650ac3043f6cf04c",
+  "arms": {
+    "A": {
+      "formal": [
+        {
+          "call": "pair-1",
+          "complete": true,
+          "input_order": [
+            "p02",
+            "p10",
+            "p03",
+            "p02"
+          ],
+          "decoded_answer_s": [
+            2.879,
+            1.834,
+            2.702,
+            2.539
+          ],
+          "attributed_answer_picture_s": [
+            3.688,
+            2.739,
+            2.78,
+            2.887
+          ],
+          "spoken_to_interrupt_notice_s": 0.478,
+          "spoken_to_last_old_decoded_estimate_s": 0.609,
+          "spoken_to_last_matched_old_picture_s": 0.491,
+          "spoken_to_next_distinct_picture_s": 0.541,
+          "missing_between_last_old_and_replacement": 0,
+          "frame_matches": [
+            846,
+            846
+          ],
+          "max_presented_gap_s": 0.483,
+          "verified_duplex_recording": true,
+          "whole_recording": {
+            "decoded_recording_frames": 1095,
+            "near_black_frames": 20,
+            "near_black_before_first_picture": 20,
+            "near_black_after_first_picture": 0,
+            "ordinary_turn_flow_steps": 64,
+            "median_region_flow_per_s_fraction_height": 0.05239
+          },
+          "pose_windows": {
+            "interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01628,
+                "peak_time_s": 22.517,
+                "p95_fraction_height": 0.0141
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.07753,
+                "peak_time_s": 21.765,
+                "p95_fraction_height": 0.03394
+              }
+            },
+            "spoken_interrupt": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01628,
+                "peak_time_s": 22.482,
+                "p95_fraction_height": 0.01435
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 11,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.07753,
+                "peak_time_s": 21.765,
+                "p95_fraction_height": 0.04604
+              }
+            },
+            "start-1": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00671,
+                "peak_time_s": 8.883,
+                "p95_fraction_height": 0.00671
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 3,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0588,
+                "peak_time_s": 9.25,
+                "p95_fraction_height": 0.05719
+              }
+            },
+            "end-1": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00488,
+                "peak_time_s": 14.25,
+                "p95_fraction_height": 0.00485
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-2": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01465,
+                "peak_time_s": 21.966,
+                "p95_fraction_height": 0.01116
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 7,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.07753,
+                "peak_time_s": 21.765,
+                "p95_fraction_height": 0.06457
+              }
+            },
+            "start-3": {
+              "nose": {
+                "valid_steps": 25,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00326,
+                "peak_time_s": 26.915,
+                "p95_fraction_height": 0.0023
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-3": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00671,
+                "peak_time_s": 31.515,
+                "p95_fraction_height": 0.00456
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-4": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00587,
+                "peak_time_s": 38.715,
+                "p95_fraction_height": 0.0036
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-4": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00671,
+                "peak_time_s": 41.116,
+                "p95_fraction_height": 0.005
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 18,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00364,
+                "peak_time_s": 41.198,
+                "p95_fraction_height": 0.00364
+              }
+            }
+          }
+        },
+        {
+          "call": "pair-2",
+          "complete": true,
+          "input_order": [
+            "p02",
+            "p10",
+            "p03",
+            "p02"
+          ],
+          "decoded_answer_s": [
+            1.752,
+            1.983,
+            2.263,
+            2.339
+          ],
+          "attributed_answer_picture_s": [
+            2.123,
+            2.853,
+            2.611,
+            2.987
+          ],
+          "spoken_to_interrupt_notice_s": 0.459,
+          "spoken_to_last_old_decoded_estimate_s": 0.568,
+          "spoken_to_last_matched_old_picture_s": 0.538,
+          "spoken_to_next_distinct_picture_s": 0.588,
+          "missing_between_last_old_and_replacement": 0,
+          "frame_matches": [
+            969,
+            969
+          ],
+          "max_presented_gap_s": 0.083,
+          "verified_duplex_recording": true,
+          "whole_recording": {
+            "decoded_recording_frames": 1223,
+            "near_black_frames": 11,
+            "near_black_before_first_picture": 11,
+            "near_black_after_first_picture": 0,
+            "ordinary_turn_flow_steps": 107,
+            "median_region_flow_per_s_fraction_height": 0.04339
+          },
+          "pose_windows": {
+            "interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01967,
+                "peak_time_s": 23.132,
+                "p95_fraction_height": 0.00902
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "spoken_interrupt": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0099,
+                "peak_time_s": 21.449,
+                "p95_fraction_height": 0.00515
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-1": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00515,
+                "peak_time_s": 6.849,
+                "p95_fraction_height": 0.00472
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-1": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00921,
+                "peak_time_s": 14.2,
+                "p95_fraction_height": 0.00662
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-2": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0099,
+                "peak_time_s": 21.449,
+                "p95_fraction_height": 0.00583
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-3": {
+              "nose": {
+                "valid_steps": 24,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00364,
+                "peak_time_s": 27.483,
+                "p95_fraction_height": 0.00311
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-3": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01312,
+                "peak_time_s": 33.532,
+                "p95_fraction_height": 0.00362
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-4": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0083,
+                "peak_time_s": 40.248,
+                "p95_fraction_height": 0.0067
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-4": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00814,
+                "peak_time_s": 46.681,
+                "p95_fraction_height": 0.00364
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            }
+          }
+        },
+        {
+          "call": "pair-3",
+          "complete": true,
+          "input_order": [
+            "p02",
+            "p10",
+            "p03",
+            "p02"
+          ],
+          "decoded_answer_s": [
+            2.131,
+            1.961,
+            2.524,
+            1.756
+          ],
+          "attributed_answer_picture_s": [
+            2.323,
+            2.59,
+            2.92,
+            2.523
+          ],
+          "spoken_to_interrupt_notice_s": 0.489,
+          "spoken_to_last_old_decoded_estimate_s": 0.629,
+          "spoken_to_last_matched_old_picture_s": 0.547,
+          "spoken_to_next_distinct_picture_s": 0.614,
+          "missing_between_last_old_and_replacement": 0,
+          "frame_matches": [
+            778,
+            778
+          ],
+          "max_presented_gap_s": 0.075,
+          "verified_duplex_recording": true,
+          "whole_recording": {
+            "decoded_recording_frames": 985,
+            "near_black_frames": 13,
+            "near_black_before_first_picture": 13,
+            "near_black_after_first_picture": 0,
+            "ordinary_turn_flow_steps": 39,
+            "median_region_flow_per_s_fraction_height": 0.04631
+          },
+          "pose_windows": {
+            "interrupt": {
+              "nose": {
+                "valid_steps": 24,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01535,
+                "peak_time_s": 19.001,
+                "p95_fraction_height": 0.00779
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "spoken_interrupt": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01139,
+                "peak_time_s": 17.167,
+                "p95_fraction_height": 0.00814
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-1": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00364,
+                "peak_time_s": 6.249,
+                "p95_fraction_height": 0.0036
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-1": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0196,
+                "peak_time_s": 9.849,
+                "p95_fraction_height": 0.0152
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-2": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01139,
+                "peak_time_s": 17.167,
+                "p95_fraction_height": 0.00667
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-3": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00515,
+                "peak_time_s": 23.131,
+                "p95_fraction_height": 0.005
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-3": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00515,
+                "peak_time_s": 27.798,
+                "p95_fraction_height": 0.00304
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-4": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00814,
+                "peak_time_s": 34.768,
+                "p95_fraction_height": 0.00582
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 20,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.17904,
+                "peak_time_s": 34.799,
+                "p95_fraction_height": 0.01989
+              }
+            },
+            "end-4": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00515,
+                "peak_time_s": 37.848,
+                "p95_fraction_height": 0.0023
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 1,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.04395,
+                "peak_time_s": 36.448,
+                "p95_fraction_height": 0.04395
+              }
+            }
+          }
+        }
+      ],
+      "warmup_first_sound_s": 6.543,
+      "positive_playback_acks_including_warmup": 0,
+      "cue_count_including_warmup": 17,
+      "retained_boundary_pcm_ms_in_call_order": [],
+      "median_regular_sound_s": 2.235,
+      "median_regular_picture_s": 2.705,
+      "median_recovery_sound_s": 2.524,
+      "median_recovery_picture_s": 2.78,
+      "median_old_sound_s": 0.609,
+      "median_next_distinct_picture_s": 0.588
+    },
+    "B": {
+      "formal": [
+        {
+          "call": "pair-1",
+          "complete": true,
+          "input_order": [
+            "p02",
+            "p10",
+            "p03",
+            "p02"
+          ],
+          "decoded_answer_s": [
+            2.804,
+            2.682,
+            3.702,
+            3.335
+          ],
+          "attributed_answer_picture_s": [
+            2.94,
+            2.723,
+            3.85,
+            3.523
+          ],
+          "spoken_to_interrupt_notice_s": 0.501,
+          "spoken_to_last_old_decoded_estimate_s": 3.649,
+          "spoken_to_last_matched_old_picture_s": 0.577,
+          "spoken_to_next_distinct_picture_s": 0.644,
+          "missing_between_last_old_and_replacement": 0,
+          "frame_matches": [
+            936,
+            936
+          ],
+          "max_presented_gap_s": 0.35,
+          "verified_duplex_recording": true,
+          "whole_recording": {
+            "decoded_recording_frames": 1205,
+            "near_black_frames": 13,
+            "near_black_before_first_picture": 13,
+            "near_black_after_first_picture": 0,
+            "ordinary_turn_flow_steps": 83,
+            "median_region_flow_per_s_fraction_height": 0.04329
+          },
+          "pose_windows": {
+            "interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01042,
+                "peak_time_s": 22.051,
+                "p95_fraction_height": 0.0081
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "spoken_interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01856,
+                "peak_time_s": 21.251,
+                "p95_fraction_height": 0.0117
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-1": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00921,
+                "peak_time_s": 8.333,
+                "p95_fraction_height": 0.00447
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-1": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00587,
+                "peak_time_s": 13.533,
+                "p95_fraction_height": 0.00456
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-2": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01856,
+                "peak_time_s": 21.251,
+                "p95_fraction_height": 0.01159
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-3": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0046,
+                "peak_time_s": 28.332,
+                "p95_fraction_height": 0.00309
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-3": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00728,
+                "peak_time_s": 32.881,
+                "p95_fraction_height": 0.00644
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-4": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00364,
+                "peak_time_s": 40.165,
+                "p95_fraction_height": 0.0036
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-4": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01501,
+                "peak_time_s": 46.533,
+                "p95_fraction_height": 0.00507
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            }
+          }
+        },
+        {
+          "call": "pair-2",
+          "complete": true,
+          "input_order": [
+            "p02",
+            "p10",
+            "p03",
+            "p02"
+          ],
+          "decoded_answer_s": [
+            2.498,
+            2.288,
+            12.101,
+            3.914
+          ],
+          "attributed_answer_picture_s": [
+            2.657,
+            2.39,
+            11.776,
+            4.122
+          ],
+          "spoken_to_interrupt_notice_s": 0.492,
+          "spoken_to_last_old_decoded_estimate_s": 2.369,
+          "spoken_to_last_matched_old_picture_s": 0.504,
+          "spoken_to_next_distinct_picture_s": 0.57,
+          "missing_between_last_old_and_replacement": 1,
+          "frame_matches": [
+            1007,
+            1008
+          ],
+          "max_presented_gap_s": 1.95,
+          "verified_duplex_recording": true,
+          "whole_recording": {
+            "decoded_recording_frames": 1418,
+            "near_black_frames": 15,
+            "near_black_before_first_picture": 15,
+            "near_black_after_first_picture": 0,
+            "ordinary_turn_flow_steps": 93,
+            "median_region_flow_per_s_fraction_height": 0.07421
+          },
+          "pose_windows": {
+            "interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0182,
+                "peak_time_s": 22.201,
+                "p95_fraction_height": 0.01525
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.04469,
+                "peak_time_s": 22.201,
+                "p95_fraction_height": 0.03224
+              }
+            },
+            "spoken_interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01501,
+                "peak_time_s": 21.951,
+                "p95_fraction_height": 0.01146
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.04604,
+                "peak_time_s": 21.032,
+                "p95_fraction_height": 0.03206
+              }
+            },
+            "start-1": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0046,
+                "peak_time_s": 7.516,
+                "p95_fraction_height": 0.00447
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-1": {
+              "nose": {
+                "valid_steps": 26,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00515,
+                "peak_time_s": 13.482,
+                "p95_fraction_height": 0.00508
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-2": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00651,
+                "peak_time_s": 20.151,
+                "p95_fraction_height": 0.00482
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-3": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.01905,
+                "peak_time_s": 35.951,
+                "p95_fraction_height": 0.00587
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-3": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00488,
+                "peak_time_s": 40.231,
+                "p95_fraction_height": 0.0036
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-4": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00977,
+                "peak_time_s": 48.485,
+                "p95_fraction_height": 0.00362
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-4": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.03088,
+                "peak_time_s": 54.798,
+                "p95_fraction_height": 0.01329
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            }
+          }
+        },
+        {
+          "call": "pair-3",
+          "complete": true,
+          "input_order": [
+            "p02",
+            "p10",
+            "p03",
+            "p02"
+          ],
+          "decoded_answer_s": [
+            2.593,
+            2.63,
+            3.361,
+            2.399
+          ],
+          "attributed_answer_picture_s": [
+            2.689,
+            2.722,
+            3.483,
+            2.54
+          ],
+          "spoken_to_interrupt_notice_s": 0.417,
+          "spoken_to_last_old_decoded_estimate_s": 4.149,
+          "spoken_to_last_matched_old_picture_s": 0.41,
+          "spoken_to_next_distinct_picture_s": 0.46,
+          "missing_between_last_old_and_replacement": 0,
+          "frame_matches": [
+            812,
+            812
+          ],
+          "max_presented_gap_s": 0.133,
+          "verified_duplex_recording": true,
+          "whole_recording": {
+            "decoded_recording_frames": 1031,
+            "near_black_frames": 13,
+            "near_black_before_first_picture": 13,
+            "near_black_after_first_picture": 0,
+            "ordinary_turn_flow_steps": 53,
+            "median_region_flow_per_s_fraction_height": 0.08439
+          },
+          "pose_windows": {
+            "interrupt": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00364,
+                "peak_time_s": 20.368,
+                "p95_fraction_height": 0.00357
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "spoken_interrupt": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00876,
+                "peak_time_s": 18.935,
+                "p95_fraction_height": 0.00601
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 1,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0288,
+                "peak_time_s": 18.882,
+                "p95_fraction_height": 0.0288
+              }
+            },
+            "start-1": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00488,
+                "peak_time_s": 7.332,
+                "p95_fraction_height": 0.00364
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-1": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.02214,
+                "peak_time_s": 10.651,
+                "p95_fraction_height": 0.01654
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-2": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00728,
+                "peak_time_s": 18.649,
+                "p95_fraction_height": 0.00653
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 1,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0288,
+                "peak_time_s": 18.882,
+                "p95_fraction_height": 0.0288
+              }
+            },
+            "start-3": {
+              "nose": {
+                "valid_steps": 23,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00364,
+                "peak_time_s": 24.851,
+                "p95_fraction_height": 0.00351
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-3": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.0046,
+                "peak_time_s": 28.599,
+                "p95_fraction_height": 0.00347
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "start-4": {
+              "nose": {
+                "valid_steps": 22,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00651,
+                "peak_time_s": 35.798,
+                "p95_fraction_height": 0.00515
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            },
+            "end-4": {
+              "nose": {
+                "valid_steps": 30,
+                "possible_steps": 30,
+                "peak_fraction_height": 0.00977,
+                "peak_time_s": 39.8,
+                "p95_fraction_height": 0.00671
+              },
+              "left_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              },
+              "right_wrist": {
+                "valid_steps": 0,
+                "possible_steps": 30,
+                "peak_fraction_height": null,
+                "peak_time_s": null,
+                "p95_fraction_height": null
+              }
+            }
+          }
+        }
+      ],
+      "warmup_first_sound_s": 3.821,
+      "positive_playback_acks_including_warmup": 1306,
+      "cue_count_including_warmup": 16,
+      "retained_boundary_pcm_ms_in_call_order": [
+        3080.0,
+        2740.0,
+        3660.0
+      ],
+      "median_regular_sound_s": 2.6985,
+      "median_regular_picture_s": 2.8145,
+      "median_recovery_sound_s": 3.702,
+      "median_recovery_picture_s": 3.85,
+      "median_old_sound_s": 3.649,
+      "median_next_distinct_picture_s": 0.57
+    }
+  },
+  "cost_cny": "4.694000",
+  "visual_review": "Source frames with missing identity remain unknown. DWPose results include valid steps. Blind clips prepared; no independent ratings collected.",
+  "decision": "Retain A. B did not consistently shorten the time for a different picture to appear and degraded answer timing and interrupt audio.",
+  "candidate_cpu": {
+    "passed": true,
+    "gpu_used": false,
+    "scope": "Synthetic PCM and source pictures, actual r13 transport",
+    "cases": [
+      {
+        "events": [
+          "interrupt"
+        ],
+        "enabled": false,
+        "queued_ms": [
+          4000
+        ],
+        "tail_last_sample": 10000
+      },
+      {
+        "events": [
+          "interrupt",
+          "interrupt",
+          "cut_audio"
+        ],
+        "enabled": true,
+        "queued_ms": [
+          80,
+          80,
+          80
+        ],
+        "tail_last_sample": 0
+      },
+      {
+        "events": [
+          "cut_audio",
+          "interrupt",
+          "cut_audio"
+        ],
+        "enabled": true,
+        "queued_ms": [
+          4000,
+          80,
+          80
+        ],
+        "tail_last_sample": 0
+      },
+      {
+        "events": [
+          "cut_audio"
+        ],
+        "enabled": true,
+        "queued_ms": [
+          4000
+        ],
+        "tail_last_sample": 10000
+      },
+      {
+        "events": [
+          "cut_audio"
+        ],
+        "enabled": false,
+        "queued_ms": [
+          4000
+        ],
+        "tail_last_sample": 10000
+      }
+    ],
+    "baseline_media_sha": "6bfe2093e714275e62d0745290593b096c5fa5e9578b27f793aa3b45a8dac77f",
+    "candidate_media_sha": "bd8cc4f452763fbc3d3671f37723fa1a345ca2692f457b469298564b9bf4fc88",
+    "gpu_job_submitted": false
+  }
+}

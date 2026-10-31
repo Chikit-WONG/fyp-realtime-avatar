@@ -1,6 +1,8 @@
+import json
 import unittest
+from unittest.mock import Mock
 import zlib
-from benchmark.r13_handoff import align, audible
+from benchmark.r13_handoff import align, audible, session
 
 class PresentedFrameTests(unittest.TestCase):
     def records(self):
@@ -29,5 +31,25 @@ class PresentedFrameTests(unittest.TestCase):
         values=[0,.02,0,.03,.04,0]
         levels=[{"t_ms":20*i,"rms":v} for i,v in enumerate(values)]
         self.assertEqual(audible(levels,0,120),[60])
+
+    def test_last_old_image_counts_repeats_labelled_idle(self):
+        browser,emitted=self.records()
+        for i,(f,e) in enumerate(zip(browser,emitted)):
+            f["t_ms"]=i*50
+            e.update(turn="s:1" if i<10 else ("s:2" if i>=20 else None),source_pts_ms=i*50,generation=1)
+            if i in (10,11):
+                e["index"]=f["source_index"]=9
+        trace=emitted+[{"stage":"playback_open","turn":"s:1","run":"run-one","offset_ms":0},
+                       {"stage":"playback_open","turn":"s:2","run":"run-one","offset_ms":1000}]
+        logs=[{"type":"avatar_audio_start","t_ms":75,"run_id":"run-one","pts_offset_ms":0,"turn_seq":1},
+              {"type":"interrupt","t_ms":500,"turn_seq":1,"idle_from_ms":500},
+              {"type":"avatar_audio_start","t_ms":1000,"run_id":"run-one","pts_offset_ms":1000,"turn_seq":2},
+              {"type":"test_end","t_ms":1250}]
+        inputs=[{"id":"p10","last_spoken_t_ms":20,"scheduled_start_t_ms":0,"sha256":"x"},
+                {"id":"p03","last_spoken_t_ms":850,"scheduled_start_t_ms":475,"sha256":"y"}]
+        path=Mock()
+        path.read_text.return_value=json.dumps(dict(run_id="trial",physical_microphone=False,physical_speaker=False,
+            frames=browser,logs=logs,levels=[],injections=inputs,generated_frame_maps=[]))
+        self.assertEqual(session(path,trace)["barge"]["scheduled_to_last_matched_old_picture_s"],.075)
 
 if __name__=="__main__":unittest.main()
