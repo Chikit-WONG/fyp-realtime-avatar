@@ -27,3 +27,9 @@
 M 记录到三次打断标记，选中和生成的收势提示均为零。正在运行的配置关闭了它所依赖的可选动作模块。这批画面无法验证收势方向的效果。复核版改接实际生效的原生结束和打断方法，并要求核对 worker 收到指令、生成了哪些块、浏览器显示了哪些帧。[逐通结果](../benchmark/results/r13-transition-pilot.json) · [复核方案](../benchmark/r13-transition-confirmation.json)
 
 复核中，**S** 从当前网页会话取得人物，**Q** 从原生入口发送一个生成块的收势指令，**R** 恢复托下巴动作已有的两段收手。三项分别与 A 对照。[S 补丁](../benchmark/candidates/r13-transition-selection-v2.patch) · [Q 补丁](../benchmark/candidates/r13-native-settle.patch)
+
+## 打断时，已经生成的画面去了哪里？
+
+原版 A 的三次打断发生时，网关均已提前收到 2.35 秒的画面。浏览器收到打断通知后，各轮仍分别显示了提前生成的 10、14、13 张不同画面，发送时已标为倾听。接到下一段时，只过了 50～67 毫秒，模型画面的时间却分别往前跳了 2.70、2.50、2.55 秒。三处切换前后的原始画面都在录像中。这些提前生成的画面也可能在做倾听动作，这一计数不能用来推断旧声音还在播放。[测量代码](../benchmark/r13_commit_window.py) · [逐通证据](../benchmark/results/r13-commit-window-pilot.json)
+
+Speculative Sampling 把已经播出的部分保留，允许重做尚未播出的部分。论文在 8 张 B300 上测得，低频指令、长窗口条件下，Sol-H3 从收到新指令到显示新画面的中位数从 4.49 秒降到 1.42 秒。我们借鉴它来追踪打断处前后两张画面能不能接上。语音回答的等待时间、模型连续两帧之间的手部跳动，仍各自测量。[论文表 3](https://arxiv.org/html/2610.20556v1#S4.SS3) · [作者代码](https://github.com/Yubo-Shankui/SpeculativeSampling)
