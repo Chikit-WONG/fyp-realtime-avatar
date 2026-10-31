@@ -1,0 +1,20 @@
+{
+  "scope": "Paired pilot on independent copies of the HPC3 r13 configuration. These are gateway environment overrides, not launch commands.",
+  "case": "../assets/demos/matched-scenario.json",
+  "baseline": {"id": "A", "gateway_overrides": {}},
+  "first_candidate": {"id": "B", "gateway_overrides": {"DH_LIVEACT_PLAYBACK_PACING": "1"}},
+  "first_comparison": "B enables the existing pacing and handoff implementation as a whole. Its difference from A cannot isolate the effect of browser acknowledgements alone.",
+  "controls": [
+    "Keep the audio fixtures, voice, portrait, inference settings, resolution, transport and hardware identical.",
+    "Pair seeds and listening gesture sequences. Log the actual prompts and order, since equal input speech alone does not fix idle gestures.",
+    "Keep warmup separate. Capture several paired runs and retain failures, normal answer endings and interruptions."
+  ],
+  "evidence": [
+    "Log the requested and confirmed interruption boundaries with turn ID, generation and source frame number. Distinguish source time from wall time.",
+    "Match presented RTP timestamps to generated frame identities; report unmatched frames. Leave the last visible old frame unknown if it cannot be attributed.",
+    "Mark answer start, answer end, spoken interruption and replacement playback separately on the recording.",
+    "Compare visible head and wrist displacement around these boundaries, normalised for image scale, alongside blind paired review, repeated frames, black screens, ghosting, and motion during ordinary turns.",
+    "Measure speech end to first answer sound and visible reply frame, interrupt to last old sound and visible old frame, and replacement speech end to the new answer."
+  ],
+  "followup_only_if_needed": "Compare A to a separate copy with DH_LISTEN_HOST_ACTIONS=0 if large idle gestures dominate the review. This is an attribution control. Retain ordinary body motion in a proposed fix."
+}
