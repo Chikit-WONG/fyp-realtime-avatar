@@ -10,6 +10,8 @@ The first paired r13 pilot kept the original playback policy. Pacing left the ol
 
 Disabling active idle gestures made the listening periods quieter. Abrupt hand motion still appeared at an answer ending. [Three paired calls, latency and video](docs/R13_IDLE_GESTURES.md)
 
+The next r13 tests trace skipped video frames and the hand-to-chin gesture separately. [Matched interruption clips and findings](docs/R13_TRANSITION_PILOT.md)
+
 This private team repository contains **editable historical demo sources under [demos/](demos/README.md)**, alongside the public comparison interfaces, evaluation tools and demonstration videos. Teammates can clone, inspect and change the r13 gateway, generator, browser and HPC3 adaptation, plus the historical comparison applications. Conda installations, model weights, private reference voices and live job state stay outside Git. Follow the [source guide](demos/README.md) and [run guide](docs/RUN_DEMOS.md); source availability does not remove the need to install dependencies and validate a fresh GPU allocation.
 
 ## Demo versions

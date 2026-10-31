@@ -10,6 +10,8 @@
 
 关闭主动待机手势后，等待画面更安静，回答收尾仍会出现突然的手部动作。[三轮并排视频和延迟结果](docs/R13_IDLE_GESTURES.zh-CN.md)
 
+后续对照分别追踪视频漏帧和托下巴动作的收势。[同条件打断录像和结果](docs/R13_TRANSITION_PILOT.zh-CN.md)
+
 这个私有团队仓库已在 **[demos/](demos/README.zh-CN.md) 收录可编辑的历史 Demo 源码**，同时保留公开对照接口、评测工具和展示录像。组员可以克隆后修改 r13 的网关、生成端、网页、HPC3 适配，以及其他历史对照应用。Conda 安装、权重、私人参考人声和正在运行的作业状态不放入 Git。请结合[源码说明](demos/README.zh-CN.md)和[运行指南](docs/RUN_DEMOS.zh-CN.md)使用；有源码后仍需准备依赖并验证新的 GPU 作业。
 
 ## 有哪些 Demo

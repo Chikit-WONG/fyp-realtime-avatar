@@ -17,3 +17,13 @@ Each variant gets one separate warm-up and three WebRTC calls with the same reco
 **Follow-up candidate R** restores the second release stage for `think` alone. The CPU test of the loaded gateway checked all 18 registered gestures. Only `think` changed, and an explicit zero still disables its release. A browser test with an explicit hand gesture and early and late interruption is prepared separately. [Patch](../benchmark/candidates/r13-think-release.patch)
 
 Apply each patch in its own checkout of r13. The original remains the comparison baseline.
+
+## What the first run showed
+
+All nine formal calls recorded both voices, a spoken interruption and a reply after it. All 12,728 browser frame callbacks matched an emitted source frame. After the initial picture, no recording returned to near-black. View the [first spoken interruption](../assets/demos/r13-transition-pilot-first-barge.mp4) and the [second normal answer ending](../assets/demos/r13-transition-pilot-second-answer-end.mp4). Both clips show A on the left and F on the right.
+
+Ordinary answer sound / picture medians were 2.05 / 2.58 s in A and 1.93 / 2.34 s in F. The old voice stopped 0.37 s after a spoken interruption in A and 0.61 s in F. The largest picture changes varied among the three matched calls. F's proposed endpoint adjustment produced no positive trace event. In ordinary r13 playback the avatar belongs to the active session even when the optional playback pacer is absent.
+
+M recorded three interrupt markers but no selected or rendered settling prompt. The running profile has its optional motion module switched off. These images cannot establish the effect of the proposed settling direction. The next test uses the installed native end and interrupt paths, with evidence required at the worker and in the displayed frames. [Per-call results](../benchmark/results/r13-transition-pilot.json) · [Confirmation protocol](../benchmark/r13-transition-confirmation.json)
+
+In the confirmation, **S** obtains the avatar from its owning web session, **Q** sends one worker-owned settling stage from the native boundary, and **R** exercises the existing two-stage release for the chin gesture. They are separate treatments. [S patch](../benchmark/candidates/r13-transition-selection-v2.patch) · [Q patch](../benchmark/candidates/r13-native-settle.patch)

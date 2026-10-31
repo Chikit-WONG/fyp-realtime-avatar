@@ -3,9 +3,10 @@
   "arms": {
     "A": "Original r13, playback pacing off, active listening gestures on.",
     "R": "A plus one additional generator release stage for the registered think gesture only. All other gesture durations and explicit disable behaviour match A.",
+    "Q": "A plus one bounded motion-continuation stage on the native, installed end/interruption and reset methods. Explicit gesture or scene ownership takes precedence; the optional motion module remains off.",
     "S": "A plus video-only tail selection connected to the actual current session and avatar. Ignore dead, parked, aborted, mismatched or unmapped turns. Use true 20-Hz backlog bounds. Audio scheduling matches A."
   },
-  "arms_in_order": ["R", "A", "S"],
+  "arms_in_order": ["R", "A", "Q", "S"],
   "controls": "Fresh models per arm, same three verified H100 UUIDs on the same node, same portrait, voice, recorded audio and seeded idle cues. Response text and generated movements can vary.",
   "per_arm": {
     "warmup": ["p01"],

@@ -1,0 +1,107 @@
+--- a/demos/dh-engine-r13/app/server/avatar/live.py
++++ b/demos/dh-engine-r13/app/server/avatar/live.py
+@@ -905,6 +905,8 @@
+         if force:
+             self._pending_action = ""
+         self._action_frames0 = None
++        if await _fyp_q_send(self):
++            return
+         await self.set_prompt(self.LISTEN_PROMPT)
+ 
+     async def play_backchannel(self, pcm: bytes) -> None:
+@@ -1204,6 +1206,7 @@
+         # Speech already queued; idle padding after this must not be treated
+         # as leftover lips if the user interrupts while the mouth is catching up.
+         self.speech_end_sec = self.fed_sec
++        _fyp_q_arm(self, "end")
+         self._listen_hold = False
+         self._last_turn_end_at = time.monotonic()
+         if not self.alive and not turn.started.is_set():
+@@ -1275,6 +1278,7 @@
+         finish; leftover TTS past that point is truncated.  Safe to call more
+         than once; the LiveAct run is not cancelled.
+         """
++        _fyp_q_arm(self, "interrupt")
+         self.abort_playback()
+         self._last_turn_end_at = time.monotonic()
+         await self.set_user_speech_burst(False)
+@@ -1404,6 +1408,9 @@
+                     self.video_frames += int(payload.get("frames") or 0)
+                     self._last_chunk_at = time.monotonic()
+                     chunk_prompt = str(payload.get("prompt") or "")
++                    if "Continue the motion from the preceding video frames." in chunk_prompt:
++                        from engine import av_trace
++                        av_trace.event("fyp_q_rendered",run=self.run_id,index=payload.get("index"),prompt=chunk_prompt)
+                     if chunk_prompt and chunk_prompt != self.LISTEN_PROMPT[:60]:
+                         log.info("[%s] chunk %s used prompt: %s", self.sid, payload.get("index"), chunk_prompt[:60])
+                     await self.send_json({
+@@ -1533,3 +1540,58 @@
+         on_timing=None,
+         lease=lease,
+     )
++
++"""A bounded body direction on the active native speech-to-listen path."""
++_FYP_Q_PROMPT = (
++    "Continue the motion from the preceding video frames. The body stays in its "
++    "current position; an ongoing movement continues in its present direction "
++    "in smaller steps and comes gently to rest. Resting limbs remain where they "
++    "are. The lips relax as the voice ends. The camera and framing stay fixed."
++)
++
++def _fyp_q_arm(live,kind):
++    from engine import av_trace
++    turn=getattr(live,"turn",None)
++    if turn is None or not live.run_id or turn.real_end_sec<=turn.offset_sec:return
++    old=getattr(live,"_fyp_q_mark",None)
++    if old and old["sid"]==live.sid and old["run"]==live.run_id and old["turn"] is turn and old["kind"]==kind:return
++    frame=live.video_frames
++    anchor=frame if kind=="interrupt" else max(frame,round(turn.real_end_sec*live.fps))
++    live._fyp_q_mark=dict(sid=live.sid,run=live.run_id,turn=turn,kind=kind,anchor=anchor,sent=False)
++    av_trace.event("fyp_q_armed",run=live.run_id,kind=kind,frame=frame,anchor=anchor)
++
++def _fyp_q_owned(live,mark):
++    return bool(mark and mark["sid"]==live.sid and mark["run"]==live.run_id
++                and mark["turn"] is live.turn and not live._closed and live.alive
++                and (live.turn.ended or live.turn.aborted)
++                and live.video_frames<=mark["anchor"]+round(2.4*live.fps))
++
++async def _fyp_q_send(live):
++    from engine import avatar_actions,avatar_scene,av_trace
++    mark=getattr(live,"_fyp_q_mark",None)
++    if not _fyp_q_owned(live,mark):return False
++    if mark["sent"]:return True
++    # The registered gesture retains exclusive ownership of its descent.
++    if avatar_actions.busy(live) or avatar_scene.cue_busy(live) or avatar_scene.busy(live):
++        return True
++    if mark["kind"]=="end" and live.video_frames+round(live.STEADY_CHUNK_SEC*live.fps)<mark["anchor"]:
++        return False
++    lock=getattr(live,"_dh_gesture_lock",None)
++    if lock is None:lock=live._dh_gesture_lock=asyncio.Lock()
++    if lock.locked():return True
++    async with lock:
++        if not _fyp_q_owned(live,mark) or mark is not getattr(live,"_fyp_q_mark",None):
++            return False
++        prompt=avatar_scene.compose(live,_FYP_Q_PROMPT)
++        rest=avatar_scene.compose(live,live.LISTEN_PROMPT)
++        mark["sent"]=True
++        try:
++            # The worker owns the expiry. No timer delays VAD, PCM or a subsequent turn.
++            await asyncio.wait_for(live.client.set_prompt(live.run_id,prompt,stages=1,after=rest),1.)
++        except Exception as exc:
++            av_trace.event("fyp_q_ack_unknown",run=mark["run"],kind=mark["kind"],error=type(exc).__name__)
++            return True
++        if _fyp_q_owned(live,mark) and mark is live._fyp_q_mark:
++            live._prompt=rest
++        av_trace.event("fyp_q_ack",run=mark["run"],kind=mark["kind"],frame=live.video_frames)
++        return True
+--- a/demos/dh-engine-r13/app/engine/playback_rewind.py
++++ b/demos/dh-engine-r13/app/engine/playback_rewind.py
+@@ -619,6 +619,8 @@
+         return result
+ 
+     async def drive_interrupt(self):
++        from server.avatar.live import _fyp_q_arm
++        _fyp_q_arm(self,'interrupt')
+         try:
+             try:
+                 async with self._feed_lock:
