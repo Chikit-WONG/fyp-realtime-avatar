@@ -18,7 +18,7 @@ Status reviewed on **2026-10-29**. “Ran previously” means actual browser ses
 | **r13 + 2× super-resolution candidate** | Intended output increase from 352 × 608 to 704 × 1216. | GPU quality/delay/interruption comparison pending. Upscaling does not solve pose jumps. | Prepared candidate, not a better validated release. |
 | **LiveAct r6b** | Some natural normal-conversation clips with face, hand and body motion; sampled clips had no obvious ghosting or progressive colour drift. | Longer reply waits; old motion continuing after interruption was reported; stalls and prolonged stability remain unresolved. | Historical visual comparison. Ran on 3 × H100; r8 is its later launch wrapper. |
 | **LiveAct v8** | Earlier complete demo with idle animation and pose handoff. | Early continuity/interrupt issues; incomplete comparable browser measurements. | Preserved original baseline. r6b is the selected LiveAct showcase version. |
-| **MuseTalk R8c** | Short replies were steady; mainly animates the mouth over a stable portrait. Lower tested GPU allocation. | Body largely fixed. Active-answer interruption, sustained sessions and full lip-sync acceptance were not completed. | Historical lightweight comparison. Ran on 2 × H100. |
+| **MuseTalk R8c** | Short replies were steady; mainly animates the mouth over a stable portrait. Lower tested GPU allocation. | Body largely fixed. One matched interruption and recovery has been recorded. Long-session stability and lip-sync quality need further evaluation. | Historical lightweight comparison. Ran on 2 × H100. |
 | **Public OAC + LiveAct** | Public dependency records, project-authored LiveAct interface, common speech/video test path. | CPU integration checked; complete GPU conversations still unaccepted. | Reproducibility/transfer candidate; distinct from r6b and r13. |
 | **Public OAC + FlashHead Lite** | Lightweight streaming portrait candidate with OAC's handler and the shared speech stack. | No accepted project end-to-end results yet. | Prepared public comparison. |
 | **Public OAC + MuseTalk 1.5** | Mouth-focused public candidate with the same speech stack and inputs. | Not the historical R8c runtime; complete GPU acceptance pending. | Prepared public comparison. |
@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/2adecf61-52e7-4003-86d7-22ff166f058a
 
 **LiveAct r6b matched recording (70 seconds).** The spoken interruption starts around 32 seconds. The recording includes both voices, the replacement answer and the next turn. [Watch the full recording](assets/demos/liveact-r6b-answer-interrupt-recover.mp4)
 
-MuseTalk R8c has verified short-turn metrics, but no suitable archived interruption recording was found. Its matched video remains pending. Source hashes, editing boundaries and missing items are in the [video manifest](assets/demos/manifest.json).
+**MuseTalk R8c matched recording (69 seconds).** At about 30s the user interrupts the longer answer. The clip includes the replacement reply and the next question, with both voices at original speed. [Watch the recording](assets/demos/musetalk-r8c-answer-interrupt-recover.mp4)
 
 ## One shared presentation case
 
@@ -56,7 +56,7 @@ The three historical demos will use the **same WAV files**, not merely similar t
 4. About 1.2 seconds after answer audio begins, interrupt by speaking “请用一句话推荐一种早餐。”
 5. After the replacement answer, repeat the artificial-intelligence question to show recovery.
 
-Record input and output audio, real waiting, leftover speech/motion, pose jumps and failures. Keep original speed and full source recordings. The reused r13 clip covers this case; **r6b is available above and R8c is pending**. This is a same-input whole-system demonstration: voices, reference poses, pipelines and allocations differ. It is not a renderer-only latency ablation. See the [recording protocol](docs/MEETING_DEMOS.md).
+Record input and output audio, real waiting, leftover speech/motion, pose jumps and failures. Keep original speed and full source recordings. The reused r13 clip covers this case; **all three recordings are available above**. This is a same-input whole-system demonstration: voices, reference poses, pipelines and allocations differ. It is not a renderer-only latency ablation. See the [recording protocol](docs/MEETING_DEMOS.md).
 
 ## How to run
 

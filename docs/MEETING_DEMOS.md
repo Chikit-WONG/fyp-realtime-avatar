@@ -30,7 +30,7 @@ The October 30 LiveAct run completed the matched sequence. Both the prerecorded 
 
 - r13: verified 68-second same-case excerpt reused; question and generated audio included.
 - r6b: 70-second matched recording available, including speech interruption at about 32 seconds. The separate 18-second clip shows normal conversation.
-- R8c: short normal-turn metrics exist; matched interruption recording pending.
+- R8c: 69-second matched recording available. Spoken interruption begins around 30 seconds.
 
 Budget/readiness checks remain in local operation records, outside Git. Previously cancelled duplicate recording jobs stay cancelled. Preserve unrelated held allocations. A matching pair may be recorded only after its fresh launcher, budget and browser checks pass. Keep every failure and release GPUs immediately after collection.
 
