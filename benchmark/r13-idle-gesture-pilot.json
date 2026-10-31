@@ -1,0 +1,30 @@
+{
+  "id": "r13-active-idle-gestures-v1",
+  "parent_baseline": "r13 original playback policy",
+  "arms": {
+    "A": {"internal_dir":"A","DH_LISTEN_HOST_ACTIONS":"1"},
+    "H0": {"internal_dir":"B","DH_LISTEN_HOST_ACTIONS":"0"}
+  },
+  "common": {
+    "DH_LIVEACT_PLAYBACK_PACING":"0",
+    "DH_AV_TRACE":"1",
+    "portrait_resolution":[352,608],
+    "worker_seed":42,
+    "cue_bag_seeds":[4242,4243],
+    "face_dwell_s":6,
+    "host_dwell_s":12.5,
+    "post_first_and_replacement_reply_quiet_observation_s":15
+  },
+  "design":"Run H0 first and A second, once each in a fresh service process on the same three checked H100s. Each arm gets a separate p01 warmup and three fresh formal browser calls. All four input waveforms, the relative interruption trigger and the listening opportunities are identical. The 15 s scripted holds are never counted as reply latency.",
+  "sequence":"In every formal call play p02, then p10 and spoken p03 during the long answer. Ask p02 again after the replacement answer finishes.",
+  "case":"../assets/demos/matched-scenario.json",
+  "manipulation_check":"Count actual attempts and returned host cues per formal session. Distinguish these from ordinary listening cues, spontaneous model motion, parked sessions and warmups. Leave a null comparison inconclusive if the baseline did not actually initiate host cues.",
+  "primary_visual_anchors":{
+    "normal_answer_end":"End of the final sustained voiced segment of the first normal answer in the browser's return-only PCM meter.",
+    "spoken_interruption":"First audible sample (abs PCM > 0.003) of the pinned p03 recording.",
+    "replacement_reply":"First presented response picture uniquely attributable to p03."
+  },
+  "visual_checks":"Review original-speed paired clips for every anchor in every round. Measure peak adjacent nose and reliably visible wrist displacement within +/-0.75 seconds, normalized by portrait height. Also locate the strongest adjacent pixel changes and inspect those frames. Missing hands are unmeasurable. Pixel change alone does not distinguish a natural gesture from a pose jump.",
+  "timing":"Regular question to first decoded answer and first presented answer picture; spoken interruption to last old sound and first distinct picture; replacement speech end to first new sound and attributable picture. State any missing attribution. Report paired individual rounds and descriptive medians.",
+  "scope":"HPC3 headless Chromium uses prerecorded speech and captures real returned video. Preserve the original r13, prior pacing experiment and CPU-only short-tail patch. Three pairs are a small engineering pilot."
+}
