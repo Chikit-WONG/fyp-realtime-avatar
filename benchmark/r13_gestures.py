@@ -14,10 +14,16 @@ def observations(data,metrics,trace):
     start=metrics["recording_origin_ms"]
     turns=metrics["turns"];barge=metrics["barge"]
     anchors={"normal_answer_end":None,"spoken_interruption":None,"replacement_reply":None}
+    quiet={}
     if len(turns)==4 and [t["fixture"] for t in turns]==["p02","p10","p03","p02"]:
         anchors.update(normal_answer_end=end_of_answer(data,turns[0],turns[1]["input_start_ms"]),
                        spoken_interruption=barge.get("estimated_spoken_start_ms") if barge else None,
                        replacement_reply=turns[2]["first_attributed_ms"])
+        for name,idx in (("after_normal",0),("after_replacement",2)):
+            next_input=turns[idx+1]["input_start_ms"]
+            end=end_of_answer(data,turns[idx],next_input)
+            if end is not None and start is not None and next_input-end>=15000:
+                quiet[name]=[round((end-start)/1000,4),round((end-start)/1000+15,4)]
     matched,_=align(data["frames"],trace)
     clocks=[(frame_time(f),e["mono_ns"]/1e6) for f,e in matched if e is not None]
     # Use same-call, locally adjacent emitted/presented matches. Cue timestamps are diagnostic estimates.
@@ -35,4 +41,4 @@ def observations(data,metrics,trace):
                          "same_rendered_run":e["run"] in visible_runs,"parked_owner":e["sid"]=="parked",
                          "approx_recording_s":round((shown_at-start)/1000,3)})
     anchors={k:round((v-start)/1000,4) if v is not None and start is not None else None for k,v in anchors.items()}
-    return {"anchors":anchors,"presented_matches_used_for_clock":len(clocks),"cues_during_formal_capture":cues}
+    return {"anchors":anchors,"quiet_observations_s":quiet,"presented_matches_used_for_clock":len(clocks),"cues_during_formal_capture":cues}

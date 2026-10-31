@@ -32,6 +32,23 @@ class PresentedFrameTests(unittest.TestCase):
         levels=[{"t_ms":20*i,"rms":v} for i,v in enumerate(values)]
         self.assertEqual(audible(levels,0,120),[60])
 
+    def test_speculative_open_needs_unique_emitted_and_displayed_turn(self):
+        browser,emitted=self.records()
+        for i,(f,e) in enumerate(zip(browser,emitted)):
+            f["t_ms"]=50*i
+            e["source_pts_ms"]=50*i
+        opens=[dict(stage="playback_open",turn=k,run="run-one",offset_ms=0) for k in ("s:1","unused")]
+        path=Mock()
+        path.read_text.return_value=json.dumps(dict(run_id="example",physical_microphone=False,physical_speaker=False,frames=browser,
+            logs=[dict(type="avatar_audio_start",t_ms=40,turn_seq=1,run_id="run-one",pts_offset_ms=0),
+                  dict(type="test_end",t_ms=1300)],levels=[],generated_frame_maps=[],
+            injections=[dict(id="p02",scheduled_start_t_ms=0,last_spoken_t_ms=15,sha256="x")]))
+        selected=session(path,emitted+opens)["turns"][0]
+        self.assertEqual(selected["trace_turn"],"s:1")
+        self.assertEqual(selected["first_attributed_presented_reply_s"],.035)
+        emitted[2]["turn"]="unused"
+        self.assertIsNone(session(path,emitted+opens)["turns"][0]["first_attributed_presented_reply_s"])
+
     def test_last_old_image_counts_repeats_labelled_idle(self):
         browser,emitted=self.records()
         for i,(f,e) in enumerate(zip(browser,emitted)):

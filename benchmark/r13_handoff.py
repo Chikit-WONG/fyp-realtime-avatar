@@ -73,10 +73,22 @@ def session(path, trace, fixtures=None):
         starts=[e for e in events("avatar_audio_start") if end-300<=e["t_ms"]<until]
         start=starts[0] if len(starts)==1 else None
         trace_turn=None
+        turn_resolution=None
         if start:
             opened={e["turn"] for e in trace if e.get("stage")=="playback_open" and e.get("run")==start.get("run_id")
                     and abs(e["offset_ms"]-start.get("pts_offset_ms",-100000))<5}
-            if len(opened)==1:trace_turn=opened.pop()
+            if len(opened)==1:
+                trace_turn=next(iter(opened))
+                turn_resolution="unique_open"
+            elif len(opened)>1:
+                # Speculative opens can share a source offset, then close without emitting a single picture.
+                emitted={e.get("turn") for e in trace if e.get("stage")=="emitted" and e.get("run")==start.get("run_id")} & opened
+                presented={e.get("turn") for f,e in frames if e and e.get("run")==start.get("run_id")
+                           and end<=frame_time(f)<until and e.get("source_pts_ms") is not None
+                           and e["source_pts_ms"]>=start["pts_offset_ms"]-1} & opened
+                if len(emitted)==1 and emitted==presented:
+                    trace_turn=next(iter(emitted))
+                    turn_resolution="sole_emitter_and_presenter_among_duplicate_opens"
         # Replacement can contain residual old sound after speech end; require a distinct quiet interval before attribution.
         first_sound=None
         candidates=audible(levels,end,until)
@@ -95,7 +107,7 @@ def session(path, trace, fixtures=None):
         first_frame=frame_time(matching[0][0]) if matching else None
         trans=[e.get("text") for e in events("asr_final") if end-300<=e["t_ms"]<until]
         turns.append(dict(fixture=inj["id"],input_sha256=inj["sha256"],input_start_ms=inj["scheduled_start_t_ms"],speech_end_ms=end,
-            asr=trans,turn_seq=start.get("turn_seq") if start else None,trace_turn=trace_turn,
+            asr=trans,turn_seq=start.get("turn_seq") if start else None,trace_turn=trace_turn,turn_resolution=turn_resolution,
             first_decoded_voice_s=seconds(first_sound,end),first_attributed_presented_reply_s=seconds(first_frame,end),
             first_decoded_ms=first_sound,first_attributed_ms=first_frame))
     interrupt=next((i for i,v in enumerate(inputs) if v["id"]=="p03"),None)

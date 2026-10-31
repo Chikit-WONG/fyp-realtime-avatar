@@ -12,6 +12,8 @@ The contribution is the team's verified design, implementation, evaluation and a
 
 ## Work order
 
+The pacing and active-gesture pilots are complete. Keep A as the baseline. The next visual test can separate skipped intermediate frames at handoff from large motion already present in consecutive generated frames. [Pacing results](R13_PACING_PILOT.md) · [Idle gesture results and videos](R13_IDLE_GESTURES.md)
+
 1. **Baseline and documentation.** Freeze r13 and original evidence; keep r6b, v8 and R8c unchanged. Maintain the bilingual version catalogue, honest run guide and reviewed video provenance.
 2. **Matched demonstrations are complete.** The three original-speed recordings include the same questions, spoken interruption and recovery. See the [recording protocol](MEETING_DEMOS.md).
 3. **Targeted r13 diagnosis.** Align input, end-of-turn, cancellation, queue, displayed-frame and generator-state events. Review answer onset/end and interruption/recovery separately. Determine whether obsolete queued frames, a pose reset, reference conditioning or idle handoff caused each jump.
