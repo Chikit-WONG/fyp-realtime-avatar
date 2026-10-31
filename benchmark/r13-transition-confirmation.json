@@ -1,0 +1,24 @@
+{
+  "purpose": "Separate returning the think gesture to its declared release length from corrected ordinary-playback frame selection.",
+  "arms": {
+    "A": "Original r13, playback pacing off, active listening gestures on.",
+    "R": "A plus one additional generator release stage for the registered think gesture only. All other gesture durations and explicit disable behaviour match A.",
+    "S": "A plus video-only tail selection connected to the actual current session and avatar. Ignore dead, parked, aborted, mismatched or unmapped turns. Use true 20-Hz backlog bounds. Audio scheduling matches A."
+  },
+  "arms_in_order": ["R", "A", "S"],
+  "controls": "Fresh models per arm, same three verified H100 UUIDs on the same node, same portrait, voice, recorded audio and seeded idle cues. Response text and generated movements can vary.",
+  "per_arm": {
+    "warmup": ["p01"],
+    "formal_calls": 3,
+    "standard_sequence": ["p02", "p10", "p03", "p02"],
+    "held_out_calls": [
+      {"name": "stress-early", "inputs": ["p02","p11","p12","p02"], "injection_delay_after_detected_reply_sound_ms": 350},
+      {"name": "stress-late", "inputs": ["p02","p11","p12","p02"], "injection_delay_after_detected_reply_sound_ms": 1850}
+    ]
+  },
+  "held_out_texts": {
+    "p11": "请你用手指托着下巴，慢慢说三句话，介绍怎样做好小组项目。",
+    "p12": "等一下，把手放下来。只用一句话推荐一种早餐。"
+  },
+  "acceptance": "Apply the same three event windows and latency limits as r13-transition-pilot.json. Keep held-out and formal results separate. Verify which spoken action was recognized, the generated action plan, and whether the avatar actually showed the requested pose; a missing gesture is not a successful release. A spoken interruption must match the in-flight turn and be heard in the two-way recording."
+}

@@ -1,0 +1,113 @@
+--- a/demos/dh-engine-r13/app/engine/media.py
++++ b/demos/dh-engine-r13/app/engine/media.py
+@@ -1122,6 +1122,13 @@
+                 # PCM coverage is half-open. Later transport silence cannot
+                 # authorize the frame at its end (or future unmatched mouths).
+                 played = min(played, self._completed_speech_end - 1e-9)
++            ref = getattr(self, "_fyp_owner_transport", None)
++            transport = ref() if ref else None
++            if transport is not None:
++                adjusted = end_cursor(transport, played)
++                if adjusted > played + 0.001:
++                    av_trace.event("fyp2_end_cursor", run=self._source_run_id, shift_ms=round((adjusted-played)*1000))
++                played = adjusted
+             self._note_lag(played)
+             # Leave sync on the audio clock, not on the newest frame: LiveAct
+             # buffers ahead and would look caught up with the mouth on screen.
+@@ -1153,6 +1160,11 @@
+             head_idle = self._is_idle_pts(self._frames[0][1])
+             skip_count = 0 if head_idle else (
+                 eligible - 1 if endpoint_known else int(eligible > 4))
++            if not self._retiring_pending and not self._retiring_range and not self._silence_from:
++                count = speech_skips(self._frames, eligible, played, skip_count)
++                if count < skip_count:
++                    av_trace.event("fyp2_preserved", run=self._source_run_id, index=self._frames[0][0], eligible=eligible)
++                skip_count = count
+             for _ in range(skip_count):
+                 skipped = self._frames.pop(0)
+                 if not endpoint_known:
+@@ -1167,7 +1179,14 @@
+                 # A depleted idle prefix must not expose a future viseme before
+                 # its shared audio epoch. Wait for the clock, never repeat.
+                 return False
+-            return self._draw(self._frames[0])
++            drawn = self._draw(self._frames[0])
++            if (drawn and self._started_at is not None and not head_idle
++                    and not self._retiring_pending and not self._retiring_range and not self._silence_from):
++                gain = cadence_gain(played,self._drawn_pts,self.fps)
++                self._started_at -= gain
++                if gain > .001:
++                    av_trace.event("fyp2_cadence",run=self._source_run_id,index=self._drawn,gain_ms=round(gain*1000,1))
++            return drawn
+         if self._frames and not self._is_idle_pts(self._frames[0][1]):
+             self._drop_spoken_frames()
+         return self._play_unique_idle(idle_only=True)
+@@ -1263,6 +1282,8 @@
+         self.ice_servers = ice_servers or []
+         # The browser used to report playback_done; with server-side playback
+         # the audio track is the only thing that knows when a turn is over.
++        import weakref
++        video._fyp_owner_transport = weakref.ref(self)
+         self.control = control
+         from .idle_pacing import IdlePacer
+         self.idle_pacer = IdlePacer(video) if getattr(video, "_continuous_handoff", False) else None
+@@ -1917,3 +1938,59 @@
+             if gate is not None and not gate():
+                 continue
+             await session.on_audio(chunk)
++
++
++"""Video-only tail selection for ordinary playback, tied to the actual session and source run."""
++import math
++
++def owned_avatar(transport):
++    ref=getattr(transport,"_response_session",None)
++    session=ref() if ref else None
++    live=getattr(session,"_avatar_live",None)
++    if (live is None or getattr(live,"_closed",True) or not live.run_id
++            or session.sid!=getattr(transport,"_response_sid",None)
++            or live.sid!=session.sid or live.run_id!=transport.video._source_run_id):
++        return None
++    return live
++
++def select_reason(transport,reason):
++    tag=(transport._trace_turn,reason)
++    if getattr(transport,"_fyp_last_reason",None)!=tag:
++        transport._fyp_last_reason=tag
++        av_trace.event("fyp2_tail_state",turn=tag[0],run=transport.video._source_run_id,reason=reason)
++
++def end_cursor(transport, legacy):
++    video,audio=transport.video,transport.audio
++    if not transport._bot_done or video._display!="sync":
++        return legacy
++    if (transport._speech_sample0 is None or transport._held or video._silence_from
++            or video._retiring_range or video._retiring_pending or transport._feedback):
++        select_reason(transport,"not_an_active_normal_end")
++        return legacy
++    live=owned_avatar(transport)
++    turn=getattr(live,"turn",None)
++    if turn is None or not turn.ended or turn.aborted or abs(turn.offset_sec-video.pending_offset)>.001:
++        select_reason(transport,"no_matching_completed_source_turn")
++        return legacy
++    remaining=audio.queued
++    if not 0<=remaining<1.:
++        return legacy
++    sent=(audio.spoken_samples-transport._speech_sample0)/audio.sample_rate
++    end=video.pending_offset+sent+remaining
++    if sent<=0 or abs(end-turn.real_end_sec)>max(1/audio.sample_rate,1/max(1,live.sr))+1e-9:
++        select_reason(transport,"unmapped_source_audio")
++        return legacy
++    select_reason(transport,"verified_source_audio")
++    heard=video.pending_offset+sent
++    return max(legacy,min(heard-1e-9,legacy+min(.35,max(0.,heard-legacy))*(1.-remaining)))
++
++def cadence_gain(head,shown,fps):
++    if shown is None or not math.isfinite(head):return 0.
++    return min(.25/fps,max(0.,head-shown-1/fps)*.25)
++
++def speech_skips(frames,eligible,head,legacy):
++    # Five 20-Hz records span 200ms. The earlier 150ms limit was too short
++    # to handle a real catch-up that only activates beyond four eligible frames.
++    if legacy and 1<eligible<=6 and head-frames[0][1]<=.255:
++        return 0
++    return legacy

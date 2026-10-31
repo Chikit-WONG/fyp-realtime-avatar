@@ -1,6 +1,7 @@
 import json
+from pathlib import Path
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import zlib
 from benchmark.r13_handoff import align, audible, session
 
@@ -72,6 +73,10 @@ class PresentedFrameTests(unittest.TestCase):
         inputs[1].update(id="p12",kind="barge")
         path.read_text.return_value=json.dumps(dict(run_id="holdout",physical_microphone=False,physical_speaker=False,
             frames=browser,logs=logs,levels=[],injections=inputs,generated_frame_maps=[]))
-        self.assertEqual(session(path,trace)["barge"]["scheduled_to_last_matched_old_picture_s"],.075)
+        with patch("benchmark.r13_handoff.leading_speech_ms",return_value=5) as start:
+            measured=session(path,trace,Path("fixtures"))["barge"]
+        start.assert_called_once_with(Path("fixtures/p12.wav"),"y")
+        self.assertEqual(measured["estimated_spoken_start_ms"],480)
+        self.assertEqual(measured["scheduled_to_last_matched_old_picture_s"],.075)
 
 if __name__=="__main__":unittest.main()
