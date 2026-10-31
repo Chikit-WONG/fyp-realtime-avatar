@@ -1,0 +1,106 @@
+--- a/demos/dh-engine-r13/app/engine/motion.py
++++ b/demos/dh-engine-r13/app/engine/motion.py
+@@ -211,7 +211,7 @@
+         held = listen_over_hand(prompt)
+         if held:
+             return held
+-    return base
++    return direction(live) or base
+ 
+ 
+ def listen_reset_text(live) -> str | None:
+@@ -233,6 +233,8 @@
+     if speaking and "The hand stays against the cheek." in current:
+         return current
+     replacement = speaking_prompt(live) if speaking else listening_prompt(live)
++    if replacement == SETTLE:
++        return replacement
+     if "The hand stays against the cheek." not in (replacement or ""):
+         return None
+     return replacement
+@@ -519,6 +521,7 @@
+         return await original_flush(self, *args, **kwargs)
+ 
+     async def end_turn(self, *args, **kwargs):
++        arm(self, 'end')
+         result = await original_end_turn(self, *args, **kwargs)
+         turn = getattr(self, "turn", None)
+         if turn is not None:
+@@ -546,6 +549,7 @@
+         return result
+ 
+     async def interrupt(self, *args, **kwargs):
++        arm(self, 'interrupt')
+         turn = getattr(self, "turn", None)
+         previous = getattr(self, "_dh_settle_task", None)
+         if previous is not None and not previous.done():
+@@ -692,3 +696,46 @@
+     if task is not None:
+         task.cancel()
+         await asyncio.gather(task, return_exceptions=True)
++
++"""Scope a generator direction to one actual speaking-to-listening boundary."""
++from . import av_trace
++
++SETTLE = (
++    "Continue the motion from the immediately preceding video frames. "
++    "The seated person's body stays in its current position. Any movement already "
++    "under way follows the same path with gradually smaller steps until it settles. "
++    "Still limbs stay where they are. The lips close gently, gaze stays attentive, "
++    "the camera and framing remain fixed."
++)
++
++
++def arm(live, kind):
++    turn = getattr(live, "turn", None)
++    run = getattr(live, "run_id", None)
++    if not run or not turn or turn.real_end_sec <= turn.offset_sec:
++        return
++    previous = getattr(live, "_fyp_settle", None)
++    if previous and previous[:3] == (run, turn, kind):
++        return
++    frame = live.video_frames
++    first = frame if kind == "interrupt" else max(frame, round(turn.real_end_sec * live.fps))
++    live._fyp_settle = (run, turn, kind, first, False)
++    av_trace.event("fyp_settle_armed", run=run, kind=kind, frame=frame, anchor=first)
++
++
++def direction(live):
++    mark = getattr(live, "_fyp_settle", None)
++    if not mark:
++        return None
++    run, turn, kind, first, used = mark
++    if (run != live.run_id or turn is not live.turn or getattr(live, "_closed", False)
++            or getattr(live, "_dh_listen_hand_action", None)
++            or getattr(live, "_pending_action", None)):
++        return None
++    # A rewind can move the source clock backwards. The cut preserves the same motion history.
++    if live.video_frames > first + round(1.6 * live.fps) or (kind == "end" and not turn.ended):
++        return None
++    if not used:
++        live._fyp_settle = (run, turn, kind, first, True)
++        av_trace.event("fyp_settle_selected", run=run, kind=kind, frame=live.video_frames)
++    return SETTLE
+--- a/demos/dh-engine-r13/app/engine/playback_rewind.py
++++ b/demos/dh-engine-r13/app/engine/playback_rewind.py
+@@ -619,6 +619,8 @@
+         return result
+ 
+     async def drive_interrupt(self):
++        from . import motion
++        motion.arm(self, 'interrupt')
+         try:
+             try:
+                 async with self._feed_lock:
+--- a/demos/dh-engine-r13/app/server/avatar/live.py
++++ b/demos/dh-engine-r13/app/server/avatar/live.py
+@@ -1404,6 +1404,9 @@
+                     self.video_frames += int(payload.get("frames") or 0)
+                     self._last_chunk_at = time.monotonic()
+                     chunk_prompt = str(payload.get("prompt") or "")
++                    if chunk_prompt.startswith("Continue the motion from the immediately preceding"):
++                        from engine import av_trace
++                        av_trace.event("fyp_settle_rendered",run=self.run_id,index=payload.get("index"),prompt=chunk_prompt)
+                     if chunk_prompt and chunk_prompt != self.LISTEN_PROMPT[:60]:
+                         log.info("[%s] chunk %s used prompt: %s", self.sid, payload.get("index"), chunk_prompt[:60])
+                     await self.send_json({

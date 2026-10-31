@@ -10,6 +10,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 import wave
 import zlib
@@ -110,12 +111,16 @@ def session(path, trace, fixtures=None):
             asr=trans,turn_seq=start.get("turn_seq") if start else None,trace_turn=trace_turn,turn_resolution=turn_resolution,
             first_decoded_voice_s=seconds(first_sound,end),first_attributed_presented_reply_s=seconds(first_frame,end),
             first_decoded_ms=first_sound,first_attributed_ms=first_frame))
-    interrupt=next((i for i,v in enumerate(inputs) if v["id"]=="p03"),None)
+    interrupt=next((i for i,v in enumerate(inputs) if v.get("kind")=="barge"
+                    or ("kind" not in v and v["id"]=="p03")),None)
     barge=None
     if interrupt is not None and interrupt>0:
         old,new=turns[interrupt-1:interrupt+1]
         onset=inputs[interrupt]["scheduled_start_t_ms"]
-        acoustic_onset=(onset+leading_speech_ms(fixtures/"p03.wav",inputs[interrupt]["sha256"])) if fixtures else None
+        fixture_id=inputs[interrupt]["id"]
+        if not re.fullmatch(r"p[0-9]{2,3}",fixture_id):
+            raise ValueError(f"Unknown interruption fixture ID {fixture_id!r}")
+        acoustic_onset=(onset+leading_speech_ms(fixtures/(fixture_id+".wav"),inputs[interrupt]["sha256"])) if fixtures else None
         cut=next((e for e in events("interrupt") if e["t_ms"]>=onset and e.get("turn_seq")==old["turn_seq"]),None)
         idle=next((e for e in events("avatar_status") if cut and e["t_ms"]>=cut["t_ms"] and e.get("state")=="idle" and e.get("splice") and e.get("turn_seq")==old["turn_seq"]),None)
         audio_end=new["first_decoded_ms"] or new["speech_end_ms"]

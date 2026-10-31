@@ -1,0 +1,12 @@
+--- a/demos/dh-engine-r13/app/engine/avatar_actions.py
++++ b/demos/dh-engine-r13/app/engine/avatar_actions.py
+@@ -479,6 +479,9 @@
+     descent, and cutting it puts the pop back.
+     """
+     raw = os.environ.get("DH_ACTION_RELEASE_STAGES")
++    if (raw == "1" and os.environ.get("FYP_THINK_RELEASE") == "1"
++            and spec is GESTURES["think"]):
++        return spec.release_stages
+     if raw in (None, ""):
+         return min(16, max(0, int(getattr(spec, "release_stages", 1))))
+     try:

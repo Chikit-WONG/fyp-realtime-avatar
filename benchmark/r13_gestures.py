@@ -15,7 +15,9 @@ def observations(data,metrics,trace):
     turns=metrics["turns"];barge=metrics["barge"]
     anchors={"normal_answer_end":None,"spoken_interruption":None,"replacement_reply":None}
     quiet={}
-    if len(turns)==4 and [t["fixture"] for t in turns]==["p02","p10","p03","p02"]:
+    roles=[i.get("kind") for i in data.get("injections",[])]
+    standard=[t["fixture"] for t in turns]==["p02","p10","p03","p02"]
+    if len(turns)==4 and (standard or roles==["normal","long_before_barge","barge","normal"]):
         anchors.update(normal_answer_end=end_of_answer(data,turns[0],turns[1]["input_start_ms"]),
                        spoken_interruption=barge.get("estimated_spoken_start_ms") if barge else None,
                        replacement_reply=turns[2]["first_attributed_ms"])

@@ -68,5 +68,10 @@ class PresentedFrameTests(unittest.TestCase):
         path.read_text.return_value=json.dumps(dict(run_id="trial",physical_microphone=False,physical_speaker=False,
             frames=browser,logs=logs,levels=[],injections=inputs,generated_frame_maps=[]))
         self.assertEqual(session(path,trace)["barge"]["scheduled_to_last_matched_old_picture_s"],.075)
+        inputs[0].update(id="p11",kind="long_before_barge")
+        inputs[1].update(id="p12",kind="barge")
+        path.read_text.return_value=json.dumps(dict(run_id="holdout",physical_microphone=False,physical_speaker=False,
+            frames=browser,logs=logs,levels=[],injections=inputs,generated_frame_maps=[]))
+        self.assertEqual(session(path,trace)["barge"]["scheduled_to_last_matched_old_picture_s"],.075)
 
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,17 @@
+{
+  "baseline": "r13 A, ordinary playback, active idle gestures enabled",
+  "arms_in_order": ["F", "A", "M"],
+  "F": "Change the video selection clock only. Near a validated normal PCM endpoint, spend the previously introduced video lead gradually and use shorter ticks for a small visual backlog. Preserve audio and interrupt quarantine.",
+  "M": "Change only the generator direction used during an ordinary spoken-to-listening transition. Continue the preceding body's trajectory and let it settle. Known hand actions retain their own release plans. No pixel blending or inserted frames.",
+  "recording": {"node": "HPC3", "same_gpu_uuids": 3, "per_arm": {"warmup_calls": 1, "formal_calls": 3}, "formal_inputs": ["p02", "p10", "p03 spoken interruption", "p02 recovery"], "both_audio_directions": true, "post_answer_observation_s": 15},
+  "unit": "One call per arm per round. Compare like event with like event. Input is injected recording, output is browser-decoded sound and attributed browser picture.",
+  "events": ["normal_answer_end", "spoken_interruption", "replacement_reply"],
+  "acceptance": {
+    "coverage": "At least three complete formal calls and three spoken interrupts for the selected version, both directions audible, before claiming a pilot improvement. Show every attempted case and any excluded metric.",
+    "continuity": "Review every case at normal speed and in masked short sequences. Flag a visible teleport, snap to the portrait, doubled limbs, near-black frame or a frozen transition. Local differences and keypoint speed locate candidates but cannot pass a case by themselves.",
+    "counterexamples": "A single clear remaining snap precludes calling the problem solved. Quiet, human-like movement remains desirable.",
+    "working_regression_limits_s": {"normal_first_audio_or_video_median_over_A": 0.25, "replacement_first_audio_or_video_median_over_A": 0.25, "barge_old_audio_tail_median_over_A": 0.10},
+    "replication": "Three original cases are a screening pilot; confirm a promising change with fresh cases, reply ends, early/late/repeated interruption and independent viewing before a general resolution claim."
+  },
+  "iteration": "Advance an isolated candidate only when its code path was exercised in real calls. Separate skipped eligible frames from rapid movement already in consecutive generated pictures. Compare any combined candidate independently against A."
+}

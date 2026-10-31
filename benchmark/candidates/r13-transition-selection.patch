@@ -1,0 +1,86 @@
+--- a/demos/dh-engine-r13/app/engine/media.py
++++ b/demos/dh-engine-r13/app/engine/media.py
+@@ -1122,6 +1122,12 @@
+                 # PCM coverage is half-open. Later transport silence cannot
+                 # authorize the frame at its end (or future unmatched mouths).
+                 played = min(played, self._completed_speech_end - 1e-9)
++            transport = getattr(self, "_rewind_transport", None)
++            if transport is not None:
++                adjusted = end_cursor(transport, played)
++                if adjusted > played + 0.001:
++                    av_trace.event("fyp_end_cursor", run=self._source_run_id, shift_ms=round((adjusted-played)*1000))
++                played = adjusted
+             self._note_lag(played)
+             # Leave sync on the audio clock, not on the newest frame: LiveAct
+             # buffers ahead and would look caught up with the mouth on screen.
+@@ -1153,6 +1159,11 @@
+             head_idle = self._is_idle_pts(self._frames[0][1])
+             skip_count = 0 if head_idle else (
+                 eligible - 1 if endpoint_known else int(eligible > 4))
++            if not self._retiring_pending and not self._retiring_range and not self._silence_from:
++                count = speech_skips(self._frames, eligible, played, skip_count)
++                if count < skip_count:
++                    av_trace.event("fyp_selection_preserved", run=self._source_run_id, index=self._frames[0][0], eligible=eligible)
++                skip_count = count
+             for _ in range(skip_count):
+                 skipped = self._frames.pop(0)
+                 if not endpoint_known:
+@@ -1167,7 +1178,11 @@
+                 # A depleted idle prefix must not expose a future viseme before
+                 # its shared audio epoch. Wait for the clock, never repeat.
+                 return False
+-            return self._draw(self._frames[0])
++            drawn = self._draw(self._frames[0])
++            if (drawn and self._started_at is not None and not head_idle
++                    and not self._retiring_pending and not self._retiring_range and not self._silence_from):
++                self._started_at -= cadence_gain(played,self._drawn_pts,self.fps)
++            return drawn
+         if self._frames and not self._is_idle_pts(self._frames[0][1]):
+             self._drop_spoken_frames()
+         return self._play_unique_idle(idle_only=True)
+@@ -1917,3 +1932,45 @@
+             if gate is not None and not gate():
+                 continue
+             await session.on_audio(chunk)
++
++"""Use the audio already sent to guide video selection in the final second of a reply."""
++import math
++
++
++def end_cursor(transport, legacy):
++    """Return the ordinary cursor unless the source end and the queued PCM agree."""
++    video, audio = transport.video, transport.audio
++    if (not transport._bot_done or transport._speech_sample0 is None or transport._held
++            or video._silence_from or video._retiring_range or video._retiring_pending
++            or video._display != "sync" or transport._feedback):
++        return legacy
++    owner = getattr(video, "_dh_listen_owner", None)
++    turn = getattr(owner, "turn", None)
++    if not turn or not turn.ended or turn.aborted or abs(turn.offset_sec-video.pending_offset) > .001:
++        return legacy
++    remaining = audio.queued
++    if not 0 <= remaining < 1.0:
++        return legacy
++    emitted = (audio.spoken_samples-transport._speech_sample0) / audio.sample_rate
++    end = video.pending_offset + emitted + remaining
++    tolerance = max(1/audio.sample_rate, 1/max(1, owner.sr)) + 1e-9
++    if emitted <= 0 or abs(end-turn.real_end_sec) > tolerance:
++        return legacy
++    # Close the intentional lip lead gradually; do not display unsent or retired PCM.
++    heard = video.pending_offset + emitted
++    target = min(heard - 1e-9, legacy + min(.35, max(0., heard-legacy)) * (1.-remaining))
++    return max(legacy, target)
++
++
++def cadence_gain(head, shown, fps):
++    """Shorten a 50ms tick by at most 12.5ms when real eligible frames are late."""
++    if shown is None or not math.isfinite(head):
++        return 0.
++    return min(.25/fps, max(0., head-shown-1/fps)*.25)
++
++
++def speech_skips(frames, eligible, head, legacy):
++    """Spend two frame intervals absorbing a small backlog; larger gaps use the old clock."""
++    if legacy and 1 < eligible <= 6 and head-frames[0][1] <= .15+1e-6:
++        return 0
++    return legacy
