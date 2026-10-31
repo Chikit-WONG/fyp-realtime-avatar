@@ -97,7 +97,7 @@ Latest [ELLSA2 / Pika H3 Flex review](research/20261030-ellsa2-pika.md): priorit
 
 The [team plan](docs/TEAM_PLAN.md) makes **r13 the primary engineering baseline**:
 
-1. Freeze r13 and its evidence; complete missing matched demonstration recordings.
+1. Use the three matched recordings to compare the first reply, spoken interruption and recovery.
 2. Diagnose jumps at answer onset, completion, interruption and recovery using playback/generation timelines.
 3. Change one mechanism at a time in a new candidate. Check obsolete-frame cancellation, the displayed pose used for continuation and idle transitions before choosing an intervention.
 4. Evaluate voice naturalness separately; hold the benchmark voice fixed during continuity ablations.
