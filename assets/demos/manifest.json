@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
-  "updated_date": "2026-10-29",
+  "updated_date": "2026-10-31",
   "audience": "Existing private project repository and internal meeting",
   "publication_scope": "Only these requested finished excerpts; not raw voice references, runtime snapshots or a public-release permission",
-  "new_model_inference": false,
-  "gpu_used": false,
   "original_media_modified": false,
   "clips": [
     {
@@ -65,13 +63,23 @@
       "frame_interpolation": false,
       "transition_repair": false,
       "includes_actual_generated_output": true
+    },
+    {
+      "id": "liveact-r6b-matched",
+      "target": "liveact-r6b-answer-interrupt-recover.mp4",
+      "sha256": "cfe9c847956f87347c8ec4a8fc4b4191ba4e968a78d7712c24a2b8e04e73f00f",
+      "source_recording_sha256": "b547480c5297e41777bd198e5c2de9b82a5393536212dbae62d0876061e23d0e",
+      "duration_seconds": 70.26,
+      "bytes": 9022032,
+      "matched_case": true,
+      "speech_interruption": true,
+      "input_audio": "Original prerecorded speech mixed in the HPC3 browser with the generated answer.",
+      "speed": 1,
+      "internal_waits_removed": false,
+      "includes_actual_generated_output": true
     }
   ],
   "pending": [
-    {
-      "id": "liveact-r6b-matched",
-      "reason": "Matching speech-interruption/recovery recording not yet collected"
-    },
     {
       "id": "musetalk-r8c-matched",
       "reason": "Matching speech-interruption/recovery recording not yet collected"

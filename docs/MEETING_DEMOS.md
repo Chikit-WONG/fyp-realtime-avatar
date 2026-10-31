@@ -26,10 +26,10 @@ There is no camera-grounded question in this historical r13 case. Do not claim c
 
 ## Current delivery
 
-2026-10-30: browser calibration passed at 19.9 displayed FPS, with input/output audio, saved recording and reconnection verified. HPC3 resources were unavailable; the recording job is held without an allocation. No new matched clips were recorded in this check; existing PPT videos remain unchanged.
+The October 30 LiveAct run completed the matched sequence. Both the prerecorded input and the generated answers are audible in the saved browser recording.
 
 - r13: verified 68-second same-case excerpt reused; question and generated audio included.
-- r6b: 18-second normal-answer showcase available, but different input and no interruption. Matched recording pending.
+- r6b: 70-second matched recording available, including speech interruption at about 32 seconds. The separate 18-second clip shows normal conversation.
 - R8c: short normal-turn metrics exist; matched interruption recording pending.
 
 Budget/readiness checks remain in local operation records, outside Git. Previously cancelled duplicate recording jobs stay cancelled. Preserve unrelated held allocations. A matching pair may be recorded only after its fresh launcher, budget and browser checks pass. Keep every failure and release GPUs immediately after collection.

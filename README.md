@@ -42,6 +42,8 @@ https://github.com/user-attachments/assets/2adecf61-52e7-4003-86d7-22ff166f058a
 
 [Open / download the 18-second video](assets/demos/liveact-r6b-normal-conversation.mp4). A visually steadier exchange about a blue card, including the original question, waiting and reply. **Different scenario, no interruption: this is not the matched comparison below.**
 
+**LiveAct r6b matched recording (70 seconds).** The spoken interruption starts around 32 seconds. The recording includes both voices, the replacement answer and the next turn. [Watch the full recording](assets/demos/liveact-r6b-answer-interrupt-recover.mp4)
+
 MuseTalk R8c has verified short-turn metrics, but no suitable archived interruption recording was found. Its matched video remains pending. Source hashes, editing boundaries and missing items are in the [video manifest](assets/demos/manifest.json).
 
 ## One shared presentation case
@@ -54,7 +56,7 @@ The three historical demos will use the **same WAV files**, not merely similar t
 4. About 1.2 seconds after answer audio begins, interrupt by speaking “请用一句话推荐一种早餐。”
 5. After the replacement answer, repeat the artificial-intelligence question to show recovery.
 
-Record input and output audio, real waiting, leftover speech/motion, pose jumps and failures. Keep original speed and full source recordings. The reused r13 clip covers this case; **r6b and R8c need matching recordings**. This is a same-input whole-system demonstration: voices, reference poses, pipelines and allocations differ. It is not a renderer-only latency ablation. See the [recording protocol](docs/MEETING_DEMOS.md).
+Record input and output audio, real waiting, leftover speech/motion, pose jumps and failures. Keep original speed and full source recordings. The reused r13 clip covers this case; **r6b is available above and R8c is pending**. This is a same-input whole-system demonstration: voices, reference poses, pipelines and allocations differ. It is not a renderer-only latency ablation. See the [recording protocol](docs/MEETING_DEMOS.md).
 
 ## How to run
 
