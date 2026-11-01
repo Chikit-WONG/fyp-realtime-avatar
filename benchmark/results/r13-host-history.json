@@ -1,0 +1,3555 @@
+{
+  "job": "788560",
+  "complete": true,
+  "passed_transition_acceptance": false,
+  "gpu_released": true,
+  "actual_cost_cny": "9.804000",
+  "settled_cumulative_cny": "228.140675",
+  "verified_export_files": 120,
+  "review_method": "Anonymous frame sheets saved before unblinding, then full interruption-to-reply source-path/log review. Independent full-speed human audiovisual acceptance remains pending.",
+  "calls": {
+    "formal": 9,
+    "held_out": 6,
+    "warmup_separate": 3
+  },
+  "formal_medians": {
+    "A": {
+      "ordinary_voice": {
+        "median_s": 2.057,
+        "n": 6
+      },
+      "ordinary_picture": {
+        "median_s": 2.581,
+        "n": 6
+      },
+      "stop_old_voice": {
+        "median_s": 0.628,
+        "n": 3
+      },
+      "recovery_voice": {
+        "median_s": 2.223,
+        "n": 3
+      },
+      "recovery_picture": {
+        "median_s": 2.505,
+        "n": 3
+      }
+    },
+    "V": {
+      "ordinary_voice": {
+        "median_s": 3.0055,
+        "n": 6
+      },
+      "ordinary_picture": {
+        "median_s": 3.0895,
+        "n": 6
+      },
+      "stop_old_voice": {
+        "median_s": 0.189,
+        "n": 3
+      },
+      "recovery_voice": {
+        "median_s": 3.361,
+        "n": 3
+      },
+      "recovery_picture": {
+        "median_s": 3.5,
+        "n": 3
+      }
+    },
+    "W": {
+      "ordinary_voice": {
+        "median_s": 2.6135,
+        "n": 6
+      },
+      "ordinary_picture": {
+        "median_s": 2.7655,
+        "n": 6
+      },
+      "stop_old_voice": {
+        "median_s": 0.588,
+        "n": 3
+      },
+      "recovery_voice": {
+        "median_s": 3.821,
+        "n": 3
+      },
+      "recovery_picture": {
+        "median_s": 3.955,
+        "n": 3
+      }
+    }
+  },
+  "findings": {
+    "W": "More resident history moves most reserved cuts closer, but restoration stalls and residual source jumps remain.",
+    "W_formal_source_skip_ms": [
+      550,
+      500,
+      550
+    ],
+    "W_formal_visible_pause_ms": [
+      999.9,
+      1516.5,
+      1549.9
+    ],
+    "W_owner_restore_ms": [
+      278.159,
+      699.366,
+      830.342,
+      696.744
+    ],
+    "W_history_offers": 4,
+    "W_owner_acks": 4,
+    "W_actual_historical_gesture_restore": 0,
+    "W_early": "No historical rewind negotiated; 1600ms source advance and about 983ms visible pause.",
+    "W_late": "500ms source advance after 1300ms visible pause; another 333ms gap near the new reply."
+  },
+  "measurement": "Fixed recordings injected through server-browser WebRTC; incoming decoded audio and actually presented source frames. Not physical microphone/speaker measurements.",
+  "next": "Independent X coalesces overlapping exact rollback copies and fences once per device; CPU checks first, short W/X comparison in one bounded four-hour allocation, then formal A/best comparison if promising.",
+  "summary": {
+    "A": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.057,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.581,
+          "n": 6
+        },
+        "recovery_voice": {
+          "median_s": 2.223,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 2.505,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.628,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.581,
+          "n": 3
+        },
+        "near_black_after_first_picture": 0,
+        "scanned_videos": 3,
+        "matched_presented_callbacks": 4222,
+        "presented_callbacks": 4222,
+        "real_input_and_return_sound": 3,
+        "action_controls": {
+          "pair-1": [
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "pair-2": [
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "pair-3": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ]
+        },
+        "visible_windows": {
+          "normal_answer_end": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0206,
+            "median_p95_adjacent_luma_fraction": 0.0154,
+            "max_visible_frame_gap_s": 0.08330000000000126
+          },
+          "spoken_interruption": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0534,
+            "median_p95_adjacent_luma_fraction": 0.0322,
+            "max_visible_frame_gap_s": 0.08339999999999748
+          },
+          "replacement_reply": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0262,
+            "median_p95_adjacent_luma_fraction": 0.018,
+            "max_visible_frame_gap_s": 0.18330000000000268
+          }
+        }
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 1.755,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.1385,
+          "n": 4
+        },
+        "recovery_voice": {
+          "median_s": 2.209,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.896,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.55,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.541,
+          "n": 2
+        },
+        "near_black_after_first_picture": 0,
+        "scanned_videos": 2,
+        "matched_presented_callbacks": 2950,
+        "presented_callbacks": 2950,
+        "real_input_and_return_sound": 2,
+        "action_controls": {
+          "stress-early": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "stress-late": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ]
+        },
+        "visible_windows": {
+          "normal_answer_end": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0544,
+            "median_p95_adjacent_luma_fraction": 0.0409,
+            "max_visible_frame_gap_s": 0.06679999999999886
+          },
+          "spoken_interruption": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0415,
+            "median_p95_adjacent_luma_fraction": 0.0312,
+            "max_visible_frame_gap_s": 0.06680000000000774
+          },
+          "replacement_reply": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0294,
+            "median_p95_adjacent_luma_fraction": 0.0206,
+            "max_visible_frame_gap_s": 0.06670000000000442
+          }
+        }
+      }
+    },
+    "V": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 3.0055,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 3.0895,
+          "n": 6
+        },
+        "recovery_voice": {
+          "median_s": 3.361,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.5,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.189,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.573,
+          "n": 3
+        },
+        "near_black_after_first_picture": 0,
+        "scanned_videos": 3,
+        "matched_presented_callbacks": 4306,
+        "presented_callbacks": 4306,
+        "real_input_and_return_sound": 3,
+        "action_controls": {
+          "pair-1": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "pair-2": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "pair-3": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ]
+        },
+        "visible_windows": {
+          "normal_answer_end": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0366,
+            "median_p95_adjacent_luma_fraction": 0.0223,
+            "max_visible_frame_gap_s": 0.3166999999999991
+          },
+          "spoken_interruption": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0423,
+            "median_p95_adjacent_luma_fraction": 0.0365,
+            "max_visible_frame_gap_s": 0.06680000000000064
+          },
+          "replacement_reply": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0456,
+            "median_p95_adjacent_luma_fraction": 0.0392,
+            "max_visible_frame_gap_s": 0.2166999999999959
+          }
+        }
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.6435,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.765,
+          "n": 4
+        },
+        "recovery_voice": {
+          "median_s": 2.919,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.083,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.429,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.5775,
+          "n": 2
+        },
+        "near_black_after_first_picture": 0,
+        "scanned_videos": 2,
+        "matched_presented_callbacks": 3085,
+        "presented_callbacks": 3085,
+        "real_input_and_return_sound": 2,
+        "action_controls": {
+          "stress-early": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "stress-late": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ]
+        },
+        "visible_windows": {
+          "normal_answer_end": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0456,
+            "median_p95_adjacent_luma_fraction": 0.0337,
+            "max_visible_frame_gap_s": 0.09999999999999964
+          },
+          "spoken_interruption": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0388,
+            "median_p95_adjacent_luma_fraction": 0.0316,
+            "max_visible_frame_gap_s": 0.06680000000000774
+          },
+          "replacement_reply": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0162,
+            "median_p95_adjacent_luma_fraction": 0.0123,
+            "max_visible_frame_gap_s": 0.06680000000000064
+          }
+        }
+      }
+    },
+    "W": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.6135,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.7655,
+          "n": 6
+        },
+        "recovery_voice": {
+          "median_s": 3.821,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.955,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.588,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.59,
+          "n": 3
+        },
+        "near_black_after_first_picture": 0,
+        "scanned_videos": 3,
+        "matched_presented_callbacks": 4322,
+        "presented_callbacks": 4322,
+        "real_input_and_return_sound": 3,
+        "action_controls": {
+          "pair-1": [
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "pair-2": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "pair-3": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ]
+        },
+        "visible_windows": {
+          "normal_answer_end": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0389,
+            "median_p95_adjacent_luma_fraction": 0.0365,
+            "max_visible_frame_gap_s": 0.23349999999999937
+          },
+          "spoken_interruption": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0173,
+            "median_p95_adjacent_luma_fraction": 0.0146,
+            "max_visible_frame_gap_s": 0.45000000000000284
+          },
+          "replacement_reply": {
+            "n": 3,
+            "median_peak_adjacent_luma_fraction": 0.0208,
+            "median_p95_adjacent_luma_fraction": 0.0194,
+            "max_visible_frame_gap_s": 0.06680000000000774
+          }
+        }
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.7845,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.9315,
+          "n": 4
+        },
+        "recovery_voice": {
+          "median_s": 3.3105,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.423,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.741,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 1.1255,
+          "n": 2
+        },
+        "near_black_after_first_picture": 0,
+        "scanned_videos": 2,
+        "matched_presented_callbacks": 3137,
+        "presented_callbacks": 3139,
+        "real_input_and_return_sound": 2,
+        "action_controls": {
+          "stress-early": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ],
+          "stress-late": [
+            "ctrl emo=calm act=think",
+            "ctrl emo=calm act=custom",
+            "ctrl emo=calm act=none",
+            "ctrl emo=calm act=none"
+          ]
+        },
+        "visible_windows": {
+          "normal_answer_end": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0353,
+            "median_p95_adjacent_luma_fraction": 0.0314,
+            "max_visible_frame_gap_s": 0.08340000000000103
+          },
+          "spoken_interruption": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0633,
+            "median_p95_adjacent_luma_fraction": 0.0325,
+            "max_visible_frame_gap_s": 0.283299999999997
+          },
+          "replacement_reply": {
+            "n": 2,
+            "median_peak_adjacent_luma_fraction": 0.0217,
+            "median_p95_adjacent_luma_fraction": 0.0197,
+            "max_visible_frame_gap_s": 0.33330000000000837
+          }
+        }
+      }
+    }
+  },
+  "per_call": {
+    "A": {
+      "phases": {
+        "warmup": {
+          "attempt": {
+            "phase": "warmup",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101124834375",
+            "metrics_sha": "fd41ac0e1f4553d511063b0c4fc3f9fb6b091ec99858103d6d17493e3f903170",
+            "video_sha": "ad15746d6f1f4055b754f0d057af58816662099540ef0f435c6aa0198e052e36",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 220,
+            "frames": 220,
+            "maps": 0,
+            "inputs": [
+              "p01"
+            ],
+            "interrupts": 0
+          },
+          "metrics": {
+            "run": "20261101124834375",
+            "recording_origin_ms": 3764.2000000476837,
+            "coverage": {
+              "stamped": 220,
+              "callbacks": 220,
+              "matched": 220,
+              "offset_votes": [
+                [
+                  1683219206,
+                  220
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 0,
+            "turns": [
+              {
+                "fixture": "p01",
+                "input_sha256": "9c0c09d713261a06cb6156e807bb1f87eeb497bc9611a4143426526976bdde5c",
+                "input_start_ms": 5213.899999856949,
+                "speech_end_ms": 7760.399999856949,
+                "asr": [
+                  "请用一句话介绍你自己"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "6ea91b9491a0:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.1,
+                "first_attributed_presented_reply_s": 3.195,
+                "first_decoded_ms": 10860.799999952316,
+                "first_attributed_ms": 10955.3
+              }
+            ],
+            "barge": null,
+            "avatar_states": [
+              {
+                "t_ms": 3413.7000000476837,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 9640.899999856949,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 12932.200000047684,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.133
+          }
+        },
+        "pair-1": {
+          "attempt": {
+            "phase": "pair-1",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101124848470",
+            "metrics_sha": "02d531e821befcdce6949ccc8df3394623f8ccd99aa38788578e777e0d92fe1f",
+            "video_sha": "d6dc1188a15e34a9a118eade5ac237f0ec9fe43495a8c4d529f7ad7e578f0a3b",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1367,
+            "frames": 1367,
+            "maps": 0,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101124848470",
+            "recording_origin_ms": 581.9000000953674,
+            "coverage": {
+              "stamped": 1367,
+              "callbacks": 1367,
+              "matched": 1367,
+              "offset_votes": [
+                [
+                  2473295345,
+                  1367
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 0,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2575.800000190735,
+                "speech_end_ms": 5698.175000190735,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "4d2cc109d7e4:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.664,
+                "first_attributed_presented_reply_s": 3.255,
+                "first_decoded_ms": 8362.200000047684,
+                "first_attributed_ms": 8953.5
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 27791.200000047684,
+                "speech_end_ms": 31247.075000047684,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "4d2cc109d7e4:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.075,
+                "first_attributed_presented_reply_s": 2.539,
+                "first_decoded_ms": 33322.10000014305,
+                "first_attributed_ms": 33785.9
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 34522.40000009537,
+                "speech_end_ms": 36880.58750009537,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "4d2cc109d7e4:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.261,
+                "first_attributed_presented_reply_s": 2.505,
+                "first_decoded_ms": 39142,
+                "first_attributed_ms": 39385.7
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 59572.5,
+                "speech_end_ms": 62694.875,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "4d2cc109d7e4:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.908,
+                "first_attributed_presented_reply_s": 2.54,
+                "first_decoded_ms": 64602.90000009537,
+                "first_attributed_ms": 65234.6
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 34522.40000009537,
+              "old_trace_turn": "4d2cc109d7e4:2",
+              "interrupt_message_ms": 35133.700000047684,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.611,
+              "scheduled_to_last_old_decoded_estimate_s": 0.76,
+              "scheduled_to_last_matched_old_picture_s": 0.647,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 34653.46250009537,
+              "spoken_to_interrupt_notice_s": 0.48,
+              "spoken_to_last_old_decoded_estimate_s": 0.629,
+              "spoken_to_last_matched_old_picture_s": 0.516,
+              "spoken_to_next_distinct_picture_s": 0.582
+            },
+            "avatar_states": [
+              {
+                "t_ms": 489,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 7291.800000190735,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11744.600000143051,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 32492,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 35221.300000190735,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 38434.90000009537,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 43612,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 63675.300000190735,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 68140.40000009537,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.433
+          }
+        },
+        "pair-2": {
+          "attempt": {
+            "phase": "pair-2",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101125000240",
+            "metrics_sha": "8d93af19bd91b4fabbea030e14b1551c00929317508c842bcd837debf967f060",
+            "video_sha": "402257bb1f436fc0a5f05b3d0c8bfa31156148429fee145e32f3d787c910dee6",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1376,
+            "frames": 1376,
+            "maps": 0,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101125000240",
+            "recording_origin_ms": 543.5,
+            "coverage": {
+              "stamped": 1376,
+              "callbacks": 1376,
+              "matched": 1376,
+              "offset_votes": [
+                [
+                  4000819876,
+                  1376
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 0,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2479.7000000476837,
+                "speech_end_ms": 5602.075000047684,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "e1403303bb54:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.142,
+                "first_attributed_presented_reply_s": 2.855,
+                "first_decoded_ms": 7743.700000047684,
+                "first_attributed_ms": 8457.2
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 27477.60000014305,
+                "speech_end_ms": 30933.47500014305,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "e1403303bb54:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.01,
+                "first_attributed_presented_reply_s": 2.523,
+                "first_decoded_ms": 32943.700000047684,
+                "first_attributed_ms": 33456.3
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 34144.299999952316,
+                "speech_end_ms": 36502.487499952316,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "e1403303bb54:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.201,
+                "first_attributed_presented_reply_s": 2.604,
+                "first_decoded_ms": 38703.700000047684,
+                "first_attributed_ms": 39106
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 59292.700000047684,
+                "speech_end_ms": 62415.075000047684,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "e1403303bb54:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.029,
+                "first_attributed_presented_reply_s": 2.557,
+                "first_decoded_ms": 64443.799999952316,
+                "first_attributed_ms": 64971.7
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 34144.299999952316,
+              "old_trace_turn": "e1403303bb54:2",
+              "interrupt_message_ms": 34747.200000047684,
+              "trigger_after_old_sound_s": 1.201,
+              "scheduled_to_interrupt_notice_s": 0.603,
+              "scheduled_to_last_old_decoded_estimate_s": 0.759,
+              "scheduled_to_last_matched_old_picture_s": 0.645,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 34275.362499952316,
+              "spoken_to_interrupt_notice_s": 0.472,
+              "spoken_to_last_old_decoded_estimate_s": 0.628,
+              "spoken_to_last_matched_old_picture_s": 0.514,
+              "spoken_to_next_distinct_picture_s": 0.581
+            },
+            "avatar_states": [
+              {
+                "t_ms": 472,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6933.299999952316,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11440.400000095367,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 32059.400000095367,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 34830.40000009537,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 37830.60000014305,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 43396.40000009537,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 63495.299999952316,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 67990.5,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.1
+          }
+        },
+        "pair-3": {
+          "attempt": {
+            "phase": "pair-3",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101125111860",
+            "metrics_sha": "76dd6db0436fb9dece3b51806860f8c85e324a0259eb868d5ad72fc4270c538a",
+            "video_sha": "30499b78c7a3685b4167d5ea8a01a5b6db2ed98cf4cf5b3ac116fd38050cd413",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1479,
+            "frames": 1479,
+            "maps": 0,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101125111860",
+            "recording_origin_ms": 651.4000000953674,
+            "coverage": {
+              "stamped": 1479,
+              "callbacks": 1479,
+              "matched": 1479,
+              "offset_votes": [
+                [
+                  2096476884,
+                  1479
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 0,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2824.7000000476837,
+                "speech_end_ms": 5947.075000047684,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "fd9d5d6fe54f:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.085,
+                "first_attributed_presented_reply_s": 2.605,
+                "first_decoded_ms": 8031.599999904633,
+                "first_attributed_ms": 8552.4
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 30038.700000047684,
+                "speech_end_ms": 33494.575000047684,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "fd9d5d6fe54f:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.997,
+                "first_attributed_presented_reply_s": 2.29,
+                "first_decoded_ms": 35491.59999990463,
+                "first_attributed_ms": 35784.6
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 36691.90000009537,
+                "speech_end_ms": 39050.08750009537,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "fd9d5d6fe54f:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.223,
+                "first_attributed_presented_reply_s": 2.284,
+                "first_decoded_ms": 41272.59999990463,
+                "first_attributed_ms": 41334.4
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 62421.799999952316,
+                "speech_end_ms": 65544.17499995232,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "fd9d5d6fe54f:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.928,
+                "first_attributed_presented_reply_s": 2.489,
+                "first_decoded_ms": 67471.70000004768,
+                "first_attributed_ms": 68033.4
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 36691.90000009537,
+              "old_trace_turn": "fd9d5d6fe54f:2",
+              "interrupt_message_ms": 37254.799999952316,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.563,
+              "scheduled_to_last_old_decoded_estimate_s": 0.68,
+              "scheduled_to_last_matched_old_picture_s": 0.593,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 36822.96250009537,
+              "spoken_to_interrupt_notice_s": 0.432,
+              "spoken_to_last_old_decoded_estimate_s": 0.549,
+              "spoken_to_last_matched_old_picture_s": 0.462,
+              "spoken_to_next_distinct_picture_s": 0.512
+            },
+            "avatar_states": [
+              {
+                "t_ms": 581.2000000476837,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 7057.200000047684,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 14140.099999904633,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 34554.09999990463,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 37374.299999952316,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 40370,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 46393.40000009537,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 66635.59999990463,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 73797,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.183
+          }
+        },
+        "stress-early": {
+          "attempt": {
+            "phase": "stress-early",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101125229323",
+            "metrics_sha": "3720c7b9d42b9b13979c75849b113a89fa5a84e0b47cf3d1e9b24b9a03428364",
+            "video_sha": "5953f9cecc0176ccfed15259884571ab5e13228ee2816a7a283e7ad0adf2974f",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1472,
+            "frames": 1472,
+            "maps": 0,
+            "inputs": [
+              "p02",
+              "p11",
+              "p12",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101125229323",
+            "recording_origin_ms": 658.2000000476837,
+            "coverage": {
+              "stamped": 1472,
+              "callbacks": 1472,
+              "matched": 1472,
+              "offset_votes": [
+                [
+                  1534341471,
+                  1472
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 0,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2996.399999856949,
+                "speech_end_ms": 6118.774999856949,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "fccd5105db50:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.743,
+                "first_attributed_presented_reply_s": 2.122,
+                "first_decoded_ms": 7862.099999904633,
+                "first_attributed_ms": 8240.8
+              },
+              {
+                "fixture": "p11",
+                "input_sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+                "input_start_ms": 27577.700000047684,
+                "speech_end_ms": 34126.575000047684,
+                "asr": [
+                  "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "fccd5105db50:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.832,
+                "first_attributed_presented_reply_s": 2.213,
+                "first_decoded_ms": 35958.5,
+                "first_attributed_ms": 36339.7
+              },
+              {
+                "fixture": "p12",
+                "input_sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+                "input_start_ms": 36508.799999952316,
+                "speech_end_ms": 42219.424999952316,
+                "asr": [
+                  "等一下把手放下来只用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "fccd5105db50:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.179,
+                "first_attributed_presented_reply_s": 2.936,
+                "first_decoded_ms": 44398.5,
+                "first_attributed_ms": 45155.9
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 65396,
+                "speech_end_ms": 68518.375,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "fccd5105db50:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.8,
+                "first_attributed_presented_reply_s": 2.137,
+                "first_decoded_ms": 70318.5,
+                "first_attributed_ms": 70654.9
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 36508.799999952316,
+              "old_trace_turn": "fccd5105db50:2",
+              "interrupt_message_ms": 37104.700000047684,
+              "trigger_after_old_sound_s": 0.55,
+              "scheduled_to_interrupt_notice_s": 0.596,
+              "scheduled_to_last_old_decoded_estimate_s": 0.75,
+              "scheduled_to_last_matched_old_picture_s": 0.648,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 36658.799999952316,
+              "spoken_to_interrupt_notice_s": 0.446,
+              "spoken_to_last_old_decoded_estimate_s": 0.6,
+              "spoken_to_last_matched_old_picture_s": 0.498,
+              "spoken_to_next_distinct_picture_s": 0.531
+            },
+            "avatar_states": [
+              {
+                "t_ms": 581.2999999523163,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 7011.700000047684,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11569.099999904633,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 35117.09999990463,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 37176.39999985695,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 43536.39999985695,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 49450.59999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 69535,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 74865.09999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.683
+          }
+        },
+        "stress-late": {
+          "attempt": {
+            "phase": "stress-late",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101125347051",
+            "metrics_sha": "ff86d655c31f0d4cb091e6886650829bc8d4752071b1b2b90d98061bb009e7d1",
+            "video_sha": "91800631b89702dc003fefb929676d91e09e00364beed2f9a8f16d7684357062",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1478,
+            "frames": 1478,
+            "maps": 0,
+            "inputs": [
+              "p02",
+              "p11",
+              "p12",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101125347051",
+            "recording_origin_ms": 696.9000000953674,
+            "coverage": {
+              "stamped": 1478,
+              "callbacks": 1478,
+              "matched": 1478,
+              "offset_votes": [
+                [
+                  241066377,
+                  1478
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 0,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2694,
+                "speech_end_ms": 5816.375,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "dd11e960f62c:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.742,
+                "first_attributed_presented_reply_s": 2.323,
+                "first_decoded_ms": 7558.200000047684,
+                "first_attributed_ms": 8139.4
+              },
+              {
+                "fixture": "p11",
+                "input_sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+                "input_start_ms": 27126,
+                "speech_end_ms": 33674.875,
+                "asr": [
+                  "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "dd11e960f62c:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.762,
+                "first_attributed_presented_reply_s": 2.113,
+                "first_decoded_ms": 35437.200000047684,
+                "first_attributed_ms": 35788.3
+              },
+              {
+                "fixture": "p12",
+                "input_sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+                "input_start_ms": 37487.60000014305,
+                "speech_end_ms": 43198.22500014305,
+                "asr": [
+                  "等一下把手放下来只用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "dd11e960f62c:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.239,
+                "first_attributed_presented_reply_s": 2.856,
+                "first_decoded_ms": 45437.200000047684,
+                "first_attributed_ms": 46054.6
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 64907.700000047684,
+                "speech_end_ms": 68030.07500004768,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "dd11e960f62c:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.767,
+                "first_attributed_presented_reply_s": 2.14,
+                "first_decoded_ms": 69797.20000004768,
+                "first_attributed_ms": 70170.3
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 37487.60000014305,
+              "old_trace_turn": "dd11e960f62c:2",
+              "interrupt_message_ms": 38100.90000009537,
+              "trigger_after_old_sound_s": 2.05,
+              "scheduled_to_interrupt_notice_s": 0.613,
+              "scheduled_to_last_old_decoded_estimate_s": 0.65,
+              "scheduled_to_last_matched_old_picture_s": 0.667,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 37637.60000014305,
+              "spoken_to_interrupt_notice_s": 0.463,
+              "spoken_to_last_old_decoded_estimate_s": 0.5,
+              "spoken_to_last_matched_old_picture_s": 0.517,
+              "spoken_to_next_distinct_picture_s": 0.551
+            },
+            "avatar_states": [
+              {
+                "t_ms": 621.1000001430511,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6773,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11032.100000143051,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 34677.40000009537,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 38193.200000047684,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 44552.200000047684,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 48949,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 68957.40000009537,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 73361.20000004768,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.083
+          }
+        }
+      }
+    },
+    "V": {
+      "phases": {
+        "warmup": {
+          "attempt": {
+            "phase": "warmup",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101131308029",
+            "metrics_sha": "4a70549c4fadc7b1cd0086729cc4b1704525de8f3c181e7f37a1163fe6c25fa4",
+            "video_sha": "0e51b873203a8c3144f2115fe196e926df8b293ede9361cd08294f52e95386c5",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 211,
+            "frames": 211,
+            "maps": 213,
+            "inputs": [
+              "p01"
+            ],
+            "interrupts": 0
+          },
+          "metrics": {
+            "run": "20261101131308029",
+            "recording_origin_ms": 3365.600000143051,
+            "coverage": {
+              "stamped": 211,
+              "callbacks": 211,
+              "matched": 211,
+              "offset_votes": [
+                [
+                  467559508,
+                  211
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 213,
+            "turns": [
+              {
+                "fixture": "p01",
+                "input_sha256": "9c0c09d713261a06cb6156e807bb1f87eeb497bc9611a4143426526976bdde5c",
+                "input_start_ms": 4449.5,
+                "speech_end_ms": 6996,
+                "asr": [
+                  "请用一句话介绍你自己"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "16cabd475323:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.639,
+                "first_attributed_presented_reply_s": 2.766,
+                "first_decoded_ms": 9635,
+                "first_attributed_ms": 9761.6
+              }
+            ],
+            "barge": null,
+            "avatar_states": [
+              {
+                "t_ms": 2992.5,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 8510.299999952316,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11872,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.067
+          }
+        },
+        "pair-1": {
+          "attempt": {
+            "phase": "pair-1",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101131321809",
+            "metrics_sha": "d68c899aab08d449d00edfab95813c493bb1c510d7c2ad4d121621d2685bbfe4",
+            "video_sha": "1b0b5318b56ecabb94c2f7f69013b59c6509cba629cf6acfe431d858710ff0c8",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1453,
+            "frames": 1453,
+            "maps": 1456,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101131321809",
+            "recording_origin_ms": 508,
+            "coverage": {
+              "stamped": 1453,
+              "callbacks": 1453,
+              "matched": 1453,
+              "offset_votes": [
+                [
+                  2864060310,
+                  1453
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1456,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2376.199999809265,
+                "speech_end_ms": 5498.574999809265,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "9aaf592f08a3:2",
+                "turn_resolution": "sole_emitter_and_presenter_among_duplicate_opens",
+                "first_decoded_voice_s": 3.05,
+                "first_attributed_presented_reply_s": 3.073,
+                "first_decoded_ms": 8548.199999809265,
+                "first_attributed_ms": 8572
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 30075.299999952316,
+                "speech_end_ms": 33531.174999952316,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "9aaf592f08a3:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.997,
+                "first_attributed_presented_reply_s": 2.14,
+                "first_decoded_ms": 35528.199999809265,
+                "first_attributed_ms": 35670.8
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 36728.699999809265,
+                "speech_end_ms": 39086.887499809265,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 5,
+                "trace_turn": "9aaf592f08a3:5",
+                "turn_resolution": "sole_emitter_and_presenter_among_duplicate_opens",
+                "first_decoded_voice_s": 3.361,
+                "first_attributed_presented_reply_s": 3.5,
+                "first_decoded_ms": 42448.199999809265,
+                "first_attributed_ms": 42587.3
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 62574.09999990463,
+                "speech_end_ms": 65696.47499990463,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 6,
+                "trace_turn": "9aaf592f08a3:6",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.032,
+                "first_attributed_presented_reply_s": 3.256,
+                "first_decoded_ms": 68728.19999980927,
+                "first_attributed_ms": 68952.9
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 36728.699999809265,
+              "old_trace_turn": "9aaf592f08a3:3",
+              "interrupt_message_ms": 37357,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.628,
+              "scheduled_to_last_old_decoded_estimate_s": 0.28,
+              "scheduled_to_last_matched_old_picture_s": 0.709,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": -1600,
+              "estimated_spoken_start_ms": 36859.762499809265,
+              "spoken_to_interrupt_notice_s": 0.497,
+              "spoken_to_last_old_decoded_estimate_s": 0.148,
+              "spoken_to_last_matched_old_picture_s": 0.578,
+              "spoken_to_next_distinct_picture_s": 0.594
+            },
+            "avatar_states": [
+              {
+                "t_ms": 428.69999980926514,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6968.099999904633,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 6968.899999856949,
+                "state": "idle",
+                "turn_seq": 1,
+                "splice": true
+              },
+              {
+                "t_ms": 7024.899999856949,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 14353.399999856949,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 34491.39999985695,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 37466.89999985695,
+                "state": "idle",
+                "turn_seq": 3,
+                "splice": true
+              },
+              {
+                "t_ms": 41042.799999952316,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 41098,
+                "state": "idle",
+                "turn_seq": 4,
+                "splice": true
+              },
+              {
+                "t_ms": 41186.59999990463,
+                "state": "streaming_audio",
+                "turn_seq": 5,
+                "splice": false
+              },
+              {
+                "t_ms": 46758.89999985695,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 67175.09999990463,
+                "state": "streaming_audio",
+                "turn_seq": 6,
+                "splice": false
+              },
+              {
+                "t_ms": 73223.09999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 73283.29999995232,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.7
+          }
+        },
+        "pair-2": {
+          "attempt": {
+            "phase": "pair-2",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101131438508",
+            "metrics_sha": "702ee23abd00a8ed30e015feece9ca361268c76aa9c24edd8397c773f04fb2b4",
+            "video_sha": "8de4fcbaacbbcb498eff1d4c7154c815c675070b1fea35c5a9d4355bf9bcbd78",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1427,
+            "frames": 1427,
+            "maps": 1428,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101131438508",
+            "recording_origin_ms": 563.0999999046326,
+            "coverage": {
+              "stamped": 1427,
+              "callbacks": 1427,
+              "matched": 1427,
+              "offset_votes": [
+                [
+                  1572257015,
+                  1427
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1428,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2142,
+                "speech_end_ms": 5264.375,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "511a3b2f35c0:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.979,
+                "first_attributed_presented_reply_s": 3.106,
+                "first_decoded_ms": 8243.400000095367,
+                "first_attributed_ms": 8370.3
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 27924.200000047684,
+                "speech_end_ms": 31380.075000047684,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "511a3b2f35c0:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.503,
+                "first_attributed_presented_reply_s": 2.639,
+                "first_decoded_ms": 33883.299999952316,
+                "first_attributed_ms": 34019.2
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 35083.700000047684,
+                "speech_end_ms": 37441.887500047684,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "511a3b2f35c0:4",
+                "turn_resolution": "sole_emitter_and_presenter_among_duplicate_opens",
+                "first_decoded_voice_s": 3.542,
+                "first_attributed_presented_reply_s": 3.56,
+                "first_decoded_ms": 40983.40000009537,
+                "first_attributed_ms": 41002.3
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 61589.09999990463,
+                "speech_end_ms": 64711.47499990463,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 5,
+                "trace_turn": "511a3b2f35c0:5",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.532,
+                "first_attributed_presented_reply_s": 2.656,
+                "first_decoded_ms": 67243.40000009537,
+                "first_attributed_ms": 67367.9
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 35083.700000047684,
+              "old_trace_turn": "511a3b2f35c0:2",
+              "interrupt_message_ms": 35649.40000009537,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.566,
+              "scheduled_to_last_old_decoded_estimate_s": 0.72,
+              "scheduled_to_last_matched_old_picture_s": 0.635,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": -1600,
+              "estimated_spoken_start_ms": 35214.762500047684,
+              "spoken_to_interrupt_notice_s": 0.435,
+              "spoken_to_last_old_decoded_estimate_s": 0.589,
+              "spoken_to_last_matched_old_picture_s": 0.504,
+              "spoken_to_next_distinct_picture_s": 0.554
+            },
+            "avatar_states": [
+              {
+                "t_ms": 483,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6744.5,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 12064.099999904633,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 12074,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 32334.700000047684,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 35938.09999990463,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 39499.5,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 39525.799999952316,
+                "state": "idle",
+                "turn_seq": 3,
+                "splice": true
+              },
+              {
+                "t_ms": 39592.200000047684,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 45849.59999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 66376.29999995232,
+                "state": "streaming_audio",
+                "turn_seq": 5,
+                "splice": false
+              },
+              {
+                "t_ms": 71593.90000009537,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.783
+          }
+        },
+        "pair-3": {
+          "attempt": {
+            "phase": "pair-3",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101131553470",
+            "metrics_sha": "c918b5eddcc5b9f147c526521c81660e2e3652b563cecee8b1f67ff7c7bf669f",
+            "video_sha": "e13c8261c209848fe37167542c11d7b200bd099159a64f9480cfefb9bbb3f1ff",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1426,
+            "frames": 1426,
+            "maps": 1427,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101131553470",
+            "recording_origin_ms": 635.7999999523163,
+            "coverage": {
+              "stamped": 1426,
+              "callbacks": 1426,
+              "matched": 1426,
+              "offset_votes": [
+                [
+                  908429162,
+                  1426
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1427,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2160.5999999046326,
+                "speech_end_ms": 5282.974999904633,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "7984643f040e:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.353,
+                "first_attributed_presented_reply_s": 3.489,
+                "first_decoded_ms": 8636.200000047684,
+                "first_attributed_ms": 8772
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 29126.200000047684,
+                "speech_end_ms": 32582.075000047684,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "7984643f040e:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.194,
+                "first_attributed_presented_reply_s": 2.239,
+                "first_decoded_ms": 34776,
+                "first_attributed_ms": 34821
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 35916.39999985695,
+                "speech_end_ms": 38274.58749985695,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "7984643f040e:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.801,
+                "first_attributed_presented_reply_s": 2.946,
+                "first_decoded_ms": 41076,
+                "first_attributed_ms": 41220.8
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 61790.799999952316,
+                "speech_end_ms": 64913.174999952316,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "7984643f040e:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.523,
+                "first_attributed_presented_reply_s": 2.673,
+                "first_decoded_ms": 67436,
+                "first_attributed_ms": 67586.3
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 35916.39999985695,
+              "old_trace_turn": "7984643f040e:2",
+              "interrupt_message_ms": 36520.799999952316,
+              "trigger_after_old_sound_s": 1.14,
+              "scheduled_to_interrupt_notice_s": 0.604,
+              "scheduled_to_last_old_decoded_estimate_s": 0.32,
+              "scheduled_to_last_matched_old_picture_s": 0.638,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 800,
+              "estimated_spoken_start_ms": 36047.46249985695,
+              "spoken_to_interrupt_notice_s": 0.473,
+              "spoken_to_last_old_decoded_estimate_s": 0.189,
+              "spoken_to_last_matched_old_picture_s": 0.507,
+              "spoken_to_next_distinct_picture_s": 0.573
+            },
+            "avatar_states": [
+              {
+                "t_ms": 565.5999999046326,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6748.899999856949,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 13362.399999856949,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 33707.59999990463,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 36625.59999990463,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 40170.799999952316,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 45923.39999985695,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 66467.5,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 71252.20000004768,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.75
+          }
+        },
+        "stress-early": {
+          "attempt": {
+            "phase": "stress-early",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101131708052",
+            "metrics_sha": "0a9eb63b85073bd9143fc33f636635609326ea07ad17b97b42e95ae100d030c2",
+            "video_sha": "0b7367e2761e75d950746ec44f4e63c2f1b11f5f6094cdc4e139132bf3173b2b",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1531,
+            "frames": 1531,
+            "maps": 1533,
+            "inputs": [
+              "p02",
+              "p11",
+              "p12",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101131708052",
+            "recording_origin_ms": 588.2999999523163,
+            "coverage": {
+              "stamped": 1531,
+              "callbacks": 1531,
+              "matched": 1531,
+              "offset_votes": [
+                [
+                  2043060715,
+                  1531
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1533,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 1862.4000000953674,
+                "speech_end_ms": 4984.775000095367,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "6716f8b4e209:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.464,
+                "first_attributed_presented_reply_s": 2.623,
+                "first_decoded_ms": 7448.600000143051,
+                "first_attributed_ms": 7608.2
+              },
+              {
+                "fixture": "p11",
+                "input_sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+                "input_start_ms": 26662.10000014305,
+                "speech_end_ms": 33210.97500014305,
+                "asr": [
+                  "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "6716f8b4e209:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 1.878,
+                "first_attributed_presented_reply_s": 1.996,
+                "first_decoded_ms": 35088.60000014305,
+                "first_attributed_ms": 35207
+              },
+              {
+                "fixture": "p12",
+                "input_sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+                "input_start_ms": 35639,
+                "speech_end_ms": 41349.625,
+                "asr": [
+                  "等一下把手放下来只用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "6716f8b4e209:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.699,
+                "first_attributed_presented_reply_s": 2.874,
+                "first_decoded_ms": 44048.5,
+                "first_attributed_ms": 44223.3
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 64978,
+                "speech_end_ms": 68100.375,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "6716f8b4e209:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.768,
+                "first_attributed_presented_reply_s": 2.955,
+                "first_decoded_ms": 70868.60000014305,
+                "first_attributed_ms": 71055.6
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 35639,
+              "old_trace_turn": "6716f8b4e209:2",
+              "interrupt_message_ms": 36235.40000009537,
+              "trigger_after_old_sound_s": 0.55,
+              "scheduled_to_interrupt_notice_s": 0.596,
+              "scheduled_to_last_old_decoded_estimate_s": 0.45,
+              "scheduled_to_last_matched_old_picture_s": 0.668,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 35789.0,
+              "spoken_to_interrupt_notice_s": 0.446,
+              "spoken_to_last_old_decoded_estimate_s": 0.299,
+              "spoken_to_last_matched_old_picture_s": 0.518,
+              "spoken_to_next_distinct_picture_s": 0.585
+            },
+            "avatar_states": [
+              {
+                "t_ms": 508.2999999523163,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6445.900000095367,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 10894.200000047684,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 34105.10000014305,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 36305.10000014305,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 42818,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 49144.5,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 69564.40000009537,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 75868.20000004768,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 0.65
+          }
+        },
+        "stress-late": {
+          "attempt": {
+            "phase": "stress-late",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101131827698",
+            "metrics_sha": "a064993b59c72bd43b3e54df8aa8e9bd04186b748bd0fffc9904076f7b4edb61",
+            "video_sha": "b036007500932249837612cd6e7887673c85c7e1237234b66374c9c3abd36f5c",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1554,
+            "frames": 1554,
+            "maps": 1555,
+            "inputs": [
+              "p02",
+              "p11",
+              "p12",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101131827698",
+            "recording_origin_ms": 723.8000001907349,
+            "coverage": {
+              "stamped": 1554,
+              "callbacks": 1554,
+              "matched": 1554,
+              "offset_votes": [
+                [
+                  2177741649,
+                  1554
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1555,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2239.7000000476837,
+                "speech_end_ms": 5362.075000047684,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "875d42910aac:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.622,
+                "first_attributed_presented_reply_s": 2.723,
+                "first_decoded_ms": 7984.200000047684,
+                "first_attributed_ms": 8085.4
+              },
+              {
+                "fixture": "p11",
+                "input_sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+                "input_start_ms": 28176.200000047684,
+                "speech_end_ms": 34725.075000047684,
+                "asr": [
+                  "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "875d42910aac:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.439,
+                "first_attributed_presented_reply_s": 2.592,
+                "first_decoded_ms": 37164,
+                "first_attributed_ms": 37317.5
+              },
+              {
+                "fixture": "p12",
+                "input_sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+                "input_start_ms": 39214.5,
+                "speech_end_ms": 44925.125,
+                "asr": [
+                  "等一下把手放下来只用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "875d42910aac:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.139,
+                "first_attributed_presented_reply_s": 3.292,
+                "first_decoded_ms": 48064.10000014305,
+                "first_attributed_ms": 48217.2
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 68436.70000004768,
+                "speech_end_ms": 71559.07500004768,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "875d42910aac:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.665,
+                "first_attributed_presented_reply_s": 2.807,
+                "first_decoded_ms": 74224,
+                "first_attributed_ms": 74366
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 39214.5,
+              "old_trace_turn": "875d42910aac:2",
+              "interrupt_message_ms": 39807.5,
+              "trigger_after_old_sound_s": 2.05,
+              "scheduled_to_interrupt_notice_s": 0.593,
+              "scheduled_to_last_old_decoded_estimate_s": 0.71,
+              "scheduled_to_last_matched_old_picture_s": 0.67,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 800,
+              "estimated_spoken_start_ms": 39364.5,
+              "spoken_to_interrupt_notice_s": 0.443,
+              "spoken_to_last_old_decoded_estimate_s": 0.559,
+              "spoken_to_last_matched_old_picture_s": 0.52,
+              "spoken_to_next_distinct_picture_s": 0.57
+            },
+            "avatar_states": [
+              {
+                "t_ms": 647.8000001907349,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6861,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 12306,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 35649.60000014305,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 40311.90000009537,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 46898.10000014305,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 52654.300000190735,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 73312.40000009537,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 78115,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 1.033
+          }
+        }
+      }
+    },
+    "W": {
+      "phases": {
+        "warmup": {
+          "attempt": {
+            "phase": "warmup",
+            "passed": false,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101122236752",
+            "metrics_sha": "541235bc2c14a4adb3c48de97bfbfa53377cf86167b4502374a1acca90e4d693",
+            "video_sha": "5c65502ae3c04a1be7363868d5caf54b4065aa76bd7b943ad60a2c8c7e0b94a4",
+            "media_decode": true,
+            "rendered_fps_median": 5.0,
+            "stamped": 94,
+            "frames": 94,
+            "maps": 96,
+            "inputs": [
+              "p01"
+            ],
+            "interrupts": 0
+          },
+          "metrics": {
+            "run": "20261101122236752",
+            "recording_origin_ms": 3179.4000000953674,
+            "coverage": {
+              "stamped": 94,
+              "callbacks": 94,
+              "matched": 94,
+              "offset_votes": [
+                [
+                  2587038306,
+                  94
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 96,
+            "turns": [
+              {
+                "fixture": "p01",
+                "input_sha256": "9c0c09d713261a06cb6156e807bb1f87eeb497bc9611a4143426526976bdde5c",
+                "input_start_ms": 9476.700000047684,
+                "speech_end_ms": 12023.200000047684,
+                "asr": [
+                  "请用一句话介绍你自己"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "cb47a13e0fd3:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.31,
+                "first_attributed_presented_reply_s": 3.415,
+                "first_decoded_ms": 15333.100000143051,
+                "first_attributed_ms": 15438.3
+              }
+            ],
+            "barge": null,
+            "avatar_states": [
+              {
+                "t_ms": 2953.600000143051,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 14484.800000190735,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 18317.60000014305,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 18337.700000047684,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 2.85
+          }
+        },
+        "pair-1": {
+          "attempt": {
+            "phase": "pair-1",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101122256554",
+            "metrics_sha": "a728511b2e85a6047c428b7512be8201af1be459d567b54ad0b1fa2063403696",
+            "video_sha": "ec4e179670686f5c0b200089cc1ea4ca82e18776364c989d98ee11ca4c3a5c07",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1395,
+            "frames": 1395,
+            "maps": 1396,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101122256554",
+            "recording_origin_ms": 542.2000000476837,
+            "coverage": {
+              "stamped": 1395,
+              "callbacks": 1395,
+              "matched": 1395,
+              "offset_votes": [
+                [
+                  2086190707,
+                  1395
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1396,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 1799.5999999046326,
+                "speech_end_ms": 4921.974999904633,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "f09692f54c3b:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.101,
+                "first_attributed_presented_reply_s": 3.073,
+                "first_decoded_ms": 8022.5,
+                "first_attributed_ms": 7994.6
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 27382.099999904633,
+                "speech_end_ms": 30837.974999904633,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "f09692f54c3b:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.344,
+                "first_attributed_presented_reply_s": 2.489,
+                "first_decoded_ms": 33182.39999985695,
+                "first_attributed_ms": 33326.9
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 34382.89999985695,
+                "speech_end_ms": 36741.08749985695,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "f09692f54c3b:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 4.041,
+                "first_attributed_presented_reply_s": 4.186,
+                "first_decoded_ms": 40782.39999985695,
+                "first_attributed_ms": 40926.7
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 61030.39999985695,
+                "speech_end_ms": 64152.77499985695,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "f09692f54c3b:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.69,
+                "first_attributed_presented_reply_s": 2.873,
+                "first_decoded_ms": 66842.39999985695,
+                "first_attributed_ms": 67025.6
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 34382.89999985695,
+              "old_trace_turn": "f09692f54c3b:2",
+              "interrupt_message_ms": 34984.39999985695,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.602,
+              "scheduled_to_last_old_decoded_estimate_s": 0.72,
+              "scheduled_to_last_matched_old_picture_s": 0.627,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 34513.96249985695,
+              "spoken_to_interrupt_notice_s": 0.47,
+              "spoken_to_last_old_decoded_estimate_s": 0.588,
+              "spoken_to_last_matched_old_picture_s": 0.496,
+              "spoken_to_next_distinct_picture_s": 0.63
+            },
+            "avatar_states": [
+              {
+                "t_ms": 465.7999999523163,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6665.799999952316,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11563.700000047684,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 32180.599999904633,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 35545.799999952316,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 38691,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 45296.59999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 65953.39999985695,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 70567.59999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 1.0
+          }
+        },
+        "pair-2": {
+          "attempt": {
+            "phase": "pair-2",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101122410600",
+            "metrics_sha": "e40c71cf78be33809ff7548ed6ae8961172e90b2e345df152c509a792345ed69",
+            "video_sha": "bb0f9f500fd66e555719f99f3a00fc4a4361163be2853ce0b15e65197378d58e",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1487,
+            "frames": 1487,
+            "maps": 1488,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101122410600",
+            "recording_origin_ms": 540.8999998569489,
+            "coverage": {
+              "stamped": 1487,
+              "callbacks": 1487,
+              "matched": 1487,
+              "offset_votes": [
+                [
+                  3233609540,
+                  1487
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1488,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2061.5999999046326,
+                "speech_end_ms": 5183.974999904633,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "c4b90fd23899:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.537,
+                "first_attributed_presented_reply_s": 2.707,
+                "first_decoded_ms": 7721.299999952316,
+                "first_attributed_ms": 7890.6
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 29376.699999809265,
+                "speech_end_ms": 32832.574999809265,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "c4b90fd23899:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.169,
+                "first_attributed_presented_reply_s": 2.29,
+                "first_decoded_ms": 35001.199999809265,
+                "first_attributed_ms": 35122.8
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 36201.59999990463,
+                "speech_end_ms": 38559.78749990463,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "c4b90fd23899:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.821,
+                "first_attributed_presented_reply_s": 3.929,
+                "first_decoded_ms": 42381.09999990463,
+                "first_attributed_ms": 42489.2
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 63909.799999952316,
+                "speech_end_ms": 67032.17499995232,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "c4b90fd23899:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.509,
+                "first_attributed_presented_reply_s": 2.673,
+                "first_decoded_ms": 69541.09999990463,
+                "first_attributed_ms": 69704.7
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 36201.59999990463,
+              "old_trace_turn": "c4b90fd23899:2",
+              "interrupt_message_ms": 36828.699999809265,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.627,
+              "scheduled_to_last_old_decoded_estimate_s": 0.7,
+              "scheduled_to_last_matched_old_picture_s": 0.688,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": -3200,
+              "estimated_spoken_start_ms": 36332.66249990463,
+              "spoken_to_interrupt_notice_s": 0.496,
+              "spoken_to_last_old_decoded_estimate_s": 0.568,
+              "spoken_to_last_matched_old_picture_s": 0.557,
+              "spoken_to_next_distinct_picture_s": 0.59
+            },
+            "avatar_states": [
+              {
+                "t_ms": 471,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6653.399999856949,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 13562,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 33776.799999952316,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 37771.799999952316,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 41298.799999952316,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 48172,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 68720.79999995232,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 74972.89999985695,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 1.516
+          }
+        },
+        "pair-3": {
+          "attempt": {
+            "phase": "pair-3",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101122529066",
+            "metrics_sha": "9e338ec1cb6a16e5d91f91789096245918a2cd4aa6ae583a89e53dbb5b0d0558",
+            "video_sha": "108a66c8b13ae4d434ca6bc9b37d71222773dc37499184f1b695bd1abe77bd22",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1440,
+            "frames": 1440,
+            "maps": 1442,
+            "inputs": [
+              "p02",
+              "p10",
+              "p03",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101122529066",
+            "recording_origin_ms": 530.2999999523163,
+            "coverage": {
+              "stamped": 1440,
+              "callbacks": 1440,
+              "matched": 1440,
+              "offset_votes": [
+                [
+                  3978453520,
+                  1440
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1442,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 1845.9000000953674,
+                "speech_end_ms": 4968.275000095367,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "8926d4089c40:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.462,
+                "first_attributed_presented_reply_s": 2.606,
+                "first_decoded_ms": 7430.700000047684,
+                "first_attributed_ms": 7574.6
+              },
+              {
+                "fixture": "p10",
+                "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+                "input_start_ms": 27210.900000095367,
+                "speech_end_ms": 30666.775000095367,
+                "asr": [
+                  "请用三句话介绍做小组项目的步骤"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "8926d4089c40:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.826,
+                "first_attributed_presented_reply_s": 2.94,
+                "first_decoded_ms": 33492.5,
+                "first_attributed_ms": 33607
+              },
+              {
+                "fixture": "p03",
+                "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+                "input_start_ms": 34693,
+                "speech_end_ms": 37051.1875,
+                "asr": [
+                  "请用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "8926d4089c40:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 3.819,
+                "first_attributed_presented_reply_s": 3.955,
+                "first_decoded_ms": 40870.5,
+                "first_attributed_ms": 41006.6
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 62242.700000047684,
+                "speech_end_ms": 65365.075000047684,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "8926d4089c40:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.885,
+                "first_attributed_presented_reply_s": 2.824,
+                "first_decoded_ms": 68250.5,
+                "first_attributed_ms": 68188.9
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 34693,
+              "old_trace_turn": "8926d4089c40:2",
+              "interrupt_message_ms": 35293.200000047684,
+              "trigger_after_old_sound_s": 1.2,
+              "scheduled_to_interrupt_notice_s": 0.6,
+              "scheduled_to_last_old_decoded_estimate_s": 0.738,
+              "scheduled_to_last_matched_old_picture_s": 0.647,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": -4000,
+              "estimated_spoken_start_ms": 34824.0625,
+              "spoken_to_interrupt_notice_s": 0.469,
+              "spoken_to_last_old_decoded_estimate_s": 0.606,
+              "spoken_to_last_matched_old_picture_s": 0.516,
+              "spoken_to_next_distinct_picture_s": 0.583
+            },
+            "avatar_states": [
+              {
+                "t_ms": 458,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6393.400000095367,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 11385.200000047684,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 31788.10000014305,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 36303.10000014305,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 39436.90000009537,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 46483.90000009537,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 67240.79999995232,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 72664.79999995232,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 1.55
+          }
+        },
+        "stress-early": {
+          "attempt": {
+            "phase": "stress-early",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101122645094",
+            "metrics_sha": "4355181339a47ab4f2a106364cb404041dcd72058493541170334c7cebbba58c",
+            "video_sha": "40388798ee7bd59d9f05fc0a002566b8354ed9e78a28f085e04cd594ad1a6b56",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1553,
+            "frames": 1553,
+            "maps": 1556,
+            "inputs": [
+              "p02",
+              "p11",
+              "p12",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101122645094",
+            "recording_origin_ms": 661.5999999046326,
+            "coverage": {
+              "stamped": 1553,
+              "callbacks": 1553,
+              "matched": 1551,
+              "offset_votes": [
+                [
+                  2883321657,
+                  1551
+                ],
+                [
+                  2883321656,
+                  2
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1556,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2176.699999809265,
+                "speech_end_ms": 5299.074999809265,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 1,
+                "trace_turn": "b41306574b48:1",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.863,
+                "first_attributed_presented_reply_s": 3.007,
+                "first_decoded_ms": 8162,
+                "first_attributed_ms": 8306.1
+              },
+              {
+                "fixture": "p11",
+                "input_sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+                "input_start_ms": 27797.199999809265,
+                "speech_end_ms": 34346.074999809265,
+                "asr": [
+                  "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "b41306574b48:2",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 11.436,
+                "first_attributed_presented_reply_s": 11.425,
+                "first_decoded_ms": 45781.699999809265,
+                "first_attributed_ms": 45771.3
+              },
+              {
+                "fixture": "p12",
+                "input_sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+                "input_start_ms": 46332.09999990463,
+                "speech_end_ms": 52042.72499990463,
+                "asr": [
+                  "等一下把手放下来只用一句话推荐一种早餐"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "b41306574b48:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 4.099,
+                "first_attributed_presented_reply_s": 4.195,
+                "first_decoded_ms": 56141.699999809265,
+                "first_attributed_ms": 56237.6
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 76340.5,
+                "speech_end_ms": 79462.875,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "b41306574b48:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.759,
+                "first_attributed_presented_reply_s": 2.94,
+                "first_decoded_ms": 82221.69999980927,
+                "first_attributed_ms": 82403.2
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 46332.09999990463,
+              "old_trace_turn": "b41306574b48:2",
+              "interrupt_message_ms": 46994.39999985695,
+              "trigger_after_old_sound_s": 0.55,
+              "scheduled_to_interrupt_notice_s": 0.662,
+              "scheduled_to_last_old_decoded_estimate_s": 1.05,
+              "scheduled_to_last_matched_old_picture_s": 0.856,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": 0,
+              "estimated_spoken_start_ms": 46482.09999990463,
+              "spoken_to_interrupt_notice_s": 0.512,
+              "spoken_to_last_old_decoded_estimate_s": 0.9,
+              "spoken_to_last_matched_old_picture_s": 0.706,
+              "spoken_to_next_distinct_picture_s": 1.656
+            },
+            "avatar_states": [
+              {
+                "t_ms": 589.0999999046326,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6735.5,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 12105.199999809265,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 38632.89999985695,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 47117,
+                "state": "idle",
+                "turn_seq": 2,
+                "splice": true
+              },
+              {
+                "t_ms": 54632.59999990463,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 60279.699999809265,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 81273.19999980927,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 85978.59999990463,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 5.1
+          }
+        },
+        "stress-late": {
+          "attempt": {
+            "phase": "stress-late",
+            "passed": true,
+            "scenario_complete": true,
+            "page_errors": [],
+            "run": "20261101122815229",
+            "metrics_sha": "b6ffb7ccd2c755a7c2fd40dced4df096737dfafd028523c422daf750f4237d36",
+            "video_sha": "2b5a8e6fce282709c5846cccdd61d4f271ba11228d5d2c98623ebccb7aeb8ee0",
+            "media_decode": true,
+            "rendered_fps_median": 20.0,
+            "stamped": 1586,
+            "frames": 1586,
+            "maps": 1587,
+            "inputs": [
+              "p02",
+              "p11",
+              "p12",
+              "p02"
+            ],
+            "interrupts": 1
+          },
+          "metrics": {
+            "run": "20261101122815229",
+            "recording_origin_ms": 713.3000001907349,
+            "coverage": {
+              "stamped": 1586,
+              "callbacks": 1586,
+              "matched": 1586,
+              "offset_votes": [
+                [
+                  3524547438,
+                  1586
+                ]
+              ],
+              "offset_accepted": true
+            },
+            "generated_maps": 1587,
+            "turns": [
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 2201.5,
+                "speech_end_ms": 5323.875,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 2,
+                "trace_turn": "55507d7d2f79:2",
+                "turn_resolution": "sole_emitter_and_presenter_among_duplicate_opens",
+                "first_decoded_voice_s": 2.81,
+                "first_attributed_presented_reply_s": 2.923,
+                "first_decoded_ms": 8133.5,
+                "first_attributed_ms": 8247.1
+              },
+              {
+                "fixture": "p11",
+                "input_sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+                "input_start_ms": 30451.10000014305,
+                "speech_end_ms": 36999.97500014305,
+                "asr": [
+                  "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+                ],
+                "turn_seq": 3,
+                "trace_turn": "55507d7d2f79:3",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.034,
+                "first_attributed_presented_reply_s": 2.163,
+                "first_decoded_ms": 39033.5,
+                "first_attributed_ms": 39162.6
+              },
+              {
+                "fixture": "p12",
+                "input_sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+                "input_start_ms": 41083.800000190735,
+                "speech_end_ms": 46794.425000190735,
+                "asr": [
+                  "等一下把手放下来只用一句话推荐一种早餐"
+                ],
+                "turn_seq": 4,
+                "trace_turn": "55507d7d2f79:4",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.522,
+                "first_attributed_presented_reply_s": 2.651,
+                "first_decoded_ms": 49316.300000190735,
+                "first_attributed_ms": 49445.5
+              },
+              {
+                "fixture": "p02",
+                "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+                "input_start_ms": 68515,
+                "speech_end_ms": 71637.375,
+                "asr": [
+                  "请用一句话解释什么是人工智能"
+                ],
+                "turn_seq": 5,
+                "trace_turn": "55507d7d2f79:5",
+                "turn_resolution": "unique_open",
+                "first_decoded_voice_s": 2.696,
+                "first_attributed_presented_reply_s": 2.84,
+                "first_decoded_ms": 74333.5,
+                "first_attributed_ms": 74477.8
+              }
+            ],
+            "barge": {
+              "scheduled_start_ms": 41083.800000190735,
+              "old_trace_turn": "55507d7d2f79:3",
+              "interrupt_message_ms": 41714.800000190735,
+              "trigger_after_old_sound_s": 2.05,
+              "scheduled_to_interrupt_notice_s": 0.631,
+              "scheduled_to_last_old_decoded_estimate_s": 0.732,
+              "scheduled_to_last_matched_old_picture_s": 0.679,
+              "unmatched_after_last_old_picture": 0,
+              "confirmed_splice_source_delta_ms": -3200,
+              "estimated_spoken_start_ms": 41233.800000190735,
+              "spoken_to_interrupt_notice_s": 0.481,
+              "spoken_to_last_old_decoded_estimate_s": 0.582,
+              "spoken_to_last_matched_old_picture_s": 0.529,
+              "spoken_to_next_distinct_picture_s": 0.595
+            },
+            "avatar_states": [
+              {
+                "t_ms": 638.3000001907349,
+                "state": "warm",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 6901.900000095367,
+                "state": "streaming_audio",
+                "turn_seq": 1,
+                "splice": false
+              },
+              {
+                "t_ms": 6922.100000143051,
+                "state": "idle",
+                "turn_seq": 1,
+                "splice": true
+              },
+              {
+                "t_ms": 6985.900000095367,
+                "state": "streaming_audio",
+                "turn_seq": 2,
+                "splice": false
+              },
+              {
+                "t_ms": 14582.200000047684,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 37901.200000047684,
+                "state": "streaming_audio",
+                "turn_seq": 3,
+                "splice": false
+              },
+              {
+                "t_ms": 42437.300000190735,
+                "state": "idle",
+                "turn_seq": 3,
+                "splice": true
+              },
+              {
+                "t_ms": 48437.10000014305,
+                "state": "streaming_audio",
+                "turn_seq": 4,
+                "splice": false
+              },
+              {
+                "t_ms": 53018.800000190735,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              },
+              {
+                "t_ms": 73469.90000009537,
+                "state": "streaming_audio",
+                "turn_seq": 5,
+                "splice": false
+              },
+              {
+                "t_ms": 80772.10000014305,
+                "state": "idle",
+                "turn_seq": null,
+                "splice": false
+              }
+            ],
+            "errors": [],
+            "max_callback_gap_s": 1.3
+          }
+        }
+      }
+    }
+  }
+}

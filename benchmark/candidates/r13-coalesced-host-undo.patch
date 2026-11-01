@@ -1,0 +1,94 @@
+--- a/third_party/liveact/liveact_experiments/playback_rewind.py
++++ b/third_party/liveact/liveact_experiments/playback_rewind.py
+@@ -33,6 +33,34 @@
+         else:
+             merged.append((start, end))
+     return tuple(merged)
++
++
++def merge_ranges(ranges):
++    out = []
++    for left, right in sorted(ranges):
++        if out and left <= out[-1][1]:
++            out[-1] = (out[-1][0], max(out[-1][1], right))
++        else:
++            out.append((left, right))
++    return out
++
++
++def uncovered_ranges(start, end, covered):
++    out = []
++    cursor = start
++    for left, right in covered:
++        if right <= cursor:
++            continue
++        if left >= end:
++            break
++        if left > cursor:
++            out.append((cursor, min(left, end)))
++        cursor = max(cursor, right)
++        if cursor >= end:
++            break
++    if cursor < end:
++        out.append((cursor, end))
++    return out
+ 
+ 
+ @dataclass
+@@ -138,7 +166,9 @@
+             # Validate the whole transaction before mutating either data/scales.
+             for index in suffix:
+                 e = self.entries[index]
+-                if set(e.controls) != set(cache):
++                expected_tensors = {(key, name) for key, layer in cache.items()
++                                    for name in TENSORS if layer.get(name) is not None}
++                if set(e.values) != expected_tensors or set(e.controls) != set(cache):
+                     raise ValueError('cache layout changed since capture')
+                 for (key, name), parts in e.values.items():
+                     tensor = cache[key].get(name)
+@@ -147,13 +177,39 @@
+                     for (start, end), saved in zip(e.ranges, parts):
+                         if tensor[:, start:end].shape != saved.shape or tensor.dtype != saved.dtype:
+                             raise ValueError('cache shape or dtype changed since capture')
++            # Earlier snapshots win where later writes overlap. Copy each
++            # destination interval once, rather than repeatedly overwriting it.
++            plan = []
++            covered = []
++            legacy_bytes = 0
++            for index in suffix:
++                e = self.entries[index]
++                e.wait()  # Complete pinned-host capture before any H2D read.
++                for part_index, (start, end) in enumerate(e.ranges):
++                    chunks = uncovered_ranges(start, end, covered)
++                    for (key, name), parts in e.values.items():
++                        saved = parts[part_index]
++                        legacy_bytes += saved.numel() * saved.element_size()
++                        for left, right in chunks:
++                            plan.append((key, name, left, right,
++                                         saved[:, left-start:right-start]))
++                    covered = merge_ranges(covered + [(start, end)])
++            copied_bytes = 0
++            devices = set()
+             with torch.no_grad():
+-                for index in reversed(suffix):
+-                    e = self.entries[index]
+-                    e.wait()
+-                    for (key, name), parts in e.values.items():
+-                        for (start, end), saved in zip(e.ranges, parts):
+-                            cache[key][name][:, start:end].copy_(saved, non_blocking=False)
++                for key, name, start, end, saved in plan:
++                    tensor = cache[key][name]
++                    tensor[:, start:end].copy_(saved, non_blocking=tensor.is_cuda)
++                    copied_bytes += saved.numel() * saved.element_size()
++                    if tensor.is_cuda:
++                        devices.add(tensor.device)
++                # The owner thread must not publish an ack, free the pinned
++                # snapshots, or run another forward until all copies complete.
++                for device in devices:
++                    torch.cuda.current_stream(device).synchronize()
++                self.last_restore_stats = dict(legacy_bytes=legacy_bytes,
++                                               copied_bytes=copied_bytes,
++                                               copy_segments=len(plan))
+                 for key, values in target.controls.items():
+                     for name, value in values.items():
+                         if value is _MISSING:

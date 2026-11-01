@@ -1,0 +1,24 @@
+{
+  "job": "789182",
+  "baseline": "A original r13",
+  "comparison": "W host-history / X exact coalesced host undo",
+  "initial_short_order": [
+    "W",
+    "X"
+  ],
+  "final_validation": "A and promising candidate: separate warmup, three formal calls, two early/late-interruption calls",
+  "gpus": 3,
+  "max_seconds": 14400,
+  "max_cny": "28.80",
+  "cumulative_cap_cny": "500.00",
+  "idle_lease_seconds": 900,
+  "shared_backends_persist": true,
+  "exact_copy_validation": {
+    "cpu_passed": 167,
+    "gpu_only_skipped": 5
+  },
+  "audio": "same pinned recordings; both input and returned sound",
+  "revision_patch": "Apply r13-gesture-history.patch and W feature configuration first, then r13-coalesced-host-undo.patch.",
+  "cpu_guard": "Controller faults and cleanup tests passed9; original module hashes and actual Conda gateway/worker contracts verified; four CPU WebRTC tests at20FPS.",
+  "status": "Queued; no GPU result yet"
+}

@@ -81,3 +81,11 @@ Ordinary replies: six per arm; interruption and recovery: three. V made four his
 [First interruption](../assets/demos/r13-history-A-V-first-barge.mp4) · [Early interruption with confirmed history restore](../assets/demos/r13-history-A-V-early-barge.mp4) · [Per-call results](../benchmark/results/r13-gesture-history.json). A is left, V is right. Default audio is A; track 2 is V. Both tracks include input and reply, with the whole wait kept. Anonymous frame sequences and dense cut boundaries were reviewed; full independent human audiovisual playback remains pending.
 
 Next, **W** keeps V's code and tests a bounded 32 GiB pinned-host history per renderer GPU, instead of 8 GiB on each GPU. Eight stages remain the maximum. Exact two-device rollback tests run before model startup; the same recordings then compare A/V/W. This tests a storage policy, not capacity and storage location separately. It may improve history coverage while adding transfer latency. [Protocol and configuration](../benchmark/r13-host-history-pilot.json)
+
+## Host-history result and continuous debugging
+
+Job **788560** completed all 15 formal/extra calls and released its GPUs, costing **CNY 9.804**. W brought three formal cuts to within 0.50–0.55 s of source time, but the picture paused 1.00–1.55 s before those cuts. Exact rollback itself took 0.28–0.83 s. W is not accepted: its ordinary/recovery decoded-sound medians were 2.61/3.82 s, compared with A’s 2.06/2.22 s. [Per-call results](../benchmark/results/r13-host-history.json).
+
+Next, X restores overlapping cache intervals only once and waits for a single completion fence per device. It preserves the exact KV values, scales and ownership checks. A four-hour allocation will keep the shared speech backends loaded across short test/fix/retest steps; unused time is released. Formal three-round comparison follows only if short tests improve continuity.
+
+[Watch A / W, first interruption](../assets/demos/r13-host-history-A-W-first-barge.mp4). Original speed; A on the left/default audio, W on the right/track 2. Both tracks include the input and reply.
