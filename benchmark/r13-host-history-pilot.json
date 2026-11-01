@@ -1,0 +1,86 @@
+{
+  "baseline_job": "788058",
+  "arms": {
+    "A": "Original r13",
+    "V": "Paced short-tail gesture history, 8GiB device memory each",
+    "W": "V with 32GiB pinned-host journal each; maximum 8 stages"
+  },
+  "order": [
+    "W",
+    "A",
+    "V"
+  ],
+  "per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "held_out": 2
+  },
+  "formal_inputs": [
+    "p02",
+    "p10",
+    "p03",
+    "p02"
+  ],
+  "held_out_inputs": [
+    "p02",
+    "p11",
+    "p12",
+    "p02"
+  ],
+  "max_job_cost_cny": "13.20",
+  "max_seconds": 6600,
+  "gpus": 3,
+  "partition": "acd_u",
+  "guards": "All existing paired restore, active gesture/scene, prefix and CUDA owner guards retained. Same 3 H100 and 256GiB node allocation. Exact two-GPU preflight before loading models; sample own cgroup memory and stop at 224GiB.",
+  "acceptance": "Entire spoken-interruption-to-replacement interval, all callback stalls including unknown identity, source skips across generation, exact history ack, actual retained stages/bytes/nearest cut, transfer and restore timings; same formal/heldout recordings. Compare storage policy, not capacity/location independently.",
+  "cpu_tests": {
+    "passed": 122,
+    "skipped_gpu_only": 3,
+    "webRTC_cases": 4,
+    "rendered_fps_median": 20,
+    "exact_gpu_test_pending": true
+  },
+  "status": "Submitted normal queue; autonomous node recorder, finite cleanup and guarded settlement",
+  "environment_delta_from_original": {
+    "V": {
+      "gateway": {
+        "DH_LIVEACT_PLAYBACK_PACING": "1",
+        "FYP_SHORT_INTERRUPT_TAIL": "1",
+        "DH_GESTURE_REWIND_HISTORY": "1"
+      },
+      "worker": {
+        "LIVEACT_GESTURE_REWIND_HISTORY": "1"
+      }
+    },
+    "W": {
+      "gateway": {
+        "DH_LIVEACT_PLAYBACK_PACING": "1",
+        "FYP_SHORT_INTERRUPT_TAIL": "1",
+        "DH_GESTURE_REWIND_HISTORY": "1"
+      },
+      "worker": {
+        "LIVEACT_GESTURE_REWIND_HISTORY": "1",
+        "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "1",
+        "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768"
+      }
+    }
+  },
+  "cpu_preflight": "A/T/V actual environments and four CPU WebRTC cases passed at 20 displayed FPS",
+  "environment_delta_from_V": {
+    "worker": {
+      "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "1",
+      "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768"
+    }
+  },
+  "deployment": "deployment/r13-host-history-20261101-r1",
+  "source_patch": "candidates/r13-gesture-history.patch",
+  "measurements": {
+    "journal_capacity_per_renderer_device_gib": 32,
+    "max_journal_stages": 8,
+    "gpu_preflight": "original exact paired FP8/compaction/owner tests plus 1GiB pinned roundtrip",
+    "gpu_preflight_timeout_seconds": 180,
+    "Slurm_MaxRSS_previous_job": "unavailable; no measured memory headroom claimed"
+  },
+  "job": "788560",
+  "payload_sha256": "7d17975eb09b83e1aec65850745e54016389e2756aeb7584fd4e7c615a62b103"
+}

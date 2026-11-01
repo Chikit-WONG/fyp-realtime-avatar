@@ -63,3 +63,21 @@ Ordinary replies have six samples per version; stop and recovery have three. T a
 [Watch A / T, first interruption](../assets/demos/r13-intent-tail-A-T-first-barge.mp4) · [Watch A / U, early interruption, including the full wait](../assets/demos/r13-intent-tail-A-U-early-barge.mp4) · [Per-call results](../benchmark/results/r13-intent-tail.json). Left and default audio are A; track 2 is the right-hand version. Both input and output audio are included. These are server-browser recordings; this review used anonymous frame sequences and source logs, with no independent human audiovisual acceptance.
 
 The next isolated **V** candidate retains the paired rollback history of unlocked gestures, then negotiates an earlier safe cut. Current action and scene ownership guards stay in place. Compare **A / T / V** so the new history change is distinguishable from short-tail playback. [Protocol](../benchmark/r13-gesture-history-pilot.json) · [Patch against frozen r13](../benchmark/candidates/r13-gesture-history.patch). The CPU history and original-protocol suite passed 122 tests; three GPU-only tests were skipped. GPU results remain pending.
+
+## Gesture-history result
+
+Job **788058** completed 9 formal and 6 extra calls, plus separate warm-ups. Both voices were recorded. The three GPUs were released after 60 minutes, costing **CNY 7.20**. **V still fails continuity acceptance.**
+
+Formal medians (seconds):
+
+| Version | Ordinary sound | Ordinary picture | Old sound stops | Recovery sound | Recovery picture |
+|---|---:|---:|---:|---:|---:|
+| A | 1.82 | 2.42 | 0.57 | 2.24 | 2.64 |
+| T | 2.58 | 2.74 | 0.59 | 3.30 | 3.48 |
+| V | 2.67 | 2.82 | 0.53 | 3.38 | 3.52 |
+
+Ordinary replies: six per arm; interruption and recovery: three. V made four history offers and received three owner acknowledgements, but only the early-interruption call actually restored a historical gesture checkpoint. Most offers retained only two to four common stages; several began well ahead of the displayed frame. V still paused 0.65–1.10 s then skipped 1.30–3.80 s of source pictures. The late case had no measured forward cut, but included a 1.79 s callback gap with a missing source marker. It is not a pass.
+
+[First interruption](../assets/demos/r13-history-A-V-first-barge.mp4) · [Early interruption with confirmed history restore](../assets/demos/r13-history-A-V-early-barge.mp4) · [Per-call results](../benchmark/results/r13-gesture-history.json). A is left, V is right. Default audio is A; track 2 is V. Both tracks include input and reply, with the whole wait kept. Anonymous frame sequences and dense cut boundaries were reviewed; full independent human audiovisual playback remains pending.
+
+Next, **W** keeps V's code and tests a bounded 32 GiB pinned-host history per renderer GPU, instead of 8 GiB on each GPU. Eight stages remain the maximum. Exact two-device rollback tests run before model startup; the same recordings then compare A/V/W. This tests a storage policy, not capacity and storage location separately. It may improve history coverage while adding transfer latency. [Protocol and configuration](../benchmark/r13-host-history-pilot.json)

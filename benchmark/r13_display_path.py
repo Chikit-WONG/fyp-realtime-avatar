@@ -21,6 +21,7 @@ def window(joined, start_ms, end_ms):
     run_changes = 0
     reverse_steps = 0
     repeats = 0
+    cross_generation_reversals = []
     for (t0, old), (t1, new) in zip(observations, observations[1:]):
         if old is None or new is None:
             continue
@@ -32,6 +33,10 @@ def window(joined, start_ms, end_ms):
         source_ms = new["source_pts_ms"] - old["source_pts_ms"]
         repeats += not changed and new["index"] == old["index"]
         reverse_steps += not changed and source_ms < 0
+        if changed and source_ms < 0:
+            cross_generation_reversals.append(dict(source_delta_ms=round(source_ms,3),
+                display_gap_ms=round(t1-t0,3),after_notice_ms=round(t1-start_ms,3),
+                source_indices=[old['index'],new['index']]))
         if source_ms > 0:
             row = {
                 "source_advance_ms": round(source_ms, 3),
@@ -47,7 +52,14 @@ def window(joined, start_ms, end_ms):
             if not changed and 0 < t1 - t0 <= 100:
                 rapid.append(row)
     clock = [start_ms, *[t for t, _ in observations], end_ms]
+    known = [None, *[e is not None for _, e in observations], None]
+    gaps = [dict(start_after_notice_ms=round(a-start_ms,3),end_after_notice_ms=round(b-start_ms,3),
+                 display_gap_ms=round(b-a,3),from_identity_known=known[i],to_identity_known=known[i+1],
+                 boundary=('leading' if i==0 else 'trailing' if i==len(clock)-2 else 'interior'))
+            for i,(a,b) in enumerate(zip(clock,clock[1:])) if b-a>=250]
     return {
+        "callback_gaps_at_least_250_ms": gaps,
+        "cross_generation_reverse_steps": cross_generation_reversals,
         "duration_ms": round(end_ms - start_ms, 3),
         "callbacks": len(observations),
         "unmatched_callbacks": sum(e is None for _, e in observations),
