@@ -98,7 +98,7 @@ Job **789182** recorded one short W/X comparison per arm, with separate warm-ups
 |---|---:|---:|
 | Exact rollback time | 478 ms | 280 ms |
 | Longest visible pause during interruption-to-recovery | 1.08 s | 0.75 s |
-| Source time skipped at that pause | 0.55 s | 0.60 s |
+| Source-time forward advance at that pause | 0.55 s | 0.60 s |
 | Replacement answer: decoded sound / presented picture | 5.76 / 5.10 s | 5.98 / 6.12 s |
 
 **X still fails continuity acceptance.** Faster cache restoration did not remove the pause or skip. X also has later 0.32 s and 0.45 s pauses. The server emission timeline contains the gaps, so browser recording alone does not explain them. One X waveform estimate places the last old phoneme 28 ms after the interruption starts, but it fell in a natural pause before the interruption notice; this is not evidence of 28 ms cancellation.
@@ -110,3 +110,24 @@ The four-hour allocation was a ceiling. After the queued short tests, the next m
 **Y** tests one additional fix: after old speech ends, outgoing silent WebRTC audio keeps its clock advancing. That clock must not push the cut beyond the known real-audio endpoint. Y caps the source cursor at that endpoint while preserving the last emitted frame and all worker ownership/rollback checks. This is a measured failure hypothesis, not a proven complete fix.
 
 Job **789937** prequeues **X / A / Y**, each with three formal calls and two early/late cases, then an explicit stop. It uses the same three H100s and recordings, for at most two hours / CNY 14.40. No model wake-up is needed to begin recording or release the GPUs. [Protocol](../benchmark/r13-finite-endpoint.json) · [Incremental patch on X](../benchmark/candidates/r13-finite-endpoint.patch) · [Seven gateway boundary tests](../benchmark/candidates/test_r13_finite_endpoint.py). Run those tests in the prepared engine Conda environment with the Y gateway installed; they are not a dependency-free repository test.
+
+## Finite audio endpoint: formal result
+
+Job **789937** completed nine formal and six early/late calls, then released its GPUs. Cost: **CNY 8.958**; settled total **CNY 244.02**. **Y reduces source-time jumps, but the handoff still freezes and overall response latency is not improved.**
+
+| Formal result | A original | X coalesced restore | Y finite audio endpoint |
+|---|---:|---:|---:|
+| Ordinary reply: decoded first sound | 2.00 s | 2.66 s | 2.60 s |
+| Ordinary reply: presented first picture | 2.50 s | 2.77 s | 2.75 s |
+| Replacement reply: decoded first sound | 2.62 s | 4.44 s | 4.76 s |
+| Replacement reply: presented first picture | 2.86 s | 4.56 s | 4.90 s |
+| Largest display gap in each interruption-to-recovery interval | 0.07–0.12 s | 0.60–1.13 s | 0.55–1.00 s |
+| Largest source-time forward advance in those intervals | 2.55–2.80 s | 0.60–1.75 s | 0.15–0.40 s |
+
+Reply figures are medians: six ordinary and three replacement answers per arm. Source-time advance includes the normal frame step; it is not entirely skipped video. In the extra early-interruption case, Y still advances 1.70 s after a 0.73 s hold. Its later-interruption case holds 1.12 s. Both remain failures.
+
+The finite-endpoint trace fired in four of Y's five interruptions. Three received actual worker-owned rewind acknowledgements, with restoration taking 306–312 ms. The early call never entered this path. X/Y warm-ups completed but failed the frame-rate check at 8 fps; the 15 formal/extra calls passed the media checks. A's first and Y's third interruption occurred during natural audio pauses, so those old-voice stop estimates are excluded. All raw values remain in the [per-call results](../benchmark/results/r13-finite-endpoint.json) and [63-turn CSV](../benchmark/results/r13-finite-endpoint-per-turn.csv).
+
+**Watch A left / Y right:** [first formal interruption](../assets/demos/r13-finite-A-Y-pair-1-barge.mp4), [second formal hold](../assets/demos/r13-finite-A-Y-pair-2-barge.mp4), [early-interruption failure](../assets/demos/r13-finite-A-Y-stress-early-barge.mp4). Track 1 is A; track 2 is Y. Both include the question and reply, original speed and full recovery wait. Anonymous frame sequences and 15-second answer tails were reviewed before unblinding. These are server-browser recordings, with no physical-microphone/speaker or independent human audiovisual acceptance claim. Fixed arm order and variable generated answers limit generalization.
+
+Next, **Z** keeps Y's endpoint correction and tests exact GPU-resident undo history, bounded at 16 GiB per journal with 10 GiB free-memory headroom; insufficient space falls back to pinned host memory. History coverage and ownership checks remain. The new CPU worker suite passes 177 tests; 11 GPU-only tests await the allocated hardware. [Protocol](../benchmark/r13-resident-undo.json) · [incremental patch on Y](../benchmark/candidates/r13-resident-undo.patch) · [residency and exact-restore tests](../benchmark/candidates/test_r13_resident_undo.py).

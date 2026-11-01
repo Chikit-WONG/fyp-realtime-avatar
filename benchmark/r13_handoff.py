@@ -59,6 +59,11 @@ def leading_speech_ms(path,sha):
         if sys.byteorder!="little":samples.byteswap()
     return 1000*next(i for i,s in enumerate(samples) if abs(s)>0.003*32768)/rate
 
+def is_interruption_input(injection):
+    return (injection.get("kind") == "barge"
+            or ("kind" not in injection and injection["id"] == "p03"))
+
+
 def session(path, trace, fixtures=None):
     data=json.loads(path.read_text(encoding="utf8"))
     assert not data["physical_microphone"] and not data["physical_speaker"]
@@ -94,7 +99,7 @@ def session(path, trace, fixtures=None):
         first_sound=None
         candidates=audible(levels,end,until)
         if candidates and start:
-            if inj["id"]!="p03":first_sound=candidates[0]
+            if not is_interruption_input(inj):first_sound=candidates[0]
             else:
                 for t in candidates:
                     if t<start["t_ms"]-300:continue
@@ -111,8 +116,7 @@ def session(path, trace, fixtures=None):
             asr=trans,turn_seq=start.get("turn_seq") if start else None,trace_turn=trace_turn,turn_resolution=turn_resolution,
             first_decoded_voice_s=seconds(first_sound,end),first_attributed_presented_reply_s=seconds(first_frame,end),
             first_decoded_ms=first_sound,first_attributed_ms=first_frame))
-    interrupt=next((i for i,v in enumerate(inputs) if v.get("kind")=="barge"
-                    or ("kind" not in v and v["id"]=="p03")),None)
+    interrupt=next((i for i,v in enumerate(inputs) if is_interruption_input(v)),None)
     barge=None
     if interrupt is not None and interrupt>0:
         old,new=turns[interrupt-1:interrupt+1]

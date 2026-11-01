@@ -1,0 +1,35 @@
+{
+  "parent": "Y",
+  "candidate": "Z",
+  "comparison": [
+    "Y",
+    "Z"
+  ],
+  "change": "Prefer exact owner-GPU KV/scales snapshots within 16 GiB resident per journal and 10 GiB free driver-memory headroom. Otherwise pinned-host snapshots; total 32 GiB/eight-stage history unchanged. Trace blocked interrupt guards without relaxing them.",
+  "fixed": "Same weights, reference, voice, resolution 352x608, attention, audio tail 80 ms, scene/prompt/played-prefix/device guards.",
+  "worker_env": {
+    "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "0",
+    "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768"
+  },
+  "calls_per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "held_out_early": 1,
+    "held_out_late": 1
+  },
+  "cpu_validation": {
+    "worker_passed": 177,
+    "gpu_only_skipped": 11,
+    "gateway_test_methods": 7,
+    "controller": 9
+  },
+  "GPU_validation": "pending; actual hot and fallback branches and two-GPU exact restoration must pass before full model recording",
+  "limits": {
+    "gpus": 3,
+    "ordinary_partition": true,
+    "max_seconds": 7200,
+    "max_cny": "14.40",
+    "cumulative_cny": "500.00"
+  },
+  "stop": "Explicit final stop queued before allocation release; finite controller and Slurm deadlines, no model-wakeup dependence"
+}

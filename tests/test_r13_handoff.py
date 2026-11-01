@@ -79,4 +79,30 @@ class PresentedFrameTests(unittest.TestCase):
         self.assertEqual(measured["estimated_spoken_start_ms"],480)
         self.assertEqual(measured["scheduled_to_last_matched_old_picture_s"],.075)
 
+    def test_all_barge_fixtures_exclude_residual_old_sound(self):
+        # Residual old voice exists at speech end. The new answer starts at
+        # 1500 ms, after the new turn event and a measured quiet interval.
+        levels=[dict(t_ms=t,rms=.03 if t<=1060 or 1500<=t<=1560 else 0)
+                for t in range(1000,2000,20)]
+        for fixture,kind in (("p03",None),("p12","barge"),("p99","barge")):
+            with self.subTest(fixture=fixture):
+                injection=dict(id=fixture,scheduled_start_t_ms=500,last_spoken_t_ms=1000,sha256="x")
+                if kind is not None:injection["kind"]=kind
+                path=Mock()
+                path.read_text.return_value=json.dumps(dict(run_id="synthetic",physical_microphone=False,
+                    physical_speaker=False,frames=[],generated_frame_maps=[],levels=levels,
+                    logs=[dict(type="avatar_audio_start",t_ms=1400,run_id="r",pts_offset_ms=0),
+                          dict(type="end",t_ms=2000)],injections=[injection]))
+                turn=session(path,[])["turns"][0]
+                self.assertEqual(turn["first_decoded_voice_s"],.5)
+
+    def test_barge_without_a_quiet_interval_stays_unattributed(self):
+        path=Mock()
+        path.read_text.return_value=json.dumps(dict(run_id="synthetic",physical_microphone=False,
+            physical_speaker=False,frames=[],generated_frame_maps=[],
+            levels=[dict(t_ms=t,rms=.03) for t in range(1000,2000,20)],
+            logs=[dict(type="avatar_audio_start",t_ms=1200,run_id="r",pts_offset_ms=0),dict(type="end",t_ms=2000)],
+            injections=[dict(id="p12",kind="barge",scheduled_start_t_ms=500,last_spoken_t_ms=1000,sha256="x")]))
+        self.assertIsNone(session(path,[])["turns"][0]["first_decoded_voice_s"])
+
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,1845 @@
+{
+  "job": "789937",
+  "tested_order": [
+    "X",
+    "A",
+    "Y"
+  ],
+  "scope": "Same node and threeH100 GPUs, same WAV/SHA and server WebRTC browser. Three formal calls and two held-out early/late calls per arm; separate warmup. Speech models remain loaded; renderer/gateway restart per arm.",
+  "verdict": "Y reduces source-time forward advances in the formal calls, but freezes remain and early interruption still jumps. No continuity acceptance or general latency improvement.",
+  "gpu_released": true,
+  "elapsed_seconds": 4479,
+  "actual_cost_cny": "8.958000",
+  "cumulative_settled_cny": "244.016675",
+  "reserved_other_cny": "39.600000",
+  "ceiling_cny": "500.00",
+  "export": {
+    "job": "789937",
+    "files": 127,
+    "archive_sha256": "7702207762dbddfdd45298b5b49ce9e7270bb518c50f62fb2f827e213c047ddf",
+    "actual_cost_cny": "8.958000",
+    "gpu_released": true
+  },
+  "summary": {
+    "X": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.6645000000000003,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.773,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.594,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.724,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.589,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.585,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 4.442,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 4.555,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.9800000000000004,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 3.0060000000000002,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 1.9345,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.0795,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.53,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.536,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.699,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.842,
+          "n": 2
+        }
+      }
+    },
+    "A": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 1.9980000000000002,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.4985,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 1.709,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.107,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.608,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.555,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 2.62,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 2.863,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.1494999999999997,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.3905000000000003,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.933,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 3.2385,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.56,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.589,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.089,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.7615,
+          "n": 2
+        }
+      }
+    },
+    "Y": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.6,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.7485,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.334,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.439,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.5985,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.589,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 4.762,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 4.896,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.9690000000000003,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 3.116,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.2275,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.3970000000000002,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.49,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.48550000000000004,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 3.519,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.683,
+          "n": 2
+        }
+      }
+    }
+  },
+  "per_call": [
+    {
+      "arm": "X",
+      "call": "pair-1",
+      "complete": true,
+      "ordinary_sound_s": [
+        4.826,
+        3.097
+      ],
+      "ordinary_picture_s": [
+        4.838,
+        3.323
+      ],
+      "recovery_sound_s": 3.842,
+      "recovery_picture_s": 4.029,
+      "old_voice_stop_estimate_s": 0.589,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 656.137,
+            "end_after_notice_ms": 1256.137,
+            "display_gap_ms": 600.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 6755.838,
+        "callbacks": 116,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 600.0,
+        "source_generation_changes": 1,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 600.0,
+          "display_gap_ms": 600.0,
+          "after_notice_ms": 1256.137,
+          "source_indices": [
+            1133,
+            1145
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 618.739
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 600.0,
+            "display_gap_ms": 600.0,
+            "after_notice_ms": 1256.137,
+            "source_indices": [
+              1133,
+              1145
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 618.739
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 600.0,
+            "display_gap_ms": 600.0,
+            "after_notice_ms": 1256.137,
+            "source_indices": [
+              1133,
+              1145
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 618.739
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 400.0,
+          "display_gap_ms": 66.8,
+          "after_notice_ms": 656.137,
+          "source_indices": [
+            1125,
+            1133
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.969
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "X",
+      "call": "pair-2",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.463,
+        2.531
+      ],
+      "ordinary_picture_s": [
+        2.607,
+        2.64
+      ],
+      "recovery_sound_s": 4.442,
+      "recovery_picture_s": 4.555,
+      "old_voice_stop_estimate_s": 0.489,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 565.338,
+            "end_after_notice_ms": 1531.938,
+            "display_gap_ms": 966.6,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 7281.738,
+        "callbacks": 126,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 966.6,
+        "source_generation_changes": 1,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 1000.0,
+          "display_gap_ms": 966.6,
+          "after_notice_ms": 1531.938,
+          "source_indices": [
+            2685,
+            2705
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 961.922
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 1000.0,
+            "display_gap_ms": 966.6,
+            "after_notice_ms": 1531.938,
+            "source_indices": [
+              2685,
+              2705
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 961.922
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 1000.0,
+            "display_gap_ms": 966.6,
+            "after_notice_ms": 1531.938,
+            "source_indices": [
+              2685,
+              2705
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 961.922
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 33.3,
+          "after_notice_ms": 498.738,
+          "source_indices": [
+            2682,
+            2684
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.195
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "X",
+      "call": "pair-3",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.798,
+        2.472
+      ],
+      "ordinary_picture_s": [
+        2.906,
+        2.624
+      ],
+      "recovery_sound_s": 5.721,
+      "recovery_picture_s": 5.874,
+      "old_voice_stop_estimate_s": 0.608,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 585.237,
+            "end_after_notice_ms": 1718.537,
+            "display_gap_ms": 1133.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8601.537,
+        "callbacks": 151,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 1133.3,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 1750.0,
+          "display_gap_ms": 1133.3,
+          "after_notice_ms": 1718.537,
+          "source_indices": [
+            4230,
+            4265
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 1120.968
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 1750.0,
+            "display_gap_ms": 1133.3,
+            "after_notice_ms": 1718.537,
+            "source_indices": [
+              4230,
+              4265
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 1120.968
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 1750.0,
+            "display_gap_ms": 1133.3,
+            "after_notice_ms": 1718.537,
+            "source_indices": [
+              4230,
+              4265
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 1120.968
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 50.0,
+          "after_notice_ms": 585.237,
+          "source_indices": [
+            4228,
+            4230
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.083
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "X",
+      "call": "stress-early",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.561,
+        3.084
+      ],
+      "ordinary_picture_s": [
+        2.707,
+        3.057
+      ],
+      "recovery_sound_s": 2.539,
+      "recovery_picture_s": 2.68,
+      "old_voice_stop_estimate_s": 0.54,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 541.2,
+            "end_after_notice_ms": 1024.4,
+            "display_gap_ms": 483.2,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8740.8,
+        "callbacks": 166,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 483.2,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 2100.0,
+          "display_gap_ms": 483.2,
+          "after_notice_ms": 1024.4,
+          "source_indices": [
+            5855,
+            5897
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 476.135
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 2100.0,
+            "display_gap_ms": 483.2,
+            "after_notice_ms": 1024.4,
+            "source_indices": [
+              5855,
+              5897
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 476.135
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 2100.0,
+            "display_gap_ms": 483.2,
+            "after_notice_ms": 1024.4,
+            "source_indices": [
+              5855,
+              5897
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 476.135
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 50.1,
+          "after_notice_ms": 91.2,
+          "source_indices": [
+            5845,
+            5846
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.424
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "X",
+      "call": "stress-late",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.998,
+        2.962
+      ],
+      "ordinary_picture_s": [
+        3.107,
+        2.955
+      ],
+      "recovery_sound_s": 2.859,
+      "recovery_picture_s": 3.004,
+      "old_voice_stop_estimate_s": 0.52,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 531.2,
+            "end_after_notice_ms": 1514.5,
+            "display_gap_ms": 983.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          },
+          {
+            "start_after_notice_ms": 8264.2,
+            "end_after_notice_ms": 8564.2,
+            "display_gap_ms": 300,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 9064.2,
+        "callbacks": 158,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 983.3,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 1000.0,
+          "display_gap_ms": 983.3,
+          "after_notice_ms": 1514.5,
+          "source_indices": [
+            7605,
+            7625
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 977.793
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 1000.0,
+            "display_gap_ms": 983.3,
+            "after_notice_ms": 1514.5,
+            "source_indices": [
+              7605,
+              7625
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 977.793
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 1000.0,
+            "display_gap_ms": 983.3,
+            "after_notice_ms": 1514.5,
+            "source_indices": [
+              7605,
+              7625
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 977.793
+          },
+          {
+            "source_advance_ms": 50.0,
+            "display_gap_ms": 300,
+            "after_notice_ms": 8564.2,
+            "source_indices": [
+              7760,
+              7761
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 315.121
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 97.9,
+          "source_indices": [
+            7595,
+            7596
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.27
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "A",
+      "call": "pair-1",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.156,
+        2.099
+      ],
+      "ordinary_picture_s": [
+        2.507,
+        2.507
+      ],
+      "recovery_sound_s": 2.263,
+      "recovery_picture_s": 2.811,
+      "old_voice_stop_estimate_s": 0.19,
+      "old_stop_pause_confounded": true,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 5538.037,
+        "callbacks": 110,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 116.6,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 2800.0,
+          "display_gap_ms": 116.6,
+          "after_notice_ms": 1438.137,
+          "source_indices": [
+            1345,
+            1401
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 133.351
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 2800.0,
+            "display_gap_ms": 116.6,
+            "after_notice_ms": 1438.137,
+            "source_indices": [
+              1345,
+              1401
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 133.351
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 33.4,
+          "after_notice_ms": 5038.037,
+          "source_indices": [
+            1472,
+            1474
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.919
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "A",
+      "call": "pair-2",
+      "complete": true,
+      "ordinary_sound_s": [
+        1.897,
+        2.263
+      ],
+      "ordinary_picture_s": [
+        2.49,
+        2.507
+      ],
+      "recovery_sound_s": 2.62,
+      "recovery_picture_s": 2.955,
+      "old_voice_stop_estimate_s": 0.587,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 5682.337,
+        "callbacks": 113,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 66.8,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 2550.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 1182.537,
+          "source_indices": [
+            3030,
+            3081
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.179
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 2550.0,
+            "display_gap_ms": 66.7,
+            "after_notice_ms": 1182.537,
+            "source_indices": [
+              3030,
+              3081
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 50.179
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 2550.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 1182.537,
+          "source_indices": [
+            3030,
+            3081
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.179
+        },
+        "forward_cuts_at_least_500_ms": 1
+      }
+    },
+    {
+      "arm": "A",
+      "call": "pair-3",
+      "complete": true,
+      "ordinary_sound_s": [
+        1.768,
+        1.803
+      ],
+      "ordinary_picture_s": [
+        2.074,
+        2.373
+      ],
+      "recovery_sound_s": 2.622,
+      "recovery_picture_s": 2.863,
+      "old_voice_stop_estimate_s": 0.629,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 5590.237,
+        "callbacks": 112,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 66.7,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 2700.0,
+          "display_gap_ms": 66.6,
+          "after_notice_ms": 1090.337,
+          "source_indices": [
+            4595,
+            4649
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.655
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 2700.0,
+            "display_gap_ms": 66.6,
+            "after_notice_ms": 1090.337,
+            "source_indices": [
+              4595,
+              4649
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 49.655
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 2700.0,
+          "display_gap_ms": 66.6,
+          "after_notice_ms": 1090.337,
+          "source_indices": [
+            4595,
+            4649
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.655
+        },
+        "forward_cuts_at_least_500_ms": 1
+      }
+    },
+    {
+      "arm": "A",
+      "call": "stress-early",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.194,
+        3.102
+      ],
+      "ordinary_picture_s": [
+        2.324,
+        3.222
+      ],
+      "recovery_sound_s": 2.139,
+      "recovery_picture_s": 2.787,
+      "old_voice_stop_estimate_s": 0.44,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8847.6,
+        "callbacks": 177,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 66.8,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 1650.0,
+          "display_gap_ms": 50.0,
+          "after_notice_ms": 1147.9,
+          "source_indices": [
+            6216,
+            6249
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.708
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 1650.0,
+            "display_gap_ms": 50.0,
+            "after_notice_ms": 1147.9,
+            "source_indices": [
+              6216,
+              6249
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 49.708
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 1650.0,
+          "display_gap_ms": 50.0,
+          "after_notice_ms": 1147.9,
+          "source_indices": [
+            6216,
+            6249
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.708
+        },
+        "forward_cuts_at_least_500_ms": 1
+      }
+    },
+    {
+      "arm": "A",
+      "call": "stress-late",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.105,
+        1.818
+      ],
+      "ordinary_picture_s": [
+        2.424,
+        2.357
+      ],
+      "recovery_sound_s": 2.039,
+      "recovery_picture_s": 2.736,
+      "old_voice_stop_estimate_s": 0.68,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8796.3,
+        "callbacks": 177,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 66.8,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 4050.0,
+          "display_gap_ms": 33.4,
+          "after_notice_ms": 1530.0,
+          "source_indices": [
+            7976,
+            8057
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.738
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 4050.0,
+            "display_gap_ms": 33.4,
+            "after_notice_ms": 1530.0,
+            "source_indices": [
+              7976,
+              8057
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 49.738
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 4050.0,
+          "display_gap_ms": 33.4,
+          "after_notice_ms": 1530.0,
+          "source_indices": [
+            7976,
+            8057
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.738
+        },
+        "forward_cuts_at_least_500_ms": 1
+      }
+    },
+    {
+      "arm": "Y",
+      "call": "pair-1",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.349,
+        2.617
+      ],
+      "ordinary_picture_s": [
+        2.474,
+        2.79
+      ],
+      "recovery_sound_s": 3.761,
+      "recovery_picture_s": 3.895,
+      "old_voice_stop_estimate_s": 0.568,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 0.0,
+            "end_after_notice_ms": 538.537,
+            "display_gap_ms": 538.537,
+            "from_identity_known": null,
+            "to_identity_known": true,
+            "boundary": "leading"
+          },
+          {
+            "start_after_notice_ms": 538.537,
+            "end_after_notice_ms": 1088.537,
+            "display_gap_ms": 550.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          },
+          {
+            "start_after_notice_ms": 5788.438,
+            "end_after_notice_ms": 6121.738,
+            "display_gap_ms": 333.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 6621.738,
+        "callbacks": 108,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 550.0,
+        "source_generation_changes": 1,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 400.0,
+          "display_gap_ms": 0.0,
+          "after_notice_ms": 538.537,
+          "source_indices": [
+            945,
+            953
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 510.568
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 50.0,
+            "display_gap_ms": 550.0,
+            "after_notice_ms": 1088.537,
+            "source_indices": [
+              953,
+              954
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 51.244
+          },
+          {
+            "source_advance_ms": 50.0,
+            "display_gap_ms": 333.3,
+            "after_notice_ms": 6121.738,
+            "source_indices": [
+              1048,
+              1049
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 314.26
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 1155.238,
+          "source_indices": [
+            954,
+            955
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 48.833
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "Y",
+      "call": "pair-2",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.583,
+        2.714
+      ],
+      "ordinary_picture_s": [
+        2.707,
+        2.923
+      ],
+      "recovery_sound_s": 5.682,
+      "recovery_picture_s": 5.811,
+      "old_voice_stop_estimate_s": 0.629,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 588.537,
+            "end_after_notice_ms": 1588.537,
+            "display_gap_ms": 1000.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8538.338,
+        "callbacks": 152,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 1000.0,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 150.0,
+          "display_gap_ms": 1000.0,
+          "after_notice_ms": 1588.537,
+          "source_indices": [
+            2454,
+            2457
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 979.533
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 150.0,
+            "display_gap_ms": 1000.0,
+            "after_notice_ms": 1588.537,
+            "source_indices": [
+              2454,
+              2457
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 979.533
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 33.2,
+          "after_notice_ms": 38.537,
+          "source_indices": [
+            2442,
+            2443
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.552
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "Y",
+      "call": "pair-3",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.935,
+        2.371
+      ],
+      "ordinary_picture_s": [
+        3.074,
+        2.541
+      ],
+      "recovery_sound_s": 4.762,
+      "recovery_picture_s": 4.896,
+      "old_voice_stop_estimate_s": -0.091,
+      "old_stop_pause_confounded": true,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 506.938,
+            "end_after_notice_ms": 1473.638,
+            "display_gap_ms": 966.7,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 7623.438,
+        "callbacks": 134,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 966.7,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 200.0,
+          "display_gap_ms": 966.7,
+          "after_notice_ms": 1473.638,
+          "source_indices": [
+            4021,
+            4025
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 947.17
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 200.0,
+            "display_gap_ms": 966.7,
+            "after_notice_ms": 1473.638,
+            "source_indices": [
+              4021,
+              4025
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 947.17
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 33.3,
+          "after_notice_ms": 506.938,
+          "source_indices": [
+            4019,
+            4021
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.309
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "Y",
+      "call": "stress-early",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.932,
+        3.031
+      ],
+      "ordinary_picture_s": [
+        3.04,
+        3.174
+      ],
+      "recovery_sound_s": 3.539,
+      "recovery_picture_s": 3.692,
+      "old_voice_stop_estimate_s": 0.54,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 503.4,
+            "end_after_notice_ms": 1236.7,
+            "display_gap_ms": 733.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 9753.0,
+        "callbacks": 182,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 733.3,
+        "source_generation_changes": 0,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 1700.0,
+          "display_gap_ms": 733.3,
+          "after_notice_ms": 1236.7,
+          "source_indices": [
+            5639,
+            5673
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 747.846
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 1700.0,
+            "display_gap_ms": 733.3,
+            "after_notice_ms": 1236.7,
+            "source_indices": [
+              5639,
+              5673
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 747.846
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 1700.0,
+            "display_gap_ms": 733.3,
+            "after_notice_ms": 1236.7,
+            "source_indices": [
+              5639,
+              5673
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 747.846
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 66.6,
+          "after_notice_ms": 503.4,
+          "source_indices": [
+            5637,
+            5639
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 54.583
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    {
+      "arm": "Y",
+      "call": "stress-late",
+      "complete": true,
+      "ordinary_sound_s": [
+        2.994,
+        2.944
+      ],
+      "ordinary_picture_s": [
+        3.124,
+        3.108
+      ],
+      "recovery_sound_s": 3.499,
+      "recovery_picture_s": 3.674,
+      "old_voice_stop_estimate_s": 0.44,
+      "old_stop_pause_confounded": false,
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 501.5,
+            "end_after_notice_ms": 1618.2,
+            "display_gap_ms": 1116.7,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 9734.6,
+        "callbacks": 174,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 1116.7,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 250.0,
+          "display_gap_ms": 1116.7,
+          "after_notice_ms": 1618.2,
+          "source_indices": [
+            7412,
+            7417
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 1095.97
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 250.0,
+            "display_gap_ms": 1116.7,
+            "after_notice_ms": 1618.2,
+            "source_indices": [
+              7412,
+              7417
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 1095.97
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 50.0,
+          "after_notice_ms": 468.2,
+          "source_indices": [
+            7409,
+            7411
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 52.443
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    }
+  ],
+  "warmups": {
+    "X": {
+      "phase": "warmup",
+      "passed": false,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261101191637290",
+      "metrics_sha": "b9276cb4d24c40448df8a21fc63e77914b69fcc7c364cbc005ffd1d67aeb00ea",
+      "video_sha": "2da3f5a6c4f0ae14b12c8a930b9961ade5b97d503ab2c8af270b3cd8409e63ec",
+      "media_decode": true,
+      "rendered_fps_median": 8.0,
+      "stamped": 150,
+      "frames": 150,
+      "maps": 150,
+      "inputs": [
+        "p01"
+      ],
+      "interrupts": 0
+    },
+    "A": {
+      "phase": "warmup",
+      "passed": true,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261101193628367",
+      "metrics_sha": "425228670ae2aadea0f2e854ea7d513c5fd0712dba7d55ac4585f3aaf219e021",
+      "video_sha": "836defbd32a4771859d1cafba7c4c94265cb22e31ff34d33d8a57ec1f5298942",
+      "media_decode": true,
+      "rendered_fps_median": 20.0,
+      "stamped": 190,
+      "frames": 190,
+      "maps": 0,
+      "inputs": [
+        "p01"
+      ],
+      "interrupts": 0
+    },
+    "Y": {
+      "phase": "warmup",
+      "passed": false,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261101195424577",
+      "metrics_sha": "19df56681543134137047708da1ab6134df9ce9d46c1b1a4abd397c941dc3abe",
+      "video_sha": "db0e263eede0f3fdab396e3cda129a9e13a21c2c39affa45670e74d99a96d9c6",
+      "media_decode": true,
+      "rendered_fps_median": 8.0,
+      "stamped": 101,
+      "frames": 101,
+      "maps": 101,
+      "inputs": [
+        "p01"
+      ],
+      "interrupts": 0
+    }
+  },
+  "review": {
+    "blinded_notes_saved_before_keys": true,
+    "full_handoff_scanned": true,
+    "post_answer_quiet_seconds": 15,
+    "physical_microphone_or_speaker_test": false,
+    "independent_human_realtime_AV_acceptance": false
+  },
+  "limitations": [
+    "Fixed arm order X/A/Y; initial X first formal reply also incurred speech-stack JIT activity. Reported medians are a small pilot, not a randomized final benchmark.",
+    "A pair1 andY pair3 old-audio waveform ends before interruption notice: natural pause confounds cancellation, excluded from stop median; all raw estimates retained.",
+    "Two of A late-call source markers were unmatched outside the interruption/recovery interval; do not count as known.",
+    "Y pair1 includes a browser presentation gap larger than the corresponding server emission gap. Do not attribute every callback gap to generator work.",
+    "X/Y warmups completed but had8fps median and failed the frame-rate check; formal and additional recordings passed20fps median."
+  ],
+  "activation": {
+    "X": {
+      "pair-1": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 1
+      },
+      "pair-2": {
+        "accepted_interrupts": [
+          {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 2705,
+            "generation": 2,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 135.25,
+            "mode": "interrupt",
+            "restore_ms": 316.37049838900566,
+            "total_audio_seconds": 135.25
+          }
+        ],
+        "restore_ms": [
+          316.37049838900566
+        ],
+        "finite_floor": [],
+        "short_tail_count": 1
+      },
+      "pair-3": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 1
+      },
+      "stress-early": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 1
+      },
+      "stress-late": {
+        "accepted_interrupts": [
+          {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 7625,
+            "generation": 6,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 381.25,
+            "mode": "interrupt",
+            "restore_ms": 294.34164613485336,
+            "total_audio_seconds": 381.25
+          }
+        ],
+        "restore_ms": [
+          294.34164613485336
+        ],
+        "finite_floor": [],
+        "short_tail_count": 1
+      }
+    },
+    "A": {
+      "pair-1": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 0
+      },
+      "pair-2": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 0
+      },
+      "pair-3": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 0
+      },
+      "stress-early": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 0
+      },
+      "stress-late": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 0
+      }
+    },
+    "Y": {
+      "pair-1": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [
+          {
+            "stage": "fyp_retiring_source_floor",
+            "mono_ns": 9373809749328600,
+            "run": "v-20261102-035215-d128b4bc",
+            "drawn_frame": 945,
+            "committed_frame": 966,
+            "preferred_frame": 967,
+            "real_pcm_end_sec": 48.300000000000004,
+            "transport_source_sec": 48.470000000000006,
+            "bounded_source_sec": 48.300000000000004,
+            "queued_ms": 80.0
+          }
+        ],
+        "short_tail_count": 1
+      },
+      "pair-2": {
+        "accepted_interrupts": [
+          {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 2457,
+            "generation": 3,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 122.85,
+            "mode": "interrupt",
+            "restore_ms": 309.09235030412674,
+            "total_audio_seconds": 122.85
+          }
+        ],
+        "restore_ms": [
+          309.09235030412674
+        ],
+        "finite_floor": [
+          {
+            "stage": "fyp_retiring_source_floor",
+            "mono_ns": 9373883500902106,
+            "run": "v-20261102-035215-d128b4bc",
+            "drawn_frame": 2453,
+            "committed_frame": 2455,
+            "preferred_frame": 2456,
+            "real_pcm_end_sec": 122.74,
+            "transport_source_sec": 122.91,
+            "bounded_source_sec": 122.74,
+            "queued_ms": 80.0
+          }
+        ],
+        "short_tail_count": 1
+      },
+      "pair-3": {
+        "accepted_interrupts": [
+          {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 4025,
+            "generation": 6,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 201.25,
+            "mode": "interrupt",
+            "restore_ms": 305.6867588311434,
+            "total_audio_seconds": 201.25
+          }
+        ],
+        "restore_ms": [
+          305.6867588311434
+        ],
+        "finite_floor": [
+          {
+            "stage": "fyp_retiring_source_floor",
+            "mono_ns": 9373960654539685,
+            "run": "v-20261102-035215-d128b4bc",
+            "drawn_frame": 4019,
+            "committed_frame": 4022,
+            "preferred_frame": 4023,
+            "real_pcm_end_sec": 201.1,
+            "transport_source_sec": 201.26999999999998,
+            "bounded_source_sec": 201.1,
+            "queued_ms": 80.0
+          }
+        ],
+        "short_tail_count": 1
+      },
+      "stress-early": {
+        "accepted_interrupts": [],
+        "restore_ms": [],
+        "finite_floor": [],
+        "short_tail_count": 1
+      },
+      "stress-late": {
+        "accepted_interrupts": [
+          {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 7417,
+            "generation": 9,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 370.85,
+            "mode": "interrupt",
+            "restore_ms": 312.3953603208065,
+            "total_audio_seconds": 370.85
+          }
+        ],
+        "restore_ms": [
+          312.3953603208065
+        ],
+        "finite_floor": [
+          {
+            "stage": "fyp_retiring_source_floor",
+            "mono_ns": 9374123901258831,
+            "run": "v-20261102-035215-d128b4bc",
+            "drawn_frame": 7409,
+            "committed_frame": 7413,
+            "preferred_frame": 7414,
+            "real_pcm_end_sec": 370.62,
+            "transport_source_sec": 370.79,
+            "bounded_source_sec": 370.62,
+            "queued_ms": 80.0
+          }
+        ],
+        "short_tail_count": 1
+      }
+    }
+  },
+  "source_coverage": {
+    "X": {
+      "warmup": {
+        "stamped": 150,
+        "callbacks": 150,
+        "matched": 150
+      },
+      "pair-1": {
+        "stamped": 1545,
+        "callbacks": 1545,
+        "matched": 1545
+      },
+      "pair-2": {
+        "stamped": 1440,
+        "callbacks": 1440,
+        "matched": 1440
+      },
+      "pair-3": {
+        "stamped": 1479,
+        "callbacks": 1479,
+        "matched": 1479
+      },
+      "stress-early": {
+        "stamped": 1517,
+        "callbacks": 1517,
+        "matched": 1517
+      },
+      "stress-late": {
+        "stamped": 1558,
+        "callbacks": 1558,
+        "matched": 1558
+      }
+    },
+    "A": {
+      "warmup": {
+        "stamped": 190,
+        "callbacks": 190,
+        "matched": 190
+      },
+      "pair-1": {
+        "stamped": 1454,
+        "callbacks": 1454,
+        "matched": 1454
+      },
+      "pair-2": {
+        "stamped": 1416,
+        "callbacks": 1416,
+        "matched": 1416
+      },
+      "pair-3": {
+        "stamped": 1353,
+        "callbacks": 1353,
+        "matched": 1353
+      },
+      "stress-early": {
+        "stamped": 1471,
+        "callbacks": 1471,
+        "matched": 1471
+      },
+      "stress-late": {
+        "stamped": 1553,
+        "callbacks": 1553,
+        "matched": 1551
+      }
+    },
+    "Y": {
+      "warmup": {
+        "stamped": 101,
+        "callbacks": 101,
+        "matched": 101
+      },
+      "pair-1": {
+        "stamped": 1398,
+        "callbacks": 1398,
+        "matched": 1398
+      },
+      "pair-2": {
+        "stamped": 1477,
+        "callbacks": 1477,
+        "matched": 1477
+      },
+      "pair-3": {
+        "stamped": 1425,
+        "callbacks": 1425,
+        "matched": 1425
+      },
+      "stress-early": {
+        "stamped": 1608,
+        "callbacks": 1608,
+        "matched": 1608
+      },
+      "stress-late": {
+        "stamped": 1591,
+        "callbacks": 1591,
+        "matched": 1591
+      }
+    }
+  }
+}

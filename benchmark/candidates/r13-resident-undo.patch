@@ -1,0 +1,120 @@
+--- a/third_party/liveact/liveact_experiments/playback_rewind.py
++++ b/third_party/liveact/liveact_experiments/playback_rewind.py
+@@ -79,12 +79,24 @@
+             self.event.synchronize()
+ 
+ 
++def device_storage_allowed(size, resident, free, *, cap=16 * 1024**3, headroom=10 * 1024**3):
++    """Keep exact history on its owner GPU only within both explicit bounds."""
++    if min(size, resident, free, cap, headroom) < 0:
++        raise ValueError('negative journal memory estimate')
++    return resident + size <= cap and free - size >= headroom
++
++
+ class UndoJournal:
+     """Keep a contiguous suffix; missing history must fail before any writes."""
+-    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True):
++    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3):
+         if max_entries <= 0 or max_bytes <= 0:
+             raise ValueError('journal limits must be positive')
+         self.max_entries, self.max_bytes, self.host = max_entries, max_bytes, host
++        if min(device_cap, device_headroom) < 0:
++            raise ValueError('negative device journal limit')
++        self.device_cap, self.device_headroom = device_cap, device_headroom
++        self.device_capture_count = 0
++        self.host_fallback_count = 0
+         self.entries = OrderedDict()
+         self.bytes = 0
+         self.lock = threading.RLock()
+@@ -120,6 +132,16 @@
+                 old.wait()
+                 self.bytes -= old.bytes
+                 del old
++            tensors = [t for layer in cache.values() for name in TENSORS
++                       if (t := layer.get(name)) is not None]
++            devices = {t.device for t in tensors if t.is_cuda}
++            if devices and (len(devices) != 1 or any(not t.is_cuda for t in tensors)):
++                raise ValueError('journal requires one owning CUDA device')
++            resident = sum(t.numel() * t.element_size() for e in self.entries.values()
++                           for parts in e.values.values() for t in parts if t.is_cuda)
++            free = torch.cuda.mem_get_info(next(iter(devices)))[0] if devices else 0
++            use_device = bool(devices and not self.host and device_storage_allowed(
++                size, resident, free, cap=self.device_cap, headroom=self.device_headroom))
+             values, controls, device = {}, {}, None
+             for key, layer in cache.items():
+                 controls[key] = {name: copy.deepcopy(layer.get(name, _MISSING))
+@@ -134,7 +156,7 @@
+                     parts = []
+                     for start, end in ranges:
+                         source = tensor[:, start:end]
+-                        if self.host and tensor.is_cuda:
++                        if tensor.is_cuda and not use_device:
+                             saved = torch.empty_like(source, device='cpu', pin_memory=True)
+                             saved.copy_(source, non_blocking=True)
+                         else:
+@@ -150,6 +172,14 @@
+             self.entries[stage.index] = entry
+             self.bytes += size
+             self.last_capture_ms = (time.perf_counter()-started)*1000
++            if devices:
++                self.device_capture_count += int(use_device)
++                self.host_fallback_count += int(not self.host and not use_device)
++            self.last_capture_stats = dict(size=size, device_stored=use_device,
++                device_resident_before=resident, driver_free_before=free,
++                device_cap=self.device_cap, device_headroom=self.device_headroom,
++                device_capture_count=self.device_capture_count,
++                host_fallback_count=self.host_fallback_count)
+             return True
+ 
+     def restore(self, cache, stage_index):
+@@ -195,12 +225,17 @@
+                                          saved[:, left-start:right-start]))
+                     covered = merge_ranges(covered + [(start, end)])
+             copied_bytes = 0
++            device_read_bytes = 0
++            host_read_bytes = 0
+             devices = set()
+             with torch.no_grad():
+                 for key, name, start, end, saved in plan:
+                     tensor = cache[key][name]
+                     tensor[:, start:end].copy_(saved, non_blocking=tensor.is_cuda)
+-                    copied_bytes += saved.numel() * saved.element_size()
++                    count = saved.numel() * saved.element_size()
++                    copied_bytes += count
++                    if saved.is_cuda: device_read_bytes += count
++                    else: host_read_bytes += count
+                     if tensor.is_cuda:
+                         devices.add(tensor.device)
+                 # The owner thread must not publish an ack, free the pinned
+@@ -209,7 +244,12 @@
+                     torch.cuda.current_stream(device).synchronize()
+                 self.last_restore_stats = dict(legacy_bytes=legacy_bytes,
+                                                copied_bytes=copied_bytes,
+-                                               copy_segments=len(plan))
++                                               copy_segments=len(plan), device_read_bytes=device_read_bytes,
++                                               host_read_bytes=host_read_bytes,
++                                               last_capture=getattr(self,'last_capture_stats',None))
++                if not self.host:
++                    import json
++                    print("[FypResidentUndo] "+json.dumps(self.last_restore_stats),flush=True)
+                 for key, values in target.controls.items():
+                     for name, value in values.items():
+                         if value is _MISSING:
+--- a/engine/playback_rewind.py
++++ b/engine/playback_rewind.py
+@@ -231,6 +231,15 @@
+             or avatar_actions.busy(live) or avatar_scene.busy(live)
+             or (getattr(live, '_dh_pause_task', None) is not None
+                 and not live._dh_pause_task.done())):
++        from . import av_trace
++        av_trace.event('fyp_interrupt_guard', run=live.run_id,
++                       video_missing=video is None,
++                       drawn_missing=video is not None and video._drawn is None,
++                       retiring_missing=video is not None and video._retiring_range is None,
++                       epoch_missing=video is not None and video._retiring_epoch is None,
++                       action_busy=bool(avatar_actions.busy(live)),
++                       scene_busy=bool(avatar_scene.busy(live)),
++                       pause_busy=bool(getattr(live,'_dh_pause_task',None) is not None and not live._dh_pause_task.done()))
+         return False
+     gesture_history = bool(restart and os.getenv('DH_GESTURE_REWIND_HISTORY', '0') == '1')
+     run, client = live.run_id, live.client
