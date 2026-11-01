@@ -1,0 +1,305 @@
+{
+  "job": "789182",
+  "scope": "one short comparison call per arm, plus separate warm-ups; not a formal three-round result",
+  "gpu_released": true,
+  "elapsed_seconds": 3459,
+  "actual_cost_cny": "6.918000",
+  "cumulative_settled_cny": "235.058675",
+  "verdict": "not accepted: freeze then forward skip remains",
+  "review_method": "anonymous contact sheets before unblinding plus complete source-frame interval; original-speed media decoded; independent human audiovisual acceptance pending",
+  "measurement": "end of injected input speech to decoded returned voice / presented attributed reply; server WebRTC browser, not physical microphone or speaker",
+  "arms": {
+    "W": {
+      "turns": [
+        {
+          "fixture": "p02",
+          "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+          "first_decoded_voice_s": 2.932,
+          "first_attributed_presented_reply_s": 2.956
+        },
+        {
+          "fixture": "p10",
+          "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+          "first_decoded_voice_s": 2.86,
+          "first_attributed_presented_reply_s": 2.989
+        },
+        {
+          "fixture": "p03",
+          "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+          "first_decoded_voice_s": 5.758,
+          "first_attributed_presented_reply_s": 5.104
+        },
+        {
+          "fixture": "p02",
+          "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+          "first_decoded_voice_s": 2.402,
+          "first_attributed_presented_reply_s": 2.606
+        }
+      ],
+      "coverage": {
+        "stamped": 1458,
+        "callbacks": 1458,
+        "matched": 1458,
+        "offset_votes": [
+          [
+            4096091849,
+            1458
+          ]
+        ],
+        "offset_accepted": true
+      },
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 631.338,
+            "end_after_notice_ms": 1714.638,
+            "display_gap_ms": 1083.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 7831.038,
+        "callbacks": 134,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 1083.3,
+        "source_generation_changes": 3,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 550.0,
+          "display_gap_ms": 1083.3,
+          "after_notice_ms": 1714.638,
+          "source_indices": [
+            974,
+            985
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 1102.295
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 550.0,
+            "display_gap_ms": 1083.3,
+            "after_notice_ms": 1714.638,
+            "source_indices": [
+              974,
+              985
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 1102.295
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 550.0,
+            "display_gap_ms": 1083.3,
+            "after_notice_ms": 1714.638,
+            "source_indices": [
+              974,
+              985
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 1102.295
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 250.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 631.338,
+          "source_indices": [
+            969,
+            974
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.105
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "owner_ack": [
+        {
+          "accepted": true,
+          "audio_wait": "resync",
+          "first_frame": 985,
+          "generation": 2,
+          "gesture_history": true,
+          "gesture_history_used": false,
+          "interrupt_restart": true,
+          "keep_seconds": 49.25,
+          "mode": "interrupt",
+          "restore_ms": 478.0142717063427,
+          "total_audio_seconds": 49.25
+        }
+      ],
+      "old_voice_stop_estimate_s": 0.625,
+      "old_voice_stop_interpretation": "decoded waveform estimate, single sample"
+    },
+    "X": {
+      "turns": [
+        {
+          "fixture": "p02",
+          "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+          "first_decoded_voice_s": 3.533,
+          "first_attributed_presented_reply_s": 3.656
+        },
+        {
+          "fixture": "p10",
+          "input_sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+          "first_decoded_voice_s": 2.278,
+          "first_attributed_presented_reply_s": 2.373
+        },
+        {
+          "fixture": "p03",
+          "input_sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+          "first_decoded_voice_s": 5.981,
+          "first_attributed_presented_reply_s": 6.12
+        },
+        {
+          "fixture": "p02",
+          "input_sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+          "first_decoded_voice_s": 2.316,
+          "first_attributed_presented_reply_s": 2.457
+        }
+      ],
+      "coverage": {
+        "stamped": 1391,
+        "callbacks": 1391,
+        "matched": 1391,
+        "offset_votes": [
+          [
+            4103815290,
+            1391
+          ]
+        ],
+        "offset_accepted": true
+      },
+      "full_interval": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 513.838,
+            "end_after_notice_ms": 1263.738,
+            "display_gap_ms": 749.9,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          },
+          {
+            "start_after_notice_ms": 3230.338,
+            "end_after_notice_ms": 3547.038,
+            "display_gap_ms": 316.7,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          },
+          {
+            "start_after_notice_ms": 4696.938,
+            "end_after_notice_ms": 5146.938,
+            "display_gap_ms": 450.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8846.838,
+        "callbacks": 150,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 749.9,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 600.0,
+          "display_gap_ms": 749.9,
+          "after_notice_ms": 1263.738,
+          "source_indices": [
+            893,
+            905
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 744.151
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 600.0,
+            "display_gap_ms": 749.9,
+            "after_notice_ms": 1263.738,
+            "source_indices": [
+              893,
+              905
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 744.151
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 600.0,
+            "display_gap_ms": 749.9,
+            "after_notice_ms": 1263.738,
+            "source_indices": [
+              893,
+              905
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 744.151
+          },
+          {
+            "source_advance_ms": 50.0,
+            "display_gap_ms": 316.7,
+            "after_notice_ms": 3547.038,
+            "source_indices": [
+              944,
+              945
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 322.007
+          },
+          {
+            "source_advance_ms": 50.0,
+            "display_gap_ms": 450.0,
+            "after_notice_ms": 5146.938,
+            "source_indices": [
+              968,
+              969
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 462.717
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 50.1,
+          "after_notice_ms": 513.838,
+          "source_indices": [
+            891,
+            893
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.361
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "owner_ack": [
+        {
+          "accepted": true,
+          "audio_wait": "initial",
+          "first_frame": 905,
+          "generation": 2,
+          "gesture_history": true,
+          "gesture_history_used": false,
+          "interrupt_restart": true,
+          "keep_seconds": 45.25,
+          "mode": "interrupt",
+          "restore_ms": 280.47854313626885,
+          "total_audio_seconds": 45.25
+        }
+      ],
+      "old_voice_stop_estimate_s": 0.028,
+      "old_voice_stop_interpretation": "natural pause preceded interrupt notice; not a causal cancellation measurement"
+    }
+  }
+}

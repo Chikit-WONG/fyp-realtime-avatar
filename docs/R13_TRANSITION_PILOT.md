@@ -89,3 +89,24 @@ Job **788560** completed all 15 formal/extra calls and released its GPUs, costin
 Next, X restores overlapping cache intervals only once and waits for a single completion fence per device. It preserves the exact KV values, scales and ownership checks. A four-hour allocation will keep the shared speech backends loaded across short test/fix/retest steps; unused time is released. Formal three-round comparison follows only if short tests improve continuity.
 
 [Watch A / W, first interruption](../assets/demos/r13-host-history-A-W-first-barge.mp4). Original speed; A on the left/default audio, W on the right/track 2. Both tracks include the input and reply.
+
+## Coalesced rollback result and finite audio endpoint
+
+Job **789182** recorded one short W/X comparison per arm, with separate warm-ups. X passed all **172 GPU-environment tests**, including the exact two-device restoration checks. Both voices and all 2,849 source-frame markers were verified. The job released its GPUs after 57 min 39 s, costing **CNY 6.918**.
+
+| Single-call result | W | X |
+|---|---:|---:|
+| Exact rollback time | 478 ms | 280 ms |
+| Longest visible pause during interruption-to-recovery | 1.08 s | 0.75 s |
+| Source time skipped at that pause | 0.55 s | 0.60 s |
+| Replacement answer: decoded sound / presented picture | 5.76 / 5.10 s | 5.98 / 6.12 s |
+
+**X still fails continuity acceptance.** Faster cache restoration did not remove the pause or skip. X also has later 0.32 s and 0.45 s pauses. The server emission timeline contains the gaps, so browser recording alone does not explain them. One X waveform estimate places the last old phoneme 28 ms after the interruption starts, but it fell in a natural pause before the interruption notice; this is not evidence of 28 ms cancellation.
+
+[Watch W / X: ending, interruption and recovery](../assets/demos/r13-coalesced-W-X.mp4) · [Per-turn measurements](../benchmark/results/r13-coalesced-undo.json). **W is left, X is right.** Track 1 plays W and track 2 plays X; both contain input and reply. The 27-second video retains original speed and the interruption-to-recovery wait. Anonymous frames were inspected before labels; full independent human audiovisual acceptance remains pending.
+
+The four-hour allocation was a ceiling. After the queued short tests, the next model check arrived after the 15-minute idle lease, so the node stopped. The formal A comparison was not run in that allocation.
+
+**Y** tests one additional fix: after old speech ends, outgoing silent WebRTC audio keeps its clock advancing. That clock must not push the cut beyond the known real-audio endpoint. Y caps the source cursor at that endpoint while preserving the last emitted frame and all worker ownership/rollback checks. This is a measured failure hypothesis, not a proven complete fix.
+
+Job **789937** prequeues **X / A / Y**, each with three formal calls and two early/late cases, then an explicit stop. It uses the same three H100s and recordings, for at most two hours / CNY 14.40. No model wake-up is needed to begin recording or release the GPUs. [Protocol](../benchmark/r13-finite-endpoint.json) · [Incremental patch on X](../benchmark/candidates/r13-finite-endpoint.patch) · [Seven gateway boundary tests](../benchmark/candidates/test_r13_finite_endpoint.py). Run those tests in the prepared engine Conda environment with the Y gateway installed; they are not a dependency-free repository test.

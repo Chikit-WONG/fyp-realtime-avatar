@@ -1,0 +1,72 @@
+--- a/engine/playback_rewind.py
++++ b/engine/playback_rewind.py
+@@ -27,13 +27,33 @@
+     return os.getenv('DH_PLAYBACK_REWIND', '0').strip().lower() in ('1','true','yes','on')
+ 
+ 
++def retiring_source_end(video):
++    """The finite source endpoint of real PCM, excluding later transport silence."""
++    interval = getattr(video, '_retiring_range', None)
++    if getattr(video, '_retiring_epoch', None) is None or interval is None:
++        return None
++    end = interval[1]
++    return float(end) if isinstance(end, (int, float)) and math.isfinite(end) else None
++
++
++def source_audio_position(video, absolute_position):
++    epoch = video._retiring_epoch if video._retiring_epoch is not None else video._epoch
++    if epoch is None:
++        raise ValueError('source audio position needs an owned epoch')
++    lead = getattr(getattr(video, '_rewind_transport', None), '_lead', 0.)
++    source = absolute_position - epoch + lead
++    end = retiring_source_end(video)
++    # aiortc continues sending silent PCM after fade-out. This clock can no
++    # longer advance the committed source prefix of the interrupted utterance.
++    return min(source, end) if end is not None else source
++
++
+ def committed_frame(video):
+     frame = int(video._drawn) if video._drawn is not None else -1
+     audio = video._audio
+     epoch = video._retiring_epoch if video._retiring_epoch is not None else video._epoch
+     if audio is not None and epoch is not None:
+-        lead = getattr(getattr(video, '_rewind_transport', None), '_lead', 0.)
+-        frame = max(frame, math.ceil((audio.position-epoch+lead)*video.fps-1e-9))
++        frame = max(frame, math.ceil(source_audio_position(video, audio.position)*video.fps-1e-9))
+     return frame
+ 
+ 
+@@ -246,7 +266,14 @@
+     preferred = drawn+reserve
+     if restart:
+         lead=getattr(transport,'_lead',0.)
+-        preferred=max(preferred,math.ceil((restart_audio_end-video._retiring_epoch+lead)*live.fps-1e-9))
++        preferred=max(preferred,math.ceil(source_audio_position(video,restart_audio_end)*live.fps-1e-9))
++    from . import av_trace
++    av_trace.event('fyp_retiring_source_floor', run=run, drawn_frame=video._drawn,
++                   committed_frame=drawn, preferred_frame=preferred,
++                   real_pcm_end_sec=retiring_source_end(video),
++                   transport_source_sec=audio.position-original_epoch+getattr(transport,'_lead',0.),
++                   bounded_source_sec=source_audio_position(video,audio.position),
++                   queued_ms=round(audio.queued*1000,3))
+     try:
+         response = await client.client.post(client.base_url+f'/api/runs/{run}/audio/rewind/prepare',
+             json=dict(minimum_frame=drawn+1,preferred_frame=preferred,
+@@ -299,7 +326,7 @@
+                   and (f[3],f[0]) not in video._seen_frames}
+         if restart and audio.queued:
+             lead=getattr(transport,'_lead',0.)
+-            audible_end=math.ceil((audio.position+audio.queued-video._retiring_epoch+lead)*live.fps-1e-9)
++            audible_end=math.ceil(source_audio_position(video,audio.position+audio.queued)*live.fps-1e-9)
+             # Retirement already removes pictures behind submitted PCM. They
+             # cannot be a future audible bridge, even if video last drew earlier.
+             if any(i not in prefix for i in range(committed_frame(video)+1,audible_end)):
+@@ -309,7 +336,7 @@
+     audio=video._audio
+     epoch=video._retiring_epoch
+     lead=getattr(getattr(video,'_rewind_transport',None),'_lead',0.)
+-    tail=offer['first_frame']/live.fps-(audio.position-epoch+lead)
++    tail=offer['first_frame']/live.fps-source_audio_position(video,audio.position)
+     if tail<=0 or (not restart and audio.queued+1e-9<tail):
+         return False  # A short remaining utterance needs no generated-tail rewind.
+     if live._idle_task is not None and not live._idle_task.done():

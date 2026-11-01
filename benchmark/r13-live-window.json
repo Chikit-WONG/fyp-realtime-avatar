@@ -20,5 +20,19 @@
   "audio": "same pinned recordings; both input and returned sound",
   "revision_patch": "Apply r13-gesture-history.patch and W feature configuration first, then r13-coalesced-host-undo.patch.",
   "cpu_guard": "Controller faults and cleanup tests passed9; original module hashes and actual Conda gateway/worker contracts verified; four CPU WebRTC tests at20FPS.",
-  "status": "Queued; no GPU result yet"
+  "status": "Completed; W/X pilot fails continuity acceptance",
+  "actual_elapsed_seconds": 3459,
+  "actual_cost_cny": "6.918000",
+  "gpu_released": true,
+  "completed": {
+    "W": "one warm-up and one short comparison call",
+    "X": "one warm-up and one short comparison call"
+  },
+  "gpu_validation": {
+    "W_passed": 125,
+    "X_passed": 172,
+    "skipped": 0
+  },
+  "final_validation_run": false,
+  "end_reason": "IdleLeaseExpired: no active operator attached within 15 minutes of final short step"
 }

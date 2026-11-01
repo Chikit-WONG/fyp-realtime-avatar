@@ -1,0 +1,47 @@
+{
+  "job": "789937",
+  "status": "running",
+  "baseline": "A original r13",
+  "comparison": [
+    "X exact coalesced host undo",
+    "Y X plus finite retired-PCM endpoint"
+  ],
+  "order": [
+    "X",
+    "A",
+    "Y"
+  ],
+  "formal_calls_per_arm": 3,
+  "held_out_early_late_calls_per_arm": 2,
+  "separate_warmup_per_arm": 1,
+  "same_pinned_recordings": true,
+  "both_input_and_returned_audio": true,
+  "gpus": 3,
+  "max_seconds": 7200,
+  "max_cost_cny": "14.400000",
+  "cumulative_cap_cny": "500.000000",
+  "termination": "Stop command prequeued immediately after all three comparisons; node exits on failure or hard deadline; no wait for model heartbeat",
+  "candidate_payload_sha256": "51a9ccf010f13b370ed32cb773383133deb25d3db439ad9bc805a17ddf8c56fa",
+  "new_gateway_tests_passed": 7,
+  "controller_cleanup_tests_passed": 9,
+  "worker_cpu_tests": {
+    "A": {
+      "passed": 93,
+      "gpu_only_skipped": 3
+    },
+    "X": {
+      "passed": 167,
+      "gpu_only_skipped": 5
+    },
+    "Y": {
+      "passed": 167,
+      "gpu_only_skipped": 5
+    }
+  },
+  "cpu_webrtc": {
+    "sessions": 4,
+    "rendered_fps": 20
+  },
+  "hypothesis": "Silent WebRTC transport after fade-out must not advance the committed source prefix beyond the finite real-PCM endpoint; preserve already-emitted-frame floor and exact owner rollback guards",
+  "acceptance": "Compare whole interruption-to-recovery interval: all >=250ms callback stalls and >=500ms source advances, source generation changes and unknown frames. Verify finite endpoint trace and accepted worker cut. No conclusion from CPU checks alone."
+}
