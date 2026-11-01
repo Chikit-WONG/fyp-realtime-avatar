@@ -1,0 +1,40 @@
+--- a/engine/media.py
++++ b/engine/media.py
+@@ -892,7 +892,10 @@
+             self.retire_speech(user_talking=False)
+             return
+         if self._epoch is not None:
+-            self._lip_until = max(self._lip_until, self._clock() - self._epoch)
++            played = self._clock() - self._epoch
++            if self._completed_speech_end is not None:
++                played = min(played, self._completed_speech_end)
++            self._lip_until = max(self._lip_until, played)
+         self._settle_lookahead()
+         self._play_listen_loop(spoke=True)
+ 
+@@ -903,13 +906,24 @@
+         spoke = self._display == "sync" and self._epoch is not None
+         if spoke:
+             played = self._clock() - self._epoch
++            if self._completed_speech_end is not None:
++                played = min(played, self._completed_speech_end)
+             self._lip_until = max(self._lip_until,
+                                   self._silence_from if self._silence_from > 0 else played)
+             self._settle_lookahead()
+             self._epoch = None
+             self._silence_from = 0.0
++        self._play_listen_loop(spoke=spoke)
++        if spoke:
++            # _is_idle_pts rejects every reply-or-later frame while display is
++            # still sync. Change modes before filtering; otherwise an ordinary
++            # playback_done/fallback deletes valid queued listening transitions.
++            before = len(self._frames)
+             self._drop_spoken_frames()
+-        self._play_listen_loop(spoke=spoke)
++            av_trace.event("fyp_natural_handoff", run=self._source_run_id,
++                           completed_end=self._completed_speech_end,
++                           lip_until=self._lip_until, buffered_before=before,
++                           buffered_after=len(self._frames))
+ 
+     def _play_listen_loop(self, *, spoke: bool = False) -> None:
+         if spoke:

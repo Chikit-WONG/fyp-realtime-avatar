@@ -1,0 +1,40 @@
+{
+  "parent": "Z",
+  "candidate": "AA",
+  "comparison": [
+    "Z",
+    "AA"
+  ],
+  "change": "Switch to listening before filtering future idle frames; bound normal picture cleanup by the verified completed PCM endpoint. Explicit interruption splice remains authoritative.",
+  "fixed": "Same worker bytes, resident/history policy, weights, prompts, audio tail, clocks, resolution and owners. Old versions retained.",
+  "cause_evidence": {
+    "job": "790268",
+    "call": "Z stress-late normal end",
+    "last_emitted": 7112,
+    "next_emitted": 7145,
+    "advance_seconds": 1.65,
+    "buffered_future_records": 32
+  },
+  "cpu": {
+    "AA_media_tests": 12,
+    "finite_endpoint_methods": 7,
+    "Z_known_failures": 4,
+    "worker_passed": 177,
+    "gpu_skipped": 11
+  },
+  "gpu_validation": "790639 pending normal queue; auto Z formal,AA formal,STOP",
+  "calls_per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "limits": {
+    "gpus": 3,
+    "max_seconds": 7200,
+    "max_cny": "14.40",
+    "cumulative_cap": "500.00"
+  },
+  "stop": "FinalSTOP prequeued before release; automatic bounded recording on HPC3",
+  "submitted_job": "790639"
+}

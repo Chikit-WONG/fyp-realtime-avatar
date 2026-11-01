@@ -131,3 +131,21 @@ The finite-endpoint trace fired in four of Y's five interruptions. Three receive
 **Watch A left / Y right:** [first formal interruption](../assets/demos/r13-finite-A-Y-pair-1-barge.mp4), [second formal hold](../assets/demos/r13-finite-A-Y-pair-2-barge.mp4), [early-interruption failure](../assets/demos/r13-finite-A-Y-stress-early-barge.mp4). Track 1 is A; track 2 is Y. Both include the question and reply, original speed and full recovery wait. Anonymous frame sequences and 15-second answer tails were reviewed before unblinding. These are server-browser recordings, with no physical-microphone/speaker or independent human audiovisual acceptance claim. Fixed arm order and variable generated answers limit generalization.
 
 Next, **Z** keeps Y's endpoint correction and tests exact GPU-resident undo history, bounded at 16 GiB per journal with 10 GiB free-memory headroom; insufficient space falls back to pinned host memory. History coverage and ownership checks remain. The new CPU worker suite passes 177 tests; 11 GPU-only tests await the allocated hardware. [Protocol](../benchmark/r13-resident-undo.json) · [incremental patch on Y](../benchmark/candidates/r13-resident-undo.patch) · [residency and exact-restore tests](../benchmark/candidates/test_r13_resident_undo.py).
+
+## GPU-resident history result
+
+Job **790268** finished six formal and four early/late calls with both voices recorded. GPU release and 88 exported file hashes were verified; cost **CNY 5.444**, cumulative 249.46. **Z is not accepted: faster cache restoration did not remove visible freezes.**
+
+| Same-job formal median (s) | Y | Z |
+|---|---:|---:|
+| Ordinary answer sound / picture | 2.75 / 2.92 | 2.59 / 2.71 |
+| Old sound stops after spoken interruption | 0.59 | 0.52 |
+| Replacement answer sound / picture | 3.64 / 3.83 | 4.56 / 4.70 |
+
+Ordinary replies: six per arm; recovery: three. Z stop time uses two samples because one old voice had already entered a natural pause. Fixed Y→Z order and varying generated replies limit comparison.
+
+The real interrupt restore branch took 143–196 ms for Z's three formal calls, versus 291–311 ms in the two Y formal calls that used it. Both GPU-local and pinned-host reads occurred. Yet Z still held the displayed picture for 0.72–0.78 s, then advanced source time by 0.25–0.60 s. A separate normal ending skipped from source 7112 to 7145 (1.65 s), and two normal-answer tails had 0.82–1.28 s server-side stalls. Source advances include the normal 50 ms frame interval.
+
+[Formal interruption](../assets/demos/r13-resident-Y-Z-pair-2-barge.mp4) · [Early interruption](../assets/demos/r13-resident-Y-Z-stress-early-barge.mp4) · [Normal-ending counterexample](../assets/demos/r13-resident-Y-Z-stress-late-end.mp4) · [Per-call results](../benchmark/results/r13-resident-undo.json) · [Latency CSV](../benchmark/results/r13-resident-undo-per-turn.csv). Left/default audio is Y; right/track 2 is Z. Recordings use injected audio and real server-browser WebRTC, with complete waiting retained. Anonymous frame sequences and dense follow-up frames were inspected; no independent human real-time audiovisual acceptance is claimed.
+
+The next **AA** candidate fixes a reproduced queue-filter ordering bug: `show_idle_motion()` classified future frames while still in `sync`, deleting valid listening transitions. AA enters listening before filtering and uses the verified completed PCM endpoint. On CPU, the original fails four targeted cases while AA preserves 32 queued transition frames and passes all 12 media cases. Interruption quarantine and explicit splice boundaries remain unchanged. [Incremental patch after Z](../benchmark/candidates/r13-natural-handoff.patch) · [Test plan](../benchmark/r13-natural-handoff.json). Job **790639** is queued for Z/AA recording with an explicit final stop; GPU verification remains pending.
