@@ -34,3 +34,32 @@ class DisplayPathTest(unittest.TestCase):
         self.assertEqual(result["callbacks"], 0)
         self.assertEqual(result["max_callback_gap_ms"], 1500)
         self.assertIsNone(result["largest_source_advance_within_100_ms"])
+
+    def test_freeze_then_skip_is_not_mistaken_for_continuity(self):
+        result = window([point(10, 1, 50), point(760, 41, 2050)], 0, 900)
+        self.assertEqual(result["forward_cuts_at_least_500_ms"], 0)
+        self.assertEqual(result["largest_source_advance"]["source_advance_ms"], 2000)
+        self.assertEqual(len(result["same_run_freezes_at_least_250_ms"]), 1)
+        self.assertEqual(len(result["source_advances_at_least_500_ms"]), 1)
+
+    def test_generation_change_does_not_hide_forward_skip(self):
+        result = window([point(10, 1, 50), point(60, 41, 2050, 1)], 0, 100)
+        self.assertEqual(result["source_generation_changes"], 1)
+        self.assertTrue(result["largest_source_advance"]["generation_changed"])
+        self.assertEqual(len(result["source_advances_at_least_500_ms"]), 1)
+
+    def test_different_runs_have_no_shared_source_clock(self):
+        later = point(60, 1000, 50000)
+        later[1]["run"] = "different"
+        result = window([point(10, 1, 50), later], 0, 100)
+        self.assertEqual(result["source_run_changes"], 1)
+        self.assertIsNone(result["largest_source_advance"])
+
+    def test_server_and_display_gaps_are_separate(self):
+        first, second = point(10, 1, 50), point(760, 2, 100)
+        first[1]["mono_ns"], second[1]["mono_ns"] = 1000000, 51000000
+        result = window([first, second], 0, 900)
+        gap = result["same_run_freezes_at_least_250_ms"][0]
+        self.assertEqual(gap["server_emit_gap_ms"], 50)
+        self.assertEqual(gap["display_gap_ms"], 750)
+        self.assertEqual(result["source_advances_at_least_500_ms"], [])

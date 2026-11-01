@@ -16,25 +16,36 @@ def window(joined, start_ms, end_ms):
     """Keep missing identities and source resets separate from fast forward cuts."""
     observations = [(frame_time(f), e) for f, e in joined if start_ms <= frame_time(f) <= end_ms]
     rapid = []
+    all_forward = []
     generation_changes = 0
+    run_changes = 0
     reverse_steps = 0
     repeats = 0
     for (t0, old), (t1, new) in zip(observations, observations[1:]):
         if old is None or new is None:
             continue
-        if identity(old) != identity(new):
-            generation_changes += 1
+        changed = identity(old) != identity(new)
+        generation_changes += changed
+        if old['run'] != new['run']:
+            run_changes += 1
             continue
         source_ms = new["source_pts_ms"] - old["source_pts_ms"]
-        repeats += new["index"] == old["index"]
-        reverse_steps += source_ms < 0
-        if 0 < t1 - t0 <= 100 and source_ms > 0:
-            rapid.append({
+        repeats += not changed and new["index"] == old["index"]
+        reverse_steps += not changed and source_ms < 0
+        if source_ms > 0:
+            row = {
                 "source_advance_ms": round(source_ms, 3),
                 "display_gap_ms": round(t1 - t0, 3),
                 "after_notice_ms": round(t1 - start_ms, 3),
                 "source_indices": [old["index"], new["index"]],
-            })
+                "generation_changed": changed,
+                "server_emit_gap_ms": (round((new["mono_ns"]-old["mono_ns"])/1e6, 3)
+                                       if "mono_ns" in old and "mono_ns" in new else None),
+            }
+            all_forward.append(row)
+            # Preserve the previous fast-cut definition as a separate metric.
+            if not changed and 0 < t1 - t0 <= 100:
+                rapid.append(row)
     clock = [start_ms, *[t for t, _ in observations], end_ms]
     return {
         "duration_ms": round(end_ms - start_ms, 3),
@@ -42,6 +53,10 @@ def window(joined, start_ms, end_ms):
         "unmatched_callbacks": sum(e is None for _, e in observations),
         "max_callback_gap_ms": round(max(b-a for a, b in zip(clock, clock[1:])), 3),
         "source_generation_changes": generation_changes,
+        "source_run_changes": run_changes,
+        "largest_source_advance": max(all_forward, key=lambda r: r["source_advance_ms"]) if all_forward else None,
+        "source_advances_at_least_500_ms": [r for r in all_forward if r["source_advance_ms"] >= 500],
+        "same_run_freezes_at_least_250_ms": [r for r in all_forward if r["display_gap_ms"] >= 250],
         "reverse_source_steps": reverse_steps,
         "repeated_source_callbacks": repeats,
         "largest_source_advance_within_100_ms":

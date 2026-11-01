@@ -45,3 +45,21 @@ Formal medians, in seconds (ordinary sound / picture; old-sound stop; replacemen
 [Watch A versus S: first spoken interruption](../assets/demos/r13-confirmation-A-S-first-barge.mp4) · [Watch A versus R: first answer ending](../assets/demos/r13-confirmation-A-R-first-end.mp4). Left is A; the default sound is A and track 2 is the candidate. The interruption clip includes the input and reply. Clips retain original speed. Masked frame sequences were reviewed before labels; independent UI playback was unavailable in this review, so no complete human audiovisual acceptance is claimed.
 
 Next compare **T**, paced playback with a short confirmed-interruption audio tail, and **U**, separating a conversational thinking cue from a deliberately requested chin gesture. Each remains independent of A. [Next protocol](../benchmark/r13-intent-tail-pilot.json) · [U patch](../benchmark/candidates/r13-reply-intent.patch)
+
+## Short audio tail and gesture semantics
+
+Job 787574 completed **nine formal and six extra calls**, plus separate warm-ups. Both voices are in the recordings. The GPUs were released; cost was CNY 8.018. **Neither T nor U passes continuity acceptance.**
+
+Formal medians in seconds:
+
+| Version | Ordinary sound | Ordinary picture | Stop old sound | Recovery sound | Recovery picture |
+|---|---:|---:|---:|---:|---:|
+| A · original | 2.23 | 2.35 | 0.47 | 2.52 | 2.65 |
+| T · short tail | 2.55 | 2.68 | 0.57 | 3.40 | 3.56 |
+| U · semantic gestures | 1.92 | 2.36 | 0.53 | 2.28 | 2.69 |
+
+Ordinary replies have six samples per version; stop and recovery have three. T actually applied the 80 ms tail in all five interruptions, but paused for 0.65–0.85 s before skipping 1.65–2.55 s of source pictures. Counting only cuts within 100 ms missed this failure; the analysis now also measures cuts following a freeze. U separated ordinary thinking from hand gestures, but still jumped. One early interruption stalled for about 20 s at the renderer; its step-0 stage took 20.97 s. The logs do not establish the underlying cause of that outlier.
+
+[Watch A / T, first interruption](../assets/demos/r13-intent-tail-A-T-first-barge.mp4) · [Watch A / U, early interruption, including the full wait](../assets/demos/r13-intent-tail-A-U-early-barge.mp4) · [Per-call results](../benchmark/results/r13-intent-tail.json). Left and default audio are A; track 2 is the right-hand version. Both input and output audio are included. These are server-browser recordings; this review used anonymous frame sequences and source logs, with no independent human audiovisual acceptance.
+
+The next isolated **V** candidate retains the paired rollback history of unlocked gestures, then negotiates an earlier safe cut. Current action and scene ownership guards stay in place. Compare **A / T / V** so the new history change is distinguishable from short-tail playback. [Protocol](../benchmark/r13-gesture-history-pilot.json) · [Patch against frozen r13](../benchmark/candidates/r13-gesture-history.patch). The CPU history and original-protocol suite passed 122 tests; three GPU-only tests were skipped. GPU results remain pending.

@@ -1,0 +1,62 @@
+{
+  "baseline_job": "787574",
+  "arms": {
+    "A": "Original r13",
+    "T": "Paced playback plus confirmed interruption tail capped at 80 ms",
+    "V": "T plus retaining and explicitly negotiating completed, unlocked gesture history in the paired rollback journals"
+  },
+  "order": [
+    "V",
+    "A",
+    "T"
+  ],
+  "per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "held_out": 2
+  },
+  "formal_inputs": [
+    "p02",
+    "p10",
+    "p03",
+    "p02"
+  ],
+  "held_out_inputs": [
+    "p02",
+    "p11",
+    "p12",
+    "p02"
+  ],
+  "max_job_cost_cny": "13.20",
+  "max_seconds": 6600,
+  "gpus": 3,
+  "partition": "acd_u",
+  "guards": "Keep current finite action/scene ownership, shot revision, prefix floor, matching two-device history, expiry, CUDA owner fences and fatal partial-restore handling. Same journal byte cap.",
+  "acceptance": "Review ordinary endings and entire spoken-interruption-to-recovery interval. Require actual gesture-history negotiation and owner acknowledgement; inspect closest resident cut, generation skips and freezes. Keep formal and early/late calls separate. No success from CPU tests alone.",
+  "cpu_tests": {
+    "passed": 122,
+    "skipped_gpu_only": 3
+  },
+  "status": "Normal queue; autonomous node recorder, bounded cleanup and guarded settlement",
+  "environment_delta_from_original": {
+    "T": {
+      "gateway": {
+        "DH_LIVEACT_PLAYBACK_PACING": "1",
+        "FYP_SHORT_INTERRUPT_TAIL": "1"
+      }
+    },
+    "V": {
+      "gateway": {
+        "DH_LIVEACT_PLAYBACK_PACING": "1",
+        "FYP_SHORT_INTERRUPT_TAIL": "1",
+        "DH_GESTURE_REWIND_HISTORY": "1"
+      },
+      "worker": {
+        "LIVEACT_GESTURE_REWIND_HISTORY": "1"
+      }
+    }
+  },
+  "payload_sha256": "fe9112bceeb47275ba46af3e78fc15280c633f11a6de5fe7e5980beb83274975",
+  "job": "788058",
+  "cpu_preflight": "A/T/V actual environments and four CPU WebRTC cases passed at 20 displayed FPS"
+}
