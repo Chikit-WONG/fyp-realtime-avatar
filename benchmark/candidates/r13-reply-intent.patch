@@ -1,0 +1,61 @@
+--- a/engine/avatar_actions.py
++++ b/engine/avatar_actions.py
+@@ -233,7 +233,9 @@
+ 
+ 
+ def action_rules(lang: str | None = None) -> str:
+-    return ACTION_RULES_HI if (lang or "zh").lower() == "hi" else ACTION_RULES
++    if (lang or "zh").lower() == "hi":
++        return ACTION_RULES_HI + "\nFinal action vocabulary: think means a reflective reply in the current pose. Select chin_rest only for a deliberate physical gesture with fingers under the chin. Stopping that gesture uses none. Other gestures keep their original meanings."
++    return ACTION_RULES + "\n动作词最后约定：think 表示在当前姿势下思考和回答。只有确实要表演手指轻托下巴的身体动作时才用 chin_rest；结束这个动作仍用 none。其余动作词沿用原意。"
+ 
+ _installed = False
+ _reply_control: ContextVar[object | None] = ContextVar("avatar_action_reply", default=None)
+@@ -528,6 +530,17 @@
+                 release_stages=stages,
+             )
+     return "none", None
++
++
++def resolve_reply_motion(raw: str | None) -> tuple[str, Gesture | None]:
++    """Separate a conversational thinking cue from a physical chin gesture."""
++    key = (raw or "").strip().lower()
++    if key == "think":
++        # No new gesture and no cancellation of an operator-owned movement.
++        return "reflect", None
++    if key == "chin_rest":
++        return "think", GESTURES["think"]
++    return resolve_motion(raw)
+ 
+ 
+ async def perform(live, action: str, description: str | None = None) -> None:
+@@ -649,7 +662,7 @@
+     control.explicit_action = sessions.explicit_action = lambda text: None
+ 
+     def resolve(raw_action, user_text):
+-        return resolve_motion(raw_action)[0]
++        return resolve_reply_motion(raw_action)[0]
+ 
+     control.resolve_act = resolve
+     control.gate_action = lambda action, user_text: action
+@@ -667,13 +680,19 @@
+         if not ctrl.ready:
+             return
+         if not ctrl.applied or not getattr(ctrl, "_dh_action_final", False):
+-            action, spec = resolve_motion(ctrl.raw_act)
++            action, spec = resolve_reply_motion(ctrl.raw_act)
+             final = ctrl.raw_act is not None
+             ctrl.act = action
+             ctrl._dh_motion_spec = spec
+             ctrl._dh_action = action
+             ctrl._dh_action_final = final
+             live = getattr(self, "_avatar_live", None)
++            raw_key = (ctrl.raw_act or "").strip().lower()
++            if final and raw_key in ("think", "chin_rest") and not getattr(ctrl, "_fyp_intent_logged", False):
++                from . import av_trace
++                actor = getattr(live, "live", live)
++                av_trace.event("fyp_intent_action", run=getattr(actor, "run_id", None), cue=raw_key, mapped=action)
++                ctrl._fyp_intent_logged = True
+             if final and action == "none" and self._owns_live(live):
+                 await cancel(getattr(live, "live", live))
+         else:

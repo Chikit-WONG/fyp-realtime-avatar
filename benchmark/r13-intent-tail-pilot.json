@@ -1,0 +1,41 @@
+{
+  "baseline_job": "786565",
+  "evidence": "output/r13-effective-transition-20261101-r1/job-786565/early-blind-review/targeted-source-audit.json",
+  "arms": {
+    "A": "Original r13",
+    "T": "Original paced transport plus 80ms confirmed-interruption audio tail; compare independently to A",
+    "U": "A plus reply-only semantic separation of think and chin_rest; preserve direct think and other 17 gestures"
+  },
+  "order": [
+    "T",
+    "A",
+    "U"
+  ],
+  "maximum_job_cost_cny": "13.20",
+  "source_expected": {
+    "media_base": "6bfe2093e714275e62d0745290593b096c5fa5e9578b27f793aa3b45a8dac77f",
+    "T": "654219d57eba267e91685c4cdde58fe7dc8f76d9eda72c3478af704a14d1a3d3",
+    "U": "13144ad5b5eead0f975098efc71c213c4c108d43934a0633d79a90730938a7a6"
+  },
+  "per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "held_out": 2
+  },
+  "formal_inputs": [
+    "p02",
+    "p10",
+    "p03",
+    "p02"
+  ],
+  "held_out_inputs": [
+    "p02",
+    "p11",
+    "p12",
+    "p02"
+  ],
+  "acceptance": "Same continuity and latency gates as r13-transition-pilot.json. Check real short-tail trace and requested gesture appearance; separate generated fast movement, gateway skips and recorder omissions.",
+  "cpu_preflight": "Three actual environment/entrypoint checks and all four CPU WebRTC recording cases passed at 20 displayed FPS; no GPU used for qualification.",
+  "job": "787574",
+  "submission_state": "normal queue, PENDING/Priority"
+}
