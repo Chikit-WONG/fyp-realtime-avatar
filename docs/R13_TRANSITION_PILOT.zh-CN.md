@@ -190,4 +190,4 @@ AB2 的空窗口补充分支实际触发四次，但正式打断仍停住 **0.67
 
 下一步把双卡缓存恢复与首段画面生成分开检查。缩短首段可能减少等待，但不能单独解决切换位置太粗的问题。原 Demo 和历次候选均保留。
 
-CPU候选：**AC** 让两张卡在原有线程中同时恢复精确缓存；**AD2** 再将打断后的首段改为经双方协商的4帧，随后8帧、16帧。AA作为基线。[计划](../benchmark/r13-restart-latency.json) · [AC补丁](../benchmark/candidates/r13-parallel-owner-restore.patch) · [AD2补丁](../benchmark/candidates/r13-four-frame-restart.patch)。HPC3实际CPU检查通过：AA177项、AC182项、AD2 202项模型侧测试，网关每组31项；四通CPU自动录像均通过20FPS校准。作业791928已正常排队，预排AA／AC／AD2录制及最终停止；GPU效果仍待实测。
+CPU候选：**AC** 让两张卡在原有线程中同时恢复精确缓存；**AD2** 再将打断后的首段改为经双方协商的4帧，随后8帧、16帧。AA作为基线。[计划](../benchmark/r13-restart-latency.json) · [AC补丁](../benchmark/candidates/r13-parallel-owner-restore.patch) · [AD2补丁](../benchmark/candidates/r13-four-frame-restart.patch)。HPC3实际CPU检查通过：AA177项、AC182项、AD2 202项模型侧测试，网关每组31项；四通CPU自动录像均通过20FPS校准。作业791928录完AA一轮后退出：第二轮网页随机分到Chromium禁止的6665端口，AC／AD2尚未运行。GPU已释放，花费3.796元，累计266.48元。录制工具的端口修复已通过8项回归、20次真实Chromium页面检查和4通20FPS的CPU声画录制。作业792294已正常排队，AA／AC／AD2模型代码不变，实际效果仍待实测。[失败记录](../benchmark/results/r13-restart-port-failure.json) · [录制补丁](../benchmark/candidates/r13-recorder-ports.patch) · [Chromium端口规则](https://github.com/chromium/chromium/blob/main/net/base/port_util.cc)。

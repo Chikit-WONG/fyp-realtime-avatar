@@ -1,0 +1,241 @@
+--- a/payload/browser.py
++++ b/payload/browser.py
+@@ -11,6 +11,7 @@
+ from pathlib import Path
+ from playwright.sync_api import sync_playwright
+ from imageio_ffmpeg import get_ffmpeg_exe
++from browser_ports import http_server, browser_port
+ 
+ P = Path(__file__).resolve().parent
+ FIXTURES = json.loads((P/"fixtures.json").read_text())
+@@ -58,7 +59,7 @@
+                 assert d["run_id"]==m[1] and d["physical_microphone"] is False
+             partial.rename(final)
+             self.respond(json.dumps({"saved":final.name}).encode(),"application/json")
+-    server=http.server.ThreadingHTTPServer(("127.0.0.1",0),Handler)
++    server=http_server(Handler)
+     server.origin=f"http://127.0.0.1:{server.server_port}"
+     threading.Thread(target=server.serve_forever,daemon=True).start()
+     return server
+@@ -81,7 +82,7 @@
+     config=dict(config,long_id="p11" if stress else "p10", interrupt_id="p12" if stress else "p03",
+                 delay_ms={"stress-early":350,"stress-late":1850}.get(directory.name,1000))
+     server=serve(directory,config)
+-    result=dict(phase=directory.name,passed=False)
++    result=dict(phase=directory.name,passed=False,browser_http_port=server.server_port)
+     browser=None
+     page=None
+     errors=[]
+@@ -152,6 +153,11 @@
+     args.add_argument("port",type=int)
+     opt=args.parse_args()
+     assert not os.environ.get("CUDA_VISIBLE_DEVICES")
++    if opt.arm=="port-check":
++        from port_browser_smoke import run
++        run(opt.directory)
++        return
++    assert browser_port(opt.port),"Gateway must use a browser-compatible owned port"
+     cpu=opt.arm=="cpu"
+     config=dict(job_id=None if cpu else (opt.job_id or opt.directory.parent.name),calibration=cpu,gateway_ws=f"ws://127.0.0.1:{opt.port}/ws")
+     out=opt.directory/"captures";out.mkdir()
+--- a/payload/network_ports.py
++++ b/payload/network_ports.py
+@@ -1,5 +1,8 @@
+ """Own ephemeral service sockets until each child starts; never stop other users."""
+-import secrets,socket
++import secrets,socket,importlib.util
++from pathlib import Path
++_sp=importlib.util.spec_from_file_location("owned_browser_ports",Path(__file__).with_name("browser_ports.py"))
++_bp=importlib.util.module_from_spec(_sp);_sp.loader.exec_module(_bp)
+ ROLES=('engine','liveact','llm','voxcpm-tts','voxcpm-omni','turn')
+ class PortLease:
+  def __init__(self):
+@@ -9,7 +12,9 @@
+     for attempt in range(64):
+      sockets=[]
+      try:
+-      tcp=socket.socket();sockets.append(tcp);tcp.bind(('0.0.0.0',0));port=tcp.getsockname()[1]
++      tcp=socket.socket();sockets.append(tcp)
++      tcp.bind(('0.0.0.0',_bp.candidate_port() if role=='engine' else 0));port=tcp.getsockname()[1]
++      if role=='engine':assert _bp.browser_port(port),'browser port policy'
+       if role=='turn':
+        udp=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);sockets.append(udp);udp.bind(('0.0.0.0',port))
+       self.held[role]=sockets;self.ports[role]=port;break
+--- /dev/null
++++ b/payload/browser_ports.py
+@@ -0,0 +1,41 @@
++"""Retain ordinary high-port sockets; leave Chromium port restrictions intact.
++
++Source: https://github.com/chromium/chromium/blob/main/net/base/port_util.cc
++Known restricted range ends at10080; use20000..60999 for our HTTP/WS endpoints.
++"""
++import errno
++import http.server
++import secrets
++
++LOW, HIGH = 20000, 60999
++
++class OwnedHTTPServer(http.server.ThreadingHTTPServer):
++    allow_reuse_address = False
++    allow_reuse_port = False
++
++def browser_port(port):
++    return type(port) is int and LOW <= port <= HIGH
++
++def candidate_port():
++    return LOW + secrets.randbelow(HIGH - LOW + 1)
++
++def http_server(handler, *, choose=None, factory=None, attempts=64):
++    choose = candidate_port if choose is None else choose
++    factory = OwnedHTTPServer if factory is None else factory
++    last = None
++    for _ in range(attempts):
++        port = choose()
++        if not browser_port(port):
++            continue
++        try:
++            server = factory(("127.0.0.1", port), handler)
++        except OSError as exc:
++            if exc.errno not in (errno.EADDRINUSE, errno.EACCES, 10048, 10013):
++                raise
++            last = exc
++            continue
++        if server.server_port != port:
++            server.server_close()
++            raise RuntimeError("HTTP port differs from the owned reservation")
++        return server
++    raise RuntimeError("No owned browser-compatible HTTP port available") from last
+--- /dev/null
++++ b/payload/port_browser_smoke.py
+@@ -0,0 +1,52 @@
++"""CPU-only regression in the exact recording Chromium container."""
++import contextlib
++import http.server
++import json
++import socket
++import sys
++import unittest
++from unittest.mock import patch
++from pathlib import Path
++import browser_ports as bp
++
++def run(directory):
++    from playwright.sync_api import sync_playwright, Error
++    import browser as recorder
++    directory.mkdir(parents=True)
++    suite=unittest.defaultTestLoader.discover(str(Path(__file__).parent),pattern="test_browser_ports.py")
++    result=unittest.TextTestRunner(stream=sys.stderr,verbosity=2).run(suite)
++    assert result.wasSuccessful()
++    observations=[]
++    with sync_playwright() as pw:
++        browser=pw.chromium.launch(headless=True,args=["--disable-gpu","--disable-dev-shm-usage"])
++        version=browser.version
++        try:
++            page=browser.new_page()
++            try:
++                page.goto("http://127.0.0.1:6665/",timeout=10000)
++            except Error as exc:
++                assert "ERR_UNSAFE_PORT" in str(exc),str(exc)
++            else:
++                raise AssertionError("Expected unchanged Chromium restriction on6665")
++            page.close()
++            for i in range(20):
++                folder=directory/("page-%02d"%i);folder.mkdir()
++                choose=iter([6665,10080,bp.candidate_port()])
++                original=bp.candidate_port
++                def forced():
++                    return next(choose,None) or original()
++                with patch.object(bp,"candidate_port",side_effect=forced):
++                    server=recorder.serve(folder,dict(calibration=True,job_id=None,gateway_ws="ws://127.0.0.1:20000/ws"))
++                page=browser.new_page()
++                try:
++                    response=page.goto(server.origin,timeout=10000)
++                    assert response.status==200 and page.locator("#connect").is_visible()
++                    observations.append(dict(port=server.server_port,page_loaded=True))
++                finally:
++                    page.close();server.shutdown();server.server_close()
++        finally:browser.close()
++    proof=dict(passed=True,gpu_used=False,cpu_unit_tests=result.testsRun,blocked_6665_confirmed=True,
++               browser_security_unchanged=True,browser_version=version,page_navigations=len(observations),observations=observations)
++    (directory/"port-check-result.json").write_text(json.dumps(proof,indent=2)+"\n")
++    print(json.dumps(proof))
++    return proof
+--- /dev/null
++++ b/payload/test_browser_ports.py
+@@ -0,0 +1,76 @@
++import errno
++import http.server
++import importlib.util
++import socket
++import sys
++import threading
++import unittest
++import urllib.request
++from pathlib import Path
++from unittest.mock import patch
++P=Path(__file__).parent
++sys.path.insert(0,str(P))
++import browser_ports as bp
++import network_ports as np
++
++class Handler(http.server.BaseHTTPRequestHandler):
++    def log_message(self,*args):pass
++    def do_GET(self):
++        body=b"owned";self.send_response(200);self.send_header("Content-Length",str(len(body)));self.end_headers();self.wfile.write(body)
++
++class BrowserPorts(unittest.TestCase):
++    def test_reject_restricted_and_invalid_candidates(self):
++        for p in [0,1,6665,6666,6667,6697,10080,19999,61000,65536,-1,True,"20000",20000.0]:
++            self.assertFalse(bp.browser_port(p))
++        for p in [20000,49152,60999]:self.assertTrue(bp.browser_port(p))
++    def test_bad_candidates_never_bind(self):
++        calls=[]
++        class Fake:
++            server_port=25000
++        def factory(addr,handler):calls.append(addr);return Fake()
++        choices=iter([6665,10080,25000]);s=bp.http_server(Handler,choose=lambda:next(choices),factory=factory,attempts=3)
++        self.assertEqual(calls,[("127.0.0.1",25000)]);self.assertEqual(s.server_port,25000)
++    def test_busy_port_keeps_existing_listener(self):
++        first=bp.http_server(Handler)
++        try:
++            choices=iter([first.server_port,bp.candidate_port()]);second=bp.http_server(Handler,choose=lambda:next(choices))
++            try:self.assertNotEqual(first.server_port,second.server_port);self.assertGreaterEqual(first.fileno(),0)
++            finally:second.server_close()
++        finally:first.server_close()
++    def test_exhaustion_is_bounded(self):
++        calls=[]
++        def choose():calls.append(1);return 6665
++        with self.assertRaises(RuntimeError):bp.http_server(Handler,choose=choose,attempts=3)
++        self.assertEqual(len(calls),3)
++    def test_unexpected_failure_propagates(self):
++        def factory(*args):raise OSError(errno.EIO,"test")
++        with self.assertRaises(OSError):bp.http_server(Handler,choose=lambda:25000,factory=factory)
++    def test_wrong_bind_result_is_closed(self):
++        class Wrong:
++            server_port=6665
++            closed=False
++            def server_close(self):self.closed=True
++        x=Wrong()
++        with self.assertRaises(RuntimeError):bp.http_server(Handler,choose=lambda:25000,factory=lambda *args:x)
++        self.assertTrue(x.closed)
++    def test_real_http_and_parallel_owned_sockets(self):
++        servers=[bp.http_server(Handler) for _ in range(4)];threads=[]
++        try:
++            self.assertEqual(len({s.server_port for s in servers}),4)
++            for s in servers:
++                t=threading.Thread(target=s.serve_forever,daemon=True);t.start();threads.append(t)
++                with urllib.request.urlopen('http://127.0.0.1:%d/'%s.server_port,timeout=3) as r:self.assertEqual(r.read(),b'owned')
++        finally:
++            for s in servers:s.shutdown();s.server_close()
++            for t in threads:t.join(2);self.assertFalse(t.is_alive())
++    def test_gateway_reservations_avoid_restricted_range(self):
++        a=np.PortLease();b=np.PortLease()
++        try:
++            self.assertTrue(bp.browser_port(a.ports['engine']));self.assertTrue(bp.browser_port(b.ports['engine']))
++            self.assertNotEqual(a.ports['engine'],b.ports['engine'])
++            for lease in [a,b]:
++                with socket.socket() as s:
++                    with self.assertRaises(OSError):s.bind(('0.0.0.0',lease.ports['engine']))
++        finally:a.close();b.close()
++
++if __name__=='__main__':unittest.main()

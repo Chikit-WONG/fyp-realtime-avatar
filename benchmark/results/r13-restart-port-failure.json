@@ -1,0 +1,20 @@
+{
+  "job": "791928",
+  "gpu_released": true,
+  "elapsed_seconds": 1898,
+  "actual_cost_cny": "3.796000",
+  "files_sha_verified": 34,
+  "archive_sha256": "f1bc3c8cf60b8831b04057afdad4a1a92f59e50296b172e356c6344977151b9b",
+  "analysis_complete": true,
+  "comparison_complete": false,
+  "formal_calls_complete": 1,
+  "warmups_complete": 1,
+  "untested_arms": [
+    "AC",
+    "AD2"
+  ],
+  "cause": "Browser HTTP server bound OS-selected port6665, rejected by Chromium on second formal page before connection. AA first formal and warmup retained; no paired outcome.",
+  "review": "output/r13-restart-latency-20261102-r1/job-791928/review",
+  "fix": "Recorder selects and holds ordinary high-port HTTP sockets; gateway also avoids restricted ports. Browser security unchanged. Candidate model sources unchanged.",
+  "primary_reference": "https://github.com/chromium/chromium/blob/main/net/base/port_util.cc"
+}

@@ -5,8 +5,8 @@
     "AC",
     "AD2"
   ],
-  "job": "791928",
-  "gpu_validation": "Submitted, autonomous queue. AA/AC/AD2 formal and finalSTOP prequeued. No outcome yet.",
+  "job": "792294",
+  "gpu_validation": "792294 queued normally after recording-only repair. 791928 retained one AA formal and one warmup; AC/AD2 remain untested on GPU.",
   "cpu_validation": "actual HPC3 gateway and worker Conda routes passed",
   "changes": {
     "AC": "Restore independent GPU caches concurrently on their existing owning threads; require both completion fences before ACK; fatal on either owner failure.",
@@ -72,5 +72,39 @@
     "rendered_fps_median": 20,
     "all_cpu_children_reaped": true
   },
-  "payload_sha256": "e5418175b81db45caba3508983621c17e299f3557c5e47a37fc6417c22649d4b"
+  "payload_sha256": "d5688b41bf8feb80a1ba5f4cd5866bff9ffb386328467638dd9e45f974b22061",
+  "attempts": [
+    {
+      "job": "791928",
+      "state": "FAILED",
+      "cause": "ERR_UNSAFE_PORT6665 on second formal page",
+      "elapsed_seconds": 1898,
+      "actual_cost_cny": "3.796000",
+      "gpu_released": true,
+      "formal_complete": {
+        "AA": 1,
+        "AC": 0,
+        "AD2": 0
+      }
+    }
+  ],
+  "recording_fix": {
+    "source_failure_job": "791928",
+    "code_revisions_unchanged": true,
+    "changes": [
+      "Select and retain browser-compatible HTTP sockets, with exclusive binding.",
+      "Allocate gateway WebSocket port from same permitted range.",
+      "No change to browser port-security policy."
+    ],
+    "cpu_ports": "8 regression tests and20 actual Chromium navigations passed, including deterministic6665 rejection.",
+    "cpu_webrtc": "Four actual CPU WebRTC recordings passed at20 rendered FPS; all CPU children reaped.",
+    "proof": "results/r13-recorder-ports-cpu.json",
+    "cpu_proof_payload_sha256": "d5688b41bf8feb80a1ba5f4cd5866bff9ffb386328467638dd9e45f974b22061"
+  },
+  "budget": {
+    "settled_cny": "266.484675",
+    "reserved_cny": "54.000000",
+    "worst_case_cny": "320.484675",
+    "cap_cny": "500.00"
+  }
 }
