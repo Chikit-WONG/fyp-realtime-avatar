@@ -1,0 +1,68 @@
+--- a/third_party/liveact/demo.py
++++ b/third_party/liveact/demo.py
+@@ -3451,11 +3451,15 @@
+                     experiment_api._frame_encoder.submit(lambda: None).result(timeout=30)
+                     # Producer undo executes on its owning CUDA thread,
+                     # after any old prefetched result; no GPU0 step0 is touched.
+-                    if self.stream_step0 is not None:
+-                        self.stream_step0.rewind_async(job.stage).result(timeout=30)
+-                        models_mutated = True
+-                    state = rewind_main.restore(rewind_impl.cache_view(
+-                        self.kv_cache, (0,) if self.stream_step0 is not None else ()), job.stage)
++                    # All guards above have passed. Each cache remains on its
++                    # existing owner thread; only the two independent waits overlap.
++                    models_mutated = True
++                    state, paired_phases = rewind_impl.restore_owned_pair(
++                        self.stream_step0,
++                        lambda: rewind_main.restore(rewind_impl.cache_view(
++                            self.kv_cache, (0,) if self.stream_step0 is not None else ()), job.stage),
++                        job.stage)
++
+                     plan = state['plan']
+                     if hasattr(plan, '_burst'):
+                         plan._burst.clear()
+@@ -3504,6 +3508,7 @@
+                                   total_audio_seconds=cut_sec+padding_sec, mode=getattr(job,'mode','interrupt'),
+                                   restore_ms=(time.perf_counter()-restore_started)*1000,
+                                   audio_wait=getattr(job, 'audio_wait', None))
++                    result['paired_restore_phases'] = paired_phases
+                     if idle_boundary:
+                         result['idle_boundary'] = True
+                     if interrupt_restart:
+--- a/third_party/liveact/liveact_experiments/playback_rewind.py
++++ b/third_party/liveact/liveact_experiments/playback_rewind.py
+@@ -428,3 +428,34 @@
+     historical = bool(allow_gesture_history and not hold.lock
+                       and not getattr(hold, 'identity', '') and not getattr(hold, 'reference', ''))
+     return bool(anchor is None and (ordinary or historical)), ordinary
++
++def restore_owned_pair(producer, restore_main, stage, timeout=30.):
++    """Overlap independent device owners; publish nothing before both fences."""
++    import time
++    started = time.perf_counter()
++    future = producer.rewind_async(stage) if producer is not None else None
++    queued = time.perf_counter()
++    try:
++        state = restore_main()
++    except BaseException:
++        # A producer may already be mutating. Drain its exact queued operation
++        # before the caller kills this run; never turn a partial restore into
++        # a recoverable ValueError or acknowledge it.
++        if future is not None:
++            try:
++                future.result(timeout=max(.001,timeout-(time.perf_counter()-started)))
++            except BaseException:
++                pass
++        raise RuntimeError("main-owner restore failed; paired transaction is fatal")
++    main_done = time.perf_counter()
++    if future is not None:
++        try:
++            future.result(timeout=max(.001,timeout-(time.perf_counter()-started)))
++        except BaseException as exc:
++            raise RuntimeError("producer-owner restore failed; paired transaction is fatal") from exc
++    finished = time.perf_counter()
++    return state, dict(parallel_owners=future is not None,
++                       enqueue_ms=(queued-started)*1000,
++                       main_restore_ms=(main_done-queued)*1000,
++                       producer_wait_after_main_ms=(finished-main_done)*1000,
++                       pair_wall_ms=(finished-started)*1000)

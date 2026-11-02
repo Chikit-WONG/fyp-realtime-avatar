@@ -10,7 +10,7 @@ The first paired r13 pilot kept the original playback policy. Pacing left the ol
 
 Disabling active idle gestures made the listening periods quieter. Abrupt hand motion still appeared at an answer ending. [Three paired calls, latency and video](docs/R13_IDLE_GESTURES.md)
 
-Latest Z/AA test: AA preserved the normal-ending video sequence in all five cases, but interruption freezes remain (0.62–1.22 s). [Measurements and paired videos](docs/R13_TRANSITION_PILOT.md#natural-ending-handoff-result)
+Latest AA/AB2 test: AB2 still pauses 0.67–0.87 s after formal interruptions; normal endings can still stall. [Results and paired videos](docs/R13_TRANSITION_PILOT.md#empty-window-recovery-result)
 
 This private team repository contains **editable historical demo sources under [demos/](demos/README.md)**, alongside the public comparison interfaces, evaluation tools and demonstration videos. Teammates can clone, inspect and change the r13 gateway, generator, browser and HPC3 adaptation, plus the historical comparison applications. Conda installations, model weights, private reference voices and live job state stay outside Git. Follow the [source guide](demos/README.md) and [run guide](docs/RUN_DEMOS.md); source availability does not remove the need to install dependencies and validate a fresh GPU allocation.
 

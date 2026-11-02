@@ -1,0 +1,76 @@
+{
+  "baseline": "AA",
+  "arms": [
+    "AA",
+    "AC",
+    "AD2"
+  ],
+  "job": "791928",
+  "gpu_validation": "Submitted, autonomous queue. AA/AC/AD2 formal and finalSTOP prequeued. No outcome yet.",
+  "cpu_validation": "actual HPC3 gateway and worker Conda routes passed",
+  "changes": {
+    "AC": "Restore independent GPU caches concurrently on their existing owning threads; require both completion fences before ACK; fatal on either owner failure.",
+    "AD2": "AC plus explicitly negotiated four-frame first interrupt chunk, then8/16. Default old clients still request8; prepare/commit size must match. Uses the supported1,2 burst and preserves capacity-driven bridge stages."
+  },
+  "fixed": [
+    "Weights, precision, resolution, audio-tail policy, source cursor, gesture/scene ownership, GPU identity, exact KV and scales, old demos."
+  ],
+  "evidence": {
+    "parent_job": "791256",
+    "example": "AB2 pair1: approximately417ms offer-to-ACK, including142ms restore; new8-frame service448ms; browser gap867ms matched870.895ms server emission gap."
+  },
+  "limits": {
+    "gpus": 3,
+    "hpc": "HPC3",
+    "ordinary_rate_cny_per_gpu_hour": "2.40",
+    "max_seconds": 7200,
+    "max_job_cny": "14.40",
+    "cumulative_cap_cny": "500.00"
+  },
+  "measurements": [
+    "Each arm1 warmup,3 formal,1 early and1 late interruption; separate result scopes.",
+    "Both voices, original-speed full waits, source generations, every>=250ms gap and>=500ms source advance.",
+    "Actual paired_restore_phases and restart_frames=4 plus first output-window size; CPU-only success is not acceptance."
+  ],
+  "unresolved": [
+    "Shorter restoration/startup alone does not solve coarse source cuts or active gesture handoff.",
+    "Not an independent human microphone/speaker test."
+  ],
+  "cpu_rejected_candidate": "AD unsupported1,2,4 burst caught before GPU; corrected in immutable AD2.",
+  "cpu_per_arm": {
+    "AA": {
+      "digest": "f872b30402d09f09268c458cc12cbd308cbfc50a6cc58becc92191b8000136cf",
+      "worker_cpu_passed": 177,
+      "worker_skipped": 11,
+      "gateway_tests": 31,
+      "real_two_conda_http_contract": true
+    },
+    "AC": {
+      "digest": "4b54fdcf9321b6cb47a730da895f6166046092d7937bd43b8bd9042eeaf4c51d",
+      "worker_cpu_passed": 182,
+      "worker_skipped": 32,
+      "gateway_tests": 31,
+      "real_two_conda_http_contract": true
+    },
+    "AD2": {
+      "digest": "34090bb7a653b9cd63d1992c8629f82c8dd66950071d6765efadada93a7a09be",
+      "worker_cpu_passed": 202,
+      "worker_skipped": 12,
+      "gateway_tests": 31,
+      "real_two_conda_http_contract": true
+    }
+  },
+  "skip_details": {
+    "AA": "11 GPU-only",
+    "AC": "12 GPU-only and20 AD2-only size tests",
+    "AD2": "12 GPU-only"
+  },
+  "controller_cpu_tests": 9,
+  "browser_cpu_validation": {
+    "passed": true,
+    "cases": 4,
+    "rendered_fps_median": 20,
+    "all_cpu_children_reaped": true
+  },
+  "payload_sha256": "e5418175b81db45caba3508983621c17e299f3557c5e47a37fc6417c22649d4b"
+}

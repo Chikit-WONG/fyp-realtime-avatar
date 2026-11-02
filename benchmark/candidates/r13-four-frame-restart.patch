@@ -1,0 +1,172 @@
+--- a/third_party/liveact/demo.py
++++ b/third_party/liveact/demo.py
+@@ -3465,7 +3465,8 @@
+                         plan._burst.clear()
+                     opening_rewind = getattr(job, 'mode', 'interrupt') == 'opening'
+                     if opening_rewind or idle_boundary or interrupt_restart:
+-                        plan = rewind_impl.restore_opening_plan(plan, job.stage)
++                        plan = rewind_impl.restore_opening_plan(plan, job.stage,
++                            first_latents=getattr(job,'restart_frames',8)//4 if interrupt_restart else 2)
+                     padding_sec = 0.0 if opening_rewind or idle_boundary or interrupt_restart else 3.0
+                     decode_history = state['decode_history']
+                     kv_tracker = state['kv_tracker']
+@@ -3513,6 +3514,7 @@
+                         result['idle_boundary'] = True
+                     if interrupt_restart:
+                         result['interrupt_restart'] = True
++                        result['restart_frames'] = getattr(job,'restart_frames',8)
+                     if getattr(job, 'gesture_history', False):
+                         result['gesture_history'] = True
+                         result['gesture_history_used'] = not entry.metadata.get('eligible', False)
+--- a/third_party/liveact/liveact_experiments/playback_rewind.py
++++ b/third_party/liveact/liveact_experiments/playback_rewind.py
+@@ -283,7 +283,7 @@
+         self.busy = False
+         self.last_result = None
+ 
+-    def offer(self, minimum, preferred, *, allow_inflight=False, allow_gesture_history=False):
++    def offer(self, minimum, preferred, *, allow_inflight=False, allow_gesture_history=False, restart_frames=8):
+         import secrets
+         import time
+         minimum, preferred = int(minimum), int(preferred)
+@@ -309,6 +309,10 @@
+             token = secrets.token_hex(16)
+             self.reservation = (token, stage, first, self.generation, time.monotonic() + 1.)
+             self.reservation_gesture_history = bool(allow_gesture_history)
++            if type(restart_frames) is not int or restart_frames not in (4,8):
++                self.reservation = None
++                raise ValueError("invalid reserved restart size")
++            self.reservation_restart_frames = restart_frames
+             return dict(token=token, first_frame=first, stage=stage, generation=self.generation + 1, opening_supported=True,
+                         gesture_history_supported=bool(allow_gesture_history),
+                         gesture_history_used=not entry.metadata.get("eligible", False),
+@@ -330,7 +334,7 @@
+             return r
+ 
+     def commit(self, token, floor, prompt=None, mode="interrupt", head_only=False,
+-               idle_boundary=False, idle_wait_index=None, interrupt_restart=False, gesture_history=False):
++               idle_boundary=False, idle_wait_index=None, interrupt_restart=False, gesture_history=False, restart_frames=8):
+         if mode not in ("interrupt", "opening"):
+             raise ValueError("invalid playback rewind mode")
+         if idle_boundary and (mode != 'interrupt' or head_only or idle_wait_index is None):
+@@ -343,7 +347,12 @@
+             r = self.validate(token, floor)
+             if bool(gesture_history) != bool(getattr(self, 'reservation_gesture_history', False)):
+                 raise ValueError('gesture history differs from reserved capability')
++            if (type(restart_frames) is not int or restart_frames not in (4,8)
++                    or restart_frames != getattr(self,"reservation_restart_frames",8)
++                    or (restart_frames != 8 and not interrupt_restart)):
++                raise ValueError("restart size differs from reserved capability")
+             job = Request(token, r[1], r[2], r[3]+1, threading.Event())
++            job.restart_frames = restart_frames
+             job.prompt = prompt
+             job.mode = mode
+             job.head_only = bool(head_only)
+@@ -406,13 +415,15 @@
+             for layer, value in layers.items()}
+ 
+ 
+-def restore_opening_plan(plan, stage):
++def restore_opening_plan(plan, stage, *, first_latents=2):
+     """Keep the committed prefix; choose a warmed two-latent first mouth."""
+     import copy
+     result = copy.deepcopy(plan)
+     result._counts[:] = result._counts[:stage]
+     result._burst.clear()
+-    result.request_burst((2, 4))
++    if type(first_latents) is not int or first_latents not in (1,2):
++        raise ValueError("unsupported first restart size")
++    result.request_burst((1,2) if first_latents==1 else (2,4))
+     return result
+ 
+ 
+@@ -459,3 +470,10 @@
+                        main_restore_ms=(main_done-queued)*1000,
+                        producer_wait_after_main_ms=(finished-main_done)*1000,
+                        pair_wall_ms=(finished-started)*1000)
++
++def requested_restart_frames(body):
++    frames = body.get("restart_frames",8)
++    if (type(frames) is not int or frames not in (4,8)
++            or ("restart_frames" in body and body.get("interrupt_restart") is not True)):
++        raise ValueError("invalid requested restart size")
++    return frames
+--- a/third_party/liveact/liveact_experiments/web_api.py
++++ b/third_party/liveact/liveact_experiments/web_api.py
+@@ -3453,6 +3453,8 @@
+                 idle_boundary = body.get('idle_boundary') is True
+                 preferred = body['preferred_frame']
+                 interrupt_restart = body.get('interrupt_restart') is True
++                from liveact_experiments.playback_rewind import requested_restart_frames
++                restart_frames = requested_restart_frames(body)
+                 gesture_history = body.get('gesture_history') is True
+                 if gesture_history and (not interrupt_restart or mode != 'interrupt' or head_only or idle_boundary
+                         or os.getenv('LIVEACT_GESTURE_REWIND_HISTORY','0') != '1'):
+@@ -3484,9 +3486,9 @@
+                     preferred = state['first_frame']
+                 result = controller.offer(body['minimum_frame'], preferred,
+                                           allow_inflight=mode == 'opening' or idle_boundary or interrupt_restart,
+-                                          allow_gesture_history=gesture_history)
++                                          allow_gesture_history=gesture_history,restart_frames=restart_frames)
+                 if interrupt_restart:
+-                    result.update(interrupt_restart_supported=True,interrupt_restart_frames=8)
++                    result.update(interrupt_restart_supported=True,interrupt_restart_frames=restart_frames)
+                 if idle_boundary:
+                     if result['stage'] > state['index'] or result['first_frame'] > state['first_frame']:
+                         raise ValueError('idle interrupt boundary advanced')
+@@ -3523,6 +3525,8 @@
+                 head_only = body.get('head_only') is True
+                 idle_boundary = body.get('idle_boundary') is True
+                 interrupt_restart = body.get('interrupt_restart') is True
++                from liveact_experiments.playback_rewind import requested_restart_frames
++                restart_frames = requested_restart_frames(body)
+                 gesture_history = body.get('gesture_history') is True
+                 if gesture_history and (not interrupt_restart or mode != 'interrupt' or head_only or idle_boundary
+                         or os.getenv('LIVEACT_GESTURE_REWIND_HISTORY','0') != '1'):
+@@ -3561,7 +3565,7 @@
+                                 with path.open('ab') as pcm: pcm.write(bytes(need-have))
+                     if interrupt_restart:
+                         job = controller.commit(body['token'],body['played_frame'],prompt,mode=mode,
+-                                                interrupt_restart=True, gesture_history=gesture_history)
++                                                interrupt_restart=True, gesture_history=gesture_history,restart_frames=restart_frames)
+                     elif idle_boundary:
+                         job = controller.commit(body['token'],body['played_frame'],prompt,mode=mode,
+                                                 idle_boundary=True,idle_wait_index=idle_wait_index)
+--- a/engine/playback_rewind.py
++++ b/engine/playback_rewind.py
+@@ -286,7 +286,7 @@
+     try:
+         response = await client.client.post(client.base_url+f'/api/runs/{run}/audio/rewind/prepare',
+             json=dict(minimum_frame=drawn+1,preferred_frame=preferred,
+-                      **({'mode':'interrupt','interrupt_restart':True, **({'gesture_history':True} if gesture_history else {})} if restart else
++                      **({'mode':'interrupt','interrupt_restart':True,'restart_frames':4, **({'gesture_history':True} if gesture_history else {})} if restart else
+                          {'mode':'interrupt','idle_boundary':True} if idle_boundary else {})),timeout=3.)
+         if response.status_code in (404,409):
+             log.info('[%s] playback rewind unavailable: %s (drawn=%d preferred=%d)',
+@@ -303,7 +303,7 @@
+                 common_count=offer.get('common_count'), journal_bytes=offer.get('journal_bytes'),
+                 history_used=offer.get('gesture_history_used'))))
+         if restart and (offer.get('interrupt_restart_supported') is not True
+-                        or offer.get('interrupt_restart_frames') != 8):
++                        or offer.get('interrupt_restart_frames') != 4):
+             return False
+         if idle_boundary and not restart and (offer.get('idle_boundary_supported') is not True
+                               or offer.get('idle_boundary_frames') != 8):
+@@ -366,7 +366,7 @@
+         response = await client.client.post(client.base_url+f'/api/runs/{run}/audio/rewind/commit',
+             json=dict(token=offer['token'],played_frame=committed_frame(video),
+                       prompt=avatar_scene.compose(live,motion.listening_prompt(live)),
+-                      **({'mode':'interrupt','interrupt_restart':True, **({'gesture_history':True} if gesture_history else {})} if restart else
++                      **({'mode':'interrupt','interrupt_restart':True,'restart_frames':4, **({'gesture_history':True} if gesture_history else {})} if restart else
+                          {'mode':'interrupt','idle_boundary':True} if idle_boundary else {})),
+             timeout=10.)
+         result = response.json()
+@@ -379,7 +379,7 @@
+             raise RuntimeError('playback rewind ownership lost')
+         if gesture_history and result.get('gesture_history') is not True:
+             raise RuntimeError('gesture history acknowledgement missing')
+-        if restart and result.get('interrupt_restart') is not True:
++        if restart and (result.get('interrupt_restart') is not True or result.get('restart_frames') != 4):
+             raise RuntimeError('interrupt restart acknowledgement missing')
+         if idle_boundary and not restart and result.get('idle_boundary') is not True:
+             raise RuntimeError('idle interrupt acknowledgement missing')

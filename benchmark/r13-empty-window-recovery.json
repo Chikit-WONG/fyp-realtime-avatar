@@ -25,7 +25,7 @@
     "cpu_browser_cases": 4,
     "rendered_fps_median": 20
   },
-  "gpu_validation": "791256 CPU-qualified, formal AA/AB2 and finalSTOP prequeued; GPU result pending.",
+  "gpu_validation": "791256 completed; all recording scenarios captured; continuity failed. See results/r13-empty-window.json.",
   "calls_per_arm": {
     "warmup": 1,
     "formal": 3,
@@ -42,5 +42,6 @@
   "pre_gpu_fix": "AB failed actual CPU import-path regression due to missing trace-module import. AB2 supplies the import; failed AB retained.",
   "patch_verified_on_exact_AA": true,
   "payload_sha256": "4484cd81900298de7fe46a71caece26a15d15113f9bf11a4393f40acd3b7f751",
-  "submitted_job": "791256"
+  "submitted_job": "791256",
+  "gpu_result": "791256 completed; four AB2 recovery events; continuity not accepted. See results/r13-empty-window.json."
 }

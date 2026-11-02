@@ -169,3 +169,25 @@ Ordinary/replacement counts are six/three per arm. Two AA old voices had already
 Anonymous full-interval and dense frames were inspected. These are server-browser recordings with injected WAV input, not physical microphone/speaker measurements or independent human audiovisual acceptance.
 
 Next **AB2** targets a specific2.018s wait: when no next audio window is declared and the playable queue is low, admit the existing bounded silence target after80ms of metadata grace. Declared windows, source bounds and ownership checks remain unchanged. CPU and GPU validation are tracked separately.
+
+## Empty-window recovery result
+
+Job **791256** completed six formal and four early/late calls, plus two warm-ups. Both voices were recorded. The GPUs were released after 56 min 37 s; cost **CNY 6.794**, cumulative **262.69**. **AB2 is not accepted.**
+
+| Formal median (seconds) | AA | AB2 |
+|---|---:|---:|
+| Ordinary answer sound / picture | 2.64 / 2.81 | 2.67 / 2.75 |
+| Spoken interruption → old sound stops | 0.57 | 0.61 |
+| Interruption speech ends → recovery sound / picture | 3.34 / 3.53 | 4.32 / 4.53 |
+
+Ordinary answers: six per arm; stop and recovery: three. Order was fixed and replies varied. This run does not establish an overall latency improvement.
+
+AB2's empty-window recovery ran four times, yet its formal interruption pauses were **0.67–0.87 s**, versus AA's **0.57–0.77 s**. The early AB2 case paused 0.95 s and advanced source time by 0.85 s. No large source skip appeared in the inspected normal-ending paths, but one AB2 normal tail still paused 1.22 s; one AA tail had three unmatched source markers. Cache restoration alone is not the whole delay: an AB2 example spent about 0.42 s reaching/performing rollback and another 0.45 s producing the next chunk.
+
+[First interruption](../assets/demos/r13-empty-window-AA-AB2-first-barge.mp4) · [Early interruption](../assets/demos/r13-empty-window-AA-AB2-early-barge.mp4) · [Full 15-second normal tail](../assets/demos/r13-empty-window-AA-AB2-normal-tail.mp4) · [Per-call results](../benchmark/results/r13-empty-window.json) · [Latency CSV](../benchmark/results/r13-empty-window-per-turn.csv).
+
+AA is left/default audio; AB2 is right/track 2. Both voices and complete waits remain. Measurements use server-browser injected speech, decoded audio and displayed frames. Anonymous sequences and dense frames were reviewed; independent human original-speed audiovisual acceptance is still pending. All 88 exported files passed SHA verification.
+
+The next code investigation separates paired-GPU restoration from first-chunk generation. A shorter first chunk could reduce the wait, but it would not by itself repair a coarse source cut. The original demo and all prior candidates remain unchanged.
+
+CPU candidates: **AC** overlaps exact restoration on the two existing GPU owners; **AD2** adds a negotiated four-frame first interruption chunk (then eight and sixteen). AA remains the baseline. [Protocol](../benchmark/r13-restart-latency.json) · [AC patch](../benchmark/candidates/r13-parallel-owner-restore.patch) · [AD2 patch](../benchmark/candidates/r13-four-frame-restart.patch). Actual HPC3 CPU checks passed: AA177, AC182 and AD2 202 worker tests, plus31 gateway tests each. Four CPU recording cases passed at20FPS. Job791928 is queued for AA/AC/AD2, with automatic recording and finalSTOP. GPU results remain pending.
