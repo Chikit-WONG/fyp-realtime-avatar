@@ -1,0 +1,1302 @@
+{
+  "job": "794299",
+  "accepted": false,
+  "recording_complete": true,
+  "counts": {
+    "formal": 6,
+    "held_out": 4,
+    "warmup": 2
+  },
+  "gpu_released": true,
+  "elapsed_seconds": 3096,
+  "cost_cny": "6.192000",
+  "settled_cny": "296.312675",
+  "files_sha_verified": 88,
+  "archive_sha256": "2949827986e9eff4502552c77cea2861c1694e4257b25f2242a7b8047ebde006",
+  "formal_and_heldout": {
+    "AI": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.7565,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.89,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.614,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.689,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.6085,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.563,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.742,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.877,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.622,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.7904999999999998,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.2435,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.387,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.53,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.527,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 3.519,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.6654999999999998,
+          "n": 2
+        }
+      }
+    },
+    "AJ": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.7785,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.9145,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.058,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.19,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.589,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.55,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 5.061,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 5.206,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.7809999999999997,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.848,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.25,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.372,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5295000000000001,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.5045,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 3.1,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.26,
+          "n": 2
+        }
+      }
+    }
+  },
+  "verdict": "AJ retains more history but is not accepted: normal reply held5.1664s then advanced source2.90s; immediate formal interruption holds0.50-0.75s remain. Current AI baseline did not reproduce the prior late history expiry, so this run does not establish elimination of that failure.",
+  "full_call_audit": {
+    "AI": {
+      "warmup": {
+        "callbacks": 230,
+        "unmatched_callbacks": 0,
+        "events": [],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "pair-1": {
+        "callbacks": 1486,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 35495.0,
+            "end_ms": 36295.0,
+            "display_gap_ms": 800.0,
+            "source_advance_ms": 200.0,
+            "source_indices": [
+              1397,
+              1401
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 806.994,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "pair-2": {
+        "callbacks": 1477,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 11683.5,
+            "end_ms": 12750.2,
+            "display_gap_ms": 1066.7,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              2472,
+              2473
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 1058.329,
+            "crossed_boundaries": []
+          },
+          {
+            "start_ms": 35382.6,
+            "end_ms": 36099.3,
+            "display_gap_ms": 716.7,
+            "source_advance_ms": 200.0,
+            "source_indices": [
+              2925,
+              2929
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 728.593,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "pair-3": {
+        "callbacks": 1436,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 35015.7,
+            "end_ms": 35582.4,
+            "display_gap_ms": 566.7,
+            "source_advance_ms": 500.0,
+            "source_indices": [
+              4479,
+              4489
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 558.069,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "stress-early": {
+        "callbacks": 1493,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 36879.3,
+            "end_ms": 37729.2,
+            "display_gap_ms": 849.9,
+            "source_advance_ms": 450.0,
+            "source_indices": [
+              6032,
+              6041
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 880.362,
+            "crossed_boundaries": []
+          },
+          {
+            "start_ms": 70944.6,
+            "end_ms": 71294.6,
+            "display_gap_ms": 350.0,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              6704,
+              6705
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 351.703,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "stress-late": {
+        "callbacks": 1553,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 38295.6,
+            "end_ms": 38978.9,
+            "display_gap_ms": 683.3,
+            "source_advance_ms": 200.0,
+            "source_indices": [
+              7629,
+              7633
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 675.958,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      }
+    },
+    "AJ": {
+      "warmup": {
+        "callbacks": 234,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 7196.4,
+            "end_ms": 9213.1,
+            "display_gap_ms": 2016.7,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              472,
+              473
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 2013.967,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "pair-1": {
+        "callbacks": 1285,
+        "unmatched_callbacks": 1,
+        "events": [
+          {
+            "start_ms": 8080.0,
+            "end_ms": 13246.4,
+            "display_gap_ms": 5166.4,
+            "source_advance_ms": 2900.0,
+            "source_indices": [
+              792,
+              850
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 5135.929,
+            "crossed_boundaries": [
+              "normal_answer_end"
+            ]
+          },
+          {
+            "start_ms": 34212.3,
+            "end_ms": 34962.2,
+            "display_gap_ms": 749.9,
+            "source_advance_ms": 200.0,
+            "source_indices": [
+              1269,
+              1273
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 737.958,
+            "crossed_boundaries": []
+          },
+          {
+            "start_ms": 39762.0,
+            "end_ms": 41045.3,
+            "display_gap_ms": 1283.3,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              1368,
+              1369
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 1294.428,
+            "crossed_boundaries": [
+              "replacement_reply"
+            ]
+          },
+          {
+            "start_ms": 47795.0,
+            "end_ms": 48578.3,
+            "display_gap_ms": 783.3,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              1504,
+              1505
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 791.984,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "pair-2": {
+        "callbacks": 1497,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 34012.6,
+            "end_ms": 34712.6,
+            "display_gap_ms": 700.0,
+            "source_advance_ms": 200.0,
+            "source_indices": [
+              2725,
+              2729
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 689.857,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "pair-3": {
+        "callbacks": 1553,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 38814.5,
+            "end_ms": 39314.5,
+            "display_gap_ms": 500.0,
+            "source_advance_ms": 150.0,
+            "source_indices": [
+              4390,
+              4393
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 509.434,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "stress-early": {
+        "callbacks": 1516,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 37173.2,
+            "end_ms": 37806.4,
+            "display_gap_ms": 633.2,
+            "source_advance_ms": 100.0,
+            "source_indices": [
+              5983,
+              5985
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 654.117,
+            "crossed_boundaries": []
+          },
+          {
+            "start_ms": 70655.1,
+            "end_ms": 71071.8,
+            "display_gap_ms": 416.7,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              6640,
+              6641
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 430.217,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      },
+      "stress-late": {
+        "callbacks": 1558,
+        "unmatched_callbacks": 0,
+        "events": [
+          {
+            "start_ms": 38890.5,
+            "end_ms": 39573.9,
+            "display_gap_ms": 683.4,
+            "source_advance_ms": 150.0,
+            "source_indices": [
+              7598,
+              7601
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 671.399,
+            "crossed_boundaries": []
+          },
+          {
+            "start_ms": 73105.8,
+            "end_ms": 73455.8,
+            "display_gap_ms": 350.0,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              8272,
+              8273
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 335.986,
+            "crossed_boundaries": []
+          }
+        ],
+        "definition": "Entire adjacent callback path, including warmups; source advances include the normal frame step. Unknown identities and different runs are never bridged."
+      }
+    }
+  },
+  "interruption_paths": {
+    "AI": {
+      "pair-1": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 563.437,
+            "end_after_notice_ms": 1363.437,
+            "display_gap_ms": 800.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 6663.237,
+        "callbacks": 118,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 800.0,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 200.0,
+          "display_gap_ms": 800.0,
+          "after_notice_ms": 1363.437,
+          "source_indices": [
+            1397,
+            1401
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 806.994
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 200.0,
+            "display_gap_ms": 800.0,
+            "after_notice_ms": 1363.437,
+            "source_indices": [
+              1397,
+              1401
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 806.994
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 563.437,
+          "source_indices": [
+            1395,
+            1397
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.805
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "pair-2": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 570.837,
+            "end_after_notice_ms": 1287.537,
+            "display_gap_ms": 716.7,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 6603.937,
+        "callbacks": 119,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 716.7,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 200.0,
+          "display_gap_ms": 716.7,
+          "after_notice_ms": 1287.537,
+          "source_indices": [
+            2925,
+            2929
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 728.593
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 200.0,
+            "display_gap_ms": 716.7,
+            "after_notice_ms": 1287.537,
+            "source_indices": [
+              2925,
+              2929
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 728.593
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 33.3,
+          "after_notice_ms": 54.137,
+          "source_indices": [
+            2914,
+            2915
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.174
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "pair-3": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 644.038,
+            "end_after_notice_ms": 1210.738,
+            "display_gap_ms": 566.7,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 6493.838,
+        "callbacks": 120,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 566.7,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 500.0,
+          "display_gap_ms": 566.7,
+          "after_notice_ms": 1210.738,
+          "source_indices": [
+            4479,
+            4489
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 558.069
+        },
+        "source_advances_at_least_500_ms": [
+          {
+            "source_advance_ms": 500.0,
+            "display_gap_ms": 566.7,
+            "after_notice_ms": 1210.738,
+            "source_indices": [
+              4479,
+              4489
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 558.069
+          }
+        ],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 500.0,
+            "display_gap_ms": 566.7,
+            "after_notice_ms": 1210.738,
+            "source_indices": [
+              4479,
+              4489
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 558.069
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 66.6,
+          "after_notice_ms": 94.038,
+          "source_indices": [
+            4467,
+            4468
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.818
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "stress-early": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 558.7,
+            "end_after_notice_ms": 1408.6,
+            "display_gap_ms": 849.9,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 9575.0,
+        "callbacks": 174,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 849.9,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 450.0,
+          "display_gap_ms": 849.9,
+          "after_notice_ms": 1408.6,
+          "source_indices": [
+            6032,
+            6041
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 880.362
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 450.0,
+            "display_gap_ms": 849.9,
+            "after_notice_ms": 1408.6,
+            "source_indices": [
+              6032,
+              6041
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 880.362
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 66.6,
+          "after_notice_ms": 558.7,
+          "source_indices": [
+            6030,
+            6032
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.751
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "stress-late": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 495.0,
+            "end_after_notice_ms": 1178.3,
+            "display_gap_ms": 683.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 9878.0,
+        "callbacks": 181,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 683.3,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 200.0,
+          "display_gap_ms": 683.3,
+          "after_notice_ms": 1178.3,
+          "source_indices": [
+            7629,
+            7633
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 675.958
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 200.0,
+            "display_gap_ms": 683.3,
+            "after_notice_ms": 1178.3,
+            "source_indices": [
+              7629,
+              7633
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 675.958
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 49.9,
+          "after_notice_ms": 495.0,
+          "source_indices": [
+            7627,
+            7629
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.735
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    },
+    "AJ": {
+      "pair-1": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 600.337,
+            "end_after_notice_ms": 1350.237,
+            "display_gap_ms": 749.9,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          },
+          {
+            "start_after_notice_ms": 6150.037,
+            "end_after_notice_ms": 7433.337,
+            "display_gap_ms": 1283.3,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 7933.337,
+        "callbacks": 120,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 1283.3,
+        "source_generation_changes": 1,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 200.0,
+          "display_gap_ms": 749.9,
+          "after_notice_ms": 1350.237,
+          "source_indices": [
+            1269,
+            1273
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 737.958
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 200.0,
+            "display_gap_ms": 749.9,
+            "after_notice_ms": 1350.237,
+            "source_indices": [
+              1269,
+              1273
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 737.958
+          },
+          {
+            "source_advance_ms": 50.0,
+            "display_gap_ms": 1283.3,
+            "after_notice_ms": 7433.337,
+            "source_indices": [
+              1368,
+              1369
+            ],
+            "generation_changed": false,
+            "server_emit_gap_ms": 1294.428
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 67.037,
+          "source_indices": [
+            1257,
+            1258
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 49.708
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "pair-2": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 480.938,
+            "end_after_notice_ms": 1180.938,
+            "display_gap_ms": 700.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8913.938,
+        "callbacks": 165,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 700.0,
+        "source_generation_changes": 1,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 200.0,
+          "display_gap_ms": 700.0,
+          "after_notice_ms": 1180.938,
+          "source_indices": [
+            2725,
+            2729
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 689.857
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 200.0,
+            "display_gap_ms": 700.0,
+            "after_notice_ms": 1180.938,
+            "source_indices": [
+              2725,
+              2729
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 689.857
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 33.3,
+          "after_notice_ms": 480.938,
+          "source_indices": [
+            2723,
+            2725
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 55.053
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "pair-3": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 582.838,
+            "end_after_notice_ms": 1082.838,
+            "display_gap_ms": 500.0,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 6799.338,
+        "callbacks": 127,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 500.0,
+        "source_generation_changes": 1,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 150.0,
+          "display_gap_ms": 500.0,
+          "after_notice_ms": 1082.838,
+          "source_indices": [
+            4390,
+            4393
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 509.434
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 150.0,
+            "display_gap_ms": 500.0,
+            "after_notice_ms": 1082.838,
+            "source_indices": [
+              4390,
+              4393
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 509.434
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 33.4,
+          "after_notice_ms": 82.938,
+          "source_indices": [
+            4379,
+            4380
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 51.096
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "stress-early": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 492.5,
+            "end_after_notice_ms": 1125.7,
+            "display_gap_ms": 633.2,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 8892.1,
+        "callbacks": 165,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 633.2,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 492.5,
+          "source_indices": [
+            5981,
+            5983
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.365
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 100.0,
+            "display_gap_ms": 633.2,
+            "after_notice_ms": 1125.7,
+            "source_indices": [
+              5983,
+              5985
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 654.117
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 100.0,
+          "display_gap_ms": 66.7,
+          "after_notice_ms": 492.5,
+          "source_indices": [
+            5981,
+            5983
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.365
+        },
+        "forward_cuts_at_least_500_ms": 0
+      },
+      "stress-late": {
+        "callback_gaps_at_least_250_ms": [
+          {
+            "start_after_notice_ms": 549.9,
+            "end_after_notice_ms": 1233.3,
+            "display_gap_ms": 683.4,
+            "from_identity_known": true,
+            "to_identity_known": true,
+            "boundary": "interior"
+          }
+        ],
+        "cross_generation_reverse_steps": [],
+        "duration_ms": 9749.6,
+        "callbacks": 183,
+        "unmatched_callbacks": 0,
+        "max_callback_gap_ms": 683.4,
+        "source_generation_changes": 2,
+        "source_run_changes": 0,
+        "largest_source_advance": {
+          "source_advance_ms": 150.0,
+          "display_gap_ms": 683.4,
+          "after_notice_ms": 1233.3,
+          "source_indices": [
+            7598,
+            7601
+          ],
+          "generation_changed": true,
+          "server_emit_gap_ms": 671.399
+        },
+        "source_advances_at_least_500_ms": [],
+        "same_run_freezes_at_least_250_ms": [
+          {
+            "source_advance_ms": 150.0,
+            "display_gap_ms": 683.4,
+            "after_notice_ms": 1233.3,
+            "source_indices": [
+              7598,
+              7601
+            ],
+            "generation_changed": true,
+            "server_emit_gap_ms": 671.399
+          }
+        ],
+        "reverse_source_steps": 0,
+        "repeated_source_callbacks": 0,
+        "largest_source_advance_within_100_ms": {
+          "source_advance_ms": 50.0,
+          "display_gap_ms": 33.3,
+          "after_notice_ms": 49.9,
+          "source_indices": [
+            7587,
+            7588
+          ],
+          "generation_changed": false,
+          "server_emit_gap_ms": 50.278
+        },
+        "forward_cuts_at_least_500_ms": 0
+      }
+    }
+  },
+  "critical_counterexample": {
+    "start_ms": 8080.0,
+    "end_ms": 13246.4,
+    "display_gap_ms": 5166.4,
+    "source_advance_ms": 2900.0,
+    "source_indices": [
+      792,
+      850
+    ],
+    "identities_known": [
+      true,
+      true
+    ],
+    "same_run": true,
+    "generation_changed": false,
+    "presented_frames_advance": 1,
+    "server_emit_gap_ms": 5135.929,
+    "crossed_boundaries": [
+      "normal_answer_end"
+    ]
+  },
+  "measurement_correction": "Previous15s tail windows clipped the leading5.1664s gap at the answer-end anchor and omitted its2.90s source advance. Entire-call adjacent callbacks now run before event windows. Preserve unknown source identities and generation changes.",
+  "history": {
+    "AJ_target_source_frames": 128,
+    "AJ_common_entries": [
+      14,
+      16
+    ],
+    "AJ_history_offer_events": 18,
+    "AJ_missing_restore_events": 0,
+    "per_journal_max_bytes": 34359738368,
+    "per_GPU_device_cap_bytes": 17179869184,
+    "driver_headroom_bytes": 10737418240,
+    "restore_device_read_bytes": {
+      "AI": 81572198400,
+      "AJ": 66740889600
+    },
+    "restore_host_read_bytes": {
+      "AI": 0,
+      "AJ": 24718848000
+    },
+    "byte_counts_scope": "All logged restore operations in this arm, not per-call averages"
+  },
+  "normal_stall_diagnosis": {
+    "stage": 98,
+    "first_source_frame": 793,
+    "frames": 16,
+    "composite_step0_ms": 4251,
+    "server_emit_gap_ms": 5135.929,
+    "prompt_miss_ms": 39.8,
+    "limitation": "Composite producer timer includes journal capture, decoder gate and model with existing CUDA synchronization; not pure GPU compute. Identical phase diagnostics prepared for both new arms."
+  },
+  "next_candidate": {
+    "label": "AK",
+    "base": "AJ",
+    "change": "Prime exactly the first restart window after paired restore while holding existing PCM lock, with pure preview before GPU mutation. Shared timing-only producer diagnostics in both arms.",
+    "observed_conditioning_wait_ms": [
+      100,
+      150
+    ],
+    "no_continuity_claim": true
+  },
+  "visual_review": {
+    "anonymous_full_interval_and_tail_sampled": true,
+    "post_unblind_dense_counterexample_reviewed": true,
+    "independent_full_human_AV_acceptance": false,
+    "physical_microphone": false,
+    "physical_speaker": false
+  },
+  "video": {
+    "relative": "AI-AJ/r13-AI-vs-AJ.mp4",
+    "original_speed": true,
+    "both_voices": true,
+    "complete_waits": true,
+    "chapters": 15,
+    "frames": 3392,
+    "max_PCM_join_offset_ms": 0
+  },
+  "limitations": [
+    "Fixed order AI thenAJ and different generated responses do not show stable overall latency improvement.",
+    "Old voice cancellation excludes pauses before interruption notice; formal attributable samplesAI2 andAJ1.",
+    "Source advances include the normal50ms frame step."
+  ]
+}

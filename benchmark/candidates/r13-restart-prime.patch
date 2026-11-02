@@ -1,0 +1,117 @@
+--- a/liveact_experiments/demo.py
++++ b/liveact_experiments/demo.py
+@@ -3473,6 +3473,11 @@
+                         with experiment_api._stream_prompt_lock:
+                             rewind_impl.owned_action_file(Path(stream_prompt_path).parent,owned_action)
+                         release_spec=rewind_impl.owned_release_plan(prompt_hold,entry.metadata,owned_action,job.prompt)
++                    restart_prime = None
++                    if interrupt_restart:
++                        restart_prime = rewind_impl.interrupt_prime_preview(
++                            entry.metadata['plan'], job.stage, job.first_frame, float(fps),
++                            static['frame_num_init'], stream_stage1_audio_frames, stream_audio_sr)
+                     for future in decode_futures:
+                         future.result(timeout=30)
+                     decode_futures.clear()
+@@ -3491,6 +3496,8 @@
+                     if opening_rewind or idle_boundary or interrupt_restart:
+                         plan = rewind_impl.restore_opening_plan(plan, job.stage)
+                     padding_sec = 0.0 if opening_rewind or idle_boundary or interrupt_restart else 3.0
++                    if restart_prime is not None:
++                        padding_sec = restart_prime['appended_samples'] / stream_audio_sr
+                     decode_history = state['decode_history']
+                     kv_tracker = state['kv_tracker']
+                     kv_latent_ring = state['kv_latent_ring']
+@@ -3511,7 +3518,7 @@
+                                 raise RuntimeError('rewind PCM prefix disappeared')
+                             pcm.truncate(keep_bytes)
+                             pcm.seek(keep_bytes)
+-                            pcm.write(bytes(round(padding_sec * stream_audio_sr) * 2))
++                            pcm.write(bytes((restart_prime['appended_samples'] if restart_prime is not None else round(padding_sec * stream_audio_sr)) * 2))
+                         experiment_api._stream_rewind_bytes[run_id] = keep_bytes
+                         experiment_api._stream_consumed_until[run_id] = cut_sec
+                         experiment_api._stream_kv_anchor.pop(run_id, None)
+@@ -3536,6 +3543,8 @@
+                         result['idle_boundary'] = True
+                     if interrupt_restart:
+                         result['interrupt_restart'] = True
++                        result['restart_prime'] = restart_prime
++                        result['total_audio_seconds'] = restart_prime['total_samples'] / stream_audio_sr
+                     if getattr(job, 'gesture_history', False):
+                         result['gesture_history'] = True
+                         result['gesture_history_used'] = not entry.metadata.get('eligible', False)
+@@ -3872,23 +3881,9 @@
+                     # init) only need the slots they write plus 6-frame right
+                     # context; waiting for the full 53-frame window would
+                     # block on audio that belongs to later stages.
+-                    audio_start = audio_window_start(plan, stage_index)
+-                    required_window_frames = static['frame_num_init']
+-                    if (
+-                        stage.cache_write_latents.end
+-                        < plan.cache_capacity_latents
+-                    ):
+-                        tail_frames = (
+-                            stage.cache_write_latents.end * plan.temporal_stride - 1
+-                        )
+-                        required_window_frames = min(
+-                            static['frame_num_init'], tail_frames + 6
+-                        )
+-                    elif stage_index == 1 and plan.stage(0).frame_count == 1:
+-                        required_window_frames = stream_stage1_audio_frames
+-                    required_audio_sec = (
+-                        audio_start + required_window_frames
+-                    ) / float(fps)
++                    from liveact_experiments.playback_rewind import required_stream_audio_frame
++                    required_audio_sec = required_stream_audio_frame(
++                        plan,stage_index,static['frame_num_init'],stream_stage1_audio_frames) / float(fps)
+                     def _encode_stream_audio(waveform):
+                         audio_ori = torch.from_numpy(waveform)[None]
+                         audio_resampled, _ = resample_audio(
+--- a/liveact_experiments/playback_rewind.py
++++ b/liveact_experiments/playback_rewind.py
+@@ -611,3 +611,46 @@
+     """Fail before adoption if the prefetched context used another chunk size."""
+     if type(actual_frames) is not int or getattr(selected, '_fyp_frame_admission', None) != actual_frames:
+         raise ValueError('prompt frame reservation does not match prefetched stage')
++
++
++def required_stream_audio_frame(plan, stage_index, frame_num_init, stage1_frames):
++    """Exact original conditioning window, shared by preview and generation."""
++    from liveact_experiments.runtime import audio_window_start
++    stage = plan.stage(stage_index)
++    required = frame_num_init
++    if stage.cache_write_latents.end < plan.cache_capacity_latents:
++        required = min(frame_num_init, stage.cache_write_latents.end * plan.temporal_stride - 1 + 6)
++    elif stage_index == 1 and plan.stage(0).frame_count == 1:
++        required = stage1_frames
++    return audio_window_start(plan, stage_index) + required
++
++
++def interrupt_prime_preview(saved_plan, stage_index, first_frame, fps, frame_num_init, stage1_frames, sr):
++    """Prime only the negotiated eight-frame restart's exact silence window.
++
++    Called before either GPU mutates. A detached preview cannot consume a
++    burst, change a saved plan, advance an audio prefix, or grow per poll.
++    """
++    import math
++    if (type(stage_index) is not int or stage_index < 3 or type(first_frame) is not int
++            or first_frame < 0 or type(sr) is not int or sr <= 0
++            or not isinstance(fps,(int,float)) or isinstance(fps,bool)
++            or not math.isfinite(fps) or fps <= 0):
++        raise ValueError('invalid interrupt prime geometry')
++    plan = restore_opening_plan(saved_plan, stage_index)
++    stage = plan.stage(stage_index)
++    if stage.output_frames.start != first_frame or stage.frame_count != 8:
++        raise ValueError('interrupt prime boundary or restart shape mismatch')
++    required_frame = required_stream_audio_frame(plan,stage_index,frame_num_init,stage1_frames)
++    # This path is only the warmed eight-frame restart with native six-frame
++    # conditioning context; never pre-fill arbitrary future utterances.
++    if not first_frame < required_frame <= first_frame + 24:
++        raise ValueError('interrupt prime exceeds bounded conditioning window')
++    keep_samples = round(first_frame / fps * sr)
++    total_samples = math.ceil(required_frame / fps * sr - 1e-7)
++    if total_samples <= keep_samples:
++        raise ValueError('interrupt prime has no future samples')
++    return dict(version=1,first_frame=first_frame,end_frame=stage.output_frames.end,
++        required_frame=required_frame,required_audio_sec=required_frame/fps,
++        keep_samples=keep_samples,total_samples=total_samples,
++        appended_samples=total_samples-keep_samples,sample_rate=sr)

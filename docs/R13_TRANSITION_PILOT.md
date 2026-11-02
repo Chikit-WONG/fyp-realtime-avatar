@@ -269,4 +269,27 @@ The late AI failure exposes a history-coverage regression: retaining eight chunk
 
 Apply the patch to the frozen AI candidate in a separate checkout, with LF source files; use `git -c core.autocrlf=false -c core.eol=lf apply benchmark/candidates/r13-history-span.patch` for exact-byte replication. The original r13 and all prior candidates remain unchanged. Actual HPC3 CPU tests passed283/309 worker cases and38 gateway cases per arm;11/13 GPU-only cases remain for the allocation, and four CPU WebRTC sessions displayed20FPS. GPU outcome is pending.
 
-Job **794299** started on HPC3 at05:09:49 Beijing,3November. It runs AI/AJ formal and extra calls, then STOP; maximum14.40CNY, cumulative worst case344.12 within500. No new model result yet.
+Job **794299** has completed; see the full-call result below.
+
+
+## History coverage and full-call review
+
+Job **794299** completed12 calls. GPUs were released; cost **CNY6.192**, cumulative **CNY296.31**. **AJ is not accepted.** Its first ordinary answer froze **5.17s**, then advanced **2.90s** of source video. The corresponding server emission gap was5.14s. This interval crossed the answer-ending timestamp, so the earlier15s tail window missed the complete event. The new [whole-call audit](../benchmark/r13_full_call.py) retains both endpoints before applying event windows.
+
+| Formal median | AI | AJ |
+|---|---:|---:|
+| Ordinary first sound / picture |2.76 /2.89s|2.78 /2.91s|
+| Recovery first sound / picture |3.74 /3.88s|5.06 /5.21s|
+| Old sound stops after spoken interruption |0.61s (n=2)|0.59s (n=1)|
+
+Ordinary replies have six samples per arm, recoveries three. Natural pre-interruption pauses are excluded from cancellation timing. Immediate formal interruption holds remained0.57–0.80s (AI) and0.50–0.75s (AJ); AJ also had a1.28s hold before one recovery. Source advances include the normal50ms frame step.
+
+AJ retained14–16 common history records and logged no missing restoration. However, AI did not reproduce its previous3.80s late-interruption failure in this run. Longer history also caused host-memory fallback. This does not establish a stable overall improvement.
+
+**AI left / AJ right:** [Normal-reply counterexample](../assets/demos/r13-history-AI-AJ-normal-end.mp4) · [First interruption](../assets/demos/r13-history-AI-AJ-formal.mp4) · [Early interruption](../assets/demos/r13-history-AI-AJ-early.mp4) · [Late interruption](../assets/demos/r13-history-AI-AJ-late.mp4). Track1 is AI, track2 AJ; both include input and reply, original speed and full waits. PCM joins measured0ms offset. [Results](../benchmark/results/r13-history-span.json) · [Per-reply latency](../benchmark/results/r13-history-span-per-turn.csv).
+
+All88 exported file hashes passed. Review combined anonymous interval/tail samples, dense counterexamples and complete source paths. Server-browser injection and decoded output are measured; independent full human AV acceptance remains pending. Fixed order and different responses limit latency comparisons.
+
+**Next experiment794468: AJ versus AK.** Logs show about100–150ms waiting for new silent conditioning after an accepted rollback. AK primes exactly the first restart window under the existing audio lock; preview validation precedes GPU writes. Both arms also receive identical producer phase timing to separate history capture, decoder waiting and model execution behind the4.25s composite stall. These are diagnostics and a targeted candidate, not a claimed fix.
+
+[AK patch after AJ](../benchmark/candidates/r13-restart-prime.patch) · [Shared producer timing patch](../benchmark/candidates/r13-producer-profile.patch) · [CPU evidence](../benchmark/results/r13-restart-prime-cpu.json) · [Protocol](../benchmark/r13-restart-prime.json). Apply the timing patch to both independent arms and the AK patch only to the candidate, using LF files and `git -c core.autocrlf=false -c core.eol=lf apply`. Tests: AJ311 / AK351 worker cases,38 gateway cases each;13 GPU-only cases per arm remain. Four CPU WebRTC sessions displayed20FPS. Job794468 is normally queued for one warm-up, three formal and early/late calls per arm, then STOP; maximum newCNY14.40, cumulative worst caseCNY350.31 within500. All old versions remain preserved.

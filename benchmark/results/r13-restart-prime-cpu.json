@@ -1,0 +1,62 @@
+{
+  "qualifies_for_GPU": true,
+  "gpu_used": false,
+  "payload_sha256": "6d7d812c5b44198fc1c1da07e77da4e8cec659cf48857e3682a1c1cec2e940fa",
+  "arms": {
+    "AJ": "19792cbd0eda85445cc6b794f9d9c98d811792bd3a5e27e8f2277481f2a190a6",
+    "AK": "336618e82a4f263aa590269b2690530c3d48ba0e5d45b07c11a0d862f749d61a"
+  },
+  "worker_tests": {
+    "AJ": 311,
+    "AK": 351
+  },
+  "gateway_tests_per_arm": 38,
+  "GPU_skipped": {
+    "AJ": 13,
+    "AK": 13
+  },
+  "new_priming_CPU_cases": 40,
+  "profile_CPU_cases_per_arm": 2,
+  "browser_FPS": [
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "epoch": 1793660527.4523678,
+  "scope": "Matched AJ/AK conditioning priming test plus identical producer phase diagnostics. No continuity acceptance.",
+  "producer_profile": {
+    "original_ast_equal_after_removing_timing_only_nodes": true,
+    "original_sha256": "228d72eae62fad323b333be87ff0e8e1492686ec1b6e0f1de7a6d236f83c0677",
+    "instrumented_sha256": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6",
+    "new_cuda_syncs": 0,
+    "both_arms_identical": true
+  },
+  "patch_replication": {
+    "passed": true,
+    "GPU_used": false,
+    "files": {
+      "liveact_experiments/demo.py": "7707aa650ab606c4e796eab51a648e45bb5c3d29fa8b69f1148adb5d6252dd41",
+      "liveact_experiments/playback_rewind.py": "0d3309e62b89b3b36c71076bdcb341959bcf7d32c45768a34ec5d0a86e80b446",
+      "liveact_experiments/step0_stream.py": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6"
+    },
+    "patches": {
+      "r13-restart-prime.patch": "36be4d77e3b22d3f5cb593a8e5b6f69c16ce34e8642cacc4df6bd3dbb22b6a56",
+      "r13-producer-profile.patch": "89689da295ed873e5d6a262299bf907d731a21ac194c8d895a68bd4ad70ccda7"
+    },
+    "base": "Frozen AJ plus original producer; timing patch applied identically to both arms; AK changes only priming on accepted interruption."
+  },
+  "preserved": [
+    "active gesture duration",
+    "model and weights",
+    "paired GPU identity and exact KV/scale",
+    "owner thread fences",
+    "scene and played prefix",
+    "history byte/device/headroom limits"
+  ],
+  "known_limits": [
+    "AK addresses only observed100-150ms conditioning wait",
+    "Existing4.25s composite producer stall remains unexplained; phase timing needed",
+    "CPU tests do not prove GPU continuity"
+  ]
+}

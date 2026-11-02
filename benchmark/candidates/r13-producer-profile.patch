@@ -1,0 +1,40 @@
+--- a/liveact_experiments/step0_stream.py
++++ b/liveact_experiments/step0_stream.py
+@@ -14,6 +14,7 @@
+
+ import queue
+ import threading
++import json
+ import time
+ import traceback
+ import os
+@@ -364,6 +365,7 @@
+                     started = time.perf_counter()
+                     if getattr(self, 'rewind_journal', None) is not None and stage.role == 'steady':
+                         self.rewind_journal.capture(self.cache, stage, self.frame_len)
++                    _fyp_capture_done = time.perf_counter()
+                     configure_cache_stage(
+                         self.cache, stage, self.frame_len, active_range_fp8=active_range_fp8,
+                     )
+@@ -390,8 +392,10 @@
+                             f'compress={stage.compress_before}',
+                             flush=True,
+                         )
++                    _fyp_config_done = time.perf_counter()
+                     while self.decode_busy.is_set() and not self.stop.is_set():
+                         time.sleep(0.005)
++                    _fyp_gate_done = time.perf_counter()
+                     for block in self.raw_model.blocks:
+                         block.self_attn._speed_anchor_enabled = (
+                             bank is not None and stage.role == 'steady'
+@@ -406,7 +410,9 @@
+                         temporal_start=stage.cache_write_latents.start,
+                     )[0]
+                     torch.cuda.synchronize(self.device)
+-                    elapsed = (time.perf_counter() - started) * 1000
++                    _fyp_model_done = time.perf_counter()
++                    elapsed = (_fyp_model_done - started) * 1000
++                    print('[FypProducerPhase] ' + json.dumps(dict(index=index,frames=stage.frame_count,device=str(self.device),journal_capture_ms=(_fyp_capture_done-started)*1000,configure_enqueue_ms=(_fyp_config_done-_fyp_capture_done)*1000,decoder_gate_wait_ms=(_fyp_gate_done-_fyp_config_done)*1000,model_and_existing_sync_ms=(_fyp_model_done-_fyp_gate_done)*1000,total_ms=elapsed)),flush=True)
+                     prediction_cpu = prediction.detach().cpu()
+                     self.stages_done += 1
+                     self.compute_ms.append(elapsed)

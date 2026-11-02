@@ -1,0 +1,30 @@
+{
+  "baseline": "AJ",
+  "candidate": "AK",
+  "paired_source_diagnostics": true,
+  "fixtures": "Same recorded normal/long/interrupt/recovery inputs as prior r13 tests",
+  "suite": {
+    "warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "source_priming": "Before ACK, bounded first-window silence; no extra audible old speech.",
+  "preserved": [
+    "active gesture duration",
+    "model and weights",
+    "paired GPU identity and exact KV/scale",
+    "owner thread fences",
+    "scene and played prefix",
+    "history byte/device/headroom limits"
+  ],
+  "phases": [
+    "journal_capture_ms",
+    "configure_enqueue_ms",
+    "decoder_gate_wait_ms",
+    "model_and_existing_sync_ms",
+    "total_ms"
+  ],
+  "analysis": "Entire-call audit before event windows; review normal reply stall, interruption through recovery,15s tails; preserve unknown frames. Distinguish natural audio pause from cancellation.",
+  "accepted": false
+}
