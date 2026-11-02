@@ -1,0 +1,57 @@
+{
+  "baseline": "AA",
+  "candidate": "AE",
+  "gpu_validation": "792955 normal PENDING Priority; no GPU assigned. Node prequeuedAA formal,AE formal,STOP. No continuity result yet.",
+  "cause_job": "792294",
+  "cause": "AA andAD2 early interruptions rejected current-gesture ownership and skipped2.10/3.30s source time.",
+  "changes": [
+    "Negotiate exact current finite command and a new release command under the same gateway gesture lock.",
+    "Validate current/pending worker command and historical action owner before exact paired-GPU rewind.",
+    "At the saved pose, replace the remaining gesture with at most2 release stages and terminal listening; transfer observer ownership after ACK."
+  ],
+  "preserves": [
+    "GPU identity and scene/shot revision checks",
+    "exact KV/scale restoration on owning GPU threads",
+    "already played/audio-submitted prefix and quarantine",
+    "default old-client finite-gesture refusal",
+    "all prior versions and weights"
+  ],
+  "cpu": {
+    "AA_worker_passed": 177,
+    "AE_worker_passed": 208,
+    "worker_gpu_only_skipped": 11,
+    "AA_gateway_passed": 31,
+    "AE_gateway_passed": 38,
+    "real_two_conda_HTTP": true
+  },
+  "measurements": [
+    "Each arm1 warmup+3 formal+early+late, both voices and complete wait.",
+    "Check actual owned-action ACK, release stages, terminal owner completion and displayed continuity.",
+    "All>=250ms display gaps and>=500ms source advances over the whole barge-to-recovery and15s ending tails."
+  ],
+  "limits": {
+    "hpc": "HPC3",
+    "gpus": 3,
+    "max_seconds": 7200,
+    "max_job_cny": "14.40",
+    "total_cap_cny": "500"
+  },
+  "review_tool": "deployment/r13-owned-action-review-20261102-r1",
+  "job": "792955",
+  "reservation": "r-89473584f76142d8b43400f7736d47d3",
+  "payload_sha256": "bf0828a78f0dbe6183c3a0f9a590e8b81d0dfbc3584e9e581113c6f19c5bf941",
+  "cpu_browser": {
+    "cases": 4,
+    "rendered_fps": 20,
+    "controller_tests": 9,
+    "port_tests": 8,
+    "navigations": 20
+  },
+  "budget": {
+    "settled_cny": "274.594675",
+    "other_reserved_cny": "39.600000",
+    "this_reserved_cny": "14.400000",
+    "worst_case_cny": "328.594675",
+    "cap_cny": "500"
+  }
+}

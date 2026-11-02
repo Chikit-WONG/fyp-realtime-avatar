@@ -211,4 +211,6 @@ AC双卡并行恢复、AD2四帧首段均生效，但AA/AC/AD2正式打断仍分
 
 [结果](../benchmark/results/r13-restart-latency.json) · [延迟CSV](../benchmark/results/r13-restart-latency-per-turn.csv)。127个导出SHA通过。解盲前审看完整打断和15秒收尾连续帧；服务器网页注入录音不等同于真人麦克风、物理扬声器或独立人工原速声画验收。
 
-下一步将当前手势交接成有界收手动作，保留场景、归属、已播前缀和双卡KV检查。新候选在CPU实现阶段，尚未申请新GPU。
+下一步将当前手势交接成有界收手动作，保留场景、归属、已播前缀和双卡KV检查。AE已通过CPU检查，作业792955正常排队，预排AA/AE录像和STOP，本次新增最多14.40元。
+
+AE实现：[AA之后的增量补丁](../benchmark/candidates/r13-owned-action.patch)、[worker测试](../benchmark/candidates/test_r13_owned_action_worker.py)、[网关生命周期测试](../benchmark/candidates/test_r13_owned_action_gateway.py)、[CPU证据](../benchmark/results/r13-owned-action-cpu.json)、[实验方案](../benchmark/r13-owned-action.json)。HPC3实际CPU环境通过208项worker和38项网关测试；11项GPU专用测试待实测。补丁按LF换行重新应用后，4个修改文件逐字节相同。worker测试使用现有 `/opt/liveact/tests` 夹具，并将 `test_r13_gesture_history.py` 按 `test_gesture_history.py` 文件名放入测试目录；网关测试使用engine的Conda环境。

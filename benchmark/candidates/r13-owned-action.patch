@@ -1,0 +1,364 @@
+--- a/gateway-rewind-V.py
++++ b/gateway-rewind-V.py
+@@ -222,13 +222,92 @@
+             yield record
+ 
+ 
++
++def owned_action_still(live, state):
++    from . import avatar_scene
++    task=getattr(live,'_dh_gesture_task',None)
++    return bool(state is not None and getattr(live,'_dh_gesture',None) is state
++        and state[0]==(live.sid,live.run_id) and live.alive and not live._closed
++        and getattr(live,'_dh_gesture_dispatched',None) is state
++        and getattr(live,'_dh_release_owner',None) is state
++        and getattr(live,'_dh_release_hold',False) and not getattr(live,'_pending_action','')
++        and task is not None and not task.done()
++        and not avatar_scene.busy(live) and not avatar_scene.cue_busy(live))
++
++
++async def adopt_owned_release(live, old, descriptor):
++    from . import avatar_actions, av_trace
++    if not owned_action_still(live,old): raise RuntimeError('gesture owner lost after commit')
++    task=live._dh_gesture_task
++    task.cancel()
++    await asyncio.gather(task,return_exceptions=True)
++    if old[0]!=(live.sid,live.run_id) or not live.alive or live._closed:
++        raise RuntimeError('session changed after gesture commit')
++    state=((live.sid,live.run_id),live.video_frames+64,time.monotonic()+20.)
++    live._dh_gesture=state
++    live._dh_gesture_dispatched=state
++    avatar_actions._hold_release(live,state)
++    live._dh_action_release_requested=None
++    command=descriptor['release_id']
++    async def observe():
++        try:
++            while getattr(live,'_dh_gesture',None) is state:
++                if state[0]!=(live.sid,live.run_id) or not live.alive or live._closed:return
++                status=await asyncio.wait_for(avatar_actions.read_plan(live.client,live.run_id),3.)
++                actual=str(status.get('command_id') or '')
++                if actual==command and status.get('terminal') and live.video_frames>=int(status['end_index']):
++                    av_trace.event('fyp_owned_release_complete',run=live.run_id,command_id=command,end_index=status['end_index'])
++                    return
++                if actual.isdecimal() and int(actual)>int(command):return
++                if time.monotonic()>state[2]:
++                    raise RuntimeError('owned release observation timed out')
++                await asyncio.sleep(.10)
++        except asyncio.CancelledError:
++            raise
++        except BaseException:
++            # Never silently clear a still-owned bounded action on unknown state.
++            if state[0]==(live.sid,live.run_id) and getattr(live,'_dh_gesture',None) is state:
++                await live.finish(force_cancel=True)
++            raise
++        finally:
++            if getattr(live,'_dh_gesture',None) is state:live._dh_gesture=None
++            if getattr(live,'_dh_gesture_dispatched',None) is state:live._dh_gesture_dispatched=None
++            avatar_actions._drop_release_hold(live,state)
++    live._dh_gesture_task=asyncio.create_task(observe())
++    def report(done):
++        if not done.cancelled() and done.exception() is not None:log.error('owned release failed: %s',done.exception())
++    live._dh_gesture_task.add_done_callback(report)
++    av_trace.event('fyp_owned_release_adopted',run=live.run_id,**descriptor)
++
++
+ async def try_interrupt(live, *, restart=False):
++    from . import avatar_actions, av_trace
++    if not avatar_actions.busy(live): return await _try_interrupt(live,restart=restart)
++    state=getattr(live,'_dh_gesture',None)
++    lock=getattr(live,'_dh_gesture_lock',None)
++    if not restart or os.getenv('DH_GESTURE_REWIND_HISTORY','0')!='1' or lock is None or not owned_action_still(live,state):
++        return await _try_interrupt(live,restart=restart)
++    async with lock:
++        if not owned_action_still(live,state):return False
++        try:
++            status=await asyncio.wait_for(avatar_actions.read_plan(live.client,live.run_id),3.)
++            command=str(status.get('command_id') or '')
++            if not command.isascii() or not command.isdecimal() or len(command)>24 or status.get('relocation_status'):
++                return False
++            descriptor=dict(version=1,command_id=command,release_id=str(max(time.time_ns(),int(command)+1)))
++        except (Exception,):
++            return False
++        av_trace.event('fyp_owned_action_offer',run=live.run_id,**descriptor)
++        return await _try_interrupt(live,restart=True,owned=(state,descriptor))
++
++
++async def _try_interrupt(live, *, restart=False, owned=None):
+     from . import avatar_actions, avatar_scene, motion
+     pacer = getattr(live, '_dh_idle_pacer', None)
+     video = getattr(pacer, 'video', None)
+     if (video is None or video._drawn is None or live.run_id is None
+             or video._retiring_range is None or video._retiring_epoch is None
+-            or avatar_actions.busy(live) or avatar_scene.busy(live)
++            or (avatar_actions.busy(live) and (owned is None or not owned_action_still(live,owned[0]))) or avatar_scene.busy(live)
+             or (getattr(live, '_dh_pause_task', None) is not None
+                 and not live._dh_pause_task.done())):
+         from . import av_trace
+@@ -242,6 +321,7 @@
+                        pause_busy=bool(getattr(live,'_dh_pause_task',None) is not None and not live._dh_pause_task.done()))
+         return False
+     gesture_history = bool(restart and os.getenv('DH_GESTURE_REWIND_HISTORY', '0') == '1')
++    owned_body={} if owned is None else {'owned_action':owned[1]}
+     run, client = live.run_id, live.client
+     original_epoch = video._retiring_epoch
+     # Budget the old in-flight stage as well as the measured new-picture cost.
+@@ -285,7 +365,7 @@
+                    queued_ms=round(audio.queued*1000,3))
+     try:
+         response = await client.client.post(client.base_url+f'/api/runs/{run}/audio/rewind/prepare',
+-            json=dict(minimum_frame=drawn+1,preferred_frame=preferred,
++            json=dict(minimum_frame=drawn+1,preferred_frame=preferred, **owned_body,
+                       **({'mode':'interrupt','interrupt_restart':True, **({'gesture_history':True} if gesture_history else {})} if restart else
+                          {'mode':'interrupt','idle_boundary':True} if idle_boundary else {})),timeout=3.)
+         if response.status_code in (404,409):
+@@ -294,6 +374,7 @@
+             return False
+         response.raise_for_status()
+         offer = response.json()
++        if owned is not None and offer.get('owned_action')!=owned[1]: return False
+         if gesture_history and offer.get('gesture_history_supported') is not True:
+             return False
+         if gesture_history:
+@@ -315,7 +396,7 @@
+             or video._retiring_epoch != original_epoch or video._retiring_range is None
+             or committed_frame(video) >= int(offer['first_frame'])):
+         return False
+-    if avatar_actions.busy(live) or avatar_scene.busy(live):
++    if (avatar_actions.busy(live) and (owned is None or not owned_action_still(live,owned[0]))) or avatar_scene.busy(live):
+         return False
+     if idle_boundary or restart:
+         # Only the bridge path needs an in-flight estimate. Queued restarts
+@@ -364,7 +445,7 @@
+     live._rewind_marker = asyncio.Event()
+     try:
+         response = await client.client.post(client.base_url+f'/api/runs/{run}/audio/rewind/commit',
+-            json=dict(token=offer['token'],played_frame=committed_frame(video),
++            json=dict(token=offer['token'],played_frame=committed_frame(video), **owned_body,
+                       prompt=avatar_scene.compose(live,motion.listening_prompt(live)),
+                       **({'mode':'interrupt','interrupt_restart':True, **({'gesture_history':True} if gesture_history else {})} if restart else
+                          {'mode':'interrupt','idle_boundary':True} if idle_boundary else {})),
+@@ -383,6 +464,10 @@
+             raise RuntimeError('interrupt restart acknowledgement missing')
+         if idle_boundary and not restart and result.get('idle_boundary') is not True:
+             raise RuntimeError('idle interrupt acknowledgement missing')
++        if owned is not None:
++            ack=result.get('owned_action') or {}
++            if any(ack.get(k)!=v for k,v in owned[1].items()) or ack.get('release_stages')!=2:
++                raise RuntimeError('owned action acknowledgement mismatch')
+         await asyncio.wait_for(live._rewind_marker.wait(), 8.)
+         live.fed_samples = round(float(result['total_audio_seconds'])*live.sr)
+         live.interrupt_keep_sec = float(result['keep_seconds'])
+@@ -391,6 +476,8 @@
+         live._listen_hold = False
+         live._last_turn_end_at = time.monotonic()
+         live._reset_pace()
++        if owned is not None:
++            await adopt_owned_release(live,owned[0],owned[1])
+         if restart:
+             log.info('[%s] idle interrupt restarted without clipping real PCM',live.sid)
+         log.info('[%s] playback rewind applied: %s',live.sid,json.dumps(result))
+--- a/worker-rewind-V.py
++++ b/worker-rewind-V.py
+@@ -283,9 +283,11 @@
+         self.busy = False
+         self.last_result = None
+ 
+-    def offer(self, minimum, preferred, *, allow_inflight=False, allow_gesture_history=False):
++    def offer(self, minimum, preferred, *, allow_inflight=False, allow_gesture_history=False, owned_action=None):
+         import secrets
+         import time
++        owned_action = owned_action_descriptor(owned_action)
++        if owned_action is not None and not allow_gesture_history: raise ValueError('owned action requires history')
+         minimum, preferred = int(minimum), int(preferred)
+         if minimum < 0 or preferred < minimum:
+             raise ValueError('invalid playback floor')
+@@ -309,11 +311,12 @@
+             token = secrets.token_hex(16)
+             self.reservation = (token, stage, first, self.generation, time.monotonic() + 1.)
+             self.reservation_gesture_history = bool(allow_gesture_history)
++            self.reservation_owned_action = owned_action
+             return dict(token=token, first_frame=first, stage=stage, generation=self.generation + 1, opening_supported=True,
+                         gesture_history_supported=bool(allow_gesture_history),
+                         gesture_history_used=not entry.metadata.get("eligible", False),
+                         oldest_common_frame=min(common.values()), common_count=len(common),
+-                        journal_bytes=getattr(self.main, "bytes", None))
++                        journal_bytes=getattr(self.main, "bytes", None), owned_action=owned_action)
+ 
+     def validate(self, token, floor):
+         import time
+@@ -330,20 +333,24 @@
+             return r
+ 
+     def commit(self, token, floor, prompt=None, mode="interrupt", head_only=False,
+-               idle_boundary=False, idle_wait_index=None, interrupt_restart=False, gesture_history=False):
++               idle_boundary=False, idle_wait_index=None, interrupt_restart=False, gesture_history=False, owned_action=None):
+         if mode not in ("interrupt", "opening"):
+             raise ValueError("invalid playback rewind mode")
+         if idle_boundary and (mode != 'interrupt' or head_only or idle_wait_index is None):
+             raise ValueError('invalid idle interrupt mode')
+         if interrupt_restart and (mode != 'interrupt' or head_only or idle_boundary):
+             raise ValueError('invalid interrupt restart mode')
++        owned_action = owned_action_descriptor(owned_action)
++        if owned_action is not None and not gesture_history: raise ValueError('owned action requires history')
+         if gesture_history and not interrupt_restart:
+             raise ValueError('gesture history requires an interrupt restart')
+         with self.lock:
+             r = self.validate(token, floor)
+             if bool(gesture_history) != bool(getattr(self, 'reservation_gesture_history', False)):
+                 raise ValueError('gesture history differs from reserved capability')
++            if owned_action != getattr(self,'reservation_owned_action',None): raise ValueError('owned action differs from reservation')
+             job = Request(token, r[1], r[2], r[3]+1, threading.Event())
++            job.owned_action = owned_action
+             job.prompt = prompt
+             job.mode = mode
+             job.head_only = bool(head_only)
+@@ -428,3 +435,61 @@
+     historical = bool(allow_gesture_history and not hold.lock
+                       and not getattr(hold, 'identity', '') and not getattr(hold, 'reference', ''))
+     return bool(anchor is None and (ordinary or historical)), ordinary
++
++
++def owned_action_descriptor(value):
++    """Explicitly bind a finite reply command to one new release owner."""
++    if value is None: return None
++    if not isinstance(value, dict) or set(value) != {'version','command_id','release_id'} or type(value['version']) is not int or value['version'] != 1:
++        raise ValueError('invalid owned action descriptor')
++    old, new = value['command_id'], value['release_id']
++    if any(not isinstance(x,str) or not x.isascii() or not x.isdecimal() or len(x)>24 for x in (old,new)) or int(new)<=int(old):
++        raise ValueError('invalid owned action command ids')
++    return dict(value)
++
++
++def owned_action_file(directory, descriptor):
++    """A queued newer prompt cannot be overwritten by a rewind."""
++    import json
++    from pathlib import Path
++    d=owned_action_descriptor(descriptor)
++    if d is None: return None
++    spec=json.loads((Path(directory)/'stream_prompt.txt').read_text(encoding='utf8'))
++    if not isinstance(spec,dict) or str(spec.get('command_id',''))!=d['command_id']:
++        raise ValueError('owned action prompt file changed')
++    if spec.get('lock') or spec.get('reference','generated')!='generated' or spec.get('identity','native')!='native':
++        raise ValueError('scene command cannot transfer to gesture release')
++    if not spec.get('after') or (not spec.get('phases') and spec.get('stages') is None):
++        raise ValueError('owned action is not a bounded plan')
++    return spec
++
++
++def owned_release_plan(current, metadata, descriptor, listening):
++    """Validate both current owner and historical pose before any GPU write."""
++    d=owned_action_descriptor(descriptor)
++    if d is None: return None
++    if str(current.command_id)!=d['command_id'] or current.lock or current.identity or current.reference:
++        raise ValueError('current finite owner changed or belongs to scene')
++    saved=metadata.get('prompt_hold')
++    if saved is None or saved.lock or saved.identity or saved.reference:
++        raise ValueError('historical scene cannot become gesture release')
++    if not isinstance(listening,str) or not listening.strip() or len(listening)>4096:
++        raise ValueError('invalid release terminal prompt')
++    quiet=bool(metadata.get('eligible')) or bool(saved.pending and saved.skip_left>0)
++    if not quiet and str(saved.command_id)!=d['command_id']:
++        raise ValueError('historical action has a different owner')
++    if quiet:
++        prompt=listening
++    elif saved.phases:
++        phase=saved.phases[-1]
++        if type(phase.get('stages')) is not int or not 1<=phase['stages']<=2:
++            raise ValueError('release phase exceeds bounded handoff')
++        prompt=phase['prompt']
++    elif saved.phase_index>0 and saved.after and saved.stages_left is not None:
++        prompt=saved.current
++    else:
++        raise ValueError('no explicit historical release phase')
++    prompt=prompt+' Continue smoothly from the current visible hand position. Lips stay closed while listening.'
++    if not prompt.strip() or len(prompt)>4096: raise ValueError('release prompt too long')
++    # Eight initial frames plus the next sixteen frames bound the descent.
++    return dict(prompt=prompt,stages=2,phases=[dict(prompt=prompt,stages=2)],after=listening,skip=0,command_id=d['release_id'])
+--- a/worker-api-V.py
++++ b/worker-api-V.py
+@@ -3454,6 +3454,11 @@
+                 preferred = body['preferred_frame']
+                 interrupt_restart = body.get('interrupt_restart') is True
+                 gesture_history = body.get('gesture_history') is True
++                from liveact_experiments.playback_rewind import owned_action_descriptor, owned_action_file
++                owned_action=owned_action_descriptor(body.get('owned_action'))
++                if owned_action is not None:
++                    if not gesture_history: raise ValueError('owned action requires history')
++                    with self._stream_prompt_lock: owned_action_file(record.directory,owned_action)
+                 if gesture_history and (not interrupt_restart or mode != 'interrupt' or head_only or idle_boundary
+                         or os.getenv('LIVEACT_GESTURE_REWIND_HISTORY','0') != '1'):
+                     raise ValueError('gesture history unavailable')
+@@ -3484,7 +3489,7 @@
+                     preferred = state['first_frame']
+                 result = controller.offer(body['minimum_frame'], preferred,
+                                           allow_inflight=mode == 'opening' or idle_boundary or interrupt_restart,
+-                                          allow_gesture_history=gesture_history)
++                                          allow_gesture_history=gesture_history, owned_action=owned_action)
+                 if interrupt_restart:
+                     result.update(interrupt_restart_supported=True,interrupt_restart_frames=8)
+                 if idle_boundary:
+@@ -3524,6 +3529,11 @@
+                 idle_boundary = body.get('idle_boundary') is True
+                 interrupt_restart = body.get('interrupt_restart') is True
+                 gesture_history = body.get('gesture_history') is True
++                from liveact_experiments.playback_rewind import owned_action_descriptor, owned_action_file
++                owned_action=owned_action_descriptor(body.get('owned_action'))
++                if owned_action is not None:
++                    if not gesture_history: raise ValueError('owned action requires history')
++                    with self._stream_prompt_lock: owned_action_file(record.directory,owned_action)
+                 if gesture_history and (not interrupt_restart or mode != 'interrupt' or head_only or idle_boundary
+                         or os.getenv('LIVEACT_GESTURE_REWIND_HISTORY','0') != '1'):
+                     raise ValueError('gesture history unavailable')
+@@ -3561,7 +3571,7 @@
+                                 with path.open('ab') as pcm: pcm.write(bytes(need-have))
+                     if interrupt_restart:
+                         job = controller.commit(body['token'],body['played_frame'],prompt,mode=mode,
+-                                                interrupt_restart=True, gesture_history=gesture_history)
++                                                interrupt_restart=True, gesture_history=gesture_history, owned_action=owned_action)
+                     elif idle_boundary:
+                         job = controller.commit(body['token'],body['played_frame'],prompt,mode=mode,
+                                                 idle_boundary=True,idle_wait_index=idle_wait_index)
+--- a/worker-demo-V.py
++++ b/worker-demo-V.py
+@@ -3436,8 +3436,10 @@
+                                 stream_audio_sr,finished=Path(stream_done_path).exists(),wait_index=stage_index)
+                         if job.stage > stage_index or job.first_frame > idle_state['first_frame']:
+                             raise ValueError('idle interrupt boundary advanced')
++                    owned_action=getattr(job,'owned_action',None)
+                     if prompt_hold.stages_left is not None or prompt_hold.pending or prompt_hold.lock:
+-                        raise ValueError('finite prompt now owns boundary')
++                        if owned_action is None:
++                            raise ValueError('finite prompt now owns boundary')
+                     entry = rewind_main.entries.get(job.stage)
+                     if entry is None or not (entry.metadata.get('eligible') or
+                             (getattr(job, 'gesture_history', False) and rewind_impl.gesture_checkpoint(entry.metadata))):
+@@ -3445,6 +3447,11 @@
+                     if (entry.metadata['shot_revision'] != int(params.get('_shot_revision', 0))
+                             or entry.metadata['shot_version'] != static.get('_shot_version', 0)):
+                         raise ValueError('scene changed after rewind reservation')
++                    release_spec=None
++                    if owned_action is not None:
++                        with experiment_api._stream_prompt_lock:
++                            rewind_impl.owned_action_file(Path(stream_prompt_path).parent,owned_action)
++                        release_spec=rewind_impl.owned_release_plan(prompt_hold,entry.metadata,owned_action,job.prompt)
+                     for future in decode_futures:
+                         future.result(timeout=30)
+                     decode_futures.clear()
+@@ -3491,7 +3498,7 @@
+                         prompt_path = Path(stream_prompt_path)
+                         tmp = prompt_path.with_suffix('.rewind.tmp')
+                         with experiment_api._stream_prompt_lock:
+-                            tmp.write_text(json.dumps({'prompt': job.prompt}), encoding='utf-8')
++                            tmp.write_text(json.dumps(release_spec or {'prompt': job.prompt}), encoding='utf-8')
+                             tmp.replace(prompt_path)
+                     rewind_controller.generation = job.generation
+                     marker = json.dumps(dict(token=job.token, generation=job.generation,
+@@ -3511,6 +3518,8 @@
+                     if getattr(job, 'gesture_history', False):
+                         result['gesture_history'] = True
+                         result['gesture_history_used'] = not entry.metadata.get('eligible', False)
++                    if release_spec is not None:
++                        result['owned_action'] = dict(owned_action, release_stages=release_spec['stages'],historical_command=state['prompt_hold'].command_id)
+                     rewind_controller.complete(job, result)
+                     stage_indices.seek(job.stage)
+                     print(f'[PlaybackRewind][{run_id}] {json.dumps(result)}', flush=True)

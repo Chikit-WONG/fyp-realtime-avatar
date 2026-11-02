@@ -6,7 +6,7 @@
     "AD2"
   ],
   "job": "792294",
-  "gpu_validation": "792294 queued normally after recording-only repair. 791928 retained one AA formal and one warmup; AC/AD2 remain untested on GPU.",
+  "gpu_validation": "792294 completed:9 formal,6 early/late,3 warmup. Actual AC parallel-owner restoration and AD2 four-frame output verified; neither passes continuity. GPU released, cost8.11CNY.",
   "cpu_validation": "actual HPC3 gateway and worker Conda routes passed",
   "changes": {
     "AC": "Restore independent GPU caches concurrently on their existing owning threads; require both completion fences before ACK; fatal on either owner failure.",
@@ -85,6 +85,18 @@
         "AA": 1,
         "AC": 0,
         "AD2": 0
+      }
+    },
+    {
+      "job": "792294",
+      "state": "COMPLETED",
+      "elapsed_seconds": 4055,
+      "actual_cost_cny": "8.110000",
+      "gpu_released": true,
+      "formal_complete": {
+        "AA": 3,
+        "AC": 3,
+        "AD2": 3
       }
     }
   ],
