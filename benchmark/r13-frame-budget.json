@@ -1,0 +1,45 @@
+{
+  "status": "793604 normally queued; model outcomes pending",
+  "baseline": "AE",
+  "arms": {
+    "AE": "Previous active-gesture ownership candidate, original stage-count timing.",
+    "AH": "AE plus frame-budgeted action/skip timing.",
+    "AI": "AH plus supported steady8-frame cadence; pending original bursts remain."
+  },
+  "comparisons": {
+    "AE_vs_AH": "Effect of duration accounting.",
+    "AH_vs_AI": "Effect of cadence after common duration accounting; still inspect actual phase overrun."
+  },
+  "source": "792955 evidence: owned release ran but formal holds0.867-0.950s, early0.967s. AF/AG confounded action duration and were never submitted.",
+  "cpu": "results/r13-frame-budget-cpu.json",
+  "same_audio": true,
+  "counts_per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "capture": "Server Chromium WebRTC; both voices; original speed and all waits.",
+  "acceptance": [
+    "Actual frame_budget and FypCadence events, no early loss of hand gesture; inspect phase-frame quantization.",
+    "All>=250ms pauses,>=500ms source advances, generation changes and unknownframes through complete interruption-to-recovery and15s tails.",
+    "Owner release/paired ACK and restore time; sustained delivery, buffer starvation, ordinary and recovery first sound/picture.",
+    "Visual anonymous review before timing unblinding, including hand/face jumps; no throughput or voice regression."
+  ],
+  "budget": {
+    "cap_cny": 500,
+    "job_max_cny": 14.4,
+    "settled_cny": 280.988675,
+    "other_reserved_cny": 39.6,
+    "worst_with_new_cny": 334.988675
+  },
+  "limits": {
+    "gpus": 3,
+    "partition": "acd_u",
+    "soft_seconds": 7140,
+    "hard_seconds": 7200,
+    "explicit_STOP": true
+  },
+  "job": "793604",
+  "payload_sha256": "4ff11ae596570c25c4c412de52a4629e9221dfe1d23a2cb1cc85be835685785f"
+}

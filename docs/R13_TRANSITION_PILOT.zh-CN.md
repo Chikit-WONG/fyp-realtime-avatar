@@ -214,3 +214,37 @@ AC双卡并行恢复、AD2四帧首段均生效，但AA/AC/AD2正式打断仍分
 下一步将当前手势交接成有界收手动作，保留场景、归属、已播前缀和双卡KV检查。AE已通过CPU检查，作业792955正常排队，预排AA/AE录像和STOP，本次新增最多14.40元。
 
 AE实现：[AA之后的增量补丁](../benchmark/candidates/r13-owned-action.patch)、[worker测试](../benchmark/candidates/test_r13_owned_action_worker.py)、[网关生命周期测试](../benchmark/candidates/test_r13_owned_action_gateway.py)、[CPU证据](../benchmark/results/r13-owned-action-cpu.json)、[实验方案](../benchmark/r13-owned-action.json)。HPC3实际CPU环境通过208项worker和38项网关测试；11项GPU专用测试待实测。补丁按LF换行重新应用后，4个修改文件逐字节相同。worker测试使用现有 `/opt/liveact/tests` 夹具，并将 `test_r13_gesture_history.py` 按 `test_gesture_history.py` 文件名放入测试目录；网关测试使用engine的Conda环境。
+
+
+## 当前手势接续结果
+
+作业 **792955** 完成12通：6正式、4早晚插话、2预热。GPU已释放；本次 **6.39元**，累计 **280.99元**。**AE仍未通过连续性验收。**
+
+| 正式中位数（秒） | AA | AE |
+|---|---:|---:|
+| 普通回答首声／首帧 | 2.66／2.82 | 2.74／2.81 |
+| 开始插话→旧声停止 | 0.53 | 0.59 |
+| 插话说完→恢复首声／首帧 | 3.72／3.88 | 3.64／3.78 |
+
+每版普通回答6次，打断和恢复各3次。组序固定、生成回答不同，不能据此宣称整体延迟稳定下降。
+
+AE在提前插话时确实接管了当前手势，并完成收手，但正式画面仍停 **0.87～0.95秒**，AA为 **0.62～0.78秒**。AE提前插话停0.97秒后源时间前跳0.45秒。第一轮AA前跳2.20秒，AE前跳0.60秒；其中包含正常的50毫秒帧间隔。20段结束后15秒路径均没有0.50秒以上源时间前跳，但AE一段正常待机仍停0.87秒。
+
+**左AA／右AE：**[第一轮打断](../assets/demos/r13-owned-AA-AE-formal.mp4) · [提前打断](../assets/demos/r13-owned-AA-AE-early.mp4) · [较晚打断](../assets/demos/r13-owned-AA-AE-late.mp4)。音轨1为AA，音轨2为AE，均含提问和回答；原速保留完整等待。完整版改用PCM精确拼接，实测音轨拼接偏移0毫秒。
+
+[结果](../benchmark/results/r13-owned-action.json) · [逐轮延迟](../benchmark/results/r13-owned-action-per-turn.csv)。88个导出文件SHA通过。匿名连续抽帧已审看，尚无独立人工原速声画验收；计时来自服务器网页注入录音和解码声音。
+
+下一步核查更短的原生运行分块，让可接续位置更靠近当前姿态，同时测持续生成速度；保留手势和所有GPU、归属检查。
+
+AE之后的CPU候选：**AF**持续补充原生8帧分块，**AG**交替补充4／8帧分块。已预取的块和已有待执行指令不改，原1,2,4基础计划及完整预热保留。两版各通过263项worker、38项网关CPU测试；11项GPU检查待实测。[方案](../benchmark/r13-cadence.json) · [AF补丁](../benchmark/candidates/r13-cadence-AF.patch) · [AG补丁](../benchmark/candidates/r13-cadence-AG.patch) · [测试](../benchmark/candidates/test_r13_cadence.py)。小分块可能降低吞吐，两版均未推广。
+
+
+**CPU语义检查：AF／AG不提交GPU。** 原程序按块数计算手势时长，缩小分块会把同一个2＋1阶段手势从48帧缩短为24帧（AF）或16帧（AG），会干扰公平比较。[反例](../benchmark/results/r13-cadence-semantic-counterexample.json)。
+
+独立草稿 **AH** 改用视频帧数计算动作时长，**AI** 在AH上使用8帧分块。动作不会提前结束，预取内容和分块长度一起核对，计时也随回退快照恢复。每版追加模块通过20项本地CPU测试，含200组变化时间线，另检查了worker预览函数。分块边界仍可能让动作延长不到一块，后续必须记录实际时长。目前都是CPU草稿，没有GPU效果或连续性改善结论。
+
+[AE之后的AH补丁](../benchmark/candidates/r13-frame-budget-AH.patch) · [AH之后的AI补丁](../benchmark/candidates/r13-frame-budget-AI.patch) · [CPU测试](../benchmark/candidates/test_r13_frame_budget.py) · [草稿证据](../benchmark/results/r13-frame-budget-draft-cpu.json)。四份补丁按LF换行应用后均逐字节复现目标文件。上述草稿检查阶段未新增GPU作业或费用预留。
+
+HPC3实际CPU环境已通过：AE208、AH228、AI283项worker测试，各38项网关测试，11项GPU专用测试跳过；4通CPU WebRTC录制均20FPS。[AE／AH／AI方案](../benchmark/r13-frame-budget.json) · [CPU证据](../benchmark/results/r13-frame-budget-cpu.json)。AE→AH检查计时改动，AH→AI再检查分块改动，GPU效果仍待验证。
+
+作业 **793604** 已正常排队，AE／AH／AI每版1预热、3正式、提前／较晚打断各1次，最后自动停止。新增最多14.40元，计入所有预留后累计最高334.99元，上限500元。尚无模型效果结论。

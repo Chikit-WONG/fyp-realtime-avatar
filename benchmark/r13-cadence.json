@@ -1,0 +1,38 @@
+{
+  "status": "CPU semantic counterexample: AF/AG not submitted; finite action duration shortens. Not eligible for GPU.",
+  "baseline": "AE",
+  "candidates": {
+    "AF": "Replenish empty native burst queue with2,2: eight-frame stages during steady sections.",
+    "AG": "Replenish empty native burst queue with1,2: four/eight-frame alternating stages."
+  },
+  "unchanged": "1,2,4 base schedule, full-phase warmup, precision, shapes, models, GPU/owner/scene/prefix checks, memory budgets, active gestures, audio-tail80ms, same recordings",
+  "semantics": "An already materialized/prefetched stage and any pending turn/rewind burst remain untouched. Original2,4 bursts may still produce sixteen frames; inspect actual emitted chunk distribution.",
+  "risk": "More frequent stages and smaller media duration may expose throughput starvation. Measure sustained source delivery and buffers, not only browser20FPS.",
+  "source_evidence": "792955 AE had0.867-0.950s formal pauses and0.60s source advance; eight-frame existing chunks median service0.306s/p900.379s for0.4s media,17/191 over0.4s. This includes waits and is not a sustained-cadence speed claim.",
+  "cpu": "results/r13-cadence-cpu.json",
+  "suite": {
+    "per_arm": "1warmup+3formal+early+late",
+    "same_audio_sha": true,
+    "voices": "input and output",
+    "stop": "explicit STOP plus7140s/7200s limits"
+  },
+  "budget": {
+    "cap_cny": 500,
+    "maximum_new_cny": 14.4,
+    "worst_case_with_other_reservations_cny": 334.988675
+  },
+  "next_acceptance": [
+    "Verify real FypCadence records and emitted chunks after warmup.",
+    "Check entire interrupt-to-recovery path and15-second normal/replacement tails.",
+    "Keep source advances, unknownframes, pauses>=250ms and ordinary/recovery firstsound/picture percall.",
+    "Ensure no new throughput freeze, black frame, loss of gesture, or audio rollback violation."
+  ],
+  "semantic_counterexample": "results/r13-cadence-semantic-counterexample.json",
+  "next_drafts": {
+    "AH": "Passed actual HPC CPU regression; independent frame-budget package.",
+    "AI": "Passed actual HPC CPU regression; independent frame-budget package."
+  },
+  "gpu_job": null,
+  "new_budget_reserved_cny": 0,
+  "next_protocol": "r13-frame-budget.json"
+}

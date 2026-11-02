@@ -1,0 +1,31 @@
+{
+  "gpu_used": false,
+  "qualifies_for_GPU": false,
+  "actual_HPC_regression_pending": true,
+  "records": [
+    {
+      "arm": "AH",
+      "helper_tests": 20,
+      "helper_passed": true,
+      "worker_preview_CPU_checks": 5,
+      "worker_preview_passed": true,
+      "source_sha256": {
+        "worker-demo-V.py": "c5098d96147795a5b140914fc344edc5fd5556eab2b32b1dd7e301da836cbe4b",
+        "worker-rewind-V.py": "5a4219096904ade1735d16c08042aa3b0d3478ab5fe7cf7e0097ec56d055bf06"
+      }
+    },
+    {
+      "arm": "AI",
+      "helper_tests": 20,
+      "helper_passed": true,
+      "worker_preview_CPU_checks": 5,
+      "worker_preview_passed": true,
+      "source_sha256": {
+        "worker-demo-V.py": "08ea2acaac1ca8564386b395697de89511e96719b54f8d67aac125f765be545b",
+        "worker-rewind-V.py": "3d9410da2651ac66c1266b9f66d9261756ca3b4c645ecf24eea02fd106dc2f39"
+      }
+    }
+  ],
+  "known_limitation": "Boundaries cannot split an already reserved chunk. A phase never ends early, but may overrun by less than one chunk; record actual phase durations. No throughput, visual or endpoint claim.",
+  "epoch": 1793633287.9571013
+}

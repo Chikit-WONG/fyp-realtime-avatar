@@ -1,0 +1,177 @@
+--- a/liveact_experiments/playback_rewind.py
++++ b/liveact_experiments/playback_rewind.py
+@@ -493,3 +493,65 @@
+     if not prompt.strip() or len(prompt)>4096: raise ValueError('release prompt too long')
+     # Eight initial frames plus the next sixteen frames bound the descent.
+     return dict(prompt=prompt,stages=2,phases=[dict(prompt=prompt,stages=2)],after=listening,skip=0,command_id=d['release_id'])
++
++
++from dataclasses import dataclass
++
++
++@dataclass(frozen=True)
++class FrameBudget:
++    key: tuple
++    kind: str
++    unit_frames: int
++    requested_frames: int
++    emitted_frames: int
++    remaining_frames: int
++    overshoot_frames: int
++
++
++def _key(hold, kind):
++    return (kind, hold.command_id, hold.phase_index, hold.current,
++            hold.pending, hold.lock, hold.identity, hold.reference, hold.settling)
++
++
++def preview_frame_budget(hold, frame_count, command=None, *, anchor_ready=None):
++    """Return an independent snapshot for exactly one reserved chunk.
++
++    Repeated preview does not consume the live clock. The immutable budget is
++    copied by the existing rollback snapshot. No allocation or model code runs.
++    """
++    if type(frame_count) is not int or frame_count not in (1, 4, 8, 16):
++        raise ValueError('frame budget requires an actual supported output chunk')
++    selected, event = hold.preview(command, anchor_ready=anchor_ready)
++    if event == 'skip':
++        kind, unit, counter = 'skip', 8, 'skip_left'
++    elif event in ('hold', 'apply', 'phase', 'settle') and selected.stages_left is not None:
++        kind, unit, counter = 'phase', 16, 'stages_left'
++    else:
++        selected._fyp_frame_budget = None
++        selected._fyp_frame_admission = frame_count
++        return selected, event
++    key = _key(selected, kind)
++    old = getattr(hold, '_fyp_frame_budget', None)
++    reuse = command is None and isinstance(old, FrameBudget) and old.key == key and old.remaining_frames > 0
++    if reuse:
++        if getattr(hold, counter) != (old.remaining_frames + unit - 1) // unit:
++            raise ValueError('frame clock and prompt counter disagree')
++        requested, emitted, before = old.requested_frames, old.emitted_frames, old.remaining_frames
++    else:
++        n = getattr(selected, counter)
++        if type(n) is not int or n < 0:
++            raise ValueError('invalid finite prompt counter')
++        requested, emitted, before = (n + 1) * unit, 0, (n + 1) * unit
++    after = max(0, before - frame_count)
++    setattr(selected, counter, (after + unit - 1) // unit)
++    selected._fyp_frame_budget = FrameBudget(key, kind, unit, requested,
++        emitted + frame_count, after, max(0, frame_count - before))
++    selected._fyp_frame_admission = frame_count
++    return selected, event
++
++
++def assert_reserved_frames(selected, actual_frames):
++    """Fail before adoption if the prefetched context used another chunk size."""
++    if type(actual_frames) is not int or getattr(selected, '_fyp_frame_admission', None) != actual_frames:
++        raise ValueError('prompt frame reservation does not match prefetched stage')
+--- a/demo.py
++++ b/demo.py
+@@ -3247,6 +3247,8 @@
+             prompt_hold.current = str(params.get('main_prompt') or '')
+             prompt_lookahead = bool(streaming_audio and params.get('prompt_lookahead',
+                 os.environ.get('LIVEACT_PROMPT_LOOKAHEAD', '1') == '1'))
++            if streaming_audio and not prompt_lookahead:
++                raise ValueError('frame-budget candidate requires atomic prompt lookahead')
+             prompt_reservation = None
+             early_step_audio_checked = False
+             held_audio_embs = None
+@@ -3333,22 +3335,33 @@
+                 _prompt_cache_stats_line()
+                 return encoded
+ 
+-            def _preview_prompt(hold, seen_mtime):
++            def _preview_prompt(hold, seen_mtime, frame_count):
+                 from shot_runtime import is_prepared
++                from liveact_experiments.playback_rewind import preview_frame_budget
+                 command = None
++                refreshed_mtime = seen_mtime
+                 if stream_prompt_path and os.path.exists(stream_prompt_path):
+-                    refreshed_mtime = os.path.getmtime(stream_prompt_path)
+-                    if refreshed_mtime > seen_mtime:
++                    candidate_mtime = os.path.getmtime(stream_prompt_path)
++                    if candidate_mtime > seen_mtime:
+                         try:
+                             raw = Path(stream_prompt_path).read_text(encoding='utf-8').strip()
+                             command = json.loads(raw) if raw.startswith('{') else raw
+-                            command_id = command.get('command_id', '') if isinstance(command, dict) else ''
+-                            selected, event = hold.preview(command, anchor_ready=is_prepared(static, command_id))
+-                            return selected, event, refreshed_mtime
+-                        except Exception as exc:
+-                            print(f"[Generate][{run_id}] prompt preview failed: {exc}", flush=True)
+-                selected, event = hold.preview(anchor_ready=is_prepared(static, hold.command_id))
+-                return selected, event, seen_mtime
++                            refreshed_mtime = candidate_mtime
++                        except (OSError, ValueError) as exc:
++                            print(f"[Generate][{run_id}] prompt read failed: {exc}", flush=True)
++                command_id = command.get('command_id', '') if isinstance(command, dict) else hold.command_id
++                try:
++                    selected, event = preview_frame_budget(hold, frame_count, command,
++                        anchor_ready=is_prepared(static, command_id))
++                except (ValueError, TypeError):
++                    if command is None:
++                        raise
++                    # Reject malformed commands using the existing validated machine.
++                    # The current frame clock still must be internally consistent.
++                    selected, event = preview_frame_budget(hold, frame_count,
++                        anchor_ready=is_prepared(static, hold.command_id))
++                    refreshed_mtime = seen_mtime
++                return selected, event, refreshed_mtime
+ 
+             warmed_shot_command = None
+ 
+@@ -3380,11 +3393,17 @@
+                     'relocation_status': getattr(hold, 'relocation_status',
+                         'moving' if hold.lock or hold.identity else ''),
+                 }
++                budget = getattr(hold, '_fyp_frame_budget', None)
++                if budget is not None:
++                    status['frame_budget'] = dict(kind=budget.kind, requested=budget.requested_frames,
++                        emitted=budget.emitted_frames, remaining=budget.remaining_frames,
++                        overshoot=budget.overshoot_frames, unit=budget.unit_frames)
+                 status_path = Path(stream_prompt_path).with_name('stream_prompt_state.json')
+                 # Progress uses the first terminal block, so later terminal
+                 # stages do not need disk writes or per-stage idle logs.
+                 signature = (hold.command_id, hold.phase_index, hold.terminal,
+-                             hold.stages_left, hold.skip_left)
++                             hold.stages_left, hold.skip_left,
++                             budget.emitted_frames if budget is not None else None)
+                 if getattr(prompt_hold, '_published_signature', None) != signature:
+                     try:
+                         status_tmp = status_path.with_suffix('.tmp')
+@@ -3602,12 +3621,14 @@
+                         reserved_index, selected, reserved_context, seen_mtime, event = prompt_reservation
+                         if reserved_index != stage_index or self._stream_prefetch_index != stage_index:
+                             raise RuntimeError('prompt reservation does not match prefetched step0')
++                        from liveact_experiments.playback_rewind import assert_reserved_frames
++                        assert_reserved_frames(selected, stage.frame_count)
+                         prompt_hold = selected
+                         static['context'] = reserved_context
+                         last_prompt_mtime = seen_mtime
+                         prompt_reservation = None
+                     else:
+-                        prompt_hold, event, last_prompt_mtime = _preview_prompt(prompt_hold, last_prompt_mtime)
++                        prompt_hold, event, last_prompt_mtime = _preview_prompt(prompt_hold, last_prompt_mtime, stage.frame_count)
+                         if prompt_hold.current != previous_text:
+                             static['context'] = [_encode_prompt(prompt_hold.current)]
+                     current_prompt_label = prompt_hold.current[:60]
+@@ -4084,7 +4105,8 @@
+                 if (self.stream_step0 is not None and streaming_audio and prompt_lookahead):
+                     # Reserve the entire next admission, including its T5 context.
+                     # Do not mutate this stage's context or advance its counters.
+-                    selected, next_event, next_mtime = _preview_prompt(prompt_hold, last_prompt_mtime)
++                    next_frame_count = plan.preview_stage(stage_index + 1).frame_count
++                    selected, next_event, next_mtime = _preview_prompt(prompt_hold, last_prompt_mtime, next_frame_count)
+                     next_context = static['context']
+                     if selected.current != prompt_hold.current:
+                         next_context = [_encode_prompt(selected.current)]
+@@ -4098,6 +4120,8 @@
+                         next_context=next_context, kv_tracker=kv_tracker,
+                     )
+                     if submitted:
++                        from liveact_experiments.playback_rewind import assert_reserved_frames
++                        assert_reserved_frames(selected, plan.stage(stage_index + 1).frame_count)
+                         prompt_reservation = (stage_index + 1, selected, next_context, next_mtime, next_event)
+                         if selected.current != prompt_hold.current:
+                             print(f"[PromptLookahead][{run_id}] "

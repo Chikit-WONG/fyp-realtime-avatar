@@ -1,0 +1,93 @@
+{
+  "gpu_used": false,
+  "worker_tests": {
+    "AE": 208,
+    "AF": 263,
+    "AG": 263
+  },
+  "gateway_tests_per_arm": 38,
+  "gpu_only_skipped_per_arm": 11,
+  "extra_cadence_cases": 55,
+  "coverage": "1000 stages, real full-phase warmup signatures, immutable prefetch, native pending bursts, rewind-prefix preservation, exact cache capacity and original policy rejection.",
+  "records": {
+    "AE": {
+      "label": "AE",
+      "digest": "069dac73ae91032d225aa3df392c60134869af531e4ab83f1a678d4e2721ad8b",
+      "passed": true,
+      "gpu_used": false,
+      "records": [
+        {
+          "role": "engine",
+          "exit": 0,
+          "tail": "{\"gateway_worker_contract\": true, \"real_HTTP_two_actual_conda_prefixes\": true, \"old_resolution_rejected\": true, \"old_schedule_rejected_by_worker_policy\": true, \"corrected_request_admitted\": true, \"both_authorized_voice_refs_verified\": true, \"gpu_used\": false, \"real_model_or_video_inference\": false}\nREVISION_GATEWAY_CPU_OK\n",
+          "error": "t_announced_window_is_authoritative (test_empty_window.Cases) ... ok\ntest_disabled_policy_unchanged (test_empty_window.Cases) ... ok\ntest_generation_reset_keeps_fresh_grace (test_empty_window.Cases) ... ok\ntest_metadata_grace_retained (test_empty_window.Cases) ... ok\ntest_no_duplicate_feed_when_audio_already_covers_next_stage (test_empty_window.Cases) ... ok\ntest_only_exact_existing_source_target (test_empty_window.Cases) ... ok\ntest_repeated_poll_cannot_grow_funding_without_new_decoded_frames (test_empty_window.Cases) ... ok\ntest_reproduces_recorded_two_second_wait (test_empty_window.Cases) ... ok\ntest_sufficient_inventory_keeps_original_admission (test_empty_window.Cases) ... ok\ntest_unadvertised_protocol_unchanged (test_empty_window.Cases) ... ok\ntest_unknown_inventory_does_not_activate_new_path (test_empty_window.Cases) ... ok\ntest_wrong_run_unchanged (test_empty_window.Cases) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 1.088s\n\nOK\n"
+        },
+        {
+          "role": "liveact",
+          "exit": 0,
+          "tail": ".......s..s.s........................................................... [ 32%]\n........................................................................ [ 65%]\n..........................ss..........ssssss............................ [ 98%]\n...                                                                      [100%]\n=============================== warnings summary ===============================\nopt/liveact/tests/test_playback_rewind.py::test_dirty_range_contract_matches_active_fp8_quantization\n  /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n208 passed, 11 skipped, 1 warning in 75.45s (0:01:15)\n",
+          "error": ""
+        }
+      ],
+      "epoch": 1793630846.375554
+    },
+    "AF": {
+      "label": "AF",
+      "digest": "9b598e83294b85ed13d804207f71bb0d284811253ea960cac29635f1211a56d9",
+      "passed": true,
+      "gpu_used": false,
+      "records": [
+        {
+          "role": "engine",
+          "exit": 0,
+          "tail": "{\"gateway_worker_contract\": true, \"real_HTTP_two_actual_conda_prefixes\": true, \"old_resolution_rejected\": true, \"old_schedule_rejected_by_worker_policy\": true, \"corrected_request_admitted\": true, \"both_authorized_voice_refs_verified\": true, \"gpu_used\": false, \"real_model_or_video_inference\": false}\nREVISION_GATEWAY_CPU_OK\n",
+          "error": "t_announced_window_is_authoritative (test_empty_window.Cases) ... ok\ntest_disabled_policy_unchanged (test_empty_window.Cases) ... ok\ntest_generation_reset_keeps_fresh_grace (test_empty_window.Cases) ... ok\ntest_metadata_grace_retained (test_empty_window.Cases) ... ok\ntest_no_duplicate_feed_when_audio_already_covers_next_stage (test_empty_window.Cases) ... ok\ntest_only_exact_existing_source_target (test_empty_window.Cases) ... ok\ntest_repeated_poll_cannot_grow_funding_without_new_decoded_frames (test_empty_window.Cases) ... ok\ntest_reproduces_recorded_two_second_wait (test_empty_window.Cases) ... ok\ntest_sufficient_inventory_keeps_original_admission (test_empty_window.Cases) ... ok\ntest_unadvertised_protocol_unchanged (test_empty_window.Cases) ... ok\ntest_unknown_inventory_does_not_activate_new_path (test_empty_window.Cases) ... ok\ntest_wrong_run_unchanged (test_empty_window.Cases) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 0.534s\n\nOK\n"
+        },
+        {
+          "role": "liveact",
+          "exit": 0,
+          "tail": ".......s..s.s........................................................... [ 26%]\n........................................................................ [ 52%]\n..........................ss..........ssssss............................ [ 78%]\n..........................................................               [100%]\n=============================== warnings summary ===============================\nopt/liveact/tests/test_playback_rewind.py::test_dirty_range_contract_matches_active_fp8_quantization\n  /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n263 passed, 11 skipped, 1 warning in 16.24s\n",
+          "error": ""
+        }
+      ],
+      "epoch": 1793630874.346715
+    },
+    "AG": {
+      "label": "AG",
+      "digest": "0b1ad81307ef7bf6bf241acfda891fad8942677912a834001782cbb24353a6a6",
+      "passed": true,
+      "gpu_used": false,
+      "records": [
+        {
+          "role": "engine",
+          "exit": 0,
+          "tail": "{\"gateway_worker_contract\": true, \"real_HTTP_two_actual_conda_prefixes\": true, \"old_resolution_rejected\": true, \"old_schedule_rejected_by_worker_policy\": true, \"corrected_request_admitted\": true, \"both_authorized_voice_refs_verified\": true, \"gpu_used\": false, \"real_model_or_video_inference\": false}\nREVISION_GATEWAY_CPU_OK\n",
+          "error": "t_announced_window_is_authoritative (test_empty_window.Cases) ... ok\ntest_disabled_policy_unchanged (test_empty_window.Cases) ... ok\ntest_generation_reset_keeps_fresh_grace (test_empty_window.Cases) ... ok\ntest_metadata_grace_retained (test_empty_window.Cases) ... ok\ntest_no_duplicate_feed_when_audio_already_covers_next_stage (test_empty_window.Cases) ... ok\ntest_only_exact_existing_source_target (test_empty_window.Cases) ... ok\ntest_repeated_poll_cannot_grow_funding_without_new_decoded_frames (test_empty_window.Cases) ... ok\ntest_reproduces_recorded_two_second_wait (test_empty_window.Cases) ... ok\ntest_sufficient_inventory_keeps_original_admission (test_empty_window.Cases) ... ok\ntest_unadvertised_protocol_unchanged (test_empty_window.Cases) ... ok\ntest_unknown_inventory_does_not_activate_new_path (test_empty_window.Cases) ... ok\ntest_wrong_run_unchanged (test_empty_window.Cases) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 0.582s\n\nOK\n"
+        },
+        {
+          "role": "liveact",
+          "exit": 0,
+          "tail": ".......s..s.s........................................................... [ 26%]\n........................................................................ [ 52%]\n..........................ss..........ssssss............................ [ 78%]\n..........................................................               [100%]\n=============================== warnings summary ===============================\nopt/liveact/tests/test_playback_rewind.py::test_dirty_range_contract_matches_active_fp8_quantization\n  /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n263 passed, 11 skipped, 1 warning in 16.72s\n",
+          "error": ""
+        }
+      ],
+      "epoch": 1793630903.9852903
+    }
+  },
+  "patches": {
+    "AF": {
+      "patch": "benchmark/candidates/r13-cadence-AF.patch",
+      "result_lf_sha256": {
+        "liveact_experiments/playback_rewind.py": "6f6df2b6457e040c8a7dba83e05fbb8cffcd432cf84e28101dd964880dfcb9d3",
+        "demo.py": "bd8b456ec1282350f4c307092bcb2f8431502a850f750f06bbb4f9a30aeb9700"
+      }
+    },
+    "AG": {
+      "patch": "benchmark/candidates/r13-cadence-AG.patch",
+      "result_lf_sha256": {
+        "liveact_experiments/playback_rewind.py": "809f47cfb70162321fb91f61d8eeb60b1135702a5ffa905b7680d1f02d05d64d",
+        "demo.py": "bd8b456ec1282350f4c307092bcb2f8431502a850f750f06bbb4f9a30aeb9700"
+      }
+    }
+  }
+}

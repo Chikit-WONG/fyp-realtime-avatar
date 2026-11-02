@@ -214,3 +214,37 @@ AC's parallel restoration and AD2's four-frame restart both ran. Formal holds re
 Next: transfer the exact active gesture into a bounded release at the saved playback boundary. Scene, command-owner, prefix and paired-KV checks remain. AE passed CPU checks; job792955 is queued for AA/AE recordings, with an explicit STOP and a maximum new cost ofCNY14.40.
 
 AE implementation: [incremental patch after AA](../benchmark/candidates/r13-owned-action.patch), [worker tests](../benchmark/candidates/test_r13_owned_action_worker.py), [gateway lifecycle tests](../benchmark/candidates/test_r13_owned_action_gateway.py), [CPU proof](../benchmark/results/r13-owned-action-cpu.json), [protocol](../benchmark/r13-owned-action.json). Actual HPC3 CPU runs:208 worker tests and38 gateway tests passed;11 GPU-only tests remain. The four changed files were reproduced byte-for-byte by applying the patch with LF line endings. Worker tests use the existing `/opt/liveact/tests` fixtures and stage `test_r13_gesture_history.py` as `test_gesture_history.py`; gateway tests run in the engine Conda environment.
+
+
+## Active-gesture release result
+
+Job **792955** completed12 calls: six formal, four early/late, two warm-ups. GPUs were released; cost **CNY6.39**, cumulative **280.99**. **AE is not accepted.**
+
+| Formal median (s) | AA | AE |
+|---|---:|---:|
+| Ordinary answer sound / picture | 2.66 / 2.82 | 2.74 / 2.81 |
+| Spoken interruption → old sound stops | 0.53 | 0.59 |
+| Interruption speech ends → recovery sound / picture | 3.72 / 3.88 | 3.64 / 3.78 |
+
+Six ordinary answers and three interruption/recovery samples per arm. Fixed order and different replies prevent a stable overall latency claim.
+
+AE's early interruption actually transferred the active gesture and completed its release. However, formal picture holds remained **0.87–0.95s**, versus AA's **0.62–0.78s**. AE's early case held0.97s and advanced source time0.45s. AA's first formal call advanced2.20s; AE's advanced0.60s. These advances include the normal50ms frame step. All20 inspected15-second ending paths avoided advances of0.50s or more, but one AE normal tail still paused0.87s.
+
+**AA left / AE right:** [First interruption](../assets/demos/r13-owned-AA-AE-formal.mp4) · [Early interruption](../assets/demos/r13-owned-AA-AE-early.mp4) · [Late interruption](../assets/demos/r13-owned-AA-AE-late.mp4). Track1 is AA, track2 AE; both include input and answer. Full waits and original speed remain. The full video's PCM concatenation passed correlation checks with0ms measured joining offset.
+
+[Results](../benchmark/results/r13-owned-action.json) · [Latency CSV](../benchmark/results/r13-owned-action-per-turn.csv). All88 exported hashes passed. Anonymous sampled sequences were reviewed before unblinding; no independent human audiovisual acceptance is claimed. Measurements use server-browser injected speech and decoded output.
+
+Next: investigate shorter supported runtime chunks, so the saved restart boundaries are closer to the displayed pose. Check sustained generation speed as well as interruption; retain the active gestures and all GPU/ownership checks.
+
+CPU candidates after AE: **AF** replenishes native8-frame bursts; **AG** alternates4/8-frame bursts. Pending turn bursts and already-prefetched stages remain unchanged. The existing1,2,4 base and full-phase warmup still apply. Both passed263 worker CPU tests and38 gateway tests;11 GPU-only checks remain. [Protocol](../benchmark/r13-cadence.json) · [AF patch](../benchmark/candidates/r13-cadence-AF.patch) · [AG patch](../benchmark/candidates/r13-cadence-AG.patch) · [Tests](../benchmark/candidates/test_r13_cadence.py). Smaller chunks may reduce throughput; neither is promoted.
+
+
+**CPU semantic check — AF/AG will not be submitted.** Native gestures count chunks, so shortening a chunk also shortened a two-plus-one-stage gesture from48 frames to24 (AF) or16 (AG). This would confound the comparison. [Counterexample](../benchmark/results/r13-cadence-semantic-counterexample.json).
+
+Independent drafts **AH** (frame-budgeted actions) and **AI** (AH plus8-frame cadence) keep action phases at least their requested video duration. Prefetched context and chunk length are checked together; the clock travels with rollback snapshots. Twenty local CPU tests passed per embedded helper, including200 generated timelines, plus worker-preview checks. Chunk boundaries may still extend a phase by less than one chunk; actual phase duration must be reported. These are CPU drafts, with no GPU outcome or continuity claim.
+
+[AH patch after AE](../benchmark/candidates/r13-frame-budget-AH.patch) · [AI patch after AH](../benchmark/candidates/r13-frame-budget-AI.patch) · [CPU tests](../benchmark/candidates/test_r13_frame_budget.py) · [Draft proof](../benchmark/results/r13-frame-budget-draft-cpu.json). AF, AG, AH and AI patches reproduced the intended files byte-for-byte with LF endings. No GPU job or reservation was created during that draft-only check.
+
+Actual HPC3 qualification now passed: AE208, AH228 and AI283 worker tests,38 gateway tests each,11 GPU-only cases skipped; four CPU WebRTC recordings at20FPS. [AE/AH/AI protocol](../benchmark/r13-frame-budget.json) · [CPU evidence](../benchmark/results/r13-frame-budget-cpu.json). AE→AH separates duration accounting; AH→AI tests cadence while retaining duration accounting. GPU results remain pending.
+
+Job **793604** is normally queued for AE/AH/AI: one warm-up, three formal calls and early/late interruptions per arm, followed by STOP. Maximum new costCNY14.40; cumulative worst case334.99 against the500 cap. No model outcome yet.

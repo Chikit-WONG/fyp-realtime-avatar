@@ -1,0 +1,52 @@
+--- a/liveact_experiments/playback_rewind.py
++++ b/liveact_experiments/playback_rewind.py
+@@ -493,3 +493,26 @@
+     if not prompt.strip() or len(prompt)>4096: raise ValueError('release prompt too long')
+     # Eight initial frames plus the next sixteen frames bound the descent.
+     return dict(prompt=prompt,stages=2,phases=[dict(prompt=prompt,stages=2)],after=listening,skip=0,command_id=d['release_id'])
++
++
++FYP_CADENCE_BURST = (1, 2)
++
++def replenish_supported_cadence(plan, stage_index):
++    """Replenish only an empty, unmaterialized native burst queue.
++
++    Never rewrite a prefetched stage or a pending turn/restore burst. The
++    existing1,2,4 base, full-phase warmup and exact GPU/owner fences remain.
++    """
++    from liveact_experiments.flex_plan import RuntimeFlexChunkPlan
++    if not isinstance(plan, RuntimeFlexChunkPlan):
++        return False
++    if type(stage_index) is not int or stage_index < 0:
++        raise ValueError('invalid cadence stage')
++    if tuple(plan.base.schedule) != (1, 2, 4):
++        raise ValueError('cadence requires the existing fully warmed1,2,4 base')
++    if stage_index < len(plan.base.initialization_latents) or stage_index < len(plan._counts):
++        return False
++    if plan._burst:
++        return False
++    plan.request_burst(FYP_CADENCE_BURST)
++    return True
+--- a/demo.py
++++ b/demo.py
+@@ -1853,6 +1853,8 @@
+             # The next stage will pick up a new prompt; wait for that boundary
+             # instead of computing step 0 against the outgoing one.
+             return
++        from liveact_experiments.playback_rewind import replenish_supported_cadence
++        replenish_supported_cadence(plan, next_index)
+         if kv_anchor_enabled() and experiment_api is not None:
+             anchor = experiment_api._stream_kv_anchor.get(params.get('run_id'))
+             if anchor is not None:
+@@ -3567,7 +3569,11 @@
+                             )
+                     except Exception as exc:
+                         print(f"[Generate][{run_id}] chunk burst refresh failed: {exc}", flush=True)
++                from liveact_experiments.playback_rewind import replenish_supported_cadence
++                replenish_supported_cadence(plan, stage_index)
+                 stage = plan.stage(stage_index)
++                if stage.role == 'steady':
++                    print('[FypCadence] '+json.dumps(dict(stage=stage_index, first_frame=stage.output_frames.start, frames=stage.frame_count, pending=list(plan._burst))),flush=True)
+                 if kv_tracker is not None:
+                     if stage.compress_before:
+                         kv_precompress_slots = dict(kv_tracker.latent_slot)

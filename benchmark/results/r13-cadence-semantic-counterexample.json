@@ -1,0 +1,98 @@
+{
+  "gpu_used": false,
+  "qualifies_for_GPU": false,
+  "source": "fyp-realtime-avatar/demos/dh-engine-r13/app/third_party/liveact/liveact_experiments/stream_prompt_hold.py",
+  "finding": "Native prompt lifetime is measured in inference stages. Identical finite2+1-stage hand action ends at48 frames in16-frame cadence,24 in8-frame cadence,16 in4/8 cadence. Smaller chunks confound gesture duration; must normalize before GPU.",
+  "arms": {
+    "AE": {
+      "timeline": [
+        {
+          "frame_start": 0,
+          "frame_end": 16,
+          "prompt": "hand raised",
+          "event": "hold"
+        },
+        {
+          "frame_start": 16,
+          "frame_end": 32,
+          "prompt": "hand raised",
+          "event": "hold"
+        },
+        {
+          "frame_start": 32,
+          "frame_end": 48,
+          "prompt": "release hand",
+          "event": "phase"
+        },
+        {
+          "frame_start": 48,
+          "frame_end": 64,
+          "prompt": "listen",
+          "event": "revert"
+        }
+      ],
+      "release_starts_at_frame": 32,
+      "listen_starts_at_frame": 48
+    },
+    "AF": {
+      "timeline": [
+        {
+          "frame_start": 0,
+          "frame_end": 8,
+          "prompt": "hand raised",
+          "event": "hold"
+        },
+        {
+          "frame_start": 8,
+          "frame_end": 16,
+          "prompt": "hand raised",
+          "event": "hold"
+        },
+        {
+          "frame_start": 16,
+          "frame_end": 24,
+          "prompt": "release hand",
+          "event": "phase"
+        },
+        {
+          "frame_start": 24,
+          "frame_end": 32,
+          "prompt": "listen",
+          "event": "revert"
+        }
+      ],
+      "release_starts_at_frame": 16,
+      "listen_starts_at_frame": 24
+    },
+    "AG": {
+      "timeline": [
+        {
+          "frame_start": 0,
+          "frame_end": 4,
+          "prompt": "hand raised",
+          "event": "hold"
+        },
+        {
+          "frame_start": 4,
+          "frame_end": 12,
+          "prompt": "hand raised",
+          "event": "hold"
+        },
+        {
+          "frame_start": 12,
+          "frame_end": 16,
+          "prompt": "release hand",
+          "event": "phase"
+        },
+        {
+          "frame_start": 16,
+          "frame_end": 24,
+          "prompt": "listen",
+          "event": "revert"
+        }
+      ],
+      "release_starts_at_frame": 12,
+      "listen_starts_at_frame": 16
+    }
+  }
+}
