@@ -1,0 +1,89 @@
+--- a/liveact_experiments/playback_rewind.py
++++ b/liveact_experiments/playback_rewind.py
+@@ -88,9 +88,13 @@
+ 
+ class UndoJournal:
+     """Keep a contiguous suffix; missing history must fail before any writes."""
+-    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3):
++    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None):
+         if max_entries <= 0 or max_bytes <= 0:
+             raise ValueError('journal limits must be positive')
++        if history_frames is not None and (isinstance(history_frames, bool) or not isinstance(history_frames, int) or history_frames <= 0):
++            raise ValueError('history frame horizon must be a positive integer')
++        self.history_frames = history_frames
++        self.evictions = {'entries': 0, 'bytes': 0, 'horizon': 0}
+         self.max_entries, self.max_bytes, self.host = max_entries, max_bytes, host
+         if min(device_cap, device_headroom) < 0:
+             raise ValueError('negative device journal limit')
+@@ -126,8 +130,20 @@
+                 return False
+             if stage.index in self.entries:
+                 raise RuntimeError('stage already journaled; restore or discard it first')
+-            while self.entries and (len(self.entries) >= self.max_entries
+-                                    or self.bytes + size > self.max_bytes):
++            # Preserve the same source-time history when stage sizes vary.
++            # Byte and entry ceilings remain hard bounds; they may shorten it.
++            source_end = int(stage.output_frames.end) if self.history_frames is not None else None
++            if source_end is not None and source_end <= int(stage.output_frames.start):
++                raise ValueError('invalid source frame interval')
++            while self.entries:
++                keys = tuple(self.entries)
++                reason = ('entries' if len(keys) >= self.max_entries else
++                          'bytes' if self.bytes + size > self.max_bytes else
++                          'horizon' if self.history_frames is not None and len(keys) > 1
++                          and self.entries[keys[1]].first_frame <= source_end - self.history_frames else None)
++                if reason is None:
++                    break
++                self.evictions[reason] += 1
+                 _, old = self.entries.popitem(last=False)
+                 old.wait()
+                 self.bytes -= old.bytes
+@@ -179,7 +195,11 @@
+                 device_resident_before=resident, driver_free_before=free,
+                 device_cap=self.device_cap, device_headroom=self.device_headroom,
+                 device_capture_count=self.device_capture_count,
+-                host_fallback_count=self.host_fallback_count)
++                host_fallback_count=self.host_fallback_count,
++                history_frames=self.history_frames, history_entries=len(self.entries),
++                history_source_span=(source_end-next(iter(self.entries.values())).first_frame
++                                     if source_end is not None else None),
++                history_evictions=dict(self.evictions))
+             return True
+ 
+     def restore(self, cache, stage_index):
+@@ -188,6 +208,11 @@
+         with self.lock:
+             keys = list(self.entries)
+             if stage_index not in self.entries:
++                if self.history_frames is not None:
++                    import json
++                    print('[FypFrameHistory] '+json.dumps(dict(event='missing_restore',
++                        stage=stage_index,boundaries=self.boundaries(),history_frames=self.history_frames,
++                        bytes=self.bytes,evictions=self.evictions)),flush=True)
+                 raise ValueError('rewind history is no longer resident')
+             suffix = keys[keys.index(stage_index):]
+             if suffix != list(range(stage_index, suffix[-1] + 1)):
+@@ -298,6 +323,14 @@
+             if self.producer is not None:
+                 other = dict(self.producer.rewind_boundaries())
+                 common = {s: f for s, f in common.items() if other.get(s) == f}
++            if getattr(self.main, 'history_frames', None) is not None:
++                import json
++                print('[FypFrameHistory] '+json.dumps(dict(event='offer',minimum=minimum,
++                    preferred=preferred,common=sorted(common.items()),
++                    main=list(self.main.boundaries()),
++                    producer=sorted(other.items()) if self.producer is not None else None,
++                    history_frames=self.main.history_frames,bytes=self.main.bytes,
++                    evictions=self.main.evictions)),flush=True)
+             candidates = [(f, s) for s, f in common.items() if f >= preferred]
+             # A request must reduce generation lead, not point at a future stage.
+             if not candidates:
+@@ -403,7 +436,7 @@
+ 
+ def journal():
+     import os
+-    return UndoJournal(max_entries=8,
++    return UndoJournal(max_entries=32, history_frames=128,
+         max_bytes=int(os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_MB','12288'))*1024**2,
+         host=os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST','1').strip().lower() not in ('0','false','no','off'))
+ 

@@ -1,0 +1,41 @@
+{
+  "status": "794299 RUNNING; node autonomous AI/AJ recordings and STOP; GPU outcomes pending",
+  "baseline": "AI",
+  "candidate": "AJ",
+  "purpose": "Fix source-time coverage regression of constant eight-stage history when video chunks shrink.",
+  "cause": "793604 AI late offered stage935, owner was942 at rejection, producer restore reported history missing; 3.80s source advance followed. CPU test reproduces the race with one queued producer stage943; exact producer index was not logged in the GPU run.",
+  "counts_per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "same_recordings": true,
+  "original_speed": true,
+  "both_voices": true,
+  "full_waits": true,
+  "patch": "candidates/r13-history-span.patch",
+  "patch_base": "AI; normalize source to LF and apply with git -c core.autocrlf=false -c core.eol=lf apply for exact-byte replication.",
+  "cpu": "results/r13-history-span-cpu.json",
+  "acceptance": [
+    "Actual FypFrameHistory coverage, owner miss/reject reasons and both GPU ACKs.",
+    "Entire interruption-to-recovery and15s tails: all>=250ms holds,>=500ms source advances, generation changes and unknown frames.",
+    "Gesture duration and actual release, ordinary/recovery first sound/picture, host/device history bytes and fallback."
+  ],
+  "limits": {
+    "HPC3_H100": 3,
+    "ordinary_minutes": 120,
+    "soft_seconds": 7140,
+    "hard_seconds": 7200,
+    "STOP": true
+  },
+  "budget": {
+    "cumulative_cap_cny": 500,
+    "settled_cny": 290.120675,
+    "other_reserved_cny": 39.6,
+    "max_new_cny": 14.4,
+    "worst_case_cny": 344.120675
+  },
+  "job": "794299",
+  "payload_sha256": "af80fd8c7826fa51181803d8d7b4df20ff47e65769a9a4d017bdd23f60d37416"
+}

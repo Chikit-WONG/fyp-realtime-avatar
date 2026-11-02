@@ -248,3 +248,25 @@ Independent drafts **AH** (frame-budgeted actions) and **AI** (AH plus8-frame ca
 Actual HPC3 qualification now passed: AE208, AH228 and AI283 worker tests,38 gateway tests each,11 GPU-only cases skipped; four CPU WebRTC recordings at20FPS. [AE/AH/AI protocol](../benchmark/r13-frame-budget.json) · [CPU evidence](../benchmark/results/r13-frame-budget-cpu.json). AE→AH separates duration accounting; AH→AI tests cadence while retaining duration accounting. GPU results remain pending.
 
 Job **793604** is normally queued for AE/AH/AI: one warm-up, three formal calls and early/late interruptions per arm, followed by STOP. Maximum new costCNY14.40; cumulative worst case334.99 against the500 cap. No model outcome yet.
+
+## Frame duration and chunk size
+
+Job **793604** recorded all18 calls: three formal, two extra interruptions and one warm-up per version. All127 exported files passed SHA checks. GPUs were released after4566 seconds; actual cost **CNY9.132**, cumulative **CNY290.12**.
+
+**Continuity is still not accepted.** AH counts gesture duration in frames; AI adds8-frame output chunks. The new paths ran, retaining the intended action time with up to8 extra boundary frames. AI reduced some holds, but its late-interruption case paused0.70s then skipped3.80s of source video.
+
+| Version | Ordinary first sound | Recovery first sound | Formal interruption holds |
+|---|---:|---:|---:|
+| AE · gesture handoff |3.37s|4.08s|0.65–0.90s|
+| AH · frame duration |2.65s|3.30s|0.65–0.92s|
+| AI · frame duration +8-frame chunks |2.63s|3.38s|0.43–0.63s|
+
+Ordinary sound has six samples per arm; recovery has three. AI's first formal call also has a449ms leading partial-window hold and a0.95s source advance. Fixed group order and different generated responses prevent a claim of stable overall speed improvement. All30 answer-ending15s paths avoided source advances of500ms or more, but idle stalls remained: up to1.57s in AE,1.18s in AH and0.55s in AI.
+
+[Formal AH/AI interruption](../assets/demos/r13-frame-AH-AI-formal.mp4) · [Early interruption](../assets/demos/r13-frame-AH-AI-early.mp4) · [Late interruption counterexample](../assets/demos/r13-frame-AH-AI-late.mp4) · [Results](../benchmark/results/r13-frame-budget.json) · [Every reply's timing](../benchmark/results/r13-frame-budget-per-turn.csv). AH is left/default audio, AI is right/second audio. Both voices and complete waits are retained at original speed. Exact PCM joining measured0ms offset. Review used anonymous whole-interval frame sequences, dense counterexamples and source logs; this is server-browser injection/decoding, without physical microphone/speaker or independent full human AV acceptance.
+
+The late AI failure exposes a history-coverage regression: retaining eight chunks covers less source time when chunks get smaller. The producer rejected a previously offered rollback because the history had disappeared. A CPU reproduction confirms that one queued producer step can cause this eviction. **AJ** therefore retains128 source frames under the existing32GiB limit per journal,16GiB GPU-history cap per device and10GiB free headroom, with an explicit32-entry ceiling. Memory bounds take priority. It does not yet fix the remaining generation restart pause. [AI/AJ protocol](../benchmark/r13-history-span.json) · [Incremental patch](../benchmark/candidates/r13-history-span.patch) · [CPU evidence](../benchmark/results/r13-history-span-cpu.json).
+
+Apply the patch to the frozen AI candidate in a separate checkout, with LF source files; use `git -c core.autocrlf=false -c core.eol=lf apply benchmark/candidates/r13-history-span.patch` for exact-byte replication. The original r13 and all prior candidates remain unchanged. Actual HPC3 CPU tests passed283/309 worker cases and38 gateway cases per arm;11/13 GPU-only cases remain for the allocation, and four CPU WebRTC sessions displayed20FPS. GPU outcome is pending.
+
+Job **794299** started on HPC3 at05:09:49 Beijing,3November. It runs AI/AJ formal and extra calls, then STOP; maximum14.40CNY, cumulative worst case344.12 within500. No new model result yet.
