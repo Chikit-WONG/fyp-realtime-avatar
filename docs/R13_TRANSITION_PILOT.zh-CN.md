@@ -191,3 +191,24 @@ AB2 的空窗口补充分支实际触发四次，但正式打断仍停住 **0.67
 下一步把双卡缓存恢复与首段画面生成分开检查。缩短首段可能减少等待，但不能单独解决切换位置太粗的问题。原 Demo 和历次候选均保留。
 
 CPU候选：**AC** 让两张卡在原有线程中同时恢复精确缓存；**AD2** 再将打断后的首段改为经双方协商的4帧，随后8帧、16帧。AA作为基线。[计划](../benchmark/r13-restart-latency.json) · [AC补丁](../benchmark/candidates/r13-parallel-owner-restore.patch) · [AD2补丁](../benchmark/candidates/r13-four-frame-restart.patch)。HPC3实际CPU检查通过：AA177项、AC182项、AD2 202项模型侧测试，网关每组31项；四通CPU自动录像均通过20FPS校准。作业791928录完AA一轮后退出：第二轮网页随机分到Chromium禁止的6665端口，AC／AD2尚未运行。GPU已释放，花费3.796元，累计266.48元。录制工具的端口修复已通过8项回归、20次真实Chromium页面检查和4通20FPS的CPU声画录制。作业792294已正常排队，AA／AC／AD2模型代码不变，实际效果仍待实测。[失败记录](../benchmark/results/r13-restart-port-failure.json) · [录制补丁](../benchmark/candidates/r13-recorder-ports.patch) · [Chromium端口规则](https://github.com/chromium/chromium/blob/main/net/base/port_util.cc)。
+
+
+## 并行恢复与四帧首段结果
+
+**792294** 完成18通：9通正式、6通早晚打断、3通预热。GPU已释放；本次 **8.11元**，累计 **274.59元**。**两种候选均未通过连续性验收。**
+
+| 正式中位数（秒） | AA | AC | AD2 |
+|---|---:|---:|---:|
+| 普通回答首声／首帧 | 2.97 / 3.10 | 2.57 / 2.72 | 2.79 / 2.99 |
+| 开始插话→旧声音停止 | 0.57 | 0.55 | 0.55 |
+| 插话说完→恢复首声／首帧 | 4.44 / 4.61 | 3.96 / 3.65 | 5.62 / 5.75 |
+
+普通回答每版6条、恢复3条；停声3/2/3条，排除自然停顿。组序固定且回答不同，不能据此宣称整体延迟稳定改善。
+
+AC双卡并行恢复、AD2四帧首段均生效，但AA/AC/AD2正式打断仍分别停住 **0.57～0.82／0.87～0.95／0.68～0.75秒**。AD2提前插话停0.67秒后源时间前跳3.30秒，AA前跳2.10秒；两次均因当前手势未结束而拒绝回退。AD2还有一次13.82秒恢复等待，视频生成侧约5秒停顿抬高了后续缓冲要求。源前跳包含正常50毫秒帧间隔。
+
+**左AA，右候选：**[AC正式打断](../assets/demos/r13-restart-AA-AC-formal.mp4) · [AD2提前打断](../assets/demos/r13-restart-AA-AD2-early.mp4) · [AD2完整长等待](../assets/demos/r13-restart-AA-AD2-long-wait.mp4)。音轨1为AA、音轨2为候选，均有双方声音，原速和完整等待保留。完整拼接音轨偏移上限30毫秒（AA/AC）、16毫秒（AA/AD2）。
+
+[结果](../benchmark/results/r13-restart-latency.json) · [延迟CSV](../benchmark/results/r13-restart-latency-per-turn.csv)。127个导出SHA通过。解盲前审看完整打断和15秒收尾连续帧；服务器网页注入录音不等同于真人麦克风、物理扬声器或独立人工原速声画验收。
+
+下一步将当前手势交接成有界收手动作，保留场景、归属、已播前缀和双卡KV检查。新候选在CPU实现阶段，尚未申请新GPU。

@@ -191,3 +191,24 @@ AA is left/default audio; AB2 is right/track 2. Both voices and complete waits r
 The next code investigation separates paired-GPU restoration from first-chunk generation. A shorter first chunk could reduce the wait, but it would not by itself repair a coarse source cut. The original demo and all prior candidates remain unchanged.
 
 CPU candidates: **AC** overlaps exact restoration on the two existing GPU owners; **AD2** adds a negotiated four-frame first interruption chunk (then eight and sixteen). AA remains the baseline. [Protocol](../benchmark/r13-restart-latency.json) · [AC patch](../benchmark/candidates/r13-parallel-owner-restore.patch) · [AD2 patch](../benchmark/candidates/r13-four-frame-restart.patch). Actual HPC3 CPU checks passed: AA177, AC182 and AD2 202 worker tests, plus31 gateway tests each. Four CPU recording cases passed at20FPS. Job791928 stopped after one AA formal call: the second recording page received OS-selected port6665, which Chromium blocks. AC/AD2 were not run. GPUs were released; cost CNY3.796, cumulative266.48. The recording-only fix passed8 port regressions,20 real Chromium page checks and4 CPU WebRTC recordings at20FPS. Job792294 is now queued with the same AA/AC/AD2 model revisions; outcomes remain pending. [Failure record](../benchmark/results/r13-restart-port-failure.json) · [Recorder patch](../benchmark/candidates/r13-recorder-ports.patch) · [Chromium restriction](https://github.com/chromium/chromium/blob/main/net/base/port_util.cc).
+
+
+## Parallel restoration and four-frame restart result
+
+Job **792294** completed18 calls: nine formal, six early/late, three warm-ups. GPUs were released; cost **CNY8.11**, cumulative **274.59**. **Neither candidate passes continuity acceptance.**
+
+| Formal median (s) | AA | AC | AD2 |
+|---|---:|---:|---:|
+| Ordinary answer sound / picture | 2.97 / 3.10 | 2.57 / 2.72 | 2.79 / 2.99 |
+| Spoken interruption → old sound stops | 0.57 | 0.55 | 0.55 |
+| Interruption speech ends → recovery sound / picture | 4.44 / 4.61 | 3.96 / 3.65 | 5.62 / 5.75 |
+
+Six ordinary and three recovery answers per arm; stop counts3/2/3 exclude a natural pause. Fixed order and different answers do not establish stable overall improvement.
+
+AC's parallel restoration and AD2's four-frame restart both ran. Formal holds remained **0.57–0.82s / 0.87–0.95s / 0.68–0.75s** for AA/AC/AD2. AD2's early case advanced source time3.30s after a0.67s hold; AA advanced2.10s. Both were rejected by the active-gesture guard before rewind. One AD2 recovery waited13.82s: a roughly5s video-worker stall increased later buffering. Source advances include the normal50ms frame step.
+
+**AA left / candidate right:** [AC formal](../assets/demos/r13-restart-AA-AC-formal.mp4) · [AD2 early jump](../assets/demos/r13-restart-AA-AD2-early.mp4) · [AD2 full long wait](../assets/demos/r13-restart-AA-AD2-long-wait.mp4). Track1 is AA, track2 is candidate. Both contain input and reply; original speed and complete waits remain. Full-video audio joins differ at most30ms(AA/AC),16ms(AA/AD2).
+
+[Results](../benchmark/results/r13-restart-latency.json) · [Latency CSV](../benchmark/results/r13-restart-latency-per-turn.csv). All127 exported hashes passed. Anonymous full intervals and15-second tails were inspected before unblinding. Server-browser injected speech is not physical microphone/speaker or independent human audiovisual acceptance.
+
+Next: transfer the exact active gesture into a bounded release at the saved playback boundary. Scene, command-owner, prefix and paired-KV checks remain. The new candidate is in CPU implementation; no new GPU job yet.
