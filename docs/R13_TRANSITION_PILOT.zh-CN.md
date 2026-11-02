@@ -149,3 +149,23 @@ Z三次正式测试的真实缓存恢复耗时143～196毫秒；Y两次实际进
 [正式插话](../assets/demos/r13-resident-Y-Z-pair-2-barge.mp4) · [提前插话](../assets/demos/r13-resident-Y-Z-stress-early-barge.mp4) · [回答结束跳变反例](../assets/demos/r13-resident-Y-Z-stress-late-end.mp4) · [逐通结果](../benchmark/results/r13-resident-undo.json) · [延迟CSV](../benchmark/results/r13-resident-undo-per-turn.csv)。左边及默认声音是Y，右边及音轨2是Z。录像保留完整等待和双方声音，来自服务器网页注入录音及真实WebRTC；已审看匿名连续帧和密集反例帧，尚无独立人工原速声画验收。
 
 接下来 **AA** 只修已复现的播放切换错误：`show_idle_motion()`还在“说话”模式时过滤队列，误删了后面有效的待机过渡帧。改为先进入聆听再筛选，并以已验证的真实PCM终点为界。CPU上原版四种情况失败，AA能保留32张过渡帧，12项媒体用例全部通过。打断隔离和明确的切换边界不变。[基于Z的增量补丁](../benchmark/candidates/r13-natural-handoff.patch) · [测试计划](../benchmark/r13-natural-handoff.json)。作业 **790639** 已正常排队，自动完成Z／AA录制后停止；仍需GPU实测。
+
+## 回答结束接续结果
+
+作业 **790639** 完成6通正式、4通早晚插话及2次独立预热，录下双方声音，GPU已释放。本次 **6.434元**，累计 **255.895元**。
+
+**AA改善了正常收尾，但打断仍未通过。** AA五次正常结束均未跳过源画面；Z有两次源时间前跳1.30秒和1.85秒。不过AA正式打断仍停顿0.617～0.917秒，晚打断停顿1.217秒，一次正常待机停顿1.717秒。
+
+| 同作业正式中位数 | Z | AA |
+|---|---:|---:|
+| 正常回答：解码首声／显示首帧 | 2.684／2.841秒 | 2.513／2.640秒 |
+| 恢复回答：解码首声／显示首帧 | 4.301／4.425秒 | 3.418／3.570秒 |
+| 插话后旧声停止 | 0.588秒（3次） | 0.547秒（1次） |
+
+正常／恢复分别每版6／3次。AA另两次旧声在打断通知前已经自然暂停，不计入取消速度。固定先Z后AA、回答内容不同，不能据此宣称整体延迟稳定下降。
+
+**左Z／右AA：**[正常收尾](../assets/demos/r13-natural-Z-AA-pair-2-end.mp4) · [正式打断](../assets/demos/r13-natural-Z-AA-pair-2-barge.mp4) · [较晚打断](../assets/demos/r13-natural-Z-AA-stress-late-barge.mp4)。音轨1是Z、音轨2是AA，均含输入和回答声音，保留原速及完整等待；完整拼接视频的音频对齐偏差不超过36毫秒。[逐通结果](../benchmark/results/r13-natural-handoff.json) · [延迟CSV](../benchmark/results/r13-natural-handoff-per-turn.csv)。
+
+已审看匿名全区间和密集连续帧。这是服务器浏览器注入固定录音的测试，不是物理麦克风／扬声器实测，也尚无独立人工声画验收。
+
+下一版 **AB2** 针对已定位的2.018秒等待：下一音频窗口未声明、可播画面偏少时，保留80毫秒元数据宽限，再补充原有有界静音目标。已声明窗口、源时钟边界和归属检查不变；CPU与GPU结果分别记录。

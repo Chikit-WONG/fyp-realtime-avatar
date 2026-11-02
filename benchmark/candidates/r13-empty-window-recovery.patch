@@ -1,0 +1,44 @@
+--- a/engine/playback_rewind.py
++++ b/engine/playback_rewind.py
+@@ -637,6 +637,34 @@
+         if live._playback_rewind_task is asyncio.current_task():
+             live._playback_rewind_task=previous
+ 
++
++def install_empty_window_recovery():
++    """Keep the existing bounded recovery target; trigger from low inventory."""
++    from . import av_trace
++    from .listen_budget import ListenBudget
++    original = ListenBudget.target
++    @wraps(original)
++    def target(self, live, cursor, queued_seconds, *, reserve_floor=0.):
++        # Only act through IdlePacer's existing idle/feed-lock gate. Announced
++        # worker windows, opening reservations and all GPU owners are unchanged.
++        if (self.active and self.supported and self.run == live.run_id
++                and not self.windows and math.isfinite(queued_seconds)
++                and queued_seconds >= 0 and time.monotonic()-self.last_event >= .08):
++            stage = max(1, round(live.STEADY_CHUNK_SEC*live.fps))
++            threshold = max(.25, self.service(stage, live.fps)+.15)
++            if queued_seconds < threshold:
++                required = live._next_required_audio(live.video_frames/live.fps)
++                if math.isfinite(required) and required > live.fed_sec + 1e-9:
++                    av_trace.event('fyp_empty_window_recovery', run=live.run_id,
++                        generation=self.generation, queued_seconds=queued_seconds,
++                        age_seconds=time.monotonic()-self.last_event,
++                        decoded_frames=live.video_frames, fed_seconds=live.fed_sec,
++                        target_seconds=required)
++                    return required
++        return original(self,live,cursor,queued_seconds,reserve_floor=reserve_floor)
++    ListenBudget.target = target
++
++
+ def install():
+     global _installed
+     if _installed or not (enabled() or adaptive_listen_enabled()):
+@@ -761,5 +789,6 @@
+     AvatarLive._flush_pending_action=flush_head
+     AvatarLive.attach_session=after_rewind(AvatarLive.attach_session)
+     AvatarLive.detach_session=after_rewind(AvatarLive.detach_session)
++    install_empty_window_recovery()
+     _installed=True
+     return True

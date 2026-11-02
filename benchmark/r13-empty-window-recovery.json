@@ -1,0 +1,46 @@
+{
+  "parent": "AA",
+  "candidate": "AB2",
+  "comparison": [
+    "AA",
+    "AB2"
+  ],
+  "change": "After80ms metadata grace and low playable inventory, reuse original bounded source-clock silence target instead of waiting2s with no announced window.",
+  "fixed": "Worker/weights, prompts, renderer, history/ownership, audio tail, frame selection and source bounds unchanged.",
+  "cause_evidence": {
+    "job": "790639",
+    "call": "AA pair-1 normal end",
+    "completed_window_mono_ns": 6711158639570820,
+    "recovery_mono_ns": 6711160657828517,
+    "wait_s": 2.018248697,
+    "old_feed_s": 47.65,
+    "new_bounded_target_s": 49.65
+  },
+  "cpu": {
+    "actual_gateway_methods_per_arm": 31,
+    "actual_worker_passed_per_arm": 177,
+    "gpu_only_skipped_per_arm": 11,
+    "controller_passed": 9,
+    "actual_gateway_import_verified": true,
+    "cpu_browser_cases": 4,
+    "rendered_fps_median": 20
+  },
+  "gpu_validation": "791256 CPU-qualified, formal AA/AB2 and finalSTOP prequeued; GPU result pending.",
+  "calls_per_arm": {
+    "warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "limits": {
+    "gpus": 3,
+    "seconds": 7200,
+    "max_cny": "14.40",
+    "cumulative_cap": "500.00"
+  },
+  "stop": "Prequeued final STOP,7140s controller soft limit,7200s Slurm hard limit",
+  "pre_gpu_fix": "AB failed actual CPU import-path regression due to missing trace-module import. AB2 supplies the import; failed AB retained.",
+  "patch_verified_on_exact_AA": true,
+  "payload_sha256": "4484cd81900298de7fe46a71caece26a15d15113f9bf11a4393f40acd3b7f751",
+  "submitted_job": "791256"
+}

@@ -148,4 +148,24 @@ The real interrupt restore branch took 143–196 ms for Z's three formal calls, 
 
 [Formal interruption](../assets/demos/r13-resident-Y-Z-pair-2-barge.mp4) · [Early interruption](../assets/demos/r13-resident-Y-Z-stress-early-barge.mp4) · [Normal-ending counterexample](../assets/demos/r13-resident-Y-Z-stress-late-end.mp4) · [Per-call results](../benchmark/results/r13-resident-undo.json) · [Latency CSV](../benchmark/results/r13-resident-undo-per-turn.csv). Left/default audio is Y; right/track 2 is Z. Recordings use injected audio and real server-browser WebRTC, with complete waiting retained. Anonymous frame sequences and dense follow-up frames were inspected; no independent human real-time audiovisual acceptance is claimed.
 
-The next **AA** candidate fixes a reproduced queue-filter ordering bug: `show_idle_motion()` classified future frames while still in `sync`, deleting valid listening transitions. AA enters listening before filtering and uses the verified completed PCM endpoint. On CPU, the original fails four targeted cases while AA preserves 32 queued transition frames and passes all 12 media cases. Interruption quarantine and explicit splice boundaries remain unchanged. [Incremental patch after Z](../benchmark/candidates/r13-natural-handoff.patch) · [Test plan](../benchmark/r13-natural-handoff.json). Job **790639** is queued for Z/AA recording with an explicit final stop; GPU verification remains pending.
+The next **AA** candidate fixes a reproduced queue-filter ordering bug: `show_idle_motion()` classified future frames while still in `sync`, deleting valid listening transitions. AA enters listening before filtering and uses the verified completed PCM endpoint. On CPU, the original fails four targeted cases while AA preserves 32 queued transition frames and passes all 12 media cases. Interruption quarantine and explicit splice boundaries remain unchanged. [Incremental patch after Z](../benchmark/candidates/r13-natural-handoff.patch) · [Test plan](../benchmark/r13-natural-handoff.json). Job **790639** has completed; results follow below.
+
+## Natural-ending handoff result
+
+Job **790639** completed six formal calls, four early/late cases and two separate warm-ups. Both voices were recorded; GPUs were released. Cost: **CNY6.434**, cumulative **255.895**.
+
+**AA improves normal endings, but does not pass interruption acceptance.** All five AA normal-ending tails preserved source-frame continuity. Z skipped forward by1.30s and1.85s in two cases. AA still held the picture for0.617–0.917s in formal interruptions,1.217s in the late case, and1.717s during one normal idle period.
+
+| Same-job formal median | Z | AA |
+|---|---:|---:|
+| Ordinary answer: decoded sound / presented picture | 2.684 / 2.841s | 2.513 / 2.640s |
+| Replacement answer: decoded sound / presented picture | 4.301 / 4.425s | 3.418 / 3.570s |
+| Old sound stops after spoken interruption | 0.588s (3) | 0.547s (1) |
+
+Ordinary/replacement counts are six/three per arm. Two AA old voices had already paused before the interruption notice, so they are excluded from cancellation timing. Fixed Z→AA order and different generated answers prevent a stable overall speedup claim.
+
+**Z left / AA right:** [Normal ending](../assets/demos/r13-natural-Z-AA-pair-2-end.mp4) · [Formal interruption](../assets/demos/r13-natural-Z-AA-pair-2-barge.mp4) · [Late interruption](../assets/demos/r13-natural-Z-AA-stress-late-barge.mp4). Track1 is Z and track2 is AA; both contain input and reply. Original speed and waiting are preserved. Full-video audio alignment error is at most36ms. [Per-call evidence](../benchmark/results/r13-natural-handoff.json) · [Latency CSV](../benchmark/results/r13-natural-handoff-per-turn.csv).
+
+Anonymous full-interval and dense frames were inspected. These are server-browser recordings with injected WAV input, not physical microphone/speaker measurements or independent human audiovisual acceptance.
+
+Next **AB2** targets a specific2.018s wait: when no next audio window is declared and the playable queue is low, admit the existing bounded silence target after80ms of metadata grace. Declared windows, source bounds and ownership checks remain unchanged. CPU and GPU validation are tracked separately.
