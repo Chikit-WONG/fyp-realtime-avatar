@@ -1,0 +1,36 @@
+{
+  "job": "794468",
+  "state": "FAILED",
+  "gpu_released": true,
+  "queue_empty": true,
+  "elapsed_seconds": 8,
+  "actual_cost_cny": "0.016000",
+  "settled_cny": "296.328675",
+  "files_sha_verified": 6,
+  "archive_sha256": "7774f86a8aa703e2d7b76de84351ed8d15ec2d6a6f6906b8f57beb1958b8a39e",
+  "model_started": false,
+  "recordings": 0,
+  "cause": "New interactive.sbatch retained the prior history-span R directory; old controller rejected job/reservation/payload binding before model startup.",
+  "guards_preserved": true,
+  "no_processes_reaped_receipt": "Controller constructor failed before child creation; release evidenced by terminal Slurm and empty queue.",
+  "next": "Independent r4 launcher correction and actual entry-path CPU qualification; no new GPU submitted yet.",
+  "CPU_entry_check": {
+    "passed": true,
+    "gpu_used": false,
+    "payload_sha256": "473e92d5fc508b7fe7ffe717287a9f837019f775d689d2195fb37ddde5a008c6",
+    "old_launcher_rejected": true,
+    "actual_new_controller_guard": true,
+    "CPU_unit_tests": 8,
+    "actual_shell_exit": 1,
+    "slurm_environment_removed": true,
+    "children_started": false
+  },
+  "revision_bytes_unchanged": true,
+  "followup": {
+    "job": "794537",
+    "package": "r4",
+    "CPU_qualified": true,
+    "model_revisions_unchanged": true,
+    "GPU_result_available": false
+  }
+}
