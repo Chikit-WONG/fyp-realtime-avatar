@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "job": "800074",
+    "reservation": "r-4e3e70b02648404d9ffe11aae3583432",
+    "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023"
+  },
+  "runtime_sha256": "75b8307e87f4eb917a20c655a7c862bb082f300781437dd83e2937a56d4121b4",
+  "window": {
+    "binding": {
+      "job": "800074",
+      "reservation": "r-4e3e70b02648404d9ffe11aae3583432",
+      "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023"
+    },
+    "phase": "loading-shared-backends",
+    "epoch": 1793813312.9715354,
+    "hard_deadline_epoch": 1793820376.0,
+    "active_revision": null,
+    "children": {},
+    "completed": []
+  },
+  "checked_epoch": 1793813636.61638,
+  "runtime": {
+    "passed": true,
+    "gpu_used": false,
+    "cuda_initialized": false,
+    "libraries": {
+      "/opt/fyp-cuda-link/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-link/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+    },
+    "artifact": "/data/user/ckwong627/workdir/fyp-r13-host-register-20261105-r2/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+    "artifact_sha256": "38ac70c56e145ee174a538866cbe88a07c6f7a882f55e8da205c2bd2c8046cb2",
+    "negative_control_failed": true,
+    "positive_link_passed": true,
+    "torch_version": "2.13.0+cu132",
+    "epoch": 1793813311.80005
+  },
+  "scope": "Compute-node pre-model link check passed; shared backends still loading; no AL/AN result yet."
+}

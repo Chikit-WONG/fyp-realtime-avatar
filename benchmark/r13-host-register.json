@@ -85,7 +85,7 @@
   "job": "800074",
   "reservation": "r-4e3e70b02648404d9ffe11aae3583432",
   "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023",
-  "GPU_result": "pending; original799744 failed during shared TTS startup before model comparison",
+  "GPU_result": "RUNNING; compute-node pre-model TTS link check passed, no AL/AN result yet",
   "prior_attempts": [
     {
       "job": "799744",
@@ -96,5 +96,6 @@
       "evidence": "results/r13-host-register-startup-failure.json"
     }
   ],
-  "startup_repair": "TTS-only read-only toolkit alias, private sampling build cache, pre-model link check; AL/AN revisions unchanged."
+  "startup_repair": "TTS-only read-only toolkit alias, private sampling build cache, pre-model link check; AL/AN revisions unchanged.",
+  "startup_runtime_proof": "results/r13-tts-link-runtime.json"
 }
