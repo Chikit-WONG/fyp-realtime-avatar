@@ -317,3 +317,23 @@ A generation3 producer stage179, starting at source frame1465, spent **3538ms sa
 Job **794705** started on HPC3 at **10:23 Beijing, November3** for AJ/AL, each with one warm-up, three formal calls and early/late interruption cases, followed by STOP. Maximum allocation120minutes / CNY14.40; cumulative worst case including all reservations **CNY354.71**. GPU results are pending. [Protocol](../benchmark/r13-host-pool.json) · [CPU proof](../benchmark/results/r13-host-pool-cpu.json) · [Pool tests](../benchmark/candidates/test_r13_host_pool.py). Apply the AL patch to frozen AJ with LF line endings; stage the test as `test_host_pool.py` alongside the existing worker tests.
 
 794705 completed on November3 at11:37 Beijing and released all GPUs. Actual duration4435s, costCNY8.87; cumulativeCNY309.58. Export and review resumed on November4 after the local monitor stopped. No continuity verdict yet.
+
+## Host buffer reuse result
+
+**794705 completed 12 recordings; AJ and AL still fail continuity.** AL reused host buffers in146 logged captures, but a larger snapshot still spent4.04s allocating pinned storage. The final ordinary answer in round2 froze3.75s, then advanced0.75s of source video. Its final1.60s had no further video callback; AJ round2 had a4.89s trailing gap. RTP frame reception also stopped during those trailing intervals. They end at the recording boundary, so recovery duration is unknown.
+
+| Formal median | AJ | AL |
+|---|---:|---:|
+| Ordinary first sound / picture |2.61 /2.75s|2.69 /2.82s|
+| Recovery first sound / picture |3.96 /4.14s|3.90 /4.09s|
+| Old sound stops after speech begins |0.59s (n=3)|0.56s (n=2)|
+
+Ordinary replies have six samples per arm; recovery has three. Formal interruption holds remain0.65–0.75s in AJ and0.47–0.77s in AL. Fixed arm order and different generated answers limit comparisons. Early-interruption hand withdrawal ran with the same32+8-frame action duration. Both exact-restoration GPU suites passed (AJ273, AL287); test success does not imply smooth playback.
+
+**AJ left / AL right:** [15-event paired review](../assets/demos/r13-pool-AJ-AL-full.mp4) · [Formal interruption](../assets/demos/r13-pool-AJ-AL-formal.mp4) · [Early](../assets/demos/r13-pool-AJ-AL-early.mp4) · [Late](../assets/demos/r13-pool-AJ-AL-late.mp4). [AJ full round2](../assets/demos/r13-pool-AJ-pair2-full.mp4) · [AL full round2 counterexample](../assets/demos/r13-pool-AL-pair2-full.mp4). Videos retain both voices, original speed and all waiting. Paired track1 is AJ and track2 AL; measured PCM join offset is0ms. [Results](../benchmark/results/r13-host-pool.json) · [Per-reply latency](../benchmark/results/r13-host-pool-per-turn.csv) · [Whole-call audit](../benchmark/results/r13-host-pool-full-call-audit.json).
+
+All88 exported hashes passed. Review used18 anonymous interval/tail sheets,2 dense follow-up sheets and complete source/RTP logs; full human audiovisual acceptance remains pending. Source advances include the normal50ms step. Earlier event-window results do not substitute for this whole-call audit. GPUs were released after4435s; cost **CNY8.87**, cumulative **CNY309.58**.
+
+**Next: AL versus AM, job799555.** AM keeps the bounded pool but uses pageable host fallback with explicitly blocking copies. The purpose is to avoid the measured pinned-allocation stall; copy time may increase. Models, action duration, history horizon, memory ceilings and ownership checks stay fixed. [Protocol](../benchmark/r13-pageable-history.json) · [Patch after AL](../benchmark/candidates/r13-pageable-history.patch) · [Tests](../benchmark/candidates/pageable_history_tests) · [CPU proof](../benchmark/results/r13-pageable-history-cpu.json).
+
+Apply the patch in a separate AL checkout with `git -c core.autocrlf=false -c core.eol=lf apply benchmark/candidates/r13-pageable-history.patch`. Actual HPC3 CPU qualification passed323/336 worker cases and38 gateway cases per arm;15/18 GPU-only cases remain. Four CPU WebRTC recordings displayed20FPS. The finite job prequeues AL, AM and STOP, with at most3H100s for120minutes (CNY14.40); all current reservations bring the maximum to **CNY363.58** under theCNY500 cap. No AM GPU result yet. The transfer policy follows [PyTorch's documented synchronization semantics](https://docs.pytorch.org/docs/main/notes/cuda.html); performance must be measured in the frozen environment.

@@ -317,3 +317,23 @@ AJ实际保留了14～16条共同历史，未出现恢复记录缺失，但这�
 作业 **794705** 已于 **11月3日北京时间10:23** 在HPC3启动，AJ／AL各1次预热、3轮正式和早晚插话各1通，最后自动STOP。最多120分钟／14.40元，累计计入全部预留最高 **354.71元**，GPU效果仍待实测。[方案](../benchmark/r13-host-pool.json) · [CPU证据](../benchmark/results/r13-host-pool-cpu.json) · [缓存复用测试](../benchmark/candidates/test_r13_host_pool.py)。在冻结AJ的独立副本上以LF换行应用AL补丁，将测试按 `test_host_pool.py` 放入原有worker测试目录。
 
 794705已于11月3日北京时间11:37完成并释放全部GPU，实际4435秒／8.87元，累计309.58元。本地监控中断后，11月4日已恢复导出与分析，目前尚无连续性结论。
+
+## 主机缓存复用实测
+
+**794705已录完12通，AJ和AL仍未通过连续性验收。** AL实际复用了146次主机缓存，但遇到更大的快照时，仍花4.04秒分配锁页内存。第二轮最后一次普通回答停住3.75秒，随后源画面前跳0.75秒；末尾另有1.60秒没有新画面回调。AJ第二轮末尾也有4.89秒停顿。同期RTP收帧也停止增长；录像在恢复前结束，因此不能给出恢复耗时。
+
+| 正式用例中位数 | AJ | AL |
+|---|---:|---:|
+| 普通回答首声／首帧 |2.61／2.75秒|2.69／2.82秒|
+| 打断后回答首声／首帧 |3.96／4.14秒|3.90／4.09秒|
+| 插话开始有声→旧声停止 |0.59秒（3条）|0.56秒（2条）|
+
+普通回答每版6条，恢复回答3条。正式打断仍停0.65～0.75秒（AJ）、0.47～0.77秒（AL）。组序固定且生成回答不同，不能据此断言总体更快。提前插话的收手动作确实运行，仍为32+8帧。两组GPU精确恢复检查通过（AJ273项、AL287项），但画面仍不流畅。
+
+**左AJ／右AL：**[15段事件并排](../assets/demos/r13-pool-AJ-AL-full.mp4) · [正式打断](../assets/demos/r13-pool-AJ-AL-formal.mp4) · [提前打断](../assets/demos/r13-pool-AJ-AL-early.mp4) · [较晚打断](../assets/demos/r13-pool-AJ-AL-late.mp4)。[AJ第二轮完整录像](../assets/demos/r13-pool-AJ-pair2-full.mp4) · [AL第二轮完整反例](../assets/demos/r13-pool-AL-pair2-full.mp4)。原速保留双方声音和全部等待；并排第一音轨为AJ，第二音轨为AL，PCM拼接实测偏移0毫秒。[结果](../benchmark/results/r13-host-pool.json) · [逐轮延迟](../benchmark/results/r13-host-pool-per-turn.csv) · [整通检查](../benchmark/results/r13-host-pool-full-call-audit.json)。
+
+88个导出文件SHA通过。审看了18张匿名完整区间／尾部连续帧，以及2张解盲后的密集反例图，并核对整通源帧和RTP日志；尚无独立人工完整原速声画验收。源时间前跳包含正常50毫秒步长；旧版局部窗口统计不能代替整通检查。GPU已释放，用时4435秒，本轮 **8.87元**，累计 **309.58元**。
+
+**下一轮：AL对比AM，作业799555。** AM保留有界复用池，主机回退改用普通内存，并明确等待复制完成，针对已定位的锁页分配停顿。复制可能变慢，需要实测。模型、动作时长、历史覆盖、内存上限和归属检查不变。[方案](../benchmark/r13-pageable-history.json) · [AL之上的补丁](../benchmark/candidates/r13-pageable-history.patch) · [测试](../benchmark/candidates/pageable_history_tests) · [CPU证据](../benchmark/results/r13-pageable-history-cpu.json)。
+
+在独立AL副本中以LF换行执行 `git -c core.autocrlf=false -c core.eol=lf apply benchmark/candidates/r13-pageable-history.patch`。实际HPC3的worker CPU检查为323／336项通过，网关各38项；15／18项GPU专用检查留待获卡，四通CPU WebRTC均为20FPS。节点已预排AL、AM及STOP，最多3张H100、120分钟、14.40元；含全部预留最高 **363.58元**，低于500元上限。AM尚无GPU结果。复制策略依据[PyTorch同步语义](https://docs.pytorch.org/docs/main/notes/cuda.html)，速度以冻结环境实测为准。

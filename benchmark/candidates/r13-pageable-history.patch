@@ -1,0 +1,70 @@
+--- a/liveact_experiments/playback_rewind.py
++++ b/liveact_experiments/playback_rewind.py
+@@ -88,13 +88,16 @@
+ 
+ class UndoJournal:
+     """Keep a contiguous suffix; missing history must fail before any writes."""
+-    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None, host_pool_bytes=0):
++    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None, host_pool_bytes=0, host_pin_memory=True):
+         if max_entries <= 0 or max_bytes <= 0:
+             raise ValueError('journal limits must be positive')
+         if history_frames is not None and (isinstance(history_frames, bool) or not isinstance(history_frames, int) or history_frames <= 0):
+             raise ValueError('history frame horizon must be a positive integer')
+         if isinstance(host_pool_bytes,bool) or not isinstance(host_pool_bytes,int) or host_pool_bytes<0:
+             raise ValueError('invalid host pool byte limit')
++        if not isinstance(host_pin_memory, bool):
++            raise ValueError("host_pin_memory must be boolean")
++        self.host_pin_memory=host_pin_memory
+         self.host_pool_cap=min(host_pool_bytes,max_bytes)
+         self.host_pool=[]
+         self.host_pool_bytes=0
+@@ -137,11 +140,11 @@
+     def _host_snapshot_storage(self, source):
+         import torch
+         for i,saved in enumerate(self.host_pool):
+-            if saved.shape==source.shape and saved.dtype==source.dtype and (not source.is_cuda or saved.is_pinned()):
++            if saved.shape==source.shape and saved.dtype==source.dtype and (not source.is_cuda or saved.is_pinned()==self.host_pin_memory):
+                 self.host_pool.pop(i)
+                 self.host_pool_bytes-=saved.numel()*saved.element_size()
+                 return saved,True
+-        return torch.empty_like(source,device='cpu',pin_memory=source.is_cuda),False
++        return torch.empty_like(source,device='cpu',pin_memory=source.is_cuda and self.host_pin_memory),False
+ 
+     def clear(self):
+         with self.lock:
+@@ -220,7 +223,7 @@
+                             reused_bytes+=count if reused else 0
+                             new_host_bytes+=0 if reused else count
+                             stamp=time.perf_counter()
+-                            saved.copy_(source,non_blocking=tensor.is_cuda)
++                            saved.copy_(source,non_blocking=tensor.is_cuda and saved.is_pinned())
+                             copy_enqueue_ms+=(time.perf_counter()-stamp)*1000
+                         else:
+                             saved = source.clone()
+@@ -248,6 +251,9 @@
+                                      if source_end is not None else None),
+                 history_evictions=dict(self.evictions),
+                 host_pool_bytes=self.host_pool_bytes,host_pool_cap=self.host_pool_cap,
++                history_bytes=self.bytes,combined_bytes=self.bytes+self.host_pool_bytes,
++                combined_cap=self.max_bytes,host_pin_memory=self.host_pin_memory,
++                owner_device=str(device),
+                 pool_reused_bytes=reused_bytes,new_host_bytes=new_host_bytes,
+                 storage_allocate_ms=allocate_ms,copy_enqueue_ms=copy_enqueue_ms)
+             if new_host_bytes or reused_bytes:
+@@ -311,7 +317,7 @@
+             with torch.no_grad():
+                 for key, name, start, end, saved in plan:
+                     tensor = cache[key][name]
+-                    tensor[:, start:end].copy_(saved, non_blocking=tensor.is_cuda)
++                    tensor[:, start:end].copy_(saved, non_blocking=tensor.is_cuda and (saved.is_cuda or saved.is_pinned()))
+                     count = saved.numel() * saved.element_size()
+                     copied_bytes += count
+                     if saved.is_cuda: device_read_bytes += count
+@@ -494,6 +500,7 @@
+ def journal():
+     import os
+     return UndoJournal(max_entries=32, history_frames=128, host_pool_bytes=8*1024**3,
++                       host_pin_memory=False,
+         max_bytes=int(os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_MB','12288'))*1024**2,
+         host=os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST','1').strip().lower() not in ('0','false','no','off'))
+ 

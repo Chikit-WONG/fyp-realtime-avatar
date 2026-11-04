@@ -1,0 +1,56 @@
+{
+  "qualifies_for_GPU": true,
+  "gpu_used": false,
+  "payload_sha256": "835ca0ff9729cdec5c70f133550fa202da45b2b9eb5c9f2acf937594b2bdf3b1",
+  "arms": {
+    "AL": "55da6270ed1f4ea83b401e5c879a16eae8fe48514a481fbbe0c888281704da16",
+    "AM": "7e52c09db49bae9d712503ad2efa42d8543ebc50c16e2ddfd9fddea584ac4623"
+  },
+  "worker_tests": {
+    "AL": 323,
+    "AM": 336
+  },
+  "gateway_tests_per_arm": 38,
+  "GPU_skipped": {
+    "AL": 15,
+    "AM": 18
+  },
+  "new_pageable_CPU_cases": 13,
+  "new_pageable_GPU_cases": 3,
+  "browser_FPS": [
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "epoch": 1793797442.257733,
+  "patch_replication": {
+    "passed": true,
+    "patched_sha256": "a47d50ffdc86063e21679dd3f2ea81aea2b4dd56fbad62ee8bbe8822d812f8a4",
+    "base_sha256": "45aae79d96f2a140720ba8d52cf0e115caa71bfa664d3eb30948939c2590c112",
+    "patch_sha256": "573ff2b1f425ed894b54cb9fceccc2896efbbf755a1e6f7c4aab7e6af4b8a26d",
+    "gpu_used": false,
+    "old_tree_unchanged": true
+  },
+  "launch_tests": 8,
+  "controller_tests": 9,
+  "port_tests": 8,
+  "actual_chromium_navigations": 20,
+  "scope": "AL unchanged baseline; AM explicit blocking pageable host fallback. Actual HPC3 two Conda HTTP and renderer CPU suites passed. GPU-only byte equality and actual continuity await allocated test.",
+  "preserved": [
+    "models/weights",
+    "gesture duration and ownership",
+    "gateway deadlines",
+    "both owner threads and exact KV/scales",
+    "scene and played prefix",
+    "32GiB combined history/pool ceiling",
+    "16GiB device history cap and10GiB free headroom",
+    "128 source frames and32entries",
+    "8GiB unused host pool ceiling"
+  ],
+  "known_limits": [
+    "Pageable allocation/copy can still stall; measure it, do not assume faster",
+    "GPU-only checks remain unexecuted in this package",
+    "Previous terminal no-RTP intervals need separate verification; no claim this single fix solves all continuity"
+  ]
+}

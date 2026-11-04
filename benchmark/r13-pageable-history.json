@@ -1,0 +1,53 @@
+{
+  "base": "AL",
+  "candidate": "AM",
+  "change": "Pageable host fallback snapshots with explicit blocking transfers; same bounded exact-shape reuse pool. Default direct constructors retain pinned behavior.",
+  "evidence": {
+    "job": "794705",
+    "arm": "AL",
+    "call": "pair-2",
+    "run": "v-20261103-112636-bbc47fb5",
+    "source_first": 3353,
+    "stage": 409,
+    "producer_allocate_ms": 4044.937354978174,
+    "consumer_allocate_ms": 4007.1592847816646,
+    "new_bytes_per_owner": 3178137600,
+    "display_hold_ms": 3749.9
+  },
+  "unchanged": [
+    "models",
+    "GPU device history cap and headroom",
+    "32GiB combined history/pool cap",
+    "8GiB unused pool cap",
+    "128 source frames and32entries",
+    "action ownership/duration",
+    "paired exact KV/scales",
+    "scene/prefix/owner locks and fences",
+    "gateway deadlines and80ms old audio tail"
+  ],
+  "risk": "Pageable allocation and blocking transfer may add latency, page-fault overhead, and restore cost; must measure actual GPU outcome. No continuity success assumed.",
+  "reference": "https://docs.pytorch.org/docs/main/notes/cuda.html",
+  "qualification": false,
+  "job": "799555",
+  "reservation": "r-0df33708d9cf435c9dc6b95bb401497b",
+  "payload_sha256": "835ca0ff9729cdec5c70f133550fa202da45b2b9eb5c9f2acf937594b2bdf3b1",
+  "status": "PENDING Priority",
+  "suite": {
+    "per_arm_warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "sequence": [
+    "AL formal",
+    "AM formal",
+    "STOP"
+  ],
+  "CPU_qualified": true,
+  "GPU_outcome": null,
+  "max_cost_cny": "14.400000",
+  "cumulative_settled_cny": "309.584675",
+  "other_reserved_cny": "39.600000",
+  "worst_with_all_reservations_cny": "363.584675",
+  "old_versions_preserved": true
+}
