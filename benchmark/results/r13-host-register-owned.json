@@ -1,0 +1,261 @@
+{
+  "AL": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6951467754451049,
+          "run": "v-20261105-015233-179ccb21",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        },
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6951496875940930,
+          "run": "v-20261105-015233-179ccb21",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6951572824814149,
+          "run": "v-20261105-015233-179ccb21",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1793815194223734211",
+            "historical_command": "1793815194223734211",
+            "release_id": "1793815196534308682",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 5089,
+              "command_id": "1793815196534308682",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 721,
+              "first_index": 5937,
+              "end_index": 5945,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5099,
+              "command_id": "1793815196534308682",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 722,
+              "first_index": 5945,
+              "end_index": 5961,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5110,
+              "command_id": "1793815196534308682",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 723,
+              "first_index": 5961,
+              "end_index": 5969,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5120,
+              "command_id": "1793815196534308682",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 724,
+              "first_index": 5969,
+              "end_index": 5977,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 6951619295313300,
+          "run": "v-20261105-015233-179ccb21",
+          "version": 1,
+          "command_id": "1793815194223734211",
+          "release_id": "1793815196534308682"
+        }
+      ],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6951651885065651,
+          "run": "v-20261105-015233-179ccb21",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  },
+  "AN": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6952455160513741,
+          "run": "v-20261105-021031-878f6f54",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6952529208652012,
+          "run": "v-20261105-021031-878f6f54",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 6952606546388766,
+          "run": "v-20261105-021031-878f6f54",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "stress-early": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  }
+}

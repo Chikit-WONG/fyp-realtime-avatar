@@ -10,9 +10,9 @@ The first paired r13 pilot kept the original playback policy. Pacing left the ol
 
 Disabling active idle gestures made the listening periods quieter. Abrupt hand motion still appeared at an answer ending. [Three paired calls, latency and video](docs/R13_IDLE_GESTURES.md)
 
-Latest AL/AM comparison still has freezes. [Paired video](assets/demos/r13-pageable-AL-AM-full.mp4) · [AM complete counterexample](assets/demos/r13-pageable-AM-pair3-full.mp4) · [Results and next fix](docs/R13_TRANSITION_PILOT.md#pageable-history-result)
+Latest **AL/AN job800074 completed; both still fail continuity.** [Original-speed paired video](assets/demos/r13-host-register-AL-AN-full.mp4) · [AN complete counterexample](assets/demos/r13-host-register-AN-pair1-full.mp4) · [Whole-call results](docs/R13_TRANSITION_PILOT.md#host-register-result)
 
-Job 799744 failed during TTS startup before recording; its GPUs are released. The independent startup repair passed CPU checks, and AL/AN job **800074** has started. The compute-node link check passed; comparison results are pending. Settled CNY317.79; maximum CNY371.79 including all reservations.
+Job800074 released its GPUs. AN uses the verified host-register allocator, but a new snapshot still takes1.14s to allocate and formal interruption freezes remain0.55–0.77s. AO passed CPU admission; [AN/AO job800383](benchmark/r13-segmented-host.json) is normally queued for six calls per arm, recorded and stopped autonomously. Settled cost is CNY324.04; all reservations bring the maximum to CNY378.04. No AO GPU result yet.
 
 This private team repository contains **editable historical demo sources under [demos/](demos/README.md)**, alongside the public comparison interfaces, evaluation tools and demonstration videos. Teammates can clone, inspect and change the r13 gateway, generator, browser and HPC3 adaptation, plus the historical comparison applications. Conda installations, model weights, private reference voices and live job state stay outside Git. Follow the [source guide](demos/README.md) and [run guide](docs/RUN_DEMOS.md); source availability does not remove the need to install dependencies and validate a fresh GPU allocation.
 

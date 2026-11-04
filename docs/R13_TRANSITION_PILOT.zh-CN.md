@@ -369,3 +369,23 @@ AM确实使用了普通内存：最大分配耗时降到34毫秒，但阻塞复�
 新增4项语音启动检查、两版各324项worker及38项网关检查、真实分配器wrapper、四通20FPS CPU WebRTC均通过；每版17项GPU专用检查仍待执行。**800074已开始运行**，[计算节点的模型加载前链接检查已通过](../benchmark/results/r13-tts-link-runtime.json)，共享服务正在加载，尚无AL／AN结果。预排AL正式组、AN正式组和STOP，每组1次预热、3次正式及早晚插话各1次。节点自行录制双方声音和全部等待，最多120分钟退出。这次修复的是启动依赖，尚无新的连续性结果。
 
 首次提交遇到HPC3账户查询超时；确认本线空队列后复用同一预算预留补交成功，没有新建重复预留或并行作业。累计已结算 **317.79元**，含全部预留最高 **371.79元**，低于500元上限。此前AL／AM的反例和可播放录像仍是最新完整对照。
+
+
+<a id="并行锁页实测"></a>
+## 并行锁页实测 · 800074
+
+**AL／AN共12通完成，两版仍未通过。** 6正式、4早晚追加、2预热保留双方声音和全部等待。TTS已在计算节点正常启动。六个子进程回收、GPU释放，3129秒实际6.258元，累计324.044675元；95个导出文件SHA通过。
+
+实际worker确认AL为native false/1线程，AN为host-register true/8线程，两版各290项GPU检查通过。正式插话后停顿AL0.600～0.817秒、AN0.550～0.767秒；AN第一正式源时间前跳0.60秒。普通首声中位数AL／AN为2.697／2.562秒，恢复首声3.662／3.721秒。固定组序和不同回答不能证明稳定总体改善。
+
+整通检查发现AL第一正式最后普通回答在68.8545～71.9044秒停3.050秒，源2040→2041，服务端发帧间隔3.059秒；随后另停1.017秒并源前跳1.40秒。run `v-20261105-015233-179ccb21`、generation5、stage250 first2041/16帧对应liveact.log2342/2343：两owner新锁页分配3.489／3.483秒，复制入队52.6／51.3ms。AN第一正式首答停0.883秒；run `v-20261105-021031-878f6f54`、generation2、stage86 first697/16帧对应1345/1346行：分配1.140／0.983秒，复制入队50.0／123.5ms。每个owner当时有4.944GB闲置池，但形状不匹配新3.178GB快照。这些是实际墙钟时间，不是纯GPU或DMA时间；后续其他停顿仍须分别归因。
+
+两版各17次ACK之前都有两条完成恢复记录。AL提前插话实际接管手势并完成32+8帧收手，但仍源前跳0.85秒且再次抬手；AN本轮没有触发该分支，不能称两版都验证了接管。整通没有未知帧或终止前无回调反例，不代表历史尾部故障已消失。源前跳包含正常50ms步长。先审看18张匿名完整区间／尾部，再审看4张密集反例；尚非独立人工完整原速声画或物理麦克风扬声器验收。
+
+[原速15段并排](../assets/demos/r13-host-register-AL-AN-full.mp4) · [听右侧AN](../assets/demos/r13-host-register-AL-AN-right-audio.mp4) · [AL第一正式整片](../assets/demos/r13-host-register-AL-pair1-full.mp4) · [AN第一正式整片](../assets/demos/r13-host-register-AN-pair1-full.mp4)。精确PCM拼接偏移0ms；完整双声混音在48kHz核对相关性≥0.99997，编码延迟21.333ms，全片解码通过。[结果](../benchmark/results/r13-host-register-result.json) · [整通路径](../benchmark/results/r13-host-register-full-call.json) · [逐轮CSV](../benchmark/results/r13-host-register-per-turn.csv)。
+
+**下一独立候选AO以AN为基线。** 只把主机fallback的同一dirty-range并集拆成2个latent长度的小段，让较小闲置缓冲可拼出大快照；默认直接构造仍不分段，显存快照、精度、复制围栏、已播前缀、动作时长、32GiB合计／8GiB闲置池、每GPU16GiB历史／10GiB空闲、128源帧／32条上限均保留。小段增加复制次数，必须实测完整等待及复制开销。缩小张量的CPU重现显示14→18 latent形状变化可复用两个较小快照，不代表GPU时间。[AN后补丁](../benchmark/candidates/r13-segmented-host.patch) · [测试](../benchmark/candidates/test_r13_segmented_host.py) · [LF实际应用核对](../benchmark/results/r13-segmented-host-patch-proof.json)。逐命令使用`git -c core.autocrlf=false -c core.eol=lf apply`，未改全局Git设置。独立r1的旧TTS目录前缀在CPU阶段拒绝了新命名空间，失败保留；r2绑定确切新缓存目录并拒绝其他目录，没有为此使用GPU。
+
+AN/AO 实际 CPU 准入分别通过 324/347 项 worker、各 38 项网关，17/19 项 GPU 专用检查留待分配硬件。入口 8、控制器 13、端口 8、20 次真实 Chromium 导航、allocator 实际 dispatch、5 项 TTS 检查及两套真实 HTTP 环境通过。首轮合成浏览器预热在 50 个回调后视频/RTP 停止，声音/控制继续，原因未证实；完全不改代码和阈值的串行四通复核均为 20FPS，CPU 子进程已回收。[CPU 证据含保留的失败](../benchmark/results/r13-segmented-host-cpu.json)。
+
+**800383 是本线唯一活动作业，已正常排队。** AN formal、AO formal、STOP 及实际 Slurm 入口已逐项核实；每版 1 预热、3 正式、早晚各 1 通。节点录下双方声音及全部等待，7140 秒软限、7200 秒硬限自行退出。本轮最多 14.40 元，全部预留 54 元，最坏累计 378.044675 元，低于 500 元。[冻结协议与绑定](../benchmark/r13-segmented-host.json)。尚无 AO GPU 效果结果。监视器仅在终态空队列后结算导出，不续租。

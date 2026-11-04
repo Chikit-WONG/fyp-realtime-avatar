@@ -1,0 +1,661 @@
+{
+  "job": "800074",
+  "accepted": false,
+  "status": "COMPLETED",
+  "gpu_released": true,
+  "queue_empty": true,
+  "all_children_reaped": true,
+  "elapsed_seconds": 3129,
+  "actual_cost_cny": "6.258000",
+  "settled_cny": "324.044675",
+  "other_reserved_cny": "39.600000",
+  "files_sha_verified": 95,
+  "archive_sha256": "38409b330a76858cf73146db020883ca4e82e060cac5fb81a6bf5fb41575ad7e",
+  "recordings": 12,
+  "formal": 6,
+  "held_out": 4,
+  "warmup": 2,
+  "duplex_all_passed": true,
+  "summary": {
+    "AL": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.697,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.856,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.296,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.39,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.529,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.563,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.662,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.806,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.7775,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.9145,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 1.9899999999999998,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.146,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5295000000000001,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.5305,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.8689999999999998,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.0115,
+          "n": 2
+        }
+      }
+    },
+    "AN": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.5614999999999997,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.705,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 1.821,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 1.954,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.609,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.564,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.721,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.882,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.5715,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.7325,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.336,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.4699999999999998,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.519,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.542,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.5599999999999996,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.7145,
+          "n": 2
+        }
+      }
+    }
+  },
+  "per_call": {
+    "AL": {
+      "warmup": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 2983.2,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": []
+      },
+      "pair-1": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 3049.9,
+        "source_advances_at_least_500_ms": [
+          {
+            "start_ms": 72021.1,
+            "end_ms": 72071.1,
+            "display_gap_ms": 50.0,
+            "callback_gap_ms": 50.0,
+            "source_advance_ms": 550.0,
+            "source_indices": [
+              2045,
+              2056
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 50.572,
+            "crossed_boundaries": []
+          },
+          {
+            "start_ms": 72737.7,
+            "end_ms": 73754.3,
+            "display_gap_ms": 1016.6,
+            "callback_gap_ms": 1016.6,
+            "source_advance_ms": 1400.0,
+            "source_indices": [
+              2080,
+              2108
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 1016.95,
+            "crossed_boundaries": []
+          }
+        ],
+        "interrupt_restore_ms": [
+          90.75156878679991
+        ]
+      },
+      "pair-2": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 1566.6,
+        "source_advances_at_least_500_ms": [
+          {
+            "start_ms": 72069.6,
+            "end_ms": 72086.3,
+            "display_gap_ms": 16.7,
+            "callback_gap_ms": 16.7,
+            "source_advance_ms": 550.0,
+            "source_indices": [
+              3565,
+              3576
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 51.273,
+            "crossed_boundaries": []
+          }
+        ],
+        "interrupt_restore_ms": [
+          216.74669161438942
+        ]
+      },
+      "pair-3": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 816.6,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": [
+          213.4513882920146
+        ]
+      },
+      "stress-early": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 700.0,
+        "source_advances_at_least_500_ms": [
+          {
+            "start_ms": 38428.0,
+            "end_ms": 39128.0,
+            "display_gap_ms": 700.0,
+            "callback_gap_ms": 700.0,
+            "source_advance_ms": 850.0,
+            "source_indices": [
+              5920,
+              5937
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 702.408,
+            "crossed_boundaries": []
+          }
+        ],
+        "interrupt_restore_ms": [
+          222.6494150236249
+        ]
+      },
+      "stress-late": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 649.9,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": [
+          99.62866455316544
+        ]
+      }
+    },
+    "AN": {
+      "warmup": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 416.6,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": []
+      },
+      "pair-1": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 883.2,
+        "source_advances_at_least_500_ms": [
+          {
+            "start_ms": 33670.9,
+            "end_ms": 34387.6,
+            "display_gap_ms": 716.7,
+            "callback_gap_ms": 716.7,
+            "source_advance_ms": 600.0,
+            "source_indices": [
+              1221,
+              1233
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 720.217,
+            "crossed_boundaries": []
+          }
+        ],
+        "interrupt_restore_ms": [
+          125.2232501283288
+        ]
+      },
+      "pair-2": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 766.7,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": [
+          312.1680673211813
+        ]
+      },
+      "pair-3": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 550,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": [
+          185.0961670279503
+        ]
+      },
+      "stress-early": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 683.3,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": [
+          106.70250840485096
+        ]
+      },
+      "stress-late": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 733.3,
+        "source_advances_at_least_500_ms": [],
+        "interrupt_restore_ms": [
+          149.1101887077093
+        ]
+      }
+    }
+  },
+  "formal_interrupt_gaps_ms": {
+    "AL": [
+      600,
+      700,
+      816.6
+    ],
+    "AN": [
+      716.7,
+      766.7,
+      550
+    ]
+  },
+  "capture": {
+    "AL": {
+      "reuse_events": 142,
+      "max_allocate_ms": 3488.630364648998,
+      "max_copy_enqueue_ms": 127.46228091418743,
+      "max_capture_ms": 3553.107096813619,
+      "reported_limit_violations": [],
+      "scope": "Allocation/copy-enqueue/capture wall clocks; not DMA completion or pure kernel timing. Existing logs lack per-capture combined-byte field."
+    },
+    "AN": {
+      "reuse_events": 142,
+      "max_allocate_ms": 1140.1886502280831,
+      "max_copy_enqueue_ms": 123.4606010839343,
+      "max_capture_ms": 1201.3327954337,
+      "reported_limit_violations": [],
+      "scope": "Allocation/copy-enqueue/capture wall clocks; not DMA completion or pure kernel timing. Existing logs lack per-capture combined-byte field."
+    }
+  },
+  "GPU_checks": {
+    "AL": 290,
+    "AN": 290,
+    "skipped": 0
+  },
+  "allocator": {
+    "AL": {
+      "passed": true,
+      "torch_version": "2.8.0+cu128",
+      "configuration": "backend:native",
+      "pinned_use_cuda_host_register": false,
+      "pinned_num_register_threads": 1,
+      "cuda_initialized": false,
+      "epoch": 1793814163.0127058
+    },
+    "AN": {
+      "passed": true,
+      "torch_version": "2.8.0+cu128",
+      "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+      "pinned_use_cuda_host_register": true,
+      "pinned_num_register_threads": 8,
+      "cuda_initialized": false,
+      "epoch": 1793815367.507714
+    }
+  },
+  "owned_release": {
+    "AL": [
+      {
+        "release_id": "1793815196534308682",
+        "phase0_frames": 32,
+        "terminal_frames": 8,
+        "proof": {
+          "generation_observed": true,
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      }
+    ],
+    "AN": []
+  },
+  "owner_restore_completion": {
+    "AL": "17 ACKs each preceded by2 completed restore records",
+    "AN": "17 ACKs each preceded by2 completed restore records",
+    "scope": "Ordered actual logs and original owner-thread fences; do not infer parallel restore."
+  },
+  "video": "AL-AN/r13-AL-vs-AN.mp4",
+  "right_audio_video": "AL-AN/r13-AL-vs-AN-listen-right.mp4",
+  "maximum_audio_join_offset_ms": 0,
+  "full_counterexample_videos": [
+    "r13-AL-pair1-full.mp4",
+    "r13-AN-pair1-full.mp4"
+  ],
+  "full_video_checks": [
+    {
+      "arm": "AL",
+      "source": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-register-20261105-r2\\job-800074\\step-001-AL\\captures\\pair-1\\20261104175529644.webm",
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-register-20261105-r2\\job-800074\\review\\r13-AL-pair1-full.mp4",
+      "audio_check": [
+        {
+          "at_s": 4.75,
+          "correlation": 0.9999997198468356,
+          "offset_ms": 21.333333333333332
+        },
+        {
+          "at_s": 31.555,
+          "correlation": 0.9999996835785413,
+          "offset_ms": 21.333333333333332
+        },
+        {
+          "at_s": 37.11,
+          "correlation": 0.9999996511266721,
+          "offset_ms": 21.333333333333332
+        },
+        {
+          "at_s": 64.665,
+          "correlation": 0.9999996396803178,
+          "offset_ms": 21.333333333333332
+        }
+      ],
+      "full_decode": true,
+      "scope": "Entire original recording; strongest1s audio excerpt in each temporal quarter verified at48kHz. Original speed/all waits and both voices. Encoding offset measured, not physical microphone/speaker."
+    },
+    {
+      "arm": "AN",
+      "source": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-register-20261105-r2\\job-800074\\step-002-AN\\captures\\pair-1\\20261104181247954.webm",
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-register-20261105-r2\\job-800074\\review\\r13-AN-pair1-full.mp4",
+      "audio_check": [
+        {
+          "at_s": 4.0,
+          "correlation": 0.9999996756271229,
+          "offset_ms": 21.333333333333332
+        },
+        {
+          "at_s": 29.13,
+          "correlation": 0.9999996939782339,
+          "offset_ms": 21.333333333333332
+        },
+        {
+          "at_s": 39.01,
+          "correlation": 0.9999700547927433,
+          "offset_ms": 21.333333333333332
+        },
+        {
+          "at_s": 61.89,
+          "correlation": 0.9999996575409158,
+          "offset_ms": 21.333333333333332
+        }
+      ],
+      "full_decode": true,
+      "scope": "Entire original recording; strongest1s audio excerpt in each temporal quarter verified at48kHz. Original speed/all waits and both voices. Encoding offset measured, not physical microphone/speaker."
+    }
+  ],
+  "review_scope": "18 anonymous complete interruption/tail sheets before logs;4 dense counterexample sheets after unblinding. Whole-call callback/source/RTP audit. Not independent human complete original-speed audiovisual or physical microphone/speaker acceptance.",
+  "dense_observations": [
+    "AL pair1: smiling tilted portrait held68.9-71.9s; pose changes near72.0s; open mouth then holds72.8-73.7s.",
+    "AN pair1: portrait held7.5-8.3s, eyes close8.4s and chin-touch begins8.7s.",
+    "AN pair1 interrupt: closed/downward eyes and slight smile held33.7-34.3s, opens and listens34.4s.",
+    "AL early: cheek hand held38.4-39.1s; lowers39.3s, rises again39.7-40.7s, lowers40.9s."
+  ],
+  "counterexamples": [
+    {
+      "arm": "AL",
+      "call": "pair-1",
+      "start_s": 68.8545,
+      "end_s": 71.9044,
+      "display_pause_ms": 3049.9,
+      "source_from": 2040,
+      "source_to": 2041,
+      "source_advance_ms": 50,
+      "server_emit_gap_ms": 3058.611,
+      "run": "v-20261105-015233-179ccb21",
+      "generation_from_prior_worker_ACK": 5,
+      "stage": 250,
+      "first_frame": 2041,
+      "frames": 16,
+      "capture_log_lines": [
+        2342,
+        2343
+      ],
+      "allocate_ms": [
+        3488.630364648998,
+        3483.396055176854
+      ],
+      "copy_enqueue_ms": [
+        52.569037303328514,
+        51.25027149915695
+      ],
+      "pool_unused_bytes_each": 4943769600,
+      "new_host_bytes_each": 3178137600,
+      "producer_total_ms": 3827.1530577912927
+    },
+    {
+      "arm": "AL",
+      "call": "pair-1",
+      "start_s": 72.7377,
+      "end_s": 73.7543,
+      "display_pause_ms": 1016.6,
+      "source_from": 2080,
+      "source_to": 2108,
+      "source_advance_ms": 1400,
+      "server_emit_gap_ms": 1016.95,
+      "scope": "Later separate full-call failure; not folded into the preceding allocation timer."
+    },
+    {
+      "arm": "AN",
+      "call": "pair-1",
+      "start_s": 7.4387,
+      "end_s": 8.3219,
+      "display_pause_ms": 883.2,
+      "source_from": 696,
+      "source_to": 698,
+      "source_advance_ms": 100,
+      "server_emit_gap_ms": 889.905,
+      "run": "v-20261105-021031-878f6f54",
+      "generation_from_prior_worker_ACK": 2,
+      "stage": 86,
+      "first_frame": 697,
+      "frames": 16,
+      "capture_log_lines": [
+        1345,
+        1346
+      ],
+      "allocate_ms": [
+        1140.1886502280831,
+        982.9438738524914
+      ],
+      "copy_enqueue_ms": [
+        50.03316141664982,
+        123.4606010839343
+      ],
+      "pool_unused_bytes_each": 4943769600,
+      "new_host_bytes_each": 3178137600,
+      "producer_total_ms": 1480.9460043907166
+    },
+    {
+      "arm": "AN",
+      "call": "pair-1",
+      "start_s": 33.6709,
+      "end_s": 34.3876,
+      "display_pause_ms": 716.7,
+      "source_from": 1221,
+      "source_to": 1233,
+      "source_advance_ms": 600
+    },
+    {
+      "arm": "AL",
+      "call": "stress-early",
+      "display_pause_ms": 700,
+      "source_from": 5920,
+      "source_to": 5937,
+      "source_advance_ms": 850
+    }
+  ],
+  "limitations": [
+    "Fixed AL then AN and different generated answers do not establish stable overall latency improvement.",
+    "Source advances include the normal50ms step. Old-sound natural pauses excluded from causal cancellation.",
+    "All12calls have0 unmatched identities and no>=250ms censored terminal gap; historical failures are not disproven.",
+    "AN owned-action release branch did not trigger in this run. AL early release completed32+8frames; no claim of both-arm owned-action comparison.",
+    "AN allocation still exceeds1s. CPU shape replay is not real GPU timing.",
+    "Callbacks and server emission both pause in the long counterexamples; allocation log correlation does not explain every later stall."
+  ],
+  "next": "Independent AN/AO fixed host snapshot segments target exact-shape pool miss without changing source mutation union, history caps, GPU routing, gesture timing or existing copy fences. CPU qualification in r13-segmented-host-20261105-r2; GPU pending.",
+  "updated_epoch": 1793819217.0142305
+}

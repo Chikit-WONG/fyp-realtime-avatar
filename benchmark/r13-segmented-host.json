@@ -1,0 +1,57 @@
+{
+  "candidate": "AO",
+  "baseline": "AN",
+  "deployment": "r13-segmented-host-20261105-r2",
+  "state": "PENDING",
+  "accepted": false,
+  "GPU_result": "Not yet available",
+  "binding": {
+    "job": "800383",
+    "reservation": "r-cc0eb7d13e0648d79e5837673c446474",
+    "payload_sha256": "2a931a8abda251365734466703d6e550d0b02ea071951a4da959c247f2fa15e4"
+  },
+  "revisions": {
+    "AN": "4496466353673f3fb3a7aa884cc1deccffb59228fe3f29054370cff0f18a3c06",
+    "AO": "b963ca4a9d6dfa88e91a1427c838f8101ee8847ed2cb4502f941897fa91e4bbe"
+  },
+  "change": "Partition only host fallback exact dirty ranges into2-latent segments; preserve GPU-resident snapshots and all constraints.",
+  "unchanged_files": 8,
+  "changed_files": [
+    "worker-rewind-V.py"
+  ],
+  "tests": {
+    "formal_per_arm": 3,
+    "warmup_per_arm": 1,
+    "early_per_arm": 1,
+    "late_per_arm": 1
+  },
+  "commands": [
+    "AN formal",
+    "AO formal",
+    "STOP"
+  ],
+  "soft_seconds": 7140,
+  "hard_seconds": 7200,
+  "maximum_gpus": 3,
+  "maximum_cost_cny": "14.400000",
+  "settled_cny": "324.044675",
+  "all_reserved_cny": "54.000000",
+  "worst_case_cny": "378.044675",
+  "budget_cap_cny": "500",
+  "cpu_proof": "results/r13-segmented-host-cpu.json",
+  "patch": "candidates/r13-segmented-host.patch",
+  "evidence_required": [
+    "actual host_segment_latents2 on both owner devices",
+    "combined bytes and same caps",
+    "exact KV/scale GPU restore tests and both owner completion before ACK",
+    "allocation, asynchronous copy completion and complete waits",
+    "all full-call display intervals/source advances, unknown identities and terminal gaps",
+    "owned action duration and played prefix",
+    "both voices with exact PCM joins"
+  ],
+  "prior_CPU_failure": {
+    "preserved": true,
+    "reason": "First synthetic warmup video and RTP stopped at source49 / 50 callbacks. Audio/control continued. Root cause not established. Unchanged serial four-call recheck passed 20FPS in all four calls; this does not prove the transient failure is fixed.",
+    "metrics_sha256": "5f33f329afdb8ed1ef1b8efc5f2f8ad94fc5e9848435865ae83dfd2f314f9a02"
+  }
+}

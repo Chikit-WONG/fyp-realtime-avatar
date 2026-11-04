@@ -85,7 +85,7 @@
   "job": "800074",
   "reservation": "r-4e3e70b02648404d9ffe11aae3583432",
   "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023",
-  "GPU_result": "RUNNING; compute-node pre-model TTS link check passed, no AL/AN result yet",
+  "GPU_result": "COMPLETED; 12 calls, AL/AN continuity failed. Actual allocator configurations and 290 GPU tests each verified. See result.",
   "prior_attempts": [
     {
       "job": "799744",
@@ -97,5 +97,10 @@
     }
   ],
   "startup_repair": "TTS-only read-only toolkit alias, private sampling build cache, pre-model link check; AL/AN revisions unchanged.",
-  "startup_runtime_proof": "results/r13-tts-link-runtime.json"
+  "startup_runtime_proof": "results/r13-tts-link-runtime.json",
+  "state": "COMPLETED",
+  "gpu_released": true,
+  "actual_cost_cny": "6.258000",
+  "result": "results/r13-host-register-result.json",
+  "settled_total_cny": "324.044675"
 }

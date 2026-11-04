@@ -1,0 +1,78 @@
+--- a/worker-rewind-V.py
++++ b/worker-rewind-V.py
+@@ -35,6 +35,25 @@
+     return tuple(merged)
+ 
+ 
++def host_snapshot_ranges(ranges, frame_len, segment_latents):
++    """Partition host snapshots only; cover the identical mutation union."""
++    if (isinstance(segment_latents, bool) or not isinstance(segment_latents, int)
++            or segment_latents < 0):
++        raise ValueError('invalid host segment latent count')
++    if not segment_latents:
++        return tuple(ranges)
++    if isinstance(frame_len, bool) or not isinstance(frame_len, int) or frame_len <= 0:
++        raise ValueError('invalid host segment frame length')
++    width = frame_len * segment_latents
++    pieces = []
++    for start, end in ranges:
++        if start < 0 or end < start:
++            raise ValueError('invalid host snapshot range')
++        for first in range(start, end, width):
++            pieces.append((first, min(first + width, end)))
++    return tuple(pieces)
++
++
+ def merge_ranges(ranges):
+     out = []
+     for left, right in sorted(ranges):
+@@ -88,13 +107,17 @@
+ 
+ class UndoJournal:
+     """Keep a contiguous suffix; missing history must fail before any writes."""
+-    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None, host_pool_bytes=0):
++    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None, host_pool_bytes=0, host_segment_latents=0):
+         if max_entries <= 0 or max_bytes <= 0:
+             raise ValueError('journal limits must be positive')
+         if history_frames is not None and (isinstance(history_frames, bool) or not isinstance(history_frames, int) or history_frames <= 0):
+             raise ValueError('history frame horizon must be a positive integer')
+         if isinstance(host_pool_bytes,bool) or not isinstance(host_pool_bytes,int) or host_pool_bytes<0:
+             raise ValueError('invalid host pool byte limit')
++        if (isinstance(host_segment_latents, bool) or not isinstance(host_segment_latents, int)
++                or host_segment_latents < 0):
++            raise ValueError('invalid host segment latent count')
++        self.host_segment_latents = host_segment_latents
+         self.host_pool_cap=min(host_pool_bytes,max_bytes)
+         self.host_pool=[]
+         self.host_pool_bytes=0
+@@ -194,6 +217,9 @@
+             free = torch.cuda.mem_get_info(next(iter(devices)))[0] if devices else 0
+             use_device = bool(devices and not self.host and device_storage_allowed(
+                 size, resident, free, cap=self.device_cap, headroom=self.device_headroom))
++            original_ranges = ranges
++            if not use_device:
++                ranges = host_snapshot_ranges(ranges, frame_len, self.host_segment_latents)
+             # Retained history plus unused pool obeys the original byte ceiling.
+             self._trim_host_pool(self.max_bytes-self.bytes-size)
+             values, controls, device = {}, {}, None
+@@ -249,6 +275,11 @@
+                 history_evictions=dict(self.evictions),
+                 host_pool_bytes=self.host_pool_bytes,host_pool_cap=self.host_pool_cap,
+                 pool_reused_bytes=reused_bytes,new_host_bytes=new_host_bytes,
++                host_segment_latents=self.host_segment_latents,
++                snapshot_ranges=len(ranges),original_ranges=len(original_ranges),
++                snapshot_parts=sum(len(parts) for parts in values.values()),
++                owner_device=str(device),history_bytes=self.bytes,
++                combined_bytes=self.bytes+self.host_pool_bytes,combined_cap=self.max_bytes,
+                 storage_allocate_ms=allocate_ms,copy_enqueue_ms=copy_enqueue_ms)
+             if new_host_bytes or reused_bytes:
+                 import json
+@@ -493,7 +524,7 @@
+ 
+ def journal():
+     import os
+-    return UndoJournal(max_entries=32, history_frames=128, host_pool_bytes=8*1024**3,
++    return UndoJournal(max_entries=32, history_frames=128, host_pool_bytes=8*1024**3, host_segment_latents=2,
+         max_bytes=int(os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_MB','12288'))*1024**2,
+         host=os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST','1').strip().lower() not in ('0','false','no','off'))
+ 
