@@ -1,0 +1,99 @@
+{
+  "job": "794537",
+  "accepted": false,
+  "comparison_complete": false,
+  "state": "CANCELLED by operator after observed failed call",
+  "gpu_released": true,
+  "queue_empty": true,
+  "all_children_reaped": true,
+  "elapsed_seconds": 2193,
+  "actual_cost_cny": "4.386000",
+  "settled_cny": "300.714675",
+  "other_reserved_cny": "39.600000",
+  "archive_sha256": "ca865a745540414395d6eec8117cc4a04b07967df14b427e9d87f2e00cfe3319",
+  "files_sha_verified": 57,
+  "recordings": 6,
+  "formal_completed": 2,
+  "formal_failed": 1,
+  "held_out_completed": 2,
+  "warmups_completed": 1,
+  "untested": [
+    "AK"
+  ],
+  "duplex_audio_all_passed": true,
+  "failure": {
+    "phase": "AJ pair-1",
+    "reply_voice_after_interruption": null,
+    "reply_picture_after_interruption": null,
+    "terminal_no_callback": {
+      "start_ms": 45235.9,
+      "observed_end_ms": 105837.2,
+      "no_further_callback_ms": 60601.3,
+      "right_censored": true,
+      "source_advance_ms": null,
+      "last_source_known": true,
+      "definition": "No later callback before last page telemetry; no invented source advance or recovery."
+    },
+    "complete_wait_retained": true,
+    "exception": "TimeoutError: idle reserve unavailable for continuous handoff",
+    "exception_engine_line": 7696,
+    "disconnect_engine_line": 7713,
+    "time_beijing": "2026-11-03 09:32:44.788",
+    "producer_evidence": {
+      "run": "v-20261103-092924-bec9dc8c",
+      "generation": 3,
+      "stage": 179,
+      "first_frame": 1465,
+      "frames": 16,
+      "liveact_log_line": 1955,
+      "journal_capture_ms": 3538.205596152693,
+      "configure_enqueue_ms": 0.19036699086427689,
+      "decoder_gate_wait_ms": 0.00792182981967926,
+      "model_and_existing_sync_ms": 275.7345191203058,
+      "total_ms": 3814.1384040936828
+    },
+    "causal_scope": "Large journal capture stall preceded depleted listening inventory; gateway reserve wait closed the websocket and detached session. Worker continued generation while parked. Exact allocation/copy/wait breakdown inside capture unmeasured; pinned allocation is a hypothesis tested by AL, not established cause."
+  },
+  "full_call_summary": {
+    "pair-1": {
+      "max_adjacent_display_gap_ms": 2966.6,
+      "max_source_advance_ms": 150.0,
+      "terminal_gap": {
+        "start_ms": 45235.9,
+        "observed_end_ms": 105837.2,
+        "no_further_callback_ms": 60601.3,
+        "right_censored": true,
+        "source_advance_ms": null,
+        "last_source_known": true,
+        "definition": "No later callback before last page telemetry; no invented source advance or recovery."
+      }
+    },
+    "pair-2": {
+      "max_adjacent_display_gap_ms": 716.7,
+      "max_source_advance_ms": 200.0,
+      "terminal_gap": null
+    },
+    "pair-3": {
+      "max_adjacent_display_gap_ms": 633.4,
+      "max_source_advance_ms": 200.0,
+      "terminal_gap": null
+    },
+    "stress-early": {
+      "max_adjacent_display_gap_ms": 816.5,
+      "max_source_advance_ms": 150.0,
+      "terminal_gap": null
+    },
+    "stress-late": {
+      "max_adjacent_display_gap_ms": 1366.6,
+      "max_source_advance_ms": 200.0,
+      "terminal_gap": null
+    },
+    "warmup": {
+      "max_adjacent_display_gap_ms": 0,
+      "max_source_advance_ms": 0,
+      "terminal_gap": null
+    }
+  },
+  "review_scope": "19 actual sequential frame cards inspected before source logs. Audio matched recorded inputs and answer-only sound. Not independent human full-speed audiovisual or physical microphone/speaker acceptance.",
+  "next": "AL CPU qualified and started as794705; no AL GPU outcome yet. Preserve794537 incomplete AJ-only results and all old versions."
+}

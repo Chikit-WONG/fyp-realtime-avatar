@@ -1,0 +1,140 @@
+--- a/liveact_experiments/playback_rewind.py
++++ b/liveact_experiments/playback_rewind.py
+@@ -88,11 +88,16 @@
+ 
+ class UndoJournal:
+     """Keep a contiguous suffix; missing history must fail before any writes."""
+-    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None):
++    def __init__(self, *, max_entries=8, max_bytes=24 * 1024**3, host=True, device_cap=16 * 1024**3, device_headroom=10 * 1024**3, history_frames=None, host_pool_bytes=0):
+         if max_entries <= 0 or max_bytes <= 0:
+             raise ValueError('journal limits must be positive')
+         if history_frames is not None and (isinstance(history_frames, bool) or not isinstance(history_frames, int) or history_frames <= 0):
+             raise ValueError('history frame horizon must be a positive integer')
++        if isinstance(host_pool_bytes,bool) or not isinstance(host_pool_bytes,int) or host_pool_bytes<0:
++            raise ValueError('invalid host pool byte limit')
++        self.host_pool_cap=min(host_pool_bytes,max_bytes)
++        self.host_pool=[]
++        self.host_pool_bytes=0
+         self.history_frames = history_frames
+         self.evictions = {'entries': 0, 'bytes': 0, 'horizon': 0}
+         self.max_entries, self.max_bytes, self.host = max_entries, max_bytes, host
+@@ -109,12 +114,42 @@
+         with self.lock:
+             return tuple((e.stage, e.first_frame) for e in self.entries.values())
+ 
++    def _trim_host_pool(self, keep_bytes):
++        while self.host_pool and self.host_pool_bytes>max(0,keep_bytes):
++            saved=self.host_pool.pop(0)
++            self.host_pool_bytes-=saved.numel()*saved.element_size()
++
++    def _recycle_entry(self, entry):
++        # No allocation is reusable until its owning stream completed capture.
++        entry.wait()
++        if not self.host_pool_cap:
++            return
++        for parts in entry.values.values():
++            for saved in parts:
++                size=saved.numel()*saved.element_size()
++                if saved.is_cuda or size>self.host_pool_cap:
++                    continue
++                self._trim_host_pool(min(self.host_pool_cap-size,self.max_bytes-self.bytes-size))
++                if self.host_pool_bytes+size<=min(self.host_pool_cap,self.max_bytes-self.bytes):
++                    self.host_pool.append(saved)
++                    self.host_pool_bytes+=size
++
++    def _host_snapshot_storage(self, source):
++        import torch
++        for i,saved in enumerate(self.host_pool):
++            if saved.shape==source.shape and saved.dtype==source.dtype and (not source.is_cuda or saved.is_pinned()):
++                self.host_pool.pop(i)
++                self.host_pool_bytes-=saved.numel()*saved.element_size()
++                return saved,True
++        return torch.empty_like(source,device='cpu',pin_memory=source.is_cuda),False
++
+     def clear(self):
+         with self.lock:
+             for entry in self.entries.values():
+                 entry.wait()
+             self.entries.clear()
+             self.bytes = 0
++            self._trim_host_pool(0)
+ 
+     def capture(self, cache, stage, frame_len, metadata=None):
+         import torch
+@@ -147,6 +182,7 @@
+                 _, old = self.entries.popitem(last=False)
+                 old.wait()
+                 self.bytes -= old.bytes
++                self._recycle_entry(old)
+                 del old
+             tensors = [t for layer in cache.values() for name in TENSORS
+                        if (t := layer.get(name)) is not None]
+@@ -158,7 +194,11 @@
+             free = torch.cuda.mem_get_info(next(iter(devices)))[0] if devices else 0
+             use_device = bool(devices and not self.host and device_storage_allowed(
+                 size, resident, free, cap=self.device_cap, headroom=self.device_headroom))
++            # Retained history plus unused pool obeys the original byte ceiling.
++            self._trim_host_pool(self.max_bytes-self.bytes-size)
+             values, controls, device = {}, {}, None
++            reused_bytes=new_host_bytes=0
++            allocate_ms=copy_enqueue_ms=0.
+             for key, layer in cache.items():
+                 controls[key] = {name: copy.deepcopy(layer.get(name, _MISSING))
+                                  if name in layer else _MISSING for name in CONTROLS}
+@@ -172,9 +212,16 @@
+                     parts = []
+                     for start, end in ranges:
+                         source = tensor[:, start:end]
+-                        if tensor.is_cuda and not use_device:
+-                            saved = torch.empty_like(source, device='cpu', pin_memory=True)
+-                            saved.copy_(source, non_blocking=True)
++                        if not use_device and (tensor.is_cuda or self.host_pool_cap):
++                            stamp=time.perf_counter()
++                            saved,reused=self._host_snapshot_storage(source)
++                            allocate_ms+=(time.perf_counter()-stamp)*1000
++                            count=saved.numel()*saved.element_size()
++                            reused_bytes+=count if reused else 0
++                            new_host_bytes+=0 if reused else count
++                            stamp=time.perf_counter()
++                            saved.copy_(source,non_blocking=tensor.is_cuda)
++                            copy_enqueue_ms+=(time.perf_counter()-stamp)*1000
+                         else:
+                             saved = source.clone()
+                         parts.append(saved)
+@@ -199,7 +246,15 @@
+                 history_frames=self.history_frames, history_entries=len(self.entries),
+                 history_source_span=(source_end-next(iter(self.entries.values())).first_frame
+                                      if source_end is not None else None),
+-                history_evictions=dict(self.evictions))
++                history_evictions=dict(self.evictions),
++                host_pool_bytes=self.host_pool_bytes,host_pool_cap=self.host_pool_cap,
++                pool_reused_bytes=reused_bytes,new_host_bytes=new_host_bytes,
++                storage_allocate_ms=allocate_ms,copy_enqueue_ms=copy_enqueue_ms)
++            if new_host_bytes or reused_bytes:
++                import json
++                print('[FypJournalCapture] '+json.dumps(dict(stage=stage.index,
++                    first_frame=int(stage.output_frames.start),capture_ms=self.last_capture_ms,
++                    **self.last_capture_stats)),flush=True)
+             return True
+ 
+     def restore(self, cache, stage_index):
+@@ -282,7 +337,9 @@
+                         else:
+                             cache[key][name] = copy.deepcopy(value)
+             for index in suffix:
+-                self.bytes -= self.entries.pop(index).bytes
++                removed=self.entries.pop(index)
++                self.bytes-=removed.bytes
++                self._recycle_entry(removed)
+             return target.metadata
+ 
+ 
+@@ -436,7 +493,7 @@
+ 
+ def journal():
+     import os
+-    return UndoJournal(max_entries=32, history_frames=128,
++    return UndoJournal(max_entries=32, history_frames=128, host_pool_bytes=8*1024**3,
+         max_bytes=int(os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_MB','12288'))*1024**2,
+         host=os.getenv('LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST','1').strip().lower() not in ('0','false','no','off'))
+ 

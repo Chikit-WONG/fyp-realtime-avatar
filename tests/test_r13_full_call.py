@@ -29,4 +29,28 @@ class FullCallAudit(unittest.TestCase):
     def test_reverse_clock_is_rejected(self):
         with self.assertRaises(ValueError):audit([row(100,1),row(50,2)])
 
+    def test_terminal_freeze_cannot_vanish_without_next_callback(self):
+        r=audit([row(45000,1475)],observation_end_ms=105000)
+        self.assertEqual(r['events'],[])
+        self.assertEqual(r['terminal_gap']['no_further_callback_ms'],60000)
+        self.assertTrue(r['terminal_gap']['right_censored'])
+        self.assertIsNone(r['terminal_gap']['source_advance_ms'])
+    def test_stale_last_stats_do_not_invent_terminal_freeze(self):
+        self.assertIsNone(audit([row(1000,20)],observation_end_ms=900)['terminal_gap'])
+    def test_small_prediction_regression_preserves_actual_callback_order(self):
+        a,b=row(14595.4,932),row(14645.4,933)
+        a[0]['expected_display_t_ms']=14662.3;b[0]['expected_display_t_ms']=14662.1
+        r=audit([a,b]);self.assertEqual(len(r['clock_anomalies']),1)
+        self.assertEqual(r['events'],[])
+    def test_prediction_regression_cannot_hide_source_jump(self):
+        a,b=row(100,1),row(150,20)
+        a[0]['expected_display_t_ms']=160;b[0]['expected_display_t_ms']=159
+        r=audit([a,b]);self.assertEqual(r['events'][0]['source_advance_ms'],950)
+        self.assertIsNone(r['events'][0]['display_gap_ms'])
+        self.assertEqual(r['events'][0]['callback_gap_ms'],50)
+    def test_no_frames_still_records_missing_observation_interval(self):
+        r=audit([],origin_ms=50,observation_end_ms=1050)
+        self.assertEqual(r['terminal_gap']['no_further_callback_ms'],1000)
+        self.assertFalse(r['terminal_gap']['last_source_known'])
+
 if __name__=='__main__':unittest.main()

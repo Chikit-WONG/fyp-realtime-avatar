@@ -1,0 +1,55 @@
+{
+  "qualifies_for_GPU": true,
+  "gpu_used": false,
+  "payload_sha256": "c0144c8c391a479c5011886f3c4ae8180f5939d15a2c4d031f0710c8892593d3",
+  "arms": {
+    "AJ": "19792cbd0eda85445cc6b794f9d9c98d811792bd3a5e27e8f2277481f2a190a6",
+    "AL": "55da6270ed1f4ea83b401e5c879a16eae8fe48514a481fbbe0c888281704da16"
+  },
+  "worker_tests": {
+    "AJ": 311,
+    "AL": 323
+  },
+  "gateway_tests_per_arm": 38,
+  "GPU_skipped": {
+    "AJ": 13,
+    "AL": 15
+  },
+  "new_pool_CPU_cases": 12,
+  "new_pool_GPU_cases": 2,
+  "browser_FPS": [
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "epoch": 1793672416.7339625,
+  "patch_replication": {
+    "passed": true,
+    "patched_sha256": "45aae79d96f2a140720ba8d52cf0e115caa71bfa664d3eb30948939c2590c112",
+    "base_sha256": "1d22e60a3a979ebf4f5a244efc60b5747b37bcca8fcf2d8799bf6c9bb454a4d7",
+    "patch_sha256": "3a7b7515b56272a0a0639761023c43c7682ce8130a03d55cf1ffb36066ce6566",
+    "gpu_used": false,
+    "old_tree_unchanged": true
+  },
+  "launch_tests": 8,
+  "controller_tests": 9,
+  "port_tests": 8,
+  "actual_chromium_navigations": 20,
+  "scope": "AJ baseline versus AL bounded completed host snapshot reuse. Actual HPC3 CPU environments and server WebRTC qualified. No new GPU outcome.",
+  "preserved": [
+    "model and weights",
+    "active gesture and source-frame duration",
+    "gateway deadlines and finite input",
+    "exact paired GPU KV/scale and owner threads",
+    "scene and played prefix",
+    "32GiB combined retained history and unused pool ceiling",
+    "16GiB device history cap and 10GiB free headroom",
+    "128 source-frame horizon and 32 entries"
+  ],
+  "known_limits": [
+    "3.54s capture included allocation/copy/waits; pinned allocation remains a hypothesis",
+    "GPU-only exact pinned restore tests remain to run before recordings",
+    "CPU tests do not establish continuity improvement"
+  ]
+}

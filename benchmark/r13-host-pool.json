@@ -1,0 +1,43 @@
+{
+  "baseline": "AJ",
+  "candidate": "AL",
+  "job": "794705",
+  "reservation": "r-36227318d94c475db262d31a49e345de",
+  "payload_sha256": "c0144c8c391a479c5011886f3c4ae8180f5939d15a2c4d031f0710c8892593d3",
+  "accepted": false,
+  "status": "COMPLETED; analysis pending",
+  "start_beijing": "2026-11-03 10:23:09",
+  "hard_deadline_beijing": "2026-11-03 12:23:09",
+  "fixtures": "Same recorded normal/long/interrupt/recovery inputs as prior r13 tests",
+  "suite": {
+    "warmup": 1,
+    "formal": 3,
+    "early": 1,
+    "late": 1
+  },
+  "sequence": [
+    "AJ formal",
+    "AL formal",
+    "STOP"
+  ],
+  "new_cost_max_cny": "14.400000",
+  "worst_with_all_reservations_cny": "354.714675",
+  "change": "Reuse only completed host snapshots with matching shape/dtype;8GiB pool within32GiB combined original bound; retained history wins.",
+  "preserved": [
+    "model and weights",
+    "active gesture and source-frame duration",
+    "gateway deadlines and finite input",
+    "exact paired GPU KV/scale and owner threads",
+    "scene and played prefix",
+    "32GiB combined retained history and unused pool ceiling",
+    "16GiB device history cap and 10GiB free headroom",
+    "128 source-frame horizon and 32 entries"
+  ],
+  "analysis": "Audit whole calls including censored trailing no-callback intervals, then event windows. Measure actual reuse/allocate/copy/capture phases; both owner ACKs and exact restore remain required. Fixed order and variable replies do not prove overall latency improvement.",
+  "failure_794537": "AJ first recovery timed out and websocket detached; AK never recorded. All evidence retained.",
+  "end_beijing": "2026-11-03 11:37:04",
+  "gpu_released": true,
+  "elapsed_seconds": 4435,
+  "actual_cost_cny": "8.870000",
+  "cumulative_settled_cny": "309.584675"
+}

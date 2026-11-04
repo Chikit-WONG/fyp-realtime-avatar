@@ -290,14 +290,30 @@ AJ实际保留了14～16条共同历史，未出现恢复记录缺失，但这�
 
 88个导出文件SHA均通过。已审看匿名全区间和尾部抽帧、密集反例，并核对整通源帧路径；尚无独立人工完整声画验收。计时来自服务器网页注入录音及解码输出，固定组序和不同生成回答限制了总体延迟比较。
 
-**下一轮794537：AJ对照AK。** 日志显示精确回退后，首段生成还要等待约100～150毫秒补充静音。AK在现有音频锁内一次补足首段所需数据，任何GPU写入前先验证边界。两版同时加入相同的生成阶段计时，区分历史复制、等待解码器和模型执行，定位4.25秒综合耗时的来源。这是针对性候选和诊断，尚未证明修好。
+**实验794537：AJ对照AK（已停止，结果见下文）。** 日志显示精确回退后，首段生成还要等待约100～150毫秒补充静音。AK在现有音频锁内一次补足首段所需数据，任何GPU写入前先验证边界。两版同时加入相同的生成阶段计时，区分历史复制、等待解码器和模型执行，定位4.25秒综合耗时的来源。这是针对性候选和诊断，尚未证明修好。
 
-[AJ→AK补丁](../benchmark/candidates/r13-restart-prime.patch) · [两版共同计时补丁](../benchmark/candidates/r13-producer-profile.patch) · [CPU证据](../benchmark/results/r13-restart-prime-cpu.json) · [测试协议](../benchmark/r13-restart-prime.json)。在独立目录给两版应用计时补丁，仅候选应用AK补丁；文件保持LF，使用 `git -c core.autocrlf=false -c core.eol=lf apply`。实际HPC3通过AJ311／AK351项worker测试、各38项网关测试；每版13项GPU专用测试待实测。四通CPU WebRTC均显示20FPS。修正后的794537已正常排队，每版1次预热、3正式、早晚插话各1通后STOP；本次最多14.40元，含全部预留最高350.33元，仍在500元内。所有旧版保留。
+[AJ→AK补丁](../benchmark/candidates/r13-restart-prime.patch) · [两版共同计时补丁](../benchmark/candidates/r13-producer-profile.patch) · [CPU证据](../benchmark/results/r13-restart-prime-cpu.json) · [测试协议](../benchmark/r13-restart-prime.json)。在独立目录给两版应用计时补丁，仅候选应用AK补丁；文件保持LF，使用 `git -c core.autocrlf=false -c core.eol=lf apply`。实际HPC3通过AJ311／AK351项worker测试、各38项网关测试；每版13项GPU专用测试待实测。四通CPU WebRTC均显示20FPS。修正后的794537原定每版1次预热、3正式、早晚插话各1通后STOP；后来因下文的AJ恢复超时而停止。所有旧版保留。
 
 ## 启动入口修正
 
 作业 **794468** 在 **8秒** 后退出，模型尚未启动：Slurm 入口仍指向上一包目录，原有归属检查拒绝了不匹配的作业绑定。GPU已释放，本次 **0.016元**，累计 **296.328675元**。这次没有新的模型录像或延迟结果。
 
-独立 r4 包修正了入口，AJ／AK 模型代码逐字节不变。新增8项启动回归通过；在 HPC3 实际执行同一 Slurm 脚本，已进入新控制器，并在原有的“尚未分配作业”保护处退出，没有启动模型。新包完整重验通过：AJ311／AK351项worker、各38项网关、每版13项GPU专用测试跳过，四通CPU WebRTC均20FPS。作业 **794537** 继续原定对照。
+独立 r4 包修正了入口，AJ／AK 模型代码逐字节不变。新增8项启动回归通过；在 HPC3 实际执行同一 Slurm 脚本，已进入新控制器，并在原有的“尚未分配作业”保护处退出，没有启动模型。新包完整重验通过：AJ311／AK351项worker、各38项网关、每版13项GPU专用测试跳过，四通CPU WebRTC均20FPS。作业 **794537** 使用原定对照方案，未完成的结果见下文。
 
 [失败证据](../benchmark/results/r13-restart-prime-launcher-failure.json) · [入口检查](../benchmark/r13_launch_contract.py) · [回归测试](../tests/test_r13_launch_contract.py) · [r4 CPU证据](../benchmark/results/r13-restart-prime-r4-cpu.json)
+
+## 恢复超时与主机缓存复用
+
+**794537** 保存了六通 AJ 录像：首轮正式通话在打断后未能回答，其余两轮正式、早晚插话和预热完成。AK 启动期间停止，尚无对照结果。GPU 已释放，2193秒费用 **4.386元**，累计 **300.71元**。
+
+第3代生成中，从源帧1465开始的第179阶段，保存回退历史用了 **3538毫秒**，模型及已有同步275.7毫秒，解码器等待接近零。随后网关等待待机库存超时，断开会话；生成服务仍在后台继续。分配内存是否占主要时间还需细分实测，不能把整个保存时间直接归为分配。
+
+[完整失败录像](../assets/demos/r13-AJ-timeout-full.mp4) 保留原速、双方声音和全部等待。最后一次画面回调到末尾网页记录间 **60.60秒** 没有新回调。只检查相邻帧会漏掉这种一直不恢复的定格；整通检测现已补上末尾区间，并保留一次0.2毫秒显示时间预测倒退的记录。11项CPU回归通过，六通双方声音文件校验通过，57个导出文件哈希通过。此次审查为连续抽帧，尚非独立人工完整原速声画验收。
+
+新候选 **AL** 复用已完成复制的主机缓存，缓存池最多8GiB，历史与池合计仍受原32GiB上限约束，历史优先。每GPU16GiB历史、10GiB空闲保留、128源帧历史、精确KV与缩放值及归属检查不变，也不延长网关超时或缩短动作。HPC3实际环境通过AJ311／AL323项worker测试、各38项网关测试；13／15项GPU专用检查待执行。AL新增12项CPU和2项GPU测试；启动8项、控制器9项、端口8项、20次Chromium导航与四通20FPS CPU WebRTC录制通过。
+
+[证据](../benchmark/results/r13-restart-prime-timeout.json) · [逐次回答](../benchmark/results/r13-restart-prime-timeout-per-turn.csv) · [整通画面路径](../benchmark/results/r13-restart-prime-timeout-full-call.json) · [在AJ上应用AL补丁](../benchmark/candidates/r13-host-pool.patch)。
+
+作业 **794705** 已于 **11月3日北京时间10:23** 在HPC3启动，AJ／AL各1次预热、3轮正式和早晚插话各1通，最后自动STOP。最多120分钟／14.40元，累计计入全部预留最高 **354.71元**，GPU效果仍待实测。[方案](../benchmark/r13-host-pool.json) · [CPU证据](../benchmark/results/r13-host-pool-cpu.json) · [缓存复用测试](../benchmark/candidates/test_r13_host_pool.py)。在冻结AJ的独立副本上以LF换行应用AL补丁，将测试按 `test_host_pool.py` 放入原有worker测试目录。
+
+794705已于11月3日北京时间11:37完成并释放全部GPU，实际4435秒／8.87元，累计309.58元。本地监控中断后，11月4日已恢复导出与分析，目前尚无连续性结论。

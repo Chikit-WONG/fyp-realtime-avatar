@@ -12,7 +12,7 @@ Disabling active idle gestures made the listening periods quieter. Abrupt hand m
 
 Latest AI/AJ comparison still fails continuity: AJ held a normal reply for5.17s, then advanced2.90s of source video. [Results and paired videos](docs/R13_TRANSITION_PILOT.md#history-coverage-and-full-call-review) · [Watch the counterexample](assets/demos/r13-history-AI-AJ-normal-end.mp4)
 
-The next AJ/AK test is job **794537**. A stale launcher path caused 794468 to exit before model startup; the independent replacement passed an actual HPC3 entry check and CPU recording tests. [Failure and fix](docs/R13_TRANSITION_PILOT.md#launcher-correction)
+Job **794537** was stopped after AJ’s first recovery timed out; GPUs are released. A 3.54s history-capture stall preceded the gateway disconnect. AK has no result. [Full recording](assets/demos/r13-AJ-timeout-full.mp4) · [Diagnosis and next fix](docs/R13_TRANSITION_PILOT.md#recovery-timeout-and-host-buffer-reuse) **794705** completed the AJ/AL run and released its GPUs; evidence review is pending.
 
 This private team repository contains **editable historical demo sources under [demos/](demos/README.md)**, alongside the public comparison interfaces, evaluation tools and demonstration videos. Teammates can clone, inspect and change the r13 gateway, generator, browser and HPC3 adaptation, plus the historical comparison applications. Conda installations, model weights, private reference voices and live job state stay outside Git. Follow the [source guide](demos/README.md) and [run guide](docs/RUN_DEMOS.md); source availability does not remove the need to install dependencies and validate a fresh GPU allocation.
 

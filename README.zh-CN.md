@@ -12,7 +12,7 @@
 
 最新AI／AJ对照仍未通过：AJ普通回答停住5.17秒，随后源画面前跳2.90秒。[结果和并排视频](docs/R13_TRANSITION_PILOT.zh-CN.md#历史覆盖与整通复核) · [观看反例](assets/demos/r13-history-AI-AJ-normal-end.mp4)
 
-下一轮 AJ／AK 对照为 **794537**。794468 因启动入口残留旧路径，在模型启动前退出；独立新包已通过 HPC3 实际入口及 CPU 录制检查。[失败原因和修复](docs/R13_TRANSITION_PILOT.zh-CN.md#启动入口修正)
+**794537** 因 AJ 首轮恢复超时已停止，GPU 已释放。历史缓存保存停顿 3.54 秒，随后网关超时断连；AK 尚无结果。[完整录像](assets/demos/r13-AJ-timeout-full.mp4) · [原因与下一版修复](docs/R13_TRANSITION_PILOT.zh-CN.md#恢复超时与主机缓存复用) **794705** 的AJ／AL测试已结束并释放GPU，录像正在导出复核。
 
 这个私有团队仓库已在 **[demos/](demos/README.zh-CN.md) 收录可编辑的历史 Demo 源码**，同时保留公开对照接口、评测工具和展示录像。组员可以克隆后修改 r13 的网关、生成端、网页、HPC3 适配，以及其他历史对照应用。Conda 安装、权重、私人参考人声和正在运行的作业状态不放入 Git。请结合[源码说明](demos/README.zh-CN.md)和[运行指南](docs/RUN_DEMOS.zh-CN.md)使用；有源码后仍需准备依赖并验证新的 GPU 作业。
 
