@@ -1,0 +1,97 @@
+{
+  "baseline": "AO",
+  "candidate": "AP",
+  "deployment": "r13-prompt-state-20261105-r3",
+  "state": "PENDING",
+  "accepted": false,
+  "job": "800690",
+  "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c",
+  "changed_files": [
+    "worker-api-V.py",
+    "worker-demo-V.py"
+  ],
+  "unchanged_revision_files": 7,
+  "patch": "candidates/r13-prompt-state.patch",
+  "patch_proof": "results/r13-prompt-state-patch-proof.json",
+  "counterexample": "results/r13-segmented-host-result.json",
+  "cpu_failure_records": "results/r13-prompt-state-prior-cpu-failures.json",
+  "max_gpus": 3,
+  "max_seconds": 7200,
+  "max_job_cost_cny": "14.400000",
+  "settled_cny": "330.454675",
+  "other_reserved_cny": "39.600000",
+  "next_job_worst_case_cny": "384.454675",
+  "cap_cny": "500",
+  "scope": "Exact generation-owner state publication/read. No change to gateway guards, GPU precision, prefix, action durations or buffer limits. Fault injection does not establish the exact original IO cause.",
+  "reason": "Priority",
+  "binding": {
+    "job": "800690",
+    "reservation": "r-b468f9183bb8457a8980fdc6f3425d16",
+    "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c"
+  },
+  "monitor_initial_pid": 30232,
+  "CPU_qualified": true,
+  "cpu_proof": "results/r13-prompt-state-cpu.json",
+  "all_reserved_cny": "54.000000",
+  "worst_case_cny": "384.454675",
+  "queued_command_proof": {
+    "binding": {
+      "job": "800690",
+      "reservation": "r-b468f9183bb8457a8980fdc6f3425d16",
+      "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c"
+    },
+    "commands": [
+      {
+        "binding": {
+          "job": "800690",
+          "reservation": "r-b468f9183bb8457a8980fdc6f3425d16",
+          "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c"
+        },
+        "id": "20261105062558791-4e743632",
+        "op": "test",
+        "revision": "AO",
+        "digest": "b963ca4a9d6dfa88e91a1427c838f8101ee8847ed2cb4502f941897fa91e4bbe",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "800690",
+          "reservation": "r-b468f9183bb8457a8980fdc6f3425d16",
+          "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c"
+        },
+        "id": "20261105062604258-d6b34156",
+        "op": "test",
+        "revision": "AP",
+        "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "800690",
+          "reservation": "r-b468f9183bb8457a8980fdc6f3425d16",
+          "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c"
+        },
+        "id": "20261105062610135-e683d445",
+        "op": "stop"
+      }
+    ],
+    "actual_sbatch_entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-prompt-state-20261105-r3",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-prompt-state-20261105-r3/payload/window_controller.py",
+      "gpu_count": 3,
+      "hard_seconds": 7200,
+      "submitted_script_sha256": "0feccf9d0c2c2442531b546782611565091d2a76a1f5d3700245f753146cc285"
+    },
+    "verified": true
+  },
+  "soft_seconds": 7140,
+  "hard_seconds": 7200,
+  "commands": [
+    "AO formal",
+    "AP formal",
+    "STOP"
+  ],
+  "actual_GPU_result": null,
+  "review_tools": "deployment/r13-prompt-state-review-20261105-r1",
+  "no_renew": true
+}

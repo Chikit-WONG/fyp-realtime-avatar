@@ -1,0 +1,15 @@
+{
+  "r1": {
+    "failed_cpu_only": true,
+    "gpu_used": false,
+    "failure": "Actual publisher extraction fixture omitted lock and identity. Python evaluates getattr default eagerly; production StreamPromptHold has both. r1 real HTTP original observer already passed; AP 365 passed/1 failed/19 GPU skipped.",
+    "fix": "Only CPU fixture adds existing lock and identity fields. All AO/AP revision bytes identical to r1."
+  },
+  "r2": {
+    "exit": 1,
+    "output": "{\"arm\": \"A\", \"exit\": 1, \"stdout_tail\": \"\", \"error\": \"heck.stderr[-2000:]\\n                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: FULL_GATEWAY_CPU_IMPORT_OK\\n2026-11-05 06:09:49,889 INFO engine.liveact_feed: liveact burst applies to the opening chunk only\\n2026-11-05 06:09:49,889 INFO engine.liveact_feed: liveact listen burst stops when the user pause is armed\\n2026-11-05 06:09:49,889 INFO engine.listen_style: listen style on: rest pose + 4 cues, dwell 6.0-6.0s, stages 1; face cues False; host actions True, 4 cues, dwell 12.5-12.5s, stages 2\\n2026-11-05 06:09:49,889 INFO engine.listen_prefetch: listening prefetch on: generate the listening tail before playback ends\\n2026-11-05 06:09:49,889 INFO engine.listen_style: listen style on: rest pose + 4 cues, dwell 6.0-6.0s, stages 1; face cues False; host actions True, 4 cues, dwell 12.5-12.5s, stages 2\\n2026-11-05 06:09:49,889 INFO engine.motion: motion policy off; the listening pose stays in place for speech\\n2026-11-05 06:09:49,889 INFO engine.playback_lifecycle: playback lifecycle guard installed\\n2026-11-05 06:09:49,890 INFO engine.avatar_actions: avatar actions on: mapped gestures + concise custom motion\\n2026-11-05 06:09:49,894 INFO engine.tts_emotion: VoxCPM parenthesized emotion controls disabled; synthesis guard=True\\n2026-11-05 06:09:49,901 INFO engine.draft_gate: draft gate installed (min pause 400ms, min interval 300ms)\\nTraceback (most recent call last):\\n  File \\\"<string>\\\", line 1, in <module>\\n  File \\\"gateway_worker_contract.py\\\", line 204, in <module>\\n  File \\\"gateway_worker_contract.py\\\", line 182, in gateway\\n  File \\\"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/lib/python3.10/asyncio/runners.py\\\", line 44, in run\\n    return loop.run_until_complete(main)\\n  File \\\"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/lib/python3.10/asyncio/base_events.py\\\", line 649, in run_until_complete\\n    return future.result()\\n  File \\\"gateway_worker_contract.py\\\", line 159, in prompt_observation\\nAttributeError: module 'engine.playback_rewind' has no attribute 'adopt_owned_release'\\n\\n\"}\n",
+    "error": ""
+  },
+  "scope": "Legacy A arm has no owned-release observer. New fixture requires observer and expected memory transport explicitly for AO/AP qualifier only; all unchanged old HTTP policy checks remain on A/V/W. No GPU allocation or model change.",
+  "epoch": 1793830502.0537047
+}

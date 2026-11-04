@@ -1,0 +1,118 @@
+--- a/worker-api-V.py
++++ b/worker-api-V.py
+@@ -1859,6 +1859,56 @@
+         output = io.BytesIO()
+         difference.save(output, format="JPEG", quality=92, optimize=True)
+         return output.getvalue()
++
++
++class _OwnerPromptState:
++    """One complete immutable JSON snapshot, owned by the generation thread.
++
++    Attached to RunRecord so the existing bounded registry owns its lifetime.
++    Never reads a last-good disk fallback and never infers command completion.
++    """
++    def __init__(self, run_id):
++        self.run_id = run_id
++        self.owner = threading.get_ident()
++        self.lock = threading.Lock()
++        self.serialized = '{}'
++        self.sequence = 0
++
++    def publish(self, run_id, state):
++        if run_id != self.run_id or threading.get_ident() != self.owner:
++            raise RuntimeError('prompt state publication owner mismatch')
++        if not isinstance(state, dict):
++            raise ValueError('prompt state must be an object')
++        command = state.get('command_id')
++        if not isinstance(command, str) or not command.isascii() or not command.isdecimal() or len(command)>24:
++            raise ValueError('prompt state requires exact numeric command identity')
++        if type(state.get('terminal')) is not bool:
++            raise ValueError('prompt state requires explicit terminal status')
++        for key in ('stage_index', 'first_index', 'end_index'):
++            if type(state.get(key)) is not int or state[key]<0:
++                raise ValueError('prompt state requires exact nonnegative boundary')
++        if state['end_index'] < state['first_index']:
++            raise ValueError('prompt state boundaries reversed')
++        # Serialize before taking the lock. No caller-owned mutable references.
++        value = json.dumps(state, allow_nan=False, separators=(',', ':'))
++        if len(value.encode('utf8')) > 8192:
++            raise ValueError('prompt state exceeds bounded snapshot size')
++        with self.lock:
++            self.serialized = value
++            self.sequence += 1
++            sequence = self.sequence
++        print('[FypPromptStateMemory] '+json.dumps(dict(event='published', run=run_id,
++            owner_thread=self.owner, sequence=sequence, command_id=command,
++            stage_index=state['stage_index'], first_index=state['first_index'],
++            end_index=state['end_index'], terminal=state['terminal'])), flush=True)
++
++    def read(self, run_id):
++        if run_id != self.run_id:
++            raise RuntimeError('prompt state read belongs to another run')
++        with self.lock:
++            value, sequence = self.serialized, self.sequence
++        return dict(json.loads(value), state_transport='owner-memory-v1',
++                    state_run=run_id, state_sequence=sequence)
+ 
+ 
+ def _read_json_object(path: Path) -> dict[str, Any]:
+@@ -2691,6 +2741,23 @@
+             self._avatars[avatar_id] = {"avatar_id": avatar_id, "status": "preparing"}
+         threading.Thread(target=worker, name=f"mask-{avatar_id}", daemon=True).start()
+ 
++    def begin_prompt_state(self, run_id: str) -> None:
++        """Opt one live generation owner into record-bound state publication."""
++        record = self.runs.require(run_id)
++        with self._stream_prompt_lock:
++            if getattr(record, '_fyp_prompt_state', None) is not None:
++                raise RuntimeError('prompt state publisher already bound')
++            record._fyp_prompt_state = _OwnerPromptState(run_id)
++        print('[FypPromptStateMemory] '+json.dumps(dict(event='bound', run=run_id,
++            owner_thread=threading.get_ident())), flush=True)
++
++    def publish_prompt_state(self, run_id: str, state: dict) -> None:
++        record = self.runs.require(run_id)
++        publisher = getattr(record, '_fyp_prompt_state', None)
++        if publisher is None:
++            raise RuntimeError('prompt state publisher is not bound')
++        publisher.publish(run_id, state)
++
+     def publish(self, run_id: str, event: str, **payload: Any) -> None:
+         record = self.runs.require(run_id)
+         record.status = event
+@@ -3355,7 +3422,13 @@
+             try:
+                 record = self.runs.require(run_id)
+                 state_path = record.directory / "stream_prompt_state.json"
+-                state = _read_json_object(state_path) if state_path.exists() else {}
++                publisher = getattr(record, '_fyp_prompt_state', None)
++                if publisher is None:
++                    state = _read_json_object(state_path) if state_path.exists() else {}
++                else:
++                    if record.status in ('failed', 'cancelled'):
++                        raise ValueError('prompt state run is no longer live')
++                    state = publisher.read(run_id)
+             except KeyError:
+                 return jsonify(error="run not found"), 404
+             except (OSError, ValueError) as exc:
+--- a/worker-demo-V.py
++++ b/worker-demo-V.py
+@@ -3378,6 +3378,9 @@
+                         _encode_prompt(text)
+                 warmed_shot_command = hold.command_id
+ 
++            if streaming_audio and stream_prompt_path and prompt_lookahead:
++                experiment_api.begin_prompt_state(run_id)
++
+             def _publish_prompt_state(hold, stage, stage_index, event, prefetched):
+                 if not hold.command_id:
+                     return
+@@ -3411,6 +3414,7 @@
+                         status_tmp = status_path.with_suffix('.tmp')
+                         status_tmp.write_text(json.dumps(status), encoding='utf-8')
+                         status_tmp.replace(status_path)
++                        experiment_api.publish_prompt_state(run_id, status)
+                         print(f"[ActionPlan][{run_id}] {json.dumps(status)}", flush=True)
+                         hold._published_signature = signature
+                     except OSError as exc:

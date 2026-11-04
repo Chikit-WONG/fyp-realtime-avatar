@@ -14,3 +14,7 @@ demos/** -text
 # This reproduced startup patch embeds original CRLF manifest bytes.
 benchmark/candidates/r13-segmented-startup-r3.patch -text
 benchmark/candidates/segmented_startup_r3_tests/tts-link-libraries.json -text
+
+# Preserve exact qualified prompt-state fixtures and reproducible patch bytes.
+benchmark/candidates/prompt_state_tests/** -text
+benchmark/candidates/r13-prompt-state.patch -text

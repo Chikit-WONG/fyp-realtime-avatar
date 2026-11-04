@@ -1,0 +1,180 @@
+{
+  "job": "800493",
+  "status": "COMPLETED",
+  "continuity_accepted": false,
+  "gpu_released": true,
+  "queue_empty": true,
+  "children_reaped": 6,
+  "elapsed_seconds": 3172,
+  "cost_cny": "6.344000",
+  "settled_cny": "330.454675",
+  "other_reserved_cny": "39.600000",
+  "current_gpu_job": null,
+  "archive_sha256": "34d62c7f9dc555351cbd516f0526c910b18af19a3866bc9efff6046cc088f192",
+  "files_sha_verified": 96,
+  "captures": 12,
+  "complete_input_sequences": 11,
+  "formal": 6,
+  "warmup": 2,
+  "stress_captures": 4,
+  "paired_early_eligible": false,
+  "comparison_clips": 12,
+  "maximum_pcm_join_offset_ms": 0,
+  "cpu_and_gpu": {
+    "actual_GPU_tests": {
+      "AN": 290,
+      "AO": 315
+    },
+    "allocator_both": "host register true/8",
+    "AO_segmented_capture_rows": 129,
+    "AO_reuse_events": 121,
+    "AN_reuse_events": 156,
+    "AO_combined_limit_violations": [],
+    "two_restore_records_before_each_ACK": {
+      "AN": 13,
+      "AO": 12
+    }
+  },
+  "formal_interrupt_display_gap_ms": {
+    "AN": [
+      733.3,
+      649.9,
+      566.7
+    ],
+    "AO": [
+      883.3,
+      650,
+      700
+    ]
+  },
+  "formal_ordinary_voice_median_s": {
+    "AN": 2.634,
+    "AO": 2.617
+  },
+  "formal_recovery_voice_median_s": {
+    "AN": 7.281,
+    "AO": 3.242
+  },
+  "cancellation_attributable_formal": {
+    "AN": 3,
+    "AO": 2
+  },
+  "AO_formal3_source_advance_ms": 550,
+  "AO_formal3_source_indices": [
+    4222,
+    4233
+  ],
+  "AN_early_gap_ms": 3249.9,
+  "AN_early_source_indices": [
+    5808,
+    5809
+  ],
+  "allocation_max_ms": {
+    "AN": 1028.4545812755823,
+    "AO": 1399.9619632959366
+  },
+  "copy_enqueue_max_ms": {
+    "AN": 110.4177599772811,
+    "AO": 118.80876403301954
+  },
+  "AO_max_allocation_context": {
+    "run": "v-20261105-051455-4b2b3744",
+    "stage": 174,
+    "first_frame": 1433,
+    "frames": 8,
+    "owner": "cuda:0",
+    "line": 1911,
+    "copy_enqueue_ms": 118.80876403301954,
+    "capture_ms": 1539.7821022197604,
+    "idle_pool_bytes": 0,
+    "new_host_bytes": 2471884800,
+    "scope": "Allocation timer isolated, not pure GPU time; timing alone does not prove the entirety of the later1416.6ms browser freeze."
+  },
+  "AO_early_failure": {
+    "complete": false,
+    "recorded_inputs": [
+      "p02",
+      "p11",
+      "p12"
+    ],
+    "missing_input": "final p02",
+    "run": "v-20261105-051455-4b2b3744",
+    "generation": 9,
+    "release_id": "1793827298678846168",
+    "restore_ms": 94.50165927410126,
+    "actual_release_frames": [
+      40,
+      8
+    ],
+    "requested_release_frames": [
+      32,
+      8
+    ],
+    "overshoot_frames": 8,
+    "worker_terminal_seen": true,
+    "gateway_adopted": true,
+    "gateway_completion_seen": false,
+    "terminal_gap": {
+      "start_ms": 38780.4,
+      "observed_end_ms": 105950.1,
+      "no_further_callback_ms": 67169.7,
+      "right_censored": true,
+      "source_advance_ms": null,
+      "last_source_known": true,
+      "definition": "No later callback before last page telemetry; no invented source advance or recovery."
+    },
+    "last_browser_source": 5816,
+    "terminal_worker_boundary": 5841,
+    "chain": [
+      "actual owned offer/adopt/ACK",
+      "two owner restore completion records before ACK",
+      "first release state published",
+      "GET prompt-plan409",
+      "gateway force finish; audio/finish200",
+      "audio409, avatar event stream ends",
+      "replacement continuous handoff unavailable",
+      "no further video callback through recording end"
+    ],
+    "exact_409_body_recorded": false,
+    "cause_scope": "409 is emitted by the worker state-file read OSError/ValueError branch. Exact error body and filesystem cause were not recorded. End-of-job state file is valid and contains the matching terminal release; do not claim a proved non-atomic writer or NFS root cause.",
+    "http409_records": [
+      {
+        "line": 4176,
+        "text": "INFO:werkzeug:127.0.0.1 - - [05/Nov/2026 05:20:48] \"\u001b[31m\u001b[1mGET /api/runs/v-20261105-051455-4b2b3744/prompt-plan HTTP/1.1\u001b[0m\" 409 -"
+      },
+      {
+        "line": 4919,
+        "text": "INFO:werkzeug:127.0.0.1 - - [05/Nov/2026 05:21:39] \"\u001b[31m\u001b[1mGET /api/runs/v-20261105-051455-4b2b3744/prompt-plan HTTP/1.1\u001b[0m\" 409 -"
+      },
+      {
+        "line": 5086,
+        "text": "INFO:werkzeug:127.0.0.1 - - [05/Nov/2026 05:22:58] \"\u001b[31m\u001b[1mGET /api/runs/v-20261105-052249-bb5ba066/prompt-plan HTTP/1.1\u001b[0m\" 409 -"
+      }
+    ]
+  },
+  "unknown_callback_identities": {
+    "AN": 0,
+    "AO": 3
+  },
+  "unknown_scope": "AO warmup2 and late1 retain unknown identity; never join through guessed adjacent source frames.",
+  "visual_review": {
+    "blind_cards": 18,
+    "identified_dense_cards": 4,
+    "independent_human_complete_original_speed_av": false,
+    "physical_microphone_speaker": false
+  },
+  "limits": [
+    "Source advances include normal50ms step.",
+    "Fixed arm order and generated answers differ; no stable overall latency improvement claim.",
+    "Asynchronous copy enqueue is not DMA completion; model_and_existing_sync_ms includes queued work.",
+    "AN original capture logs omit combined bytes and explicit owner device; AO observed limits apply only to recorded events.",
+    "Range count logging is not per-token coverage; actual both-owner exact GPU tests are separate evidence.",
+    "AO early remains incomplete, excluded from matched summaries; no invented recovery."
+  ],
+  "next_candidate": {
+    "name": "AP",
+    "baseline": "AO",
+    "scope": "RunRecord-bound immutable state published by generation owner; original gateway semantics and file diagnostic writer remain. CPU injected read failures exercise the failure class, not the exact800493 I/O cause."
+  },
+  "updated_epoch": 1793830528.514951
+}

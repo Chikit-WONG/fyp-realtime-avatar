@@ -10,9 +10,11 @@
 
 关闭主动待机手势后，等待画面更安静，回答收尾仍会出现突然的手部动作。[三轮并排视频和延迟结果](docs/R13_IDLE_GESTURES.zh-CN.md)
 
-最新 **AL／AN作业800074已完成，两版仍未通过连续性验收。** [原速并排视频](assets/demos/r13-host-register-AL-AN-full.mp4) · [AN完整反例](assets/demos/r13-host-register-AN-pair1-full.mp4) · [整通结果](docs/R13_TRANSITION_PILOT.zh-CN.md#并行锁页实测)
+最新 **AN／AO作业800493已完成，仍未通过连续性验收。** 六通正式完整，但AO提前插话至少67.17秒无新画面，最后问题未注入。[原速配对视频](assets/demos/r13-segmented-host-AN-AO-full.mp4) · [AO提前插话失败全片](assets/demos/r13-segmented-host-AO-early-failure-full.mp4) · [整通证据](docs/R13_TRANSITION_PILOT.zh-CN.md#分段快照实测)
 
-800074 仍是最新完整对照，AN 正式打断仍停 0.55～0.77 秒。[800383 在模型启动前失败](benchmark/results/r13-segmented-host-800383-failure.json)，GPU 已释放，费用 0.066 元，没有 AN/AO 结果。独立 r3 保持模型代码不变，全部 CPU 准入已通过。[800493](benchmark/r13-segmented-host.json) 已启动，计算节点模型前链接检查通过，正在加载共享服务；AN／AO／STOP已核实，硬截止北京时间11月5日06:31:38。累计已结算324.11元，含全部预留最高378.11元；尚无AO GPU结果。
+GPU已释放，结算6.344元，96文件SHA通过。AO分段实际生效，分配停顿及0.55秒源前跳仍存在；累计结算330.45元。独立AP验证由生成拥有者发布精确状态，保留网关归属和已播边界检查。[当前CPU资格及有界作业状态](benchmark/r13-prompt-state.json)。CPU注入读取失败不等于确认原始I/O根因，更不代表连续性改善。
+
+唯一下一作业 **800690正常排队（Priority）**，AO／AP／STOP及实际Slurm入口已核实。全部CPU准入及四通20FPS WebRTC通过，CPU子进程已回收。含全部预留最高 **384.454675元**，低于500元上限；尚无AP GPU效果。
 
 这个私有团队仓库已在 **[demos/](demos/README.zh-CN.md) 收录可编辑的历史 Demo 源码**，同时保留公开对照接口、评测工具和展示录像。组员可以克隆后修改 r13 的网关、生成端、网页、HPC3 适配，以及其他历史对照应用。Conda 安装、权重、私人参考人声和正在运行的作业状态不放入 Git。请结合[源码说明](demos/README.zh-CN.md)和[运行指南](docs/RUN_DEMOS.zh-CN.md)使用；有源码后仍需准备依赖并验证新的 GPU 作业。
 

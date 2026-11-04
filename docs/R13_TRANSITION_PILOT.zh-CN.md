@@ -401,3 +401,33 @@ AN/AO 实际 CPU 准入分别通过 324/347 项 worker、各 38 项网关，17/1
 **800493是本线唯一活动作业，北京时间11月5日04:31:38已获卡RUNNING。** ACD1-55计算节点实际模型前链接检查已通过，使用项目内普通库文件，sampling SHA与CPU准入完全相同；正在加载共享服务，暂无AN/AO比较结果。此前失败节点是ACD1-33，不能称所有节点toolkit布局相同。[计算节点证据](../benchmark/results/r13-segmented-startup-r3-runtime.json)。Slurm硬截止06:31:38，控制器软截止06:30:38。 实际Slurm入口与AN formal／AO formal／STOP逐项核实，绑定冻结包。每版仍为1预热、3正式、早晚各1通。节点自行录制双方声音及全部等待，7140秒软限、7200秒硬限退出；唯一隐藏监视器以OS锁约束，只在终态释放后结算导出。累计324.110675元、全部预留54元，最高378.110675元，低于500元。这是启动修复及尚待实测的AN/AO对照，不代表连续性通过。
 
 另修复现有本机播放器中800074与799555两组共30个章节缺少起点的问题，按已测25FPS片段帧数补齐，保留27组对照和完整反例入口。JavaScript选择逻辑逐章节核对跳转位置均有效，没有重编视频或音轨，也不算独立声画验收。
+
+
+<a id="分段快照实测"></a>
+## 分段主机快照实测 · 800493
+
+**AN／AO仍未通过连续性验收。** 六通正式录制完整，但12通捕获中仅11通输入序列完整。AO提前插话在第三次注入后超时，最后普通问题未发送；保留整通作为失败证据，不进入配对比较。两通预热与其余三通早晚追加单独记录。800493运行3172秒、结算6.344元，GPU已释放、六子进程回收；96文件及归档SHA通过，累计结算330.454675元。
+
+正式插话的画面停顿AN为0.567～0.733秒、AO为0.650～0.883秒。AO第三正式源4222→4233前跳0.55秒，包含正常50ms步长。普通首声中位数2.634／2.617秒，恢复7.281／3.242秒；可归因停声样本3／2条。固定组序和不同生成回答只能得到描述统计，不能证明稳定总体改善。AO三次帧身份仍未知（预热两次、晚插话一次），未凭猜测接合。
+
+AO两个设备实际使用2-latent分段，129条捕获日志、121次复用，已记录事件未发现combined／pool上限违规。两版allocator均true／8，实际GPU检查AN290／AO315项通过。AN13个、AO12个接受ACK前各有两条resident恢复完成记录；旧AN捕获日志不含显式owner_device和combined字节，不能声称完整测得每次线程身份或上限。分段数量也不是逐token端点证明，精确KV／scale GPU测试是另一项证据。
+
+分配卡顿仍在。AO最大分配1399.962ms，复制入队118.809ms、capture1539.782ms，对应run `v-20261105-051455-4b2b3744`、stage174、first1433、8帧、cuda0、liveact.log1911；另一owner在line1909分配1266.459ms。闲置池为0，新主机字节2471884800，combined20834457600。AO第一正式后续source1448→1453停1416.6ms，不能只凭时长相近把整段归因于前面的capture。AN提前插话source5808→5809还停3249.9ms。分配墙钟不是纯GPU时间，复制入队不是DMA完成。
+
+最严重反例是AO提前插话：**截至录制结束至少67.1697秒没有下一次显示回调**，恢复时间未知。run `v-20261105-051455-4b2b3744`、generation9、release1793827298678846168已offer、adopt，双owner恢复完成后ACK，restore94.502ms。worker实际生成40+8帧收手／聆听，保留了块边界产生的8帧延长，terminal边界5841；浏览器最后只到5816。真实`/prompt-plan` GET返回409，原网关失败关闭，后续audio被拒绝，再回答无法获得continuous session。回调、RTP解码／接收帧数及字节同时停止，采样覆盖66.9999秒，而音频遥测继续。worker有terminal，但网关没有complete。AN提前插话实际32+8帧完成，不能把AO也称为完整早插话对照。
+
+409来自worker状态文件读取错误分支，具体错误正文未保存，最终诊断文件有效且release正确。写入方原本已使用临时文件替换，因此**尚未确定具体I/O根因**，不能称为已证实非原子写、NFS故障或worker未计算终态。两版全run的prompt-plan409日志分别1／3条。
+
+[整通结果](../benchmark/results/r13-segmented-host-result.json) · [全部显示间隔、源前跳和未恢复尾部](../benchmark/results/r13-segmented-host-full-call.json) · [逐轮计时](../benchmark/results/r13-segmented-host-per-turn.csv) · [实际分段证据](../benchmark/results/r13-segmented-host-segments.json)。
+
+[12段配对，听AN](../assets/demos/r13-segmented-host-AN-AO-full.mp4) · [听AO](../assets/demos/r13-segmented-host-AN-AO-right-audio.mp4) · [AN提前插话整片](../assets/demos/r13-segmented-host-AN-early-full.mp4) · [AO第一正式整片](../assets/demos/r13-segmented-host-AO-pair1-full.mp4) · [AO提前插话失败整片，含全部停流等待](../assets/demos/r13-segmented-host-AO-early-failure-full.mp4)。全部原速、双方声音和等待均保留；12段配对2840帧／25FPS，共113.6秒，精确PCM拼接漂移0ms。全片48kHz混音相关性≥0.999998，AN早插话实测源至导出偏移18ms、AO两片21.333ms，静音尾部同样保留，全片解码通过。既有播放器保留28组对照、393章节。已审看18张匿名区间／尾部图及4张具名密集反例；不是独立人工完整原速声画验收，也不是物理麦克风／扬声器实测。
+
+### 独立AP候选：拥有者发布精确动作状态
+
+AP以AO为逐字节不变基线，仅改`worker-api-V.py`及`worker-demo-V.py`。生成拥有线程在原诊断文件写入成功后，把有界不可变JSON发布到既有RunRecord；读取接口直接读取该run精确内存状态，不推断terminal、不拿无关旧文件兜底。日志保留run、command、owner线程、sequence和stage／源边界。网关逐字节不变，仍要求正确release、显式terminal及已播end边界，归属未知、failed／cancelled和超时仍失败。GPU状态、KV／scale、已播前缀、动作、队列、全部内存上限及80ms旧音尾未改。写入失败仍可能存在；AP针对读取依赖，不等于修好全部状态／存活问题或分配停顿。
+
+[两文件补丁](../benchmark/candidates/r13-prompt-state.patch) · [独立LF应用及源码证明](../benchmark/results/r13-prompt-state-patch-proof.json) · [测试及审查工具](../benchmark/candidates/prompt_state_tests)。实际应用后九文件与冻结AP一致；移除两处发布调用后demo AST等于AO。CPU注入无效、不可读取及删除文件，验证的是已观察错误类别，不是精确复现800493当时的文件系统原因。真实两Conda HTTP使用原网关观察者：AO遇409失败关闭；AP同时等terminal与已播5841后才释放归属。
+
+r1 CPU提取的发布器夹具遗漏了生产对象已有的lock／identity；r2又把新观察器测试误用于没有此接口的旧A路径。失败记录均保留，未占GPU。独立r3显式要求AO／AP运行观察器并核对预期内存传输，旧A／V／W的原HTTP检查仍完整执行，各草稿AO／AP源码逐字节一致。最终CPU资格与新作业绑定见[AP协议](../benchmark/r13-prompt-state.json)；CPU通过不代表画面通过。
+
+最终独立r3 CPU通过AO349／AP366 worker、网关各38项。AO跳过19项GPU专用及17项AP专用，AP跳过19项GPU专用。入口8、控制器13、端口8、20次实际Chromium导航、15项TTS链接／完整性检查、实际allocator dispatch、旧A／V／W路径及四通20FPS CPU WebRTC均通过，真实CPU子进程已回收。**800690是本线唯一作业，正常PENDING Priority**，远端真实Slurm入口及AO formal／AP formal／STOP已核实。每版1预热、3正式、早晚各1；普通3H100，7140秒软限／7200秒硬限，最高14.40元。已结算330.454675元，加全部54元预留，最坏384.454675元。唯一隐藏monitor有OS锁，只在终态空队列后结算导出，不续租、不按预计开始时间唤醒。尚无AP GPU结果。

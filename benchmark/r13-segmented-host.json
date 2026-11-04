@@ -2,9 +2,9 @@
   "candidate": "AO",
   "baseline": "AN",
   "deployment": "r13-segmented-host-20261105-r3",
-  "state": "RUNNING",
+  "state": "COMPLETED",
   "accepted": false,
-  "GPU_result": "No AN/AO effect measurement yet; actual compute-node pre-model linker check passed.",
+  "GPU_result": "Formal6 complete; AO early incomplete and excluded. Source jumps, allocation stalls and at least67.17s terminal no-video remain. See result.",
   "binding": {
     "job": "800493",
     "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
@@ -34,9 +34,9 @@
   "hard_seconds": 7200,
   "maximum_gpus": 3,
   "maximum_cost_cny": "14.400000",
-  "settled_cny": "324.110675",
+  "settled_cny": "330.454675",
   "all_reserved_cny": "54.000000",
-  "worst_case_cny": "378.110675",
+  "worst_case_cny": "384.454675",
   "budget_cap_cny": "500",
   "cpu_proof": "results/r13-segmented-startup-r3-cpu.json",
   "patch": "candidates/r13-segmented-host.patch",
@@ -64,7 +64,7 @@
     "state": "FAILED",
     "evidence": "results/r13-segmented-host-800383-failure.json"
   },
-  "proposed_next_worst_case_cny": "378.110675",
+  "proposed_next_worst_case_cny": "384.454675",
   "startup_patch": "candidates/r13-segmented-startup-r3.patch",
   "startup_proof": "results/r13-segmented-startup-r3-tts.json",
   "queued_command_proof": {
@@ -124,5 +124,9 @@
     "TimeLimit": "02:00:00"
   },
   "compute_node_startup_proof": "results/r13-segmented-startup-r3-runtime.json",
-  "current_phase": "loading-shared-backends"
+  "current_phase": "loading-shared-backends",
+  "result": "results/r13-segmented-host-result.json",
+  "actual_result": "results/r13-segmented-host-result.json",
+  "completed_job_runtime_snapshot": null,
+  "next_protocol": "r13-prompt-state.json"
 }
