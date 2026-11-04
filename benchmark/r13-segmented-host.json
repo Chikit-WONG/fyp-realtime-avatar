@@ -2,9 +2,9 @@
   "candidate": "AO",
   "baseline": "AN",
   "deployment": "r13-segmented-host-20261105-r3",
-  "state": "PENDING",
+  "state": "RUNNING",
   "accepted": false,
-  "GPU_result": "No AN/AO GPU result: 800383 failed before model startup.",
+  "GPU_result": "No AN/AO effect measurement yet; actual compute-node pre-model linker check passed.",
   "binding": {
     "job": "800493",
     "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
@@ -115,5 +115,14 @@
       "hard_seconds": 7200
     },
     "verified": true
-  }
+  },
+  "slurm": {
+    "JobState": "RUNNING",
+    "StartTime": "2026-11-05T04:31:38",
+    "EndTime": "2026-11-05T06:31:38",
+    "NodeList": "ACD1-55",
+    "TimeLimit": "02:00:00"
+  },
+  "compute_node_startup_proof": "results/r13-segmented-startup-r3-runtime.json",
+  "current_phase": "loading-shared-backends"
 }

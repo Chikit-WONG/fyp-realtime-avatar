@@ -1,0 +1,144 @@
+{
+  "binding": {
+    "job": "800493",
+    "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+    "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
+  },
+  "runtime": {
+    "passed": true,
+    "gpu_used": false,
+    "cuda_initialized": false,
+    "libraries": {
+      "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+    },
+    "regular_project_inputs": true,
+    "paths": {
+      "legacy": [
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+        }
+      ],
+      "project": [
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+        }
+      ],
+      "epoch": 1793824331.9055896
+    },
+    "artifact": "/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+    "artifact_sha256": "f3a11ca2d696e845591f4b3678d75ff2cd2161b6e2ceb33d58d2bda2c8fa1a87",
+    "negative_control_failed": true,
+    "positive_link_passed": true,
+    "torch_version": "2.13.0+cu132",
+    "epoch": 1793824368.2638407
+  },
+  "paths": {
+    "legacy": [
+      {
+        "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": true,
+        "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+      },
+      {
+        "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": true,
+        "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+      },
+      {
+        "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+      }
+    ],
+    "project": [
+      {
+        "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+      },
+      {
+        "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+      },
+      {
+        "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+      }
+    ],
+    "epoch": 1793824331.9055896
+  },
+  "window": {
+    "binding": {
+      "job": "800493",
+      "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+      "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
+    },
+    "phase": "loading-shared-backends",
+    "epoch": 1793824370.0645657,
+    "hard_deadline_epoch": 1793831438.0,
+    "active_revision": null,
+    "children": {},
+    "completed": []
+  },
+  "checked_epoch": 1793824447.3498037,
+  "slurm": {
+    "JobState": "RUNNING",
+    "StartTime": "2026-11-05T04:31:38",
+    "EndTime": "2026-11-05T06:31:38",
+    "NodeList": "ACD1-55",
+    "TimeLimit": "02:00:00"
+  },
+  "scope": "Actual model-preload CPU probe on allocated compute node passed with project library files. Shared backends are loading; no AN/AO GPU effect result yet. This node is not the previously failing ACD1-33."
+}
