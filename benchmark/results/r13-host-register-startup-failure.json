@@ -1,0 +1,38 @@
+{
+  "job": "799744",
+  "state": "FAILED",
+  "accepted": false,
+  "comparison_complete": false,
+  "recordings": 0,
+  "untested": [
+    "AL",
+    "AN"
+  ],
+  "gpu_released": true,
+  "queue_empty": true,
+  "all_children_reaped": true,
+  "children_reaped": 3,
+  "elapsed_seconds": 734,
+  "actual_cost_cny": "1.468000",
+  "settled_cny": "317.786675",
+  "other_reserved_cny": "39.600000",
+  "files_sha_verified": 11,
+  "archive_sha256": "81d4bacd2da473f6bf44209ed8cc4ddec6916257a35ce412527eae6dd0a552fb",
+  "additional_startup_logs_sha_verified": 3,
+  "cause": "VoxCPM-Omni FlashInfer sampling CUDA extension link failed before any AL/AN step.",
+  "log_evidence": {
+    "path": "private-startup/voxcpm-omni.log",
+    "lines": [
+      322,
+      323
+    ],
+    "errors": [
+      "cannot find -lcudart",
+      "cannot find -lcuda"
+    ]
+  },
+  "scope": "Original linker passes on the login node with and without --nv and no visible CUDA devices. Exact compute-node path discrepancy is not reproduced; do not claim a confirmed symlink or mount cause.",
+  "next": "Independent r13-host-register-20261105-r2: explicit read-only CUDA toolkit alias, private FlashInfer cache, CPU sampling build and pre-model runtime link check. Both AL/AN revisions byte-identical to799744.",
+  "prior_complete_result": "799555 remains the latest complete comparison; no new model effect or AV result from799744.",
+  "updated_epoch": 1793811312.0354633
+}

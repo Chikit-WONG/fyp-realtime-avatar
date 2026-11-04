@@ -1,7 +1,7 @@
 {
   "candidate": "AN",
   "baseline": "AL",
-  "deployment": "r13-host-register-20261104-r1",
+  "deployment": "r13-host-register-20261105-r2",
   "accepted": false,
   "model_sources_byte_identical": true,
   "change": "Use cudaHostRegister with8 page-mapping threads instead of the default pinned cudaHostAlloc. Both allocator environment aliases must exactly match.",
@@ -73,7 +73,7 @@
   },
   "maximum_cost_cny": "14.40",
   "budget_cap_cny": "500",
-  "expected_worst_case_cny": "370.318675",
+  "expected_worst_case_cny": "371.786675",
   "evidence_required": [
     "actual allocator-runtime.json inside model worker",
     "twoGPU pinned exact transfer tests",
@@ -82,8 +82,19 @@
     "allocation and copy timers including all waits"
   ],
   "source": "https://docs.pytorch.org/docs/main/notes/cuda.html",
-  "job": "799744",
-  "reservation": "r-9f9698f463414ced9682fd97493afd86",
-  "payload_sha256": "b9f27af5f5afe02e8e886168be6de255993a92a3c561c05ae4e794494d718f2f",
-  "GPU_result": "pending"
+  "job": "800074",
+  "reservation": "r-4e3e70b02648404d9ffe11aae3583432",
+  "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023",
+  "GPU_result": "pending; original799744 failed during shared TTS startup before model comparison",
+  "prior_attempts": [
+    {
+      "job": "799744",
+      "state": "FAILED",
+      "recordings": 0,
+      "actual_cost_cny": "1.468000",
+      "gpu_released": true,
+      "evidence": "results/r13-host-register-startup-failure.json"
+    }
+  ],
+  "startup_repair": "TTS-only read-only toolkit alias, private sampling build cache, pre-model link check; AL/AN revisions unchanged."
 }

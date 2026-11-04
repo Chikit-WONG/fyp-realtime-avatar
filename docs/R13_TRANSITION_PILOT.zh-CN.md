@@ -355,6 +355,17 @@ AM确实使用了普通内存：最大分配耗时降到34毫秒，但阻塞复�
 
 两版提前插话都实际完成了32+8帧收手。GPU检查分别通过287／303项；已审看18张匿名完整区间及尾部序列、4张密集反例图，尚未完成人工原速声画验收。组序固定、生成回答不同，表中延迟只能描述本次结果。源画面前跳包含正常50毫秒帧间隔。
 
-**下一轮：AL对比AN，作业799744。** AN的8个模型及网关源码与AL逐字节一致，仅启用PyTorch的 `pinned_use_cuda_host_register=True` 和 `pinned_num_register_threads=8`，保留锁页内存的异步复制、有界复用池、内存上限、动作时长及全部归属检查。[官方文档](https://docs.pytorch.org/docs/main/notes/cuda.html)说明该方式在注册前并行映射内存页；实际效果仍待GPU测试。
+**AL／AN首轮尝试：作业799744（启动结果见下文）。** AN的8个模型及网关源码与AL逐字节一致，仅启用PyTorch的 `pinned_use_cuda_host_register=True` 和 `pinned_num_register_threads=8`，保留锁页内存的异步复制、有界复用池、内存上限、动作时长及全部归属检查。[官方文档](https://docs.pytorch.org/docs/main/notes/cuda.html)说明该方式在注册前并行映射内存页；实际效果仍待GPU测试。
 
 在独立AL副本的 `feature.json` 上应用[配置补丁](../benchmark/candidates/r13-host-register.patch)，两个分配配置别名必须一致，无需升级Conda。[启动核验和测试](../benchmark/candidates/host_register_tests)在真实worker中读取配置，再启动原有 `/opt/liveact/demo.py`。[测试方案](../benchmark/r13-host-register.json) · [CPU证据](../benchmark/results/r13-host-register-cpu.json)。实际PyTorch2.8.0+cu128已确认AL为false／1线程、AN为true／8线程；两版各324项worker与38项网关检查通过，各17项GPU测试待执行。四通CPU WebRTC均20FPS。已预排AL、AN和STOP，最多3张H100、120分钟／14.40元；含全部预留最高370.32元。
+
+
+## 语音服务启动修复
+
+**799744在AL／AN开始录制前失败。** FlashInfer的采样扩展已进入链接阶段，但找不到cudart和cuda库。三个已启动子进程均已回收，GPU已释放，734秒实际费用1.468元；11个导出文件及补充的3份启动日志均通过SHA核验。[失败证据](../benchmark/results/r13-host-register-startup-failure.json)。原链接命令在登录节点可以通过，计算节点的具体路径差异尚未复现，不能断言是某个挂载或符号链接导致。
+
+独立r2仅给语音服务容器增加只读CUDA工具包路径及独立FlashInfer缓存。实际采样扩展已在CPU环境完成编译，未初始化CUDA；共享模型加载前先限时核对链接及编译产物。驱动桩库只供链接使用，不加入运行时库路径。AL／AN全部revision文件与失败作业逐字节一致。[补丁及用法](../benchmark/candidates/tts_link_tests) · [语音启动CPU证据](../benchmark/results/r13-tts-link-cpu.json) · [r2完整资格检查](../benchmark/results/r13-host-register-r2-cpu.json) · [补丁复现](../benchmark/results/r13-tts-link-patch-proof.json)。
+
+新增4项语音启动检查、两版各324项worker及38项网关检查、真实分配器wrapper、四通20FPS CPU WebRTC均通过；每版17项GPU专用检查仍待执行。**800074已正常排队**，预排AL正式组、AN正式组和STOP，每组1次预热、3次正式及早晚插话各1次。节点自行录制双方声音和全部等待，最多120分钟退出。这次修复的是启动依赖，尚无新的连续性结果。
+
+首次提交遇到HPC3账户查询超时；确认本线空队列后复用同一预算预留补交成功，没有新建重复预留或并行作业。累计已结算 **317.79元**，含全部预留最高 **371.79元**，低于500元上限。此前AL／AM的反例和可播放录像仍是最新完整对照。

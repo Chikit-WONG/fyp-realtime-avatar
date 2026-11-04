@@ -1,0 +1,207 @@
+--- a/payload/runtime_base.py
++++ b/payload/runtime_base.py
+@@ -29,8 +29,10 @@
+  for row in rows:assert sha(R/row['path'])==row['sha256'],row['path']
+  return hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+ def base_command(role,job,env,gpu=True):
++ from tts_link import toolkit_bind
+  state=S/'state'/job/ARM
+  binds=[f'{S}:{S}',f'{R}:{R}',f'{OLD}:{OLD}:ro',f'{APP}:/app:ro',f'{OLD}/models:/data/models:ro',f'{b.OLD_MODELS}:{b.OLD_MODELS}:ro',f'{R}/full-model-cache:/data/models/.cache',f'{R}/full-cache:/cache',f'{R}/full-voice-cache-r6:/cache/chatterbox-voices',f'{R}/full-runtime-cache:/runtime-cache',f'{state}:/state',f'{state}/avatar_settings.json:/app/avatar_settings.json',f'{state}/uploads:/app/uploads',f'{OLD}/runtime/engine-alias:/opt/engine:ro',f'{APP}/third_party/liveact:/opt/liveact:ro','/data/apps/cuda/12.8:/usr/local/cuda:ro','/data/apps/cuda/13.0:/usr/local/cuda-13.0:ro']
++ binds.extend(toolkit_bind(role))
+  if role=='engine':binds.append(f'{OPS}/listen_style.py:/app/engine/listen_style.py:ro')
+  if role=='engine':binds.append(f'{OPS}/media-T.py:/app/engine/media.py:ro')
+  if role=='liveact':binds.append(f'{OPS}/model_memory.py:/opt/liveact/model_liveact/model_memory.py:ro')
+@@ -80,7 +82,8 @@
+  e.update(DH_LLM_PYTHON=str(OLD/'conda/llm/bin/python'),DH_ENGINE_PYTHON=str(OLD/'conda/engine/bin/python'),VOXCPM_OMNI_VENV=str(OLD/'conda/voxcpm-omni'),LLM_PORT=str(PORTS['llm']),DH_ENGINE_PORT=str(PORTS['engine']),VOXCPM_PORT=str(PORTS['voxcpm-tts']),VOXCPM_OMNI_PORT=str(PORTS['voxcpm-omni']),VOXCPM_OMNI_BASE_URL='http://127.0.0.1:'+str(PORTS['voxcpm-omni']),LLM_BASE_URL='http://127.0.0.1:'+str(PORTS['llm'])+'/v1',TTS_BASE_URL='http://127.0.0.1:'+str(PORTS['voxcpm-tts']),HI_TTS_BASE_URL='http://127.0.0.1:'+str(PORTS['voxcpm-tts']),LIVEACT_BASE_URL='http://127.0.0.1:'+str(PORTS['liveact']),DH_WARMUP_URL='http://127.0.0.1:'+str(PORTS['llm'])+'/v1/chat/completions',DH_INTERNAL_IP=private,DH_PUBLIC_IP='',DH_STUN_URL='',DH_TURN_URL=f"turn:{private}:{PORTS['turn']}?transport=tcp",DH_TURN_USERNAME=user,DH_TURN_CREDENTIAL=credential,DH_TURN_LISTEN_PORT=str(PORTS['turn']),DH_TURN_RELAY_MIN_PORT=str(RELAY_MIN),DH_TURN_RELAY_MAX_PORT=str(RELAY_MAX),DH_ICE_TRANSPORT_POLICY='relay',DH_PLATFORM_BASE_URL='',DH_PLATFORM_API_KEY='',DH_INTERNAL_API_KEY='',DH_AGENT_API_KEY='')
+  cfg=json.loads((OPS/'feature-V.json').read_text());e.update(cfg['worker' if role=='liveact' else 'gateway'] if role in ['liveact','engine'] else {})
+  if role=='liveact':e['LIVEACT_VAE_STARTUP_TIMEOUT_SEC']='1800'
+- return e
++ from tts_link import configure
++ return configure(role,e,S)
+ _last_memory_sample=0.
+ def record_memory(state):
+  global _last_memory_sample
+--- a/payload/window_controller.py
++++ b/payload/window_controller.py
+@@ -98,6 +98,16 @@
+             time.sleep(1)
+         raise TimeoutError((role,path,'startup timeout'))
+
++    def check_tts_link(self):
++        self.alive()
++        env=self.env("voxcpm-omni");env["CUDA_VISIBLE_DEVICES"]=""
++        cmd,host=self.command_for("voxcpm-omni",self.job,env,True)
++        with (self.state/"tts-link-check.log").open("xb") as log:
++            x=subprocess.run(cmd+[str(base.OLD/"conda/voxcpm-omni/bin/python"),"-B",str(P/"tts_link_probe.py")],
++                env=host,stdout=log,stderr=subprocess.STDOUT,timeout=min(90,max(1,self.deadline-time.time())))
++        assert x.returncode==0,"CPU CUDA linker check failed before loading shared models"
++        self.alive()
++
+     def bootstrap(self):
+         self.status('identity')
+         self.ordered=base.identity(self.job,self.state)
+@@ -113,6 +123,8 @@
+              'user='+self.user+':'+self.secret,'no-cli','no-tls','no-dtls','no-tcp-relay','allowed-peer-ip='+self.private,
+              'denied-peer-ip=0.0.0.0-255.255.255.255','no-multicast-peers','no-software-attribute',
+              'log-file='+str(self.state/'turn-server.log'),'pidfile='+str(self.state/'turn-server.pid')])+'\n');conf.chmod(0o600)
++        self.status('checking-tts-link')
++        self.check_tts_link()
+         self.status('loading-shared-backends')
+         self.launch('turn',[str(base.OLD/'turn/root/usr/bin/turnserver'),'-c',str(conf)],False)
+         self.launch('llm');self.wait_http('llm','/v1/models',1200,lambda x:any(d.get('id')=='gemma-4-26B-A4B-it' for d in x.get('data',[])))
+--- /dev/null
++++ b/payload/tts_link.py
+@@ -0,0 +1,19 @@
++"""Explicit read-only CUDA toolkit and private FlashInfer workspace for TTS."""
++from pathlib import Path
++TOOLKIT_HOST="/data/apps/cuda/12.8"
++TOOLKIT_CONTAINER="/opt/fyp-cuda-link"
++def toolkit_bind(role):
++    return [TOOLKIT_HOST+":"+TOOLKIT_CONTAINER+":ro"] if role=="voxcpm-omni" else []
++def configure(role, env, root):
++    if role!="voxcpm-omni":return env
++    root=Path(root)
++    assert root.is_absolute() and root.name.startswith("fyp-r13-host-register-")
++    env.update(CUDA_HOME=TOOLKIT_CONTAINER,
++        LIBRARY_PATH=TOOLKIT_CONTAINER+"/lib64:"+TOOLKIT_CONTAINER+"/lib64/stubs",
++        FLASHINFER_WORKSPACE_BASE=str(root/"compile-cache/voxcpm"),
++        FLASHINFER_CUDA_ARCH_LIST="9.0a",MAX_JOBS="2")
++    env["PATH"]=TOOLKIT_CONTAINER+"/bin:"+env["PATH"]
++    # Stubs are link-time only; real driver resolution stays in Apptainer's --nv path.
++    env["LD_LIBRARY_PATH"]=TOOLKIT_CONTAINER+"/lib64:"+env["LD_LIBRARY_PATH"]
++    assert "/stubs" not in env["LD_LIBRARY_PATH"]
++    return env
+--- /dev/null
++++ b/payload/tts_link_probe.py
+@@ -0,0 +1,40 @@
++"""CPU link proof; never initializes CUDA or executes a model."""
++import argparse,hashlib,json,os,subprocess,sys,time
++from pathlib import Path
++P=Path(__file__).resolve().parent
++def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def main():
++    ap=argparse.ArgumentParser();ap.add_argument("--build",action="store_true");a=ap.parse_args()
++    assert os.environ.get("CUDA_VISIBLE_DEVICES")==""
++    assert os.environ["CUDA_HOME"]=="/opt/fyp-cuda-link"
++    assert os.environ["FLASHINFER_CUDA_ARCH_LIST"]=="9.0a"
++    assert "/stubs" not in os.environ["LD_LIBRARY_PATH"]
++    libs=[Path("/opt/fyp-cuda-link/lib64/libcudart.so"),Path("/opt/fyp-cuda-link/lib64/stubs/libcuda.so")]
++    assert all(p.is_file() for p in libs)
++    # Force references; a successful empty DSO could otherwise drop the dependencies.
++    code='extern "C" int cudaRuntimeGetVersion(int*); extern "C" int cuDriverGetVersion(int*); int proof(int*x){return cudaRuntimeGetVersion(x)+cuDriverGetVersion(x);}'
++    args=["c++","-x","c++","-","-shared","-fPIC","-Wl,--no-undefined","-L/__fyp_missing_cuda__","-L/__fyp_missing_stubs__","-lcudart","-lcuda","-o","/dev/null"]
++    negative=dict(os.environ);negative.pop("LIBRARY_PATH",None)
++    fail=subprocess.run(args,input=code,capture_output=True,text=True,env=negative,timeout=30)
++    assert fail.returncode and "cannot find -lcudart" in fail.stderr and "cannot find -lcuda" in fail.stderr
++    good=subprocess.run(args,input=code,capture_output=True,text=True,timeout=30)
++    assert good.returncode==0,good.stderr
++    import torch
++    assert not torch.cuda.is_initialized()
++    from flashinfer.jit.sampling import gen_sampling_module
++    spec=gen_sampling_module()
++    if a.build:spec.build()
++    artifact=spec.get_library_path()
++    assert artifact.is_file() and artifact.resolve().is_relative_to(P.parent/"compile-cache")
++    # The runtime gate verifies the exact CPU-built sampling object before loading any model.
++    proof=dict(passed=True,gpu_used=False,cuda_initialized=torch.cuda.is_initialized(),
++        libraries={str(p):sha(p) for p in libs},artifact=str(artifact),artifact_sha256=sha(artifact),
++        negative_control_failed=True,positive_link_passed=True,torch_version=torch.__version__,
++        epoch=time.time())
++    assert not proof["cuda_initialized"]
++    if not a.build:
++        expected=json.loads((P.parent/"tts-link-qualified.json").read_text())
++        for k in ("libraries","artifact","artifact_sha256"):assert proof[k]==expected[k],k
++    Path("/state/tts-link-runtime.json").write_text(json.dumps(proof,indent=2)+"\n")
++    print(json.dumps(proof))
++if __name__=="__main__":main()
+--- /dev/null
++++ b/payload/test_tts_link.py
+@@ -0,0 +1,25 @@
++import ast,sys,unittest
++from pathlib import Path
++sys.path.insert(0,str(Path(__file__).resolve().parent))
++from tts_link import configure,toolkit_bind
++class LinkConfig(unittest.TestCase):
++    def test_only_tts_changes(self):
++        e=dict(PATH="/bin",LD_LIBRARY_PATH="/driver")
++        for role in ("llm","liveact","engine","voxcpm-tts"):
++            self.assertEqual(configure(role,e.copy(),"/x/fyp-r13-host-register-test"),e)
++            self.assertEqual(toolkit_bind(role),[])
++    def test_link_stubs_not_runtime(self):
++        e=configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver"),"/x/fyp-r13-host-register-test")
++        self.assertIn("/stubs",e["LIBRARY_PATH"])
++        self.assertNotIn("/stubs",e["LD_LIBRARY_PATH"])
++        self.assertEqual(toolkit_bind("voxcpm-omni"),["/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro"])
++        self.assertEqual(e["FLASHINFER_CUDA_ARCH_LIST"],"9.0a")
++    def test_cpu_probe_precedes_first_model(self):
++        t=(Path(__file__).parent/"window_controller.py").read_text()
++        start=t.index("    def bootstrap(");end=t.index("    def recheck_renderer_identity(",start)
++        body=t[start:end]
++        self.assertLess(body.index("self.check_tts_link()"),body.index("self.launch('llm')"))
++    def test_model_sources_not_wrapped_for_tts(self):
++        t=(Path(__file__).parent/"window_controller.py").read_text()
++        self.assertIn("self.launch('voxcpm-omni')",t)
++if __name__=="__main__":unittest.main()
+--- /dev/null
++++ b/check_tts_link.py
+@@ -0,0 +1,30 @@
++import importlib.util,json
++from pathlib import Path
++H=Path(__file__).resolve().parent
++s=importlib.util.spec_from_file_location("link_stage",H/"stage.py");m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
++code="ROOT="+repr(m.ROOT)+r"""
++import json,subprocess,sys,time,hashlib
++from pathlib import Path
++P=Path(ROOT)/"payload";sys.path.insert(0,str(P));import runtime_base as b
++assert not (P/"job-binding.json").exists()
++b.ARM="window";job="cpu-tts-link-"+str(time.time_ns());state=b.S/"state"/job/"window";state.parent.mkdir();b.init_state(state)
++unit=subprocess.run([sys.executable,"-I","-B",str(P/"test_tts_link.py")],capture_output=True,text=True,timeout=30)
++assert unit.returncode==0,unit.stderr
++env=b.env_for("voxcpm-omni",["0","1","2"],"127.0.0.1","cpu","cpu");env["CUDA_VISIBLE_DEVICES"]=""
++cmd,host=b.base_command("voxcpm-omni",job,env,False)
++with (state/"build.log").open("xb") as log:
++    x=subprocess.run(cmd+[str(b.OLD/"conda/voxcpm-omni/bin/python"),"-B",str(P/"tts_link_probe.py"),"--build"],env=host,stdout=log,stderr=subprocess.STDOUT,timeout=600)
++assert x.returncode==0,(state/"build.log").read_text()[-7000:]
++proof=json.loads((state/"tts-link-runtime.json").read_text())
++(b.S/"tts-link-qualified.json").write_text(json.dumps(proof,indent=2)+"\n")
++# Repeat the production probe with --nv mounts and an empty visible-device mask.
++cmd,host=b.base_command("voxcpm-omni",job,env,True)
++x=subprocess.run(cmd+[str(b.OLD/"conda/voxcpm-omni/bin/python"),"-B",str(P/"tts_link_probe.py")],env=host,capture_output=True,text=True,timeout=90)
++assert x.returncode==0,x.stderr
++actual=json.loads((state/"tts-link-runtime.json").read_text())
++assert actual["artifact_sha256"]==proof["artifact_sha256"]
++rows=json.loads((P/"payload-manifest.json").read_text())
++print(json.dumps(dict(passed=True,gpu_used=False,payload_sha256=hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()).hexdigest(),unit_tests=4,proof=proof,production_nv_probe=actual,root=str(state),stderr=x.stderr[-500:])))
++"""
++r=json.loads(m.transport().run(code,740))
++(H/"preflight-tts-link.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+--- a/operator.py
++++ b/operator.py
+@@ -32,6 +32,8 @@
+ start=source.index("def fresh_browser_gate():")
+ end=source.index("def submit():",start)
+ source=source[:start]+"""def fresh_browser_gate():
++ linker=json.loads((H/'preflight-tts-link.json').read_text())
++ assert linker['passed'] and linker['gpu_used'] is False
+  entry=json.loads((H/'preflight-entry.json').read_text())
+  assert entry['passed'] and entry['gpu_used'] is False and entry['old_launcher_rejected'] and entry['actual_new_controller_guard']
+  semantic=json.loads((H/'semantic-qualification.json').read_text())
+@@ -44,6 +46,7 @@
+  proof_window=json.loads((H/'preflight-window.json').read_text())
+  assert proof_window['exit']==0 and proof_window['payload_sha256']==proof['payload_sha256']
+  assert entry['payload_sha256']==proof['payload_sha256']
++ assert linker['payload_sha256']==proof['payload_sha256']
+  allocator=json.loads((H/'preflight-allocator.json').read_text())
+  assert allocator['passed'] and allocator['gpu_used'] is False and allocator['payload_sha256']==proof['payload_sha256']
+  assert [x['label'] for x in allocator['arms']]==['AL','AN'] and all(x['dispatch_passed'] and x['proof']['passed'] for x in allocator['arms'])
+--- a/export.py
++++ b/export.py
+@@ -60,6 +60,8 @@
+ # Only settled archives include changing controller snapshots and startup diagnostics.
+ if not STEP:
+     add(s/'window/window-state.json','window/window-state.json')
++    for n in ('tts-link-runtime.json','tts-link-check.log','llm.log','voxcpm-omni.log','warmup.log'):
++        add(s/'window'/n,'window/private-startup/'+n)
+     for ext in ('out','err'):add(r/'logs'/('slurm-'+B['job']+'.'+ext),'slurm.'+ext)
+     for d in steps:
+         for n in ('engine.log','liveact.log','runs/pipeline-vae.log'):add(d/n,d.name+'/private-diagnostics/'+n)

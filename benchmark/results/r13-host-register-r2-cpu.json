@@ -1,0 +1,152 @@
+{
+  "qualifies_for_GPU": true,
+  "gpu_used": false,
+  "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023",
+  "arms": {
+    "AL": "55da6270ed1f4ea83b401e5c879a16eae8fe48514a481fbbe0c888281704da16",
+    "AN": "4496466353673f3fb3a7aa884cc1deccffb59228fe3f29054370cff0f18a3c06"
+  },
+  "worker_tests": {
+    "AL": 324,
+    "AN": 324
+  },
+  "gateway_tests_per_arm": 38,
+  "GPU_skipped": {
+    "AL": 17,
+    "AN": 17
+  },
+  "launch_tests": 8,
+  "controller_tests": 13,
+  "port_tests": 8,
+  "actual_chromium_navigations": 20,
+  "browser_FPS": [
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "allocator_proof": {
+    "passed": true,
+    "gpu_used": false,
+    "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023",
+    "arms": [
+      {
+        "label": "AL",
+        "proof": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native",
+          "pinned_use_cuda_host_register": false,
+          "pinned_num_register_threads": 1,
+          "cuda_initialized": false,
+          "epoch": 1793811272.8245735
+        },
+        "dispatch_passed": true,
+        "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native\", \"cuda_initialized\": false, \"epoch\": 1793811272.8245735, \"passed\": true, \"pinned_num_register_threads\": 1, \"pinned_use_cuda_host_register\": false, \"torch_version\": \"2.8.0+cu128\"}\nWRAPPER_DISPATCH_OK\n",
+        "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+      },
+      {
+        "label": "AN",
+        "proof": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793811276.1334925
+        },
+        "dispatch_passed": true,
+        "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8\", \"cuda_initialized\": false, \"epoch\": 1793811276.1334925, \"passed\": true, \"pinned_num_register_threads\": 8, \"pinned_use_cuda_host_register\": true, \"torch_version\": \"2.8.0+cu128\"}\nWRAPPER_DISPATCH_OK\n",
+        "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+      }
+    ]
+  },
+  "source_proof": {
+    "models_byte_identical_to_799744": true,
+    "files": {
+      "AL/feature.json": "ed8e493d716a287315b6443d665389b6917f0e2980e01f8662043bec8aeeff21",
+      "AL/gateway-rewind-V.py": "89428d4db275a6d375ded06f66a6454edcfaf77594e0103b62ef7c9c946cf8bf",
+      "AL/listen_style.py": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+      "AL/media-T.py": "8bcf3aa2d366d9ebf7f8267f34c98ab6c5cd2f977ef667e7e444fcd5505d8330",
+      "AL/model_memory.py": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+      "AL/worker-api-V.py": "fa8b0dbdc8a906b5cc9d33bbd34b64bb50cf38fb4868c1bf71700adc9c6b3c5f",
+      "AL/worker-demo-V.py": "08ea2acaac1ca8564386b395697de89511e96719b54f8d67aac125f765be545b",
+      "AL/worker-rewind-V.py": "45aae79d96f2a140720ba8d52cf0e115caa71bfa664d3eb30948939c2590c112",
+      "AL/worker-step0-profile.py": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6",
+      "AN/feature.json": "3556822e3d5a20ed4dad59a12e5835262d81dd1020f21c0ca8f34eb047049a7b",
+      "AN/gateway-rewind-V.py": "89428d4db275a6d375ded06f66a6454edcfaf77594e0103b62ef7c9c946cf8bf",
+      "AN/listen_style.py": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+      "AN/media-T.py": "8bcf3aa2d366d9ebf7f8267f34c98ab6c5cd2f977ef667e7e444fcd5505d8330",
+      "AN/model_memory.py": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+      "AN/worker-api-V.py": "fa8b0dbdc8a906b5cc9d33bbd34b64bb50cf38fb4868c1bf71700adc9c6b3c5f",
+      "AN/worker-demo-V.py": "08ea2acaac1ca8564386b395697de89511e96719b54f8d67aac125f765be545b",
+      "AN/worker-rewind-V.py": "45aae79d96f2a140720ba8d52cf0e115caa71bfa664d3eb30948939c2590c112",
+      "AN/worker-step0-profile.py": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6"
+    }
+  },
+  "config_patch_reproduced": true,
+  "epoch": 1793811674.6431801,
+  "scope": "AL/AN revision files unchanged from799744. TTS-only explicit read-only toolkit and private FlashInfer cache. Actual sampling built on CPU; production --nv linker probe and negative control passed with empty CUDA mask. Full worker/gateway, entry, protocol, ports and four CPU WebRTC cases passed. GPU model result pending.",
+  "preserved": [
+    "32GiB combined history/pool ceiling",
+    "8GiB unused host pool",
+    "16GiB per-GPU history and10GiB driver free",
+    "128source frames/32records",
+    "precise KV/scales and both owner fences",
+    "gesture duration and ownership",
+    "gateway deadlines and80ms tail"
+  ],
+  "tts_link_proof": {
+    "passed": true,
+    "gpu_used": false,
+    "payload_sha256": "fda3072165cf9673fd188985a96540b6fc92625cd567c7597e1ce0b185ba5023",
+    "unit_tests": 4,
+    "proof": {
+      "passed": true,
+      "gpu_used": false,
+      "cuda_initialized": false,
+      "libraries": {
+        "/opt/fyp-cuda-link/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-link/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+      },
+      "artifact": "/data/user/ckwong627/workdir/fyp-r13-host-register-20261105-r2/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+      "artifact_sha256": "38ac70c56e145ee174a538866cbe88a07c6f7a882f55e8da205c2bd2c8046cb2",
+      "negative_control_failed": true,
+      "positive_link_passed": true,
+      "torch_version": "2.13.0+cu132",
+      "epoch": 1793811197.9843557
+    },
+    "production_nv_probe": {
+      "passed": true,
+      "gpu_used": false,
+      "cuda_initialized": false,
+      "libraries": {
+        "/opt/fyp-cuda-link/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-link/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+      },
+      "artifact": "/data/user/ckwong627/workdir/fyp-r13-host-register-20261105-r2/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+      "artifact_sha256": "38ac70c56e145ee174a538866cbe88a07c6f7a882f55e8da205c2bd2c8046cb2",
+      "negative_control_failed": true,
+      "positive_link_passed": true,
+      "torch_version": "2.13.0+cu132",
+      "epoch": 1793811221.225343
+    },
+    "root": "/data/user/ckwong627/workdir/fyp-r13-host-register-20261105-r2/state/cpu-tts-link-1793811057041012776/window",
+    "stderr": ""
+  },
+  "link_patch": {
+    "applied": true,
+    "byte_identical": true,
+    "files": {
+      "payload/runtime_base.py": "69ce7191feb6cccbdeb006ab927ede914d633fe968e2d521e0eae3bf160192a7",
+      "payload/window_controller.py": "5b2b68e242e225d7f277f20955b5db02abd53b18d80f5888eb68f255aad844e7",
+      "payload/tts_link.py": "e7556b6ec66b5cc12d07b3d11d79efbb9efa7db21fb83234ae0d91a459196d00",
+      "payload/tts_link_probe.py": "34e5e50899973c3946a63900a8197dde0b3aa32c8b7c079616c9d78f46792d1f",
+      "payload/test_tts_link.py": "ea398bebf88d4473aa09422712f2e47118bd5ecd3e94463f046fefae74fc0a6d",
+      "check_tts_link.py": "1d9eb8d88c785e54a6bbbd07f84cb5edc632735515ecd837f74c552e02ecc47e",
+      "operator.py": "7eb405f95830cb5fd34aafa4c192cc861868e6a77e7be03e8c5c3de2443aee14",
+      "export.py": "0e2b1783577ab59c26bac144e6bbd4eac65465f36650f7e396ee3cf6ad926e68"
+    }
+  }
+}
