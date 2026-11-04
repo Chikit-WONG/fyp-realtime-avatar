@@ -337,3 +337,24 @@ All88 exported hashes passed. Review used18 anonymous interval/tail sheets,2 den
 **Next: AL versus AM, job799555.** AM keeps the bounded pool but uses pageable host fallback with explicitly blocking copies. The purpose is to avoid the measured pinned-allocation stall; copy time may increase. Models, action duration, history horizon, memory ceilings and ownership checks stay fixed. [Protocol](../benchmark/r13-pageable-history.json) · [Patch after AL](../benchmark/candidates/r13-pageable-history.patch) · [Tests](../benchmark/candidates/pageable_history_tests) · [CPU proof](../benchmark/results/r13-pageable-history-cpu.json).
 
 Apply the patch in a separate AL checkout with `git -c core.autocrlf=false -c core.eol=lf apply benchmark/candidates/r13-pageable-history.patch`. Actual HPC3 CPU qualification passed323/336 worker cases and38 gateway cases per arm;15/18 GPU-only cases remain. Four CPU WebRTC recordings displayed20FPS. The finite job prequeues AL, AM and STOP, with at most3H100s for120minutes (CNY14.40); all current reservations bring the maximum to **CNY363.58** under theCNY500 cap. No AM GPU result yet. The transfer policy follows [PyTorch's documented synchronization semantics](https://docs.pytorch.org/docs/main/notes/cuda.html); performance must be measured in the frozen environment.
+
+## Pageable history result
+
+**Job 799555 completed all 12 recordings; AL and AM still fail continuity.** GPUs are released. The run cost CNY6.734, bringing the settled total to CNY316.32. Both voices and all waits are preserved.
+
+[15-event paired video](../assets/demos/r13-pageable-AL-AM-full.mp4) · [Listen to AM](../assets/demos/r13-pageable-AL-AM-listen-right.mp4) · [AL complete round 2](../assets/demos/r13-pageable-AL-pair2-full.mp4) · [AM complete round 3](../assets/demos/r13-pageable-AM-pair3-full.mp4) · [Per-turn timings](../benchmark/results/r13-pageable-history-per-turn.csv) · [Evidence](../benchmark/results/r13-pageable-history.json)
+
+| Formal calls | AL | AM |
+| --- | ---: | ---: |
+| Completed | 3/3 | 3/3 |
+| Ordinary first voice, median (s) | 2.764 | 2.924 |
+| Recovery first voice, median (s) | 6.722 | 3.057 |
+| Immediate interruption hold (s) | 0.667–0.933 | 0.650–1.350 |
+
+AM used ordinary host memory as intended: its largest logged allocation took34ms, but its blocking copy reached974ms. AL's largest allocation took2144ms. AL round2 still held1.55s and later jumped0.60s of source video. AM round3 held1.60s in listening and1.58s before the final reply. These are measured wall times, not isolated GPU kernel time. Three AM frame identities disagree with RTP metadata and remain unknown in the [whole-call audit](../benchmark/results/r13-pageable-history-full-call.json); they are not silently joined.
+
+Both early-interruption cases executed the requested32+8-frame release. Actual GPU tests passed287/303 cases. Eighteen anonymous sequence sheets and four dense counterexample sheets were inspected; this is not a full human original-speed audiovisual acceptance. Fixed arm order and different generated answers make the latency medians descriptive. Source advances include the normal50ms frame step.
+
+**Next: AL versus AN, job799744.** AN keeps all eight AL model/gateway files byte-identical and tests PyTorch's `pinned_use_cuda_host_register=True` with `pinned_num_register_threads=8`. It preserves pinned asynchronous transfers, the bounded pool, memory ceilings, action duration and all ownership checks. The [official allocator documentation](https://docs.pytorch.org/docs/main/notes/cuda.html) describes parallel page mapping before registration; the effect here remains unmeasured.
+
+Apply the [feature patch](../benchmark/candidates/r13-host-register.patch) to a separate AL revision's `feature.json`. Both allocator aliases must match exactly; no Conda upgrade is needed. The [shared startup probe and tests](../benchmark/candidates/host_register_tests) verify the settings in the real worker before launching the unchanged `/opt/liveact/demo.py`. [Protocol](../benchmark/r13-host-register.json) · [Actual CPU proof](../benchmark/results/r13-host-register-cpu.json). PyTorch2.8.0+cu128 confirms AL false/1 versus AN true/8; worker324 tests and gateway38 per arm passed, with17 GPU cases deferred. Four CPU WebRTC calls displayed20FPS. The prequeued AL, AN and STOP run uses at most3H100s for120minutes/CNY14.40; total maximum including all reservations is CNY370.32.

@@ -1,0 +1,467 @@
+{
+  "job": "799555",
+  "accepted": false,
+  "status": "COMPLETED",
+  "gpu_released": true,
+  "queue_empty": true,
+  "all_children_reaped": true,
+  "elapsed_seconds": 3367,
+  "actual_cost_cny": "6.734000",
+  "settled_cny": "316.318675",
+  "other_reserved_cny": "39.600000",
+  "files_sha_verified": 88,
+  "archive_sha256": "2f1b3c779a79e4ac412fad3a8321f956bd18d17ae3cb151c829d5bb3428a5367",
+  "recordings": 12,
+  "formal": 6,
+  "held_out": 4,
+  "warmup": 2,
+  "duplex_all_passed": true,
+  "summary": {
+    "AL": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.7640000000000002,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.9065,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.184,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.29,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.569,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.581,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 6.722,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 6.897,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.7115,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.84,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.109,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.2865,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5395000000000001,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.527,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.859,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.0155,
+          "n": 2
+        }
+      }
+    },
+    "AM": {
+      "formal": {
+        "complete": 3,
+        "calls": 3,
+        "ordinary_voice": {
+          "median_s": 2.9234999999999998,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 3.073,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.234,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.356,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.499,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.526,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.057,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.168,
+          "n": 3
+        }
+      },
+      "holdout": {
+        "complete": 2,
+        "calls": 2,
+        "ordinary_voice": {
+          "median_s": 2.6925,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.8659999999999997,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.079,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.255,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5695,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.525,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.8185000000000002,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.956,
+          "n": 2
+        }
+      }
+    }
+  },
+  "per_call": {
+    "AL": {
+      "warmup": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 1533.2,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": []
+      },
+      "pair-1": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 666.7,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          666.7
+        ]
+      },
+      "pair-2": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 1549.9,
+        "source_advances_at_least_500_ms": [
+          {
+            "start_ms": 71771.5,
+            "end_ms": 71821.4,
+            "display_gap_ms": 49.9,
+            "callback_gap_ms": 50.0,
+            "source_advance_ms": 600.0,
+            "source_indices": [
+              3804,
+              3816
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": false,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 50.492,
+            "crossed_boundaries": []
+          }
+        ],
+        "interruption_generation_gaps_ms": [
+          766.7
+        ]
+      },
+      "pair-3": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 933.3,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          933.3
+        ]
+      },
+      "stress-early": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 1800.0,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          1800.0
+        ]
+      },
+      "stress-late": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 599.9,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          599.9
+        ]
+      }
+    },
+    "AM": {
+      "warmup": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 283.3,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": []
+      },
+      "pair-1": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 1349.9,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          1349.9
+        ]
+      },
+      "pair-2": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 650.0,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          650.0
+        ]
+      },
+      "pair-3": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 3,
+        "terminal_gap": null,
+        "max_display_gap_ms": 1599.9,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          800.0
+        ]
+      },
+      "stress-early": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 933.3,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          933.3,
+          649.9
+        ]
+      },
+      "stress-late": {
+        "scenario_complete": true,
+        "duplex": true,
+        "unknown_callbacks": 0,
+        "terminal_gap": null,
+        "max_display_gap_ms": 766.6,
+        "source_advances_at_least_500_ms": [],
+        "interruption_generation_gaps_ms": [
+          766.6
+        ]
+      }
+    }
+  },
+  "capture": {
+    "AL": {
+      "reuse_events": 165,
+      "max_allocate_ms": 2143.6537858098745,
+      "max_copy_ms": 76.62589848041534,
+      "max_capture_ms": 2213.172341696918,
+      "limit_violations": [],
+      "host_pin_memory_values": [],
+      "maximum_reported_combined_bytes": 0
+    },
+    "AM": {
+      "reuse_events": 141,
+      "max_allocate_ms": 34.26799178123474,
+      "max_copy_ms": 973.9534892141819,
+      "max_capture_ms": 1015.4959540814161,
+      "limit_violations": [],
+      "host_pin_memory_values": [
+        false
+      ],
+      "maximum_reported_combined_bytes": 24012595200
+    }
+  },
+  "GPU_checks": {
+    "AL": 287,
+    "AM": 303,
+    "skipped": 0
+  },
+  "owned_release": {
+    "AL": [
+      {
+        "release_id": "1793800484822251424",
+        "phase0_frames": 32,
+        "terminal_frames": 8,
+        "proof_keys": {
+          "generation_observed": true,
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      }
+    ],
+    "AM": [
+      {
+        "release_id": "1793801672938323524",
+        "phase0_frames": 32,
+        "terminal_frames": 8,
+        "proof_keys": {
+          "generation_observed": true,
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      }
+    ]
+  },
+  "video": "AL-AM/r13-AL-vs-AM.mp4",
+  "right_audio_video": "AL-AM/r13-AL-vs-AM-listen-right.mp4",
+  "maximum_audio_join_offset_ms": 0,
+  "full_counterexample_videos": [
+    "r13-AL-pair2-full.mp4",
+    "r13-AM-pair3-full.mp4"
+  ],
+  "review_scope": "18 anonymous complete-interval/tail sheets then4 actual dense counterexample sheets; full-call callback/source/RTP/log audit. No independent human complete original-speed audiovisual or physical microphone/speaker acceptance.",
+  "dense_observations": [
+    "AL pair2: open-mouth portrait held69.1-70.6s; visible tilt/face change71.9-72.0s.",
+    "AM pair3: leaning portrait holds49.0-50.5s then blinks.",
+    "AM pair3: closed-mouth portrait holds67.5-69.0s then blinks and replies.",
+    "AM early: chin held; lowers38.2-38.5s; another hand movement39.2-39.8s."
+  ],
+  "counterexamples": [
+    {
+      "arm": "AL",
+      "call": "pair-2",
+      "display_pause_ms": 1549.9,
+      "source_from": 3768,
+      "source_to": 3769,
+      "source_advance_ms": 50,
+      "server_emit_gap_ms": 1554.093,
+      "run": "v-20261104-214714-c2a2dd1c",
+      "generation": 6,
+      "stage": 462,
+      "first_frame": 3769,
+      "capture_log_line": 3498,
+      "storage_allocate_ms": 1862.499819137156,
+      "copy_enqueue_ms": 3.1895358115434647,
+      "capture_ms": 1872.7134736254811,
+      "scope": "Second occurrence after rewind,16-frame snapshot; earlier8-frame capture atline3461 is distinct."
+    },
+    {
+      "arm": "AL",
+      "call": "pair-2",
+      "start_s": 71.7715,
+      "end_s": 71.8214,
+      "source_from": 3804,
+      "source_to": 3816,
+      "source_advance_ms": 600,
+      "display_gap_ms": 49.9
+    },
+    {
+      "arm": "AM",
+      "call": "pair-3",
+      "start_s": 48.9743,
+      "end_s": 50.5742,
+      "display_gap_ms": 1599.9,
+      "next_source_unknown": true,
+      "capture_lines": [
+        4035,
+        4036
+      ],
+      "producer_phase_line": 4038,
+      "stage": 548,
+      "first_frame": 4505,
+      "producer_capture_ms": 298.1044929474592,
+      "consumer_capture_ms": 705.0615111365914,
+      "producer_model_and_existing_sync_ms": 896.7861598357558,
+      "scope": "Stamped index and RTP disagree. Preserve unknown; model/sync wall clock includes queued work."
+    },
+    {
+      "arm": "AM",
+      "call": "pair-3",
+      "start_s": 67.4569,
+      "end_s": 69.0402,
+      "display_gap_ms": 1583.3,
+      "source_from": 4816,
+      "source_to": 4817,
+      "source_advance_ms": 50,
+      "server_emit_gap_ms": 1583.003,
+      "scope": "Producerstage587 total204ms does not explain the whole display stall. Ordinary startup/transport needs further attribution."
+    }
+  ],
+  "unknown_identity_scope": "AM pair3 has3 stamped indices one ahead of RTP candidates. Do not guess identity or bridge source time. Raw investigation saved.",
+  "limitations": [
+    "Fixed AL then AM and different answers: descriptive medians, not stable overall improvement.",
+    "Source advances include ordinary50ms step.",
+    "AM one formal old-sound pause predates notice; causal cancellation n=2.",
+    "No terminal>=250ms no-callback gap this run; prior trailing failures not disproven.",
+    "AM blocking copies reach974ms; allocation alone is not success."
+  ],
+  "next": "AN compares host-register allocator with8 mapping threads using unchanged AL code. CPU qualified; GPU result pending.",
+  "updated_epoch": 1793803705.7235734,
+  "full_counterexample_audio_maximum_offset_ms": 21.333333333333332,
+  "full_counterexample_audio_minimum_correlation": 0.9996534892309219
+}

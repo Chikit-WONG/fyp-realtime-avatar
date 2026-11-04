@@ -1,0 +1,94 @@
+--- a/operator.py
++++ b/operator.py
+@@ -44,10 +44,13 @@
+  proof_window=json.loads((H/'preflight-window.json').read_text())
+  assert proof_window['exit']==0 and proof_window['payload_sha256']==proof['payload_sha256']
+  assert entry['payload_sha256']==proof['payload_sha256']
++ allocator=json.loads((H/'preflight-allocator.json').read_text())
++ assert allocator['passed'] and allocator['gpu_used'] is False and allocator['payload_sha256']==proof['payload_sha256']
++ assert [x['label'] for x in allocator['arms']]==['AL','AN'] and all(x['dispatch_passed'] and x['proof']['passed'] for x in allocator['arms'])
+  port=json.loads((H/'preflight-ports.json').read_text())
+  assert port['exit']==0 and port['payload_sha256']==proof['payload_sha256']
+  assert port['proof']['passed'] and port['proof']['gpu_used'] is False and port['proof']['blocked_6665_confirmed'] and port['proof']['browser_security_unchanged'] and port['proof']['page_navigations']==20
+- for label in ('AL','AM'):
++ for label in ('AL','AN'):
+   result=json.loads((H/'revisions'/label/'qualified.json').read_text())
+   assert result['passed'] and result['gpu_used'] is False
+  return proof
+--- a/export.py
++++ b/export.py
+@@ -31,7 +31,7 @@
+     assert re.fullmatch(r'step-[0-9]{3}-[A-Z][A-Za-z0-9_-]{0,31}',d.name) and d.resolve().parent==s
+     if STEP:assert (d/'step-complete.json').is_file(),'cannot snapshot an incomplete recording'
+     for f in d.iterdir():
+-        if f.name in ('step-complete.json','service-ready.json','renderer-identity.json','gpu-preflight.json','gpu-preflight.log','browser-result.json','step-services-reaped.json','browser.log'):
++        if f.name in ('allocator-runtime.json','step-complete.json','service-ready.json','renderer-identity.json','gpu-preflight.json','gpu-preflight.log','browser-result.json','step-services-reaped.json','browser.log'):
+             add(f,d.name+'/'+f.name)
+     for folder in (d/'captures').glob('*'):
+         assert folder.name in ('warmup','pair-1','pair-2','pair-3','stress-early','stress-late')
+--- a/payload/window_protocol.py
++++ b/payload/window_protocol.py
+@@ -52,10 +52,14 @@
+     mutable={'gateway':{'FYP_R13_ARM','FYP_SHORT_INTERRUPT_TAIL','FYP_THINK_RELEASE',
+                        'DH_GESTURE_REWIND_HISTORY','DH_LISTEN_HOST_ACTIONS','DH_LIVEACT_PLAYBACK_PACING'},
+              'worker':{'LIVEACT_GESTURE_REWIND_HISTORY','LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST',
+-                       'LIVEACT_PLAYBACK_REWIND_JOURNAL_MB'}}
++                       'LIVEACT_PLAYBACK_REWIND_JOURNAL_MB','PYTORCH_ALLOC_CONF','PYTORCH_CUDA_ALLOC_CONF'}}
+     for section in mutable:
+         for key,value in cfg[section].items():
+             if key not in mutable[section] and value!=defaults[section][key]:raise ValueError('fixed hardware/behavior setting '+key)
+     if cfg['worker']['LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST'] not in ('0','1'):raise ValueError('journal host')
+     if not 1<=int(cfg['worker']['LIVEACT_PLAYBACK_REWIND_JOURNAL_MB'])<=32768:raise ValueError('journal memory cap')
++    alloc=cfg['worker']['PYTORCH_ALLOC_CONF']
++    allowed=('backend:native','backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8')
++    if alloc not in allowed or cfg['worker']['PYTORCH_CUDA_ALLOC_CONF']!=alloc:
++        raise ValueError('allocator mode must be an exact allowed pair')
+     return cfg
+--- a/payload/window_controller.py
++++ b/payload/window_controller.py
+@@ -153,7 +153,7 @@
+         if 'host_pool_bytes=0' in (self.current_revision/'worker-rewind-V.py').read_text():testpaths.append(str(P/'test_host_pool.py'))
+         if 'host_pin_memory=True' in (self.current_revision/'worker-rewind-V.py').read_text():testpaths.append(str(P/'test_pageable_history.py'))
+         if 'interrupt_prime_preview' in (self.current_revision/'worker-rewind-V.py').read_text():testpaths.append(str(P/'test_restart_prime.py'))
+-        testpaths.append(str(P/'test_producer_profile.py'))
++        testpaths.append(str(P/'test_producer_profile.py'));testpaths.append(str(P/'test_host_allocator.py'))
+         with (self.current_state/'gpu-preflight.log').open('xb') as log:
+             proc=subprocess.Popen(cmd+[str(base.OLD/'conda/liveact/bin/python'),'-B','-m','pytest','-q','-p','no:cacheprovider',*testpaths],env=host,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+             self.children['gpu-check']=proc;end=min(self.deadline,time.time()+180)
+@@ -176,7 +176,7 @@
+         assert all(self.children[n].pid==pid for n,pid in self.backend_pids.items())
+         self.recheck_renderer_identity()
+         self.gpu_check(d['revision'])
+-        worker=[str(base.OLD/'conda/liveact/bin/python'),'-u','demo.py','--ckpt_dir','/data/models/liveact/LiveAct','--wav2vec_dir','/data/models/liveact/chinese-wav2vec2-base',
++        worker=[str(base.OLD/'conda/liveact/bin/python'),'-u',str(P/'allocator_worker.py'),'--ckpt_dir','/data/models/liveact/LiveAct','--wav2vec_dir','/data/models/liveact/chinese-wav2vec2-base',
+                 '--mask_model_dir','/data/models/liveact/BiRefNet_lite-matting','--size','352*608','--host','0.0.0.0','--port',str(base.PORTS['liveact']),
+                 '--seed','42','--fp8_kv_cache','--chunk-schedule','1,2,4','--mask_device','cuda:0','--vae_mode','flash_vae','--gemm_precision','fp8','--compile_mode','default',
+                 '--artifact_root','/state/runs','--gallery_root','/state/gallery','--optimization-profile','manual','--stream-step0-device','cuda:1','--pipeline_vae_device','cuda:1']
+--- a/payload/qualify_revision.py
++++ b/payload/qualify_revision.py
+@@ -29,7 +29,7 @@
+         for role,env,body in [
+             ('engine',gateway,[str(b.OLD/'conda/engine/bin/python'),'-B','-c',code]),
+             ('liveact',dict(worker,CUDA_VISIBLE_DEVICES='',PYTHONPATH='/opt/liveact'),[str(b.OLD/'conda/liveact/bin/python'),'-B','-m','pytest','-q','-p','no:cacheprovider',
+-              '/opt/liveact/tests/test_playback_rewind.py','/opt/liveact/tests/test_chunk_schedule_api.py','/opt/liveact/tests/test_rewind_audio_wait.py',str(P/'test_producer_profile.py')]+
++              '/opt/liveact/tests/test_playback_rewind.py','/opt/liveact/tests/test_chunk_schedule_api.py','/opt/liveact/tests/test_rewind_audio_wait.py',str(P/'test_producer_profile.py'),str(P/'test_host_allocator.py')]+
+               ([str(P/'test_gesture_history.py')] if cfg['worker']['LIVEACT_GESTURE_REWIND_HISTORY']=='1' else [])+
+               ([str(P/'test_coalesced_undo.py')] if 'last_restore_stats' in (r/'worker-rewind-V.py').read_text() else [])+
+               ([str(P/'test_resident_undo.py')] if 'device_storage_allowed' in (r/'worker-rewind-V.py').read_text() else [])+
+--- a/payload/test_window_protocol.py
++++ b/payload/test_window_protocol.py
+@@ -41,7 +41,7 @@
+             with self.assertRaises(ValueError):p.features(broken,cfg)
+     def test_candidate_configs_fit_fixed_contract(self):
+         defaults=json.loads((P/'feature-W.json').read_text())
+-        for label in ('AL','AM'):
++        for label in ('AL','AN'):
+             cfg=json.loads((P.parent/'revisions'/label/'feature.json').read_text())
+             p.features(cfg,defaults)
+
+@@ -84,4 +84,5 @@
+             with self.assertRaises(RuntimeError):w.alive()
+             w.children={};w.deadline=0
+             with self.assertRaises(TimeoutError):w.alive()
++from test_allocator_contract import AllocatorContract
+ if __name__=='__main__':unittest.main()

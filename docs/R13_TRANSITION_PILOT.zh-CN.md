@@ -337,3 +337,24 @@ AJ实际保留了14～16条共同历史，未出现恢复记录缺失，但这�
 **下一轮：AL对比AM，作业799555。** AM保留有界复用池，主机回退改用普通内存，并明确等待复制完成，针对已定位的锁页分配停顿。复制可能变慢，需要实测。模型、动作时长、历史覆盖、内存上限和归属检查不变。[方案](../benchmark/r13-pageable-history.json) · [AL之上的补丁](../benchmark/candidates/r13-pageable-history.patch) · [测试](../benchmark/candidates/pageable_history_tests) · [CPU证据](../benchmark/results/r13-pageable-history-cpu.json)。
 
 在独立AL副本中以LF换行执行 `git -c core.autocrlf=false -c core.eol=lf apply benchmark/candidates/r13-pageable-history.patch`。实际HPC3的worker CPU检查为323／336项通过，网关各38项；15／18项GPU专用检查留待获卡，四通CPU WebRTC均为20FPS。节点已预排AL、AM及STOP，最多3张H100、120分钟、14.40元；含全部预留最高 **363.58元**，低于500元上限。AM尚无GPU结果。复制策略依据[PyTorch同步语义](https://docs.pytorch.org/docs/main/notes/cuda.html)，速度以冻结环境实测为准。
+
+## 普通内存回退实测
+
+**799555已录完12通，AL和AM仍未通过连续性验收。** GPU已释放，本轮6.734元，累计316.32元。双方声音和全部等待均保留。
+
+[15段事件并排视频](../assets/demos/r13-pageable-AL-AM-full.mp4) · [听AM声音](../assets/demos/r13-pageable-AL-AM-listen-right.mp4) · [AL第二轮完整录像](../assets/demos/r13-pageable-AL-pair2-full.mp4) · [AM第三轮完整录像](../assets/demos/r13-pageable-AM-pair3-full.mp4) · [逐轮延迟](../benchmark/results/r13-pageable-history-per-turn.csv) · [详细证据](../benchmark/results/r13-pageable-history.json)
+
+| 正式测试 | AL | AM |
+| --- | ---: | ---: |
+| 完成通数 | 3/3 | 3/3 |
+| 普通回答首声中位数（秒） | 2.764 | 2.924 |
+| 恢复回答首声中位数（秒） | 6.722 | 3.057 |
+| 打断后的即时停顿（秒） | 0.667～0.933 | 0.650～1.350 |
+
+AM确实使用了普通内存：最大分配耗时降到34毫秒，但阻塞复制最长974毫秒；AL最大分配耗时2144毫秒。AL第二轮仍停1.55秒，随后另有0.60秒源画面前跳。AM第三轮在聆听时停1.60秒，最后回答前又停1.58秒。这些是实际经过时间，不是纯GPU运算时间。AM有3帧画面标记与RTP元数据不一致，[整通检查](../benchmark/results/r13-pageable-history-full-call.json)保留为未知，没有强行接起来计算。
+
+两版提前插话都实际完成了32+8帧收手。GPU检查分别通过287／303项；已审看18张匿名完整区间及尾部序列、4张密集反例图，尚未完成人工原速声画验收。组序固定、生成回答不同，表中延迟只能描述本次结果。源画面前跳包含正常50毫秒帧间隔。
+
+**下一轮：AL对比AN，作业799744。** AN的8个模型及网关源码与AL逐字节一致，仅启用PyTorch的 `pinned_use_cuda_host_register=True` 和 `pinned_num_register_threads=8`，保留锁页内存的异步复制、有界复用池、内存上限、动作时长及全部归属检查。[官方文档](https://docs.pytorch.org/docs/main/notes/cuda.html)说明该方式在注册前并行映射内存页；实际效果仍待GPU测试。
+
+在独立AL副本的 `feature.json` 上应用[配置补丁](../benchmark/candidates/r13-host-register.patch)，两个分配配置别名必须一致，无需升级Conda。[启动核验和测试](../benchmark/candidates/host_register_tests)在真实worker中读取配置，再启动原有 `/opt/liveact/demo.py`。[测试方案](../benchmark/r13-host-register.json) · [CPU证据](../benchmark/results/r13-host-register-cpu.json)。实际PyTorch2.8.0+cu128已确认AL为false／1线程、AN为true／8线程；两版各324项worker与38项网关检查通过，各17项GPU测试待执行。四通CPU WebRTC均20FPS。已预排AL、AN和STOP，最多3张H100、120分钟／14.40元；含全部预留最高370.32元。

@@ -10,9 +10,9 @@
 
 关闭主动待机手势后，等待画面更安静，回答收尾仍会出现突然的手部动作。[三轮并排视频和延迟结果](docs/R13_IDLE_GESTURES.zh-CN.md)
 
-最新AJ／AL仍有停顿。[15段事件并排](assets/demos/r13-pool-AJ-AL-full.mp4) · [AL完整反例](assets/demos/r13-pool-AL-pair2-full.mp4) · [结果与下一版修复](docs/R13_TRANSITION_PILOT.zh-CN.md#主机缓存复用实测)
+最新AL／AM仍有停顿。[并排视频](assets/demos/r13-pageable-AL-AM-full.mp4) · [AM完整反例](assets/demos/r13-pageable-AM-pair3-full.mp4) · [结果与下一版修复](docs/R13_TRANSITION_PILOT.zh-CN.md#普通内存回退实测)
 
-794705已完成并释放GPU，AL／AM复核作业 **799555** 已正常排队。累计309.58元，含全部预留最高363.58元。
+799555已完成并释放GPU，AL／AN复核作业 **799744** 已正常排队。累计316.32元，含全部预留最高370.32元。
 
 这个私有团队仓库已在 **[demos/](demos/README.zh-CN.md) 收录可编辑的历史 Demo 源码**，同时保留公开对照接口、评测工具和展示录像。组员可以克隆后修改 r13 的网关、生成端、网页、HPC3 适配，以及其他历史对照应用。Conda 安装、权重、私人参考人声和正在运行的作业状态不放入 Git。请结合[源码说明](demos/README.zh-CN.md)和[运行指南](docs/RUN_DEMOS.zh-CN.md)使用；有源码后仍需准备依赖并验证新的 GPU 作业。
 
