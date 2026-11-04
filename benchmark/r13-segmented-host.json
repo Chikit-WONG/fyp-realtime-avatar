@@ -1,14 +1,14 @@
 {
   "candidate": "AO",
   "baseline": "AN",
-  "deployment": "r13-segmented-host-20261105-r2",
+  "deployment": "r13-segmented-host-20261105-r3",
   "state": "PENDING",
   "accepted": false,
-  "GPU_result": "Not yet available",
+  "GPU_result": "No AN/AO GPU result: 800383 failed before model startup.",
   "binding": {
-    "job": "800383",
-    "reservation": "r-cc0eb7d13e0648d79e5837673c446474",
-    "payload_sha256": "2a931a8abda251365734466703d6e550d0b02ea071951a4da959c247f2fa15e4"
+    "job": "800493",
+    "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+    "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
   },
   "revisions": {
     "AN": "4496466353673f3fb3a7aa884cc1deccffb59228fe3f29054370cff0f18a3c06",
@@ -34,13 +34,14 @@
   "hard_seconds": 7200,
   "maximum_gpus": 3,
   "maximum_cost_cny": "14.400000",
-  "settled_cny": "324.044675",
+  "settled_cny": "324.110675",
   "all_reserved_cny": "54.000000",
-  "worst_case_cny": "378.044675",
+  "worst_case_cny": "378.110675",
   "budget_cap_cny": "500",
-  "cpu_proof": "results/r13-segmented-host-cpu.json",
+  "cpu_proof": "results/r13-segmented-startup-r3-cpu.json",
   "patch": "candidates/r13-segmented-host.patch",
   "evidence_required": [
+    "Compute-node TTS path diagnostics, project regular-library SHA and sampling artifact matching CPU proof before real service startup",
     "actual host_segment_latents2 on both owner devices",
     "combined bytes and same caps",
     "exact KV/scale GPU restore tests and both owner completion before ACK",
@@ -53,5 +54,66 @@
     "preserved": true,
     "reason": "First synthetic warmup video and RTP stopped at source49 / 50 callbacks. Audio/control continued. Root cause not established. Unchanged serial four-call recheck passed 20FPS in all four calls; this does not prove the transient failure is fixed.",
     "metrics_sha256": "5f33f329afdb8ed1ef1b8efc5f2f8ad94fc5e9848435865ae83dfd2f314f9a02"
+  },
+  "previous_attempt": {
+    "binding": {
+      "job": "800383",
+      "reservation": "r-cc0eb7d13e0648d79e5837673c446474",
+      "payload_sha256": "2a931a8abda251365734466703d6e550d0b02ea071951a4da959c247f2fa15e4"
+    },
+    "state": "FAILED",
+    "evidence": "results/r13-segmented-host-800383-failure.json"
+  },
+  "proposed_next_worst_case_cny": "378.110675",
+  "startup_patch": "candidates/r13-segmented-startup-r3.patch",
+  "startup_proof": "results/r13-segmented-startup-r3-tts.json",
+  "queued_command_proof": {
+    "binding": {
+      "job": "800493",
+      "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+      "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
+    },
+    "commands": [
+      {
+        "binding": {
+          "job": "800493",
+          "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+          "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
+        },
+        "id": "20261105042259167-0895f6e4",
+        "op": "test",
+        "revision": "AN",
+        "digest": "4496466353673f3fb3a7aa884cc1deccffb59228fe3f29054370cff0f18a3c06",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "800493",
+          "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+          "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
+        },
+        "id": "20261105042308966-0cd9cd9f",
+        "op": "test",
+        "revision": "AO",
+        "digest": "b963ca4a9d6dfa88e91a1427c838f8101ee8847ed2cb4502f941897fa91e4bbe",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "800493",
+          "reservation": "r-4ff7de371a2142fa8cfee8ecca9a72de",
+          "payload_sha256": "f50642f8fd24d78117edb4794d918c8acaf1c8a17b03833b9e5c9779745315ae"
+        },
+        "id": "20261105042318150-4a192764",
+        "op": "stop"
+      }
+    ],
+    "actual_sbatch_entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/window_controller.py",
+      "gpu_count": 3,
+      "hard_seconds": 7200
+    },
+    "verified": true
   }
 }

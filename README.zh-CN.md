@@ -12,7 +12,7 @@
 
 最新 **AL／AN作业800074已完成，两版仍未通过连续性验收。** [原速并排视频](assets/demos/r13-host-register-AL-AN-full.mp4) · [AN完整反例](assets/demos/r13-host-register-AN-pair1-full.mp4) · [整通结果](docs/R13_TRANSITION_PILOT.zh-CN.md#并行锁页实测)
 
-800074 的 GPU 已释放。AN 的并行锁页配置实际生效，但新快照分配仍需 1.14 秒，正式打断停顿仍为 0.55～0.77 秒。独立 AO 已通过 CPU 准入；[AN/AO 对照作业 800383](benchmark/r13-segmented-host.json) 正常排队，每版 6 通，节点自行录制和退出。累计已结算 324.04 元，含全部预留最高 378.04 元；尚无 AO GPU 结果。
+800074 仍是最新完整对照，AN 正式打断仍停 0.55～0.77 秒。[800383 在模型启动前失败](benchmark/results/r13-segmented-host-800383-failure.json)，GPU 已释放，费用 0.066 元，没有 AN/AO 结果。独立 r3 保持模型代码不变，全部 CPU 准入已通过。[800493](benchmark/r13-segmented-host.json) 正常排队，AN／AO／STOP 已核实，硬限120分钟。累计已结算324.11元，含全部预留最高378.11元；尚无AO GPU结果。
 
 这个私有团队仓库已在 **[demos/](demos/README.zh-CN.md) 收录可编辑的历史 Demo 源码**，同时保留公开对照接口、评测工具和展示录像。组员可以克隆后修改 r13 的网关、生成端、网页、HPC3 适配，以及其他历史对照应用。Conda 安装、权重、私人参考人声和正在运行的作业状态不放入 Git。请结合[源码说明](demos/README.zh-CN.md)和[运行指南](docs/RUN_DEMOS.zh-CN.md)使用；有源码后仍需准备依赖并验证新的 GPU 作业。
 

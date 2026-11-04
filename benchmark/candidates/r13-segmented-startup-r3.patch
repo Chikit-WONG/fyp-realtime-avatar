@@ -1,0 +1,503 @@
+--- a/check_tts_link.py
++++ b/check_tts_link.py
+@@ -3,19 +3,28 @@
+ H=Path(__file__).resolve().parent
+ s=importlib.util.spec_from_file_location("link_stage",H/"stage.py");m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+ code="ROOT="+repr(m.ROOT)+r"""
+-import json,subprocess,sys,time,hashlib
++import json,subprocess,sys,time,hashlib,re
+ from pathlib import Path
+ P=Path(ROOT)/"payload";sys.path.insert(0,str(P));import runtime_base as b
+ assert not (P/"job-binding.json").exists()
+ b.ARM="window";job="cpu-tts-link-"+str(time.time_ns());state=b.S/"state"/job/"window";state.parent.mkdir();b.init_state(state)
+ unit=subprocess.run([sys.executable,"-I","-B",str(P/"test_tts_link.py")],capture_output=True,text=True,timeout=30)
+ assert unit.returncode==0,unit.stderr
++unit_count=int(re.search(r"Ran (\d+) tests",unit.stderr).group(1))
++assert unit_count==15,unit.stderr
+ env=b.env_for("voxcpm-omni",["0","1","2"],"127.0.0.1","cpu","cpu");env["CUDA_VISIBLE_DEVICES"]=""
+ cmd,host=b.base_command("voxcpm-omni",job,env,False)
++# Hide the old toolkit library directory in this CPU-only container. The host is unchanged.
++empty=state/"empty-legacy-lib64";empty.mkdir()
++masked=cmd[:-1]+["--bind",str(empty)+":/opt/fyp-cuda-link/lib64:ro"]+cmd[-1:]
+ with (state/"build.log").open("xb") as log:
+-    x=subprocess.run(cmd+[str(b.OLD/"conda/voxcpm-omni/bin/python"),"-B",str(P/"tts_link_probe.py"),"--build"],env=host,stdout=log,stderr=subprocess.STDOUT,timeout=600)
++    x=subprocess.run(masked+[str(b.OLD/"conda/voxcpm-omni/bin/python"),"-B",str(P/"tts_link_probe.py"),"--build"],env=host,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+ assert x.returncode==0,(state/"build.log").read_text()[-7000:]
+ proof=json.loads((state/"tts-link-runtime.json").read_text())
++assert not any(p["exists"] for p in proof["paths"]["legacy"]),proof["paths"]
++assert all(p["is_file"] and not p["is_symlink"] for p in proof["paths"]["project"])
++assert proof["regular_project_inputs"] and proof["positive_link_passed"]
++(state/"masked-build-proof.json").write_text(json.dumps(proof,indent=2)+"\n")
+ (b.S/"tts-link-qualified.json").write_text(json.dumps(proof,indent=2)+"\n")
+ # Repeat the production probe with --nv mounts and an empty visible-device mask.
+ cmd,host=b.base_command("voxcpm-omni",job,env,True)
+@@ -23,8 +32,16 @@
+ assert x.returncode==0,x.stderr
+ actual=json.loads((state/"tts-link-runtime.json").read_text())
+ assert actual["artifact_sha256"]==proof["artifact_sha256"]
++# Exercise the production --nv command too with the old input directory absent.
++masked=cmd[:-1]+["--bind",str(empty)+":/opt/fyp-cuda-link/lib64:ro"]+cmd[-1:]
++y=subprocess.run(masked+[str(b.OLD/"conda/voxcpm-omni/bin/python"),"-B",str(P/"tts_link_probe.py")],env=host,capture_output=True,text=True,timeout=90)
++assert y.returncode==0,y.stderr
++masked_actual=json.loads((state/"tts-link-runtime.json").read_text())
++assert not any(p["exists"] for p in masked_actual["paths"]["legacy"])
++assert masked_actual["artifact_sha256"]==proof["artifact_sha256"] and not masked_actual["cuda_initialized"]
++(state/"masked-nv-proof.json").write_text(json.dumps(masked_actual,indent=2)+"\n")
+ rows=json.loads((P/"payload-manifest.json").read_text())
+-print(json.dumps(dict(passed=True,gpu_used=False,payload_sha256=hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()).hexdigest(),unit_tests=5,proof=proof,production_nv_probe=actual,root=str(state),stderr=x.stderr[-500:])))
++print(json.dumps(dict(passed=True,gpu_used=False,payload_sha256=hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()).hexdigest(),unit_tests=unit_count,proof=proof,production_nv_probe=actual,masked_legacy_lib64_probe=masked_actual,root=str(state),stderr=x.stderr[-500:])))
+ """
+-r=json.loads(m.transport().run(code,740))
++r=json.loads(m.transport().run(code,850))
+ (H/"preflight-tts-link.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+--- a/export.py
++++ b/export.py
+@@ -60,7 +60,7 @@
+ # Only settled archives include changing controller snapshots and startup diagnostics.
+ if not STEP:
+     add(s/'window/window-state.json','window/window-state.json')
+-    for n in ('tts-link-runtime.json','tts-link-check.log','llm.log','voxcpm-omni.log','warmup.log'):
++    for n in ('tts-link-runtime.json','tts-link-paths.json','tts-link-check.log','llm.log','voxcpm-omni.log','warmup.log'):
+         add(s/'window'/n,'window/private-startup/'+n)
+     for ext in ('out','err'):add(r/'logs'/('slurm-'+B['job']+'.'+ext),'slurm.'+ext)
+     for d in steps:
+--- a/freeze.py
++++ b/freeze.py
+@@ -15,7 +15,7 @@
+ rows=[x for x in rows if '/payload/' not in x['path']]
+ for f in sorted(P.rglob('*')):
+     if f.is_file() and f.name!='payload-manifest.json':
+-        rows.append(dict(path='../fyp-r13-segmented-host-20261105-r2/payload/'+f.relative_to(P).as_posix(),
++        rows.append(dict(path='../fyp-r13-segmented-host-20261105-r3/payload/'+f.relative_to(P).as_posix(),
+                          bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+ (P/'payload-manifest.json').write_text(json.dumps(rows,indent=2)+'\n')
+ print(json.dumps(dict(payload_sha256=hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()).hexdigest(),files=len(rows))))
+--- a/operator.py
++++ b/operator.py
+@@ -12,8 +12,8 @@
+     assert old in source,old
+     source=source.replace(old,new)
+ for old,new in [
+-    ("fyp-dh-engine-sr2-ab-20261026-r1","fyp-r13-segmented-host-20261105-r2"),
+-    ("dh-engine-live041-hopper-fp8-full-20261026-r14","r13-segmented-host-20261105-r2"),
++    ("fyp-dh-engine-sr2-ab-20261026-r1","fyp-r13-segmented-host-20261105-r3"),
++    ("dh-engine-live041-hopper-fp8-full-20261026-r14","r13-segmented-host-20261105-r3"),
+     ("Decimal('190.00')","Decimal('500.00')"),("==9000","==7200"),
+     ("'18.000000'","'14.400000'"),("Decimal('18.00')","Decimal('14.40')"),
+     ("minutes='150'","minutes='120'"),("fyp-dh-sr-ab-r14","fyp-r13-restart-latency"),
+@@ -34,6 +34,12 @@
+ source=source[:start]+"""def fresh_browser_gate():
+  linker=json.loads((H/'preflight-tts-link.json').read_text())
+  assert linker['passed'] and linker['gpu_used'] is False
++ assert linker['unit_tests']==15 and linker['proof']['regular_project_inputs']
++ assert linker['production_nv_probe']['regular_project_inputs']
++ masked=linker['masked_legacy_lib64_probe']
++ assert masked['passed'] and masked['positive_link_passed'] and masked['negative_control_failed'] and masked['cuda_initialized'] is False
++ assert not any(p['exists'] for p in masked['paths']['legacy'])
++ assert masked['artifact_sha256']==linker['proof']['artifact_sha256']
+  entry=json.loads((H/'preflight-entry.json').read_text())
+  assert entry['passed'] and entry['gpu_used'] is False and entry['old_launcher_rejected'] and entry['actual_new_controller_guard']
+  semantic=json.loads((H/'semantic-qualification.json').read_text())
+@@ -80,7 +86,7 @@
+ source=source[:source.index("if __name__=='__main__':")]
+ scope={"__file__":str(HERE/"operator.py"),"__name__":"owned_r13_operator"}
+ exec(compile(source,str(HERE/"operator.py"),"exec"),scope)
+-assert scope['ROOT']=='/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2' and scope['LABEL']=='r13-segmented-host-20261105-r2'
++assert scope['ROOT']=='/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3' and scope['LABEL']=='r13-segmented-host-20261105-r3'
+ 
+ def main():
+     action=sys.argv[1]
+--- a/payload/arm_A.py
++++ b/payload/arm_A.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2');ARM='A';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3');ARM='A';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -105,7 +105,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="0"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/arm_V.py
++++ b/payload/arm_V.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -110,7 +110,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="1"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/arm_W.py
++++ b/payload/arm_W.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2');ARM='W';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3');ARM='W';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -126,7 +126,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="1"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/gateway_worker_contract.py
++++ b/payload/gateway_worker_contract.py
+@@ -79,7 +79,7 @@
+     assert meta['id'] == 'spk_bcec238c7c9543fe' and meta['prompt_text'].strip() and meta['duration'] == 3.48
+     default = Path('/data/models/chatterbox-20260921/reference/reference_female_50_60_clean.wav')
+     assert hashlib.sha256(default.read_bytes()).hexdigest() == 'ec4804f2c4a8d5df6e6c797dfca443ca8915aa5033c2cbfea9ecb9aa448a5360'
+-    script = '/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload/gateway_worker_contract.py'
++    script = '/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/gateway_worker_contract.py'
+     worker_python = '/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/bin/python'
+     with tempfile.TemporaryDirectory(prefix='dh-r6-contract-', dir='/state') as directory:
+         root = Path(directory)
+--- a/payload/interactive.sbatch
++++ b/payload/interactive.sbatch
+@@ -14,7 +14,7 @@
+ set -euo pipefail
+ umask 077
+ module load apptainer/1.4.5
+-R=/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2
++R=/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3
+ [ "$(readlink -f "$R")" = "$R" ] && [ ! -L "$R" ] || exit 2
+ cd "$R"
+ exec python3 -I -B "$R/payload/window_controller.py"
+--- a/payload/qualify_revision.py
++++ b/payload/qualify_revision.py
+@@ -25,7 +25,7 @@
+         worker=b.env_for('liveact',['0','1','2'],'127.0.0.1','cpu','cpu');worker.update(cfg['worker'])
+         gateway=b.env_for('engine',['0','1','2'],'127.0.0.1','cpu','cpu');gateway.update(cfg['gateway'])
+         gateway.update(CUDA_VISIBLE_DEVICES='',DH_CPU_WORKER_ENV_JSON=json.dumps(worker))
+-        code='from pathlib import Path;import engine.app;exec(compile(Path(\'/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload/gateway_worker_contract.py\').read_text(),"contract","exec"));print("REVISION_GATEWAY_CPU_OK");import unittest;suite=unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload\',pattern="test_*endpoint.py");suite.addTests(unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload\',pattern="test_natural_handoff.py"));suite.addTests(unittest.defaultTestLoader.discover("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload",pattern="test_empty_window.py"));result=unittest.TextTestRunner(verbosity=2).run(suite);assert result.wasSuccessful()'
++        code='from pathlib import Path;import engine.app;exec(compile(Path(\'/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/gateway_worker_contract.py\').read_text(),"contract","exec"));print("REVISION_GATEWAY_CPU_OK");import unittest;suite=unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload\',pattern="test_*endpoint.py");suite.addTests(unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload\',pattern="test_natural_handoff.py"));suite.addTests(unittest.defaultTestLoader.discover("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload",pattern="test_empty_window.py"));result=unittest.TextTestRunner(verbosity=2).run(suite);assert result.wasSuccessful()'
+         for role,env,body in [
+             ('engine',gateway,[str(b.OLD/'conda/engine/bin/python'),'-B','-c',code]),
+             ('liveact',dict(worker,CUDA_VISIBLE_DEVICES='',PYTHONPATH='/opt/liveact'),[str(b.OLD/'conda/liveact/bin/python'),'-B','-m','pytest','-q','-p','no:cacheprovider',
+--- a/payload/runtime_base.py
++++ b/payload/runtime_base.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -32,7 +32,7 @@
+  from tts_link import toolkit_bind
+  state=S/'state'/job/ARM
+  binds=[f'{S}:{S}',f'{R}:{R}',f'{OLD}:{OLD}:ro',f'{APP}:/app:ro',f'{OLD}/models:/data/models:ro',f'{b.OLD_MODELS}:{b.OLD_MODELS}:ro',f'{R}/full-model-cache:/data/models/.cache',f'{R}/full-cache:/cache',f'{R}/full-voice-cache-r6:/cache/chatterbox-voices',f'{R}/full-runtime-cache:/runtime-cache',f'{state}:/state',f'{state}/avatar_settings.json:/app/avatar_settings.json',f'{state}/uploads:/app/uploads',f'{OLD}/runtime/engine-alias:/opt/engine:ro',f'{APP}/third_party/liveact:/opt/liveact:ro','/data/apps/cuda/12.8:/usr/local/cuda:ro','/data/apps/cuda/13.0:/usr/local/cuda-13.0:ro']
+- binds.extend(toolkit_bind(role))
++ binds.extend(toolkit_bind(role,S))
+  if role=='engine':binds.append(f'{OPS}/listen_style.py:/app/engine/listen_style.py:ro')
+  if role=='engine':binds.append(f'{OPS}/media-T.py:/app/engine/media.py:ro')
+  if role=='liveact':binds.append(f'{OPS}/model_memory.py:/opt/liveact/model_liveact/model_memory.py:ro')
+@@ -113,7 +113,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="1"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/test_tts_link.py
++++ b/payload/test_tts_link.py
+@@ -1,28 +1,66 @@
+-import ast,sys,unittest
++import copy,json,os,shutil,sys,tempfile,unittest
+ from pathlib import Path
+-sys.path.insert(0,str(Path(__file__).resolve().parent))
+-from tts_link import configure,toolkit_bind
++P=Path(__file__).resolve().parent
++sys.path.insert(0,str(P))
++from tts_link import INPUTS,LIBRARY_CONTAINER,configure,toolkit_bind,validate_link_libraries
++ROOT="/x/fyp-r13-segmented-host-20261105-r3"
+ class LinkConfig(unittest.TestCase):
+     def test_only_tts_changes(self):
+         e=dict(PATH="/bin",LD_LIBRARY_PATH="/driver")
+         for role in ("llm","liveact","engine","voxcpm-tts"):
+-            self.assertEqual(configure(role,e.copy(),"/x/fyp-r13-segmented-host-20261105-r2"),e)
+-            self.assertEqual(toolkit_bind(role),[])
++            self.assertEqual(configure(role,e.copy(),ROOT),e)
++            self.assertEqual(toolkit_bind(role,ROOT),[])
+     def test_link_stubs_not_runtime(self):
+-        e=configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver"),"/x/fyp-r13-segmented-host-20261105-r2")
+-        self.assertIn("/stubs",e["LIBRARY_PATH"])
++        e=configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver"),ROOT)
++        self.assertEqual(e["LIBRARY_PATH"],"/opt/fyp-cuda-libs/lib64:/opt/fyp-cuda-libs/lib64/stubs")
+         self.assertNotIn("/stubs",e["LD_LIBRARY_PATH"])
+-        self.assertEqual(toolkit_bind("voxcpm-omni"),["/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro"])
++        self.assertEqual(e["LD_LIBRARY_PATH"],"/opt/fyp-cuda-libs/lib64:/driver")
++        self.assertEqual(toolkit_bind("voxcpm-omni",ROOT),["/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro",ROOT+"/payload/cuda-link-libs:/opt/fyp-cuda-libs:ro"])
+         self.assertEqual(e["FLASHINFER_CUDA_ARCH_LIST"],"9.0a")
+     def test_foreign_experiment_rejected(self):
+-        with self.assertRaises(AssertionError):
+-            configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver"),"/x/fyp-r13-host-register-test")
++        for root in ("/x/fyp-r13-host-register-test","relative/fyp-r13-segmented-host-20261105-r3","/x/../fyp-r13-segmented-host-20261105-r3"):
++            with self.assertRaises(AssertionError):configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver"),root)
++            with self.assertRaises(AssertionError):toolkit_bind("voxcpm-omni",root)
++    def test_preexisting_runtime_stub_rejected(self):
++        with self.assertRaises(AssertionError):configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver/stubs"),ROOT)
+     def test_cpu_probe_precedes_first_model(self):
+-        t=(Path(__file__).parent/"window_controller.py").read_text()
+-        start=t.index("    def bootstrap(");end=t.index("    def recheck_renderer_identity(",start)
+-        body=t[start:end]
++        t=(P/"window_controller.py").read_text();start=t.index("    def bootstrap(");end=t.index("    def recheck_renderer_identity(",start);body=t[start:end]
+         self.assertLess(body.index("self.check_tts_link()"),body.index("self.launch('llm')"))
+     def test_model_sources_not_wrapped_for_tts(self):
+-        t=(Path(__file__).parent/"window_controller.py").read_text()
+-        self.assertIn("self.launch('voxcpm-omni')",t)
++        self.assertIn("self.launch('voxcpm-omni')",(P/"window_controller.py").read_text())
++    def test_path_diagnostics_precede_validation(self):
++        t=(P/"tts_link_probe.py").read_text();self.assertLess(t.index('Path("/state/tts-link-paths.json").write_text'),t.index('libraries=validate_link_libraries'))
++class LibraryIntegrity(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)/"libs"
++        shutil.copytree(P/"cuda-link-libs",self.root)
++        self.manifest=json.loads((P/"tts-link-libraries.json").read_text())
++    def tearDown(self):self.temp.cleanup()
++    def test_exact_regular_inputs(self):
++        actual=validate_link_libraries(self.root,self.manifest)
++        self.assertEqual(len(actual),3)
++        self.assertEqual(actual[str(self.root/"lib64/libcudart.so")],actual[str(self.root/"lib64/libcudart.so.12")])
++    def test_missing_input_rejected(self):
++        for name in INPUTS:
++            p=self.root/name;data=p.read_bytes();p.unlink()
++            with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
++            p.write_bytes(data)
++    def test_corrupt_input_rejected(self):
++        p=self.root/"lib64/libcudart.so";data=bytearray(p.read_bytes());data[0]^=1;p.write_bytes(data)
++        with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
++    def test_truncated_input_rejected(self):
++        p=self.root/"lib64/stubs/libcuda.so";p.write_bytes(p.read_bytes()[:-1])
++        with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
++    def test_changed_manifest_rejected(self):
++        self.manifest["lib64/libcudart.so"]["sha256"]="0"*64
++        with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
++    def test_extra_manifest_entry_rejected(self):
++        self.manifest["../../external"]={}
++        with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
++    def test_symlink_file_rejected(self):
++        p=self.root/"lib64/libcudart.so";p.unlink();p.symlink_to("libcudart.so.12")
++        with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
++    def test_symlink_directory_rejected(self):
++        p=self.root/"lib64/stubs";target=self.root/"regular-stubs";p.rename(target);p.symlink_to(target,target_is_directory=True)
++        with self.assertRaises(AssertionError):validate_link_libraries(self.root,self.manifest)
+ if __name__=="__main__":unittest.main()
+--- /dev/null
++++ b/payload/tts-link-libraries.json
+@@ -0,0 +1,20 @@
++{
++  "lib64/libcudart.so": {
++    "source": "/data/apps/cuda/12.8/lib64/libcudart.so",
++    "resolved": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.57",
++    "sha256": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
++    "bytes": 728800
++  },
++  "lib64/libcudart.so.12": {
++    "source": "/data/apps/cuda/12.8/lib64/libcudart.so.12",
++    "resolved": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/libcudart.so.12.8.57",
++    "sha256": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
++    "bytes": 728800
++  },
++  "lib64/stubs/libcuda.so": {
++    "source": "/data/apps/cuda/12.8/lib64/stubs/libcuda.so",
++    "resolved": "/usr/local/cuda-12.8/targets/x86_64-linux/lib/stubs/libcuda.so",
++    "sha256": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8",
++    "bytes": 66272
++  }
++}
+--- a/payload/tts_link.py
++++ b/payload/tts_link.py
+@@ -1,19 +1,50 @@
+-"""Explicit read-only CUDA toolkit and private FlashInfer workspace for TTS."""
++"""SHA-locked regular CUDA linker inputs; driver stubs remain link-time only."""
++import hashlib
+ from pathlib import Path
+ TOOLKIT_HOST="/data/apps/cuda/12.8"
+ TOOLKIT_CONTAINER="/opt/fyp-cuda-link"
+-def toolkit_bind(role):
+-    return [TOOLKIT_HOST+":"+TOOLKIT_CONTAINER+":ro"] if role=="voxcpm-omni" else []
+-def configure(role, env, root):
++LIBRARY_CONTAINER="/opt/fyp-cuda-libs"
++INPUTS={
++    "lib64/libcudart.so":(728800,"218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71"),
++    "lib64/libcudart.so.12":(728800,"218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71"),
++    "lib64/stubs/libcuda.so":(66272,"055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"),
++}
++def experiment_root(root):
++    root=Path(root)
++    assert root.is_absolute() and root.name=="fyp-r13-segmented-host-20261105-r3"
++    assert ".." not in root.parts
++    return root
++
++def toolkit_bind(role,root):
++    if role!="voxcpm-omni":return []
++    root=experiment_root(root)
++    return [TOOLKIT_HOST+":"+TOOLKIT_CONTAINER+":ro",
++            str(root/"payload/cuda-link-libs")+":"+LIBRARY_CONTAINER+":ro"]
++
++def validate_link_libraries(directory,manifest):
++    directory=Path(directory)
++    assert directory.is_dir() and not directory.is_symlink(),"invalid library root"
++    assert set(manifest)==set(INPUTS),"unexpected library manifest"
++    result={}
++    for name,(size,digest) in INPUTS.items():
++        row=manifest[name]
++        assert row["bytes"]==size and row["sha256"]==digest,"unapproved library identity: "+name
++        p=directory/name
++        assert p.is_file() and not p.is_symlink(),"missing/non-regular library: "+name
++        assert all(not parent.is_symlink() for parent in p.parents if parent!=directory and directory in parent.parents),"symlink directory: "+name
++        assert p.resolve().is_relative_to(directory.resolve()),"external library: "+name
++        assert p.stat().st_size==size and hashlib.sha256(p.read_bytes()).hexdigest()==digest,"library content mismatch: "+name
++        result[str(p)]=digest
++    return result
++
++def configure(role,env,root):
+     if role!="voxcpm-omni":return env
+-    root=Path(root)
+-    assert root.is_absolute() and root.name=="fyp-r13-segmented-host-20261105-r2"
++    root=experiment_root(root)
+     env.update(CUDA_HOME=TOOLKIT_CONTAINER,
+-        LIBRARY_PATH=TOOLKIT_CONTAINER+"/lib64:"+TOOLKIT_CONTAINER+"/lib64/stubs",
++        LIBRARY_PATH=LIBRARY_CONTAINER+"/lib64:"+LIBRARY_CONTAINER+"/lib64/stubs",
+         FLASHINFER_WORKSPACE_BASE=str(root/"compile-cache/voxcpm"),
+         FLASHINFER_CUDA_ARCH_LIST="9.0a",MAX_JOBS="2")
+     env["PATH"]=TOOLKIT_CONTAINER+"/bin:"+env["PATH"]
+-    # Stubs are link-time only; real driver resolution stays in Apptainer's --nv path.
+-    env["LD_LIBRARY_PATH"]=TOOLKIT_CONTAINER+"/lib64:"+env["LD_LIBRARY_PATH"]
++    env["LD_LIBRARY_PATH"]=LIBRARY_CONTAINER+"/lib64:"+env["LD_LIBRARY_PATH"]
+     assert "/stubs" not in env["LD_LIBRARY_PATH"]
+     return env
+--- a/payload/tts_link_probe.py
++++ b/payload/tts_link_probe.py
+@@ -1,17 +1,27 @@
+-"""CPU link proof; never initializes CUDA or executes a model."""
++"""Bounded CPU linker/integrity proof; never initializes CUDA or loads a model."""
+ import argparse,hashlib,json,os,subprocess,sys,time
+ from pathlib import Path
+ P=Path(__file__).resolve().parent
++sys.path.insert(0,str(P))
++from tts_link import INPUTS,LIBRARY_CONTAINER,TOOLKIT_CONTAINER,validate_link_libraries
++
+ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
++def describe(p):
++    p=Path(p)
++    return dict(path=str(p),exists=p.exists(),is_file=p.is_file(),is_symlink=p.is_symlink(),resolved=str(p.resolve()))
++
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument("--build",action="store_true");a=ap.parse_args()
+     assert os.environ.get("CUDA_VISIBLE_DEVICES")==""
+-    assert os.environ["CUDA_HOME"]=="/opt/fyp-cuda-link"
++    assert os.environ["CUDA_HOME"]==TOOLKIT_CONTAINER
+     assert os.environ["FLASHINFER_CUDA_ARCH_LIST"]=="9.0a"
+     assert "/stubs" not in os.environ["LD_LIBRARY_PATH"]
+-    libs=[Path("/opt/fyp-cuda-link/lib64/libcudart.so"),Path("/opt/fyp-cuda-link/lib64/stubs/libcuda.so")]
+-    assert all(p.is_file() for p in libs)
+-    # Force references; a successful empty DSO could otherwise drop the dependencies.
++    paths=dict(legacy=[describe(Path(TOOLKIT_CONTAINER)/name) for name in INPUTS],
++        project=[describe(Path(LIBRARY_CONTAINER)/name) for name in INPUTS],epoch=time.time())
++    # Preserve path evidence even if an integrity check fails before compilation.
++    Path("/state/tts-link-paths.json").write_text(json.dumps(paths,indent=2)+"\n")
++    manifest=json.loads((P/"tts-link-libraries.json").read_text())
++    libraries=validate_link_libraries(Path(LIBRARY_CONTAINER),manifest)
+     code='extern "C" int cudaRuntimeGetVersion(int*); extern "C" int cuDriverGetVersion(int*); int proof(int*x){return cudaRuntimeGetVersion(x)+cuDriverGetVersion(x);}'
+     args=["c++","-x","c++","-","-shared","-fPIC","-Wl,--no-undefined","-L/__fyp_missing_cuda__","-L/__fyp_missing_stubs__","-lcudart","-lcuda","-o","/dev/null"]
+     negative=dict(os.environ);negative.pop("LIBRARY_PATH",None)
+@@ -26,15 +36,14 @@
+     if a.build:spec.build()
+     artifact=spec.get_library_path()
+     assert artifact.is_file() and artifact.resolve().is_relative_to(P.parent/"compile-cache")
+-    # The runtime gate verifies the exact CPU-built sampling object before loading any model.
+     proof=dict(passed=True,gpu_used=False,cuda_initialized=torch.cuda.is_initialized(),
+-        libraries={str(p):sha(p) for p in libs},artifact=str(artifact),artifact_sha256=sha(artifact),
+-        negative_control_failed=True,positive_link_passed=True,torch_version=torch.__version__,
+-        epoch=time.time())
++        libraries=libraries,regular_project_inputs=True,paths=paths,
++        artifact=str(artifact),artifact_sha256=sha(artifact),
++        negative_control_failed=True,positive_link_passed=True,torch_version=torch.__version__,epoch=time.time())
+     assert not proof["cuda_initialized"]
+     if not a.build:
+         expected=json.loads((P.parent/"tts-link-qualified.json").read_text())
+-        for k in ("libraries","artifact","artifact_sha256"):assert proof[k]==expected[k],k
++        for k in ("libraries","artifact","artifact_sha256","regular_project_inputs"):assert proof[k]==expected[k],k
+     Path("/state/tts-link-runtime.json").write_text(json.dumps(proof,indent=2)+"\n")
+     print(json.dumps(proof))
+ if __name__=="__main__":main()
+--- /dev/null
++++ b/prepare_link_inputs.py
+@@ -0,0 +1,25 @@
++"""Copy exact existing HPC3 toolkit link inputs into this independent payload as regular files."""
++import base64,hashlib,importlib.util,json
++from pathlib import Path
++H=Path(__file__).resolve().parent
++s=importlib.util.spec_from_file_location('stage_inputs',H/'stage.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
++expected={'lib64/libcudart.so':'218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71','lib64/libcudart.so.12':'218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71','lib64/stubs/libcuda.so':'055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8'}
++code='EXPECTED='+repr(expected)+"\n"+r"""
++import base64,hashlib,json
++from pathlib import Path
++root=Path('/data/apps/cuda/12.8');out={}
++for n,sha in EXPECTED.items():
++ p=root/n;raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==sha
++ out[n]=dict(source=str(p),resolved=str(p.resolve()),sha256=sha,bytes=len(raw),data=base64.b64encode(raw).decode())
++print(json.dumps(out))
++"""
++x=json.loads(m.transport().run(code,60));manifest={}
++for n,d in x.items():
++ raw=base64.b64decode(d.pop('data'));assert hashlib.sha256(raw).hexdigest()==expected[n]
++ f=H/'payload/cuda-link-libs'/n;f.parent.mkdir(parents=True,exist_ok=True)
++ if f.exists():assert f.read_bytes()==raw
++ else:
++  with f.open('xb') as h:h.write(raw)
++ assert not f.is_symlink();manifest[n]=d
++(H/'payload/tts-link-libraries.json').write_text(json.dumps(manifest,indent=2)+'\n')
++print(json.dumps(dict(files=len(manifest),bytes=sum(d['bytes'] for d in manifest.values()),sha256=expected)))
+--- a/stage.py
++++ b/stage.py
+@@ -8,7 +8,7 @@
+ import sys
+ HERE=Path(__file__).resolve().parent
+ P=HERE/"payload"
+-ROOT="/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r2"
++ROOT="/data/user/ckwong627/workdir/fyp-r13-segmented-host-20261105-r3"
+ def transport():
+     spec=importlib.util.spec_from_file_location("transport",HERE.parent/"dh-engine-upstream-20261025-r1/remote_transport.py")
+     mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+@@ -30,7 +30,7 @@
+ out={}
+ for n,data in PAY.items():
+  f=p/n;assert not f.is_symlink() and f.resolve().is_relative_to(p)
+- f.parent.mkdir(exist_ok=True)
++ f.parent.mkdir(parents=True,exist_ok=True)
+  raw=base64.b64decode(data);new=hashlib.sha256(raw).hexdigest()
+  if f.exists():assert hashlib.sha256(f.read_bytes()).hexdigest() in (PRIOR.get(n),new),'unexpected edit '+n
+  if not f.exists() or f.read_bytes()!=raw:f.write_bytes(raw)

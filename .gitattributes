@@ -10,3 +10,7 @@ provenance/** -text
 demos/** -text
 *.pptx binary
 *.pdf binary
+
+# This reproduced startup patch embeds original CRLF manifest bytes.
+benchmark/candidates/r13-segmented-startup-r3.patch -text
+benchmark/candidates/segmented_startup_r3_tests/tts-link-libraries.json -text

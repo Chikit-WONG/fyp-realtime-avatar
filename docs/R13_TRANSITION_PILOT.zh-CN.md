@@ -388,4 +388,16 @@ AM确实使用了普通内存：最大分配耗时降到34毫秒，但阻塞复�
 
 AN/AO 实际 CPU 准入分别通过 324/347 项 worker、各 38 项网关，17/19 项 GPU 专用检查留待分配硬件。入口 8、控制器 13、端口 8、20 次真实 Chromium 导航、allocator 实际 dispatch、5 项 TTS 检查及两套真实 HTTP 环境通过。首轮合成浏览器预热在 50 个回调后视频/RTP 停止，声音/控制继续，原因未证实；完全不改代码和阈值的串行四通复核均为 20FPS，CPU 子进程已回收。[CPU 证据含保留的失败](../benchmark/results/r13-segmented-host-cpu.json)。
 
-**800383 是本线唯一活动作业，已正常排队。** AN formal、AO formal、STOP 及实际 Slurm 入口已逐项核实；每版 1 预热、3 正式、早晚各 1 通。节点录下双方声音及全部等待，7140 秒软限、7200 秒硬限自行退出。本轮最多 14.40 元，全部预留 54 元，最坏累计 378.044675 元，低于 500 元。[冻结协议与绑定](../benchmark/r13-segmented-host.json)。尚无 AO GPU 效果结果。监视器仅在终态空队列后结算导出，不续租。
+**历史提交状态（已由下文失败结果取代）：800383 曾正常排队。** AN formal、AO formal、STOP 及实际 Slurm 入口已逐项核实；每版 1 预热、3 正式、早晚各 1 通。节点录下双方声音及全部等待，7140 秒软限、7200 秒硬限自行退出。本轮最多 14.40 元，全部预留 54 元，最坏累计 378.044675 元，低于 500 元。[冻结协议与绑定](../benchmark/r13-segmented-host.json)。尚无 AO GPU 效果结果。监视器仅在终态空队列后结算导出，不续租。
+
+## 分段快照启动失败与独立 r3 修复
+
+**800383 在编译器和模型启动前失败。** `/opt/fyp-cuda-link/lib64/libcudart.so` 与 `lib64/stubs/libcuda.so` 至少一个不存在。登录节点两者都存在；失败计算节点日志不能指出具体缺哪个文件，也不能证明某个符号链接或挂载故障。GPU 使用33秒、0.066元，队列已空，没有启动子服务；12个导出文件及归档SHA通过。没有AN/AO录像或效果结果。[失败证据](../benchmark/results/r13-segmented-host-800383-failure.json)。
+
+独立r3把相同SHA的运行库及链接stub复制为项目内三个普通文件，以只读方式挂入TTS容器。stub不进入运行时加载路径，原toolkit仍供编译器和头文件。AN/AO全部18个revision文件与r2逐字节一致。遮住旧库目录后已实际CPU编译成功，正常及遮蔽旧目录的production `--nv`探针均通过，CUDA未初始化；15项启动与完整性测试通过。[可复现补丁](../benchmark/candidates/r13-segmented-startup-r3.patch) · [实际CPU链接证据](../benchmark/results/r13-segmented-startup-r3-tts.json) · [测试和复现](../benchmark/candidates/segmented_startup_r3_tests)。
+
+第一次补丁验证将已有CRLF清单规范化，逐字节比较失败，记录保留。随后按原始字节生成并在新目录实际应用，17文件完全相同，未改冻结包或全局Git设置。完整CPU准入已通过：AN324／AO347项worker、各38项网关，17／19项GPU专用测试明确跳过；入口8、控制器13、端口8项、20次真实Chromium导航、allocator实际dispatch及两套真实Conda HTTP接口通过。串行四通WebRTC均20FPS，实际CPU进程已回收。[完整r3 CPU证据](../benchmark/results/r13-segmented-startup-r3-cpu.json)。
+
+**800493是本线唯一活动作业，最近正常排队，尚未分配GPU。** 实际Slurm入口与AN formal／AO formal／STOP逐项核实，绑定冻结包。每版仍为1预热、3正式、早晚各1通。节点自行录制双方声音及全部等待，7140秒软限、7200秒硬限退出；唯一隐藏监视器以OS锁约束，只在终态释放后结算导出。累计324.110675元、全部预留54元，最高378.110675元，低于500元。这是启动修复及尚待实测的AN/AO对照，不代表连续性通过。
+
+另修复现有本机播放器中800074与799555两组共30个章节缺少起点的问题，按已测25FPS片段帧数补齐，保留27组对照和完整反例入口。JavaScript选择逻辑逐章节核对跳转位置均有效，没有重编视频或音轨，也不算独立声画验收。
