@@ -453,4 +453,16 @@ AO第一正式末尾**至少60201.8ms无新显示回调**，最后source1605；R
 
 新AP／AQ各通过366／406项worker CPU检查及38项网关检查，各19项GPU专用跳过；AQ新增40项。真实两Conda HTTP验证内存状态与原网关等待terminal和已播边界；入口8、控制器13、端口8、20次Chromium导航、15项TTS链接／完整性、实际allocator dispatch及旧A／V／W路由全部通过。四通串行CPU WebRTC为20.01／20.00／20.00／20.00 FPS，输入完整、音画解码通过，实际CPU子进程已回收。AP九文件逐字节等于800690的AP，AQ只改变两文件，补丁独立LF应用九文件逐字节一致。[CPU证据](../benchmark/results/r13-ready-prime-cpu.json)。
 
-**本线唯一新作业800855正常PENDING Priority，未分配GPU。** 真实Slurm入口及AP formal／AQ formal／STOP已逐项核实；每版1预热、3正式、早晚各1，双方声音和完整等待由获卡节点自主录制。3H100，7140秒软限／7200秒硬限，单次最高14.40元；累计已结算337.012675元，含其他39.60元及本次14.40元预留后最坏391.012675元，硬上限500元。隐藏OS锁监控只在终态空队列后结算／导出／SHA，不续租。CPU通过不是GPU效果，原手势、前缀、双owner精确恢复和全部内存限制保留。
+以下为提交时的历史记录；800855随后在模型启动前失败。**本线唯一新作业800855正常PENDING Priority，未分配GPU。** 真实Slurm入口及AP formal／AQ formal／STOP已逐项核实；每版1预热、3正式、早晚各1，双方声音和完整等待由获卡节点自主录制。3H100，7140秒软限／7200秒硬限，单次最高14.40元；累计已结算337.012675元，含其他39.60元及本次14.40元预留后最坏391.012675元，硬上限500元。隐藏OS锁监控只在终态空队列后结算／导出／SHA，不续租。CPU通过不是GPU效果，原手势、前缀、双owner精确恢复和全部内存限制保留。
+
+## GPU启动准入失败与AP／AQ接续
+
+800855于北京时间11月5日12:44:40至12:45:08在ACD1-56失败，早于TTS、模型及任何子服务启动。原runtime_base.py的GPU准入断言收到按UUID查询计算进程的非空结果，原始正文、UUID及PID未留存；不能认定外来占用、回收延迟或驱动／查询异常。后续只读节点查询因无活动分配被pam_slurm_adopt拒绝，未尝试绕过。Slurm终态及本线空队列确认GPU释放，子进程和录像均为零。28秒结算0.056元，九文件SHA及归档SHA a6172af84689dbd05bb866b986b303b2265b515804671f034d93416426c5acaf通过。此作业没有AP／AQ声画结果。[失败证据](../benchmark/results/r13-ready-prime-800855-failure.json)。
+
+独立ready-prime r2逐字节保留AP／AQ全部十八个revision文件，只修改启动留证及调度：gpu-admission.jsonl记录设备枚举和bootstrap／renderer每次进程查询的UUID、命令、返回内容或异常。仍为完全相同的查询、15秒超时及去除空白后必须为空的拒绝条件；非空、未知文字、查询异常或证据写入失败均停止准入，不忽略PID、不重试、不杀进程。原因未分类的ACD1-56暂被排除。这是限制失败范围和补足诊断，不证明节点已修复。移除诊断后准入及控制器AST与原版一致。[可复现补丁](../benchmark/candidates/r13-ready-prime-admission.patch)和[实际应用84文件逐字节证明](../benchmark/results/r13-ready-prime-admission-patch-proof.json)。
+
+实际HPC3 CPU通过14项准入检查，AP366／AQ406项worker、每版38项网关，以及真实两Conda HTTP拥有状态／terminal／已播边界检查；每版跳过19项GPU专用。入口8、控制器13、端口8、20次真实Chromium导航、15项TTS及实际allocator dispatch均通过。四通串行合成WebRTC均20FPS，输入完整、音画解码通过，实际CPU子进程已回收。新TTS sampling SHA为b70fe55fabc13b564caf0302870d02e164555c7e83aa3a8f86348bf58ae23258，仍须核实真实计算节点普通库和runtime回执。旧冻结包、模型及Conda未改。CPU通过既不是原未知GPU返回的精确重现，也不是连续性验收。[CPU证据](../benchmark/results/r13-ready-prime-admission-cpu.json)。
+
+当前本线唯一活动作业801523正常PENDING Priority，发布时尚未获卡。AP formal、AQ formal和STOP、实际Slurm脚本、节点排除及作业／预留／payload绑定均已核实后释放。每版1预热、3正式、早晚各1，双方声音和全部等待保留。3H100，7140秒软限／7200秒硬限，单次最多14.40元。已结算337.068675元，加全部54元预留后最坏391.068675元，硬上限500元。独立暂挂773549／765656未触碰。隐藏OS锁监控只在终态空队列后结算、导出并核验SHA，不续租。[准入及绑定回执](../benchmark/results/r13-ready-prime-admission-binding.json)。
+
+最新模型结果仍是800690，800855没有新增录像。全部29组对照、405章节及完整反例保留。后续必须先检查整通回调停顿、源前跳、未知帧和终止前无回调，再解释事件窗口，并在发布统计前执行scoped_summary。AQ实际补齐样本数、首窗口ready／输出、双owner恢复后ACK、动作帧数与已播terminal仍须GPU验证。AP／AQ拥有者状态发布和owned接管须按run、owner、sequence、command及源边界对应，没触发即未验证。既往停顿和存活故障均未宣布消除。

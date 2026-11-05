@@ -21,76 +21,24 @@
     "prior": "AK was CPU-qualified but job 794537 never reached AK, so this is not a rerun of an already tested GPU candidate.",
     "baseline_unchanged": true
   },
-  "gpu_job": "800855",
-  "settled_cny": "337.012675",
+  "gpu_job": "801523",
+  "settled_cny": "337.068675",
   "other_reserved_cny": "39.600000",
   "cap_cny": "500.00",
   "reason": "Priority",
   "binding": {
-    "job": "800855",
-    "reservation": "r-48f6485760224d6f846589e1bbef1115",
-    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+    "job": "801523",
+    "reservation": "r-86d6048b85b842ba9fcef72571003449",
+    "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
   },
-  "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
-  "deployment": "r13-ready-prime-20261105-r1",
+  "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d",
+  "deployment": "r13-ready-prime-20261105-r2",
   "CPU_qualified": true,
-  "CPU_proof": "results/r13-ready-prime-cpu.json",
+  "CPU_proof": "results/r13-ready-prime-admission-cpu.json",
   "patch": "candidates/r13-ready-prime.patch",
   "patch_proof": "results/r13-ready-prime-patch-proof.json",
-  "queued_command_proof": {
-    "binding": {
-      "job": "800855",
-      "reservation": "r-48f6485760224d6f846589e1bbef1115",
-      "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
-    },
-    "commands": [
-      {
-        "binding": {
-          "job": "800855",
-          "reservation": "r-48f6485760224d6f846589e1bbef1115",
-          "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
-        },
-        "id": "20261105080656165-04f668c6",
-        "op": "test",
-        "revision": "AP",
-        "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
-        "suite": "formal"
-      },
-      {
-        "binding": {
-          "job": "800855",
-          "reservation": "r-48f6485760224d6f846589e1bbef1115",
-          "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
-        },
-        "id": "20261105080701463-b828b1f4",
-        "op": "test",
-        "revision": "AQ",
-        "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae",
-        "suite": "formal"
-      },
-      {
-        "binding": {
-          "job": "800855",
-          "reservation": "r-48f6485760224d6f846589e1bbef1115",
-          "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
-        },
-        "id": "20261105080706798-f5ce7c30",
-        "op": "stop"
-      }
-    ],
-    "actual_sbatch_entry": {
-      "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1",
-      "entry": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py",
-      "gpu_count": 3,
-      "hard_seconds": 7200,
-      "submitted_script_sha256": "28e6a514a31e610e294427c367c0a643297bf7d30b78f9551c1b5ead522fb403"
-    },
-    "verified": true,
-    "epoch": 1793837230.965935
-  },
-  "monitor_initial_pid": 51032,
   "reserved_cny": "54.000000",
-  "worst_case_cny": "391.012675",
+  "worst_case_cny": "391.068675",
   "max_job_cost_cny": "14.400000",
   "max_gpus": 3,
   "soft_seconds": 7140,
@@ -100,8 +48,130 @@
     "AQ formal",
     "STOP"
   ],
-  "review_tools": "deployment/r13-ready-prime-review-20261105-r1",
+  "review_tools": "deployment/r13-ready-prime-review-20261105-r2",
   "GPU_effect_proven": false,
   "actual_GPU_result": null,
-  "updated_epoch": 1793837449.226145
+  "updated_epoch": 1793855546.5719678,
+  "submission_800855_preserved": {
+    "state": "PENDING",
+    "binding": {
+      "job": "800855",
+      "reservation": "r-48f6485760224d6f846589e1bbef1115",
+      "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+    },
+    "queued_command_proof": {
+      "binding": {
+        "job": "800855",
+        "reservation": "r-48f6485760224d6f846589e1bbef1115",
+        "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+      },
+      "commands": [
+        {
+          "binding": {
+            "job": "800855",
+            "reservation": "r-48f6485760224d6f846589e1bbef1115",
+            "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+          },
+          "id": "20261105080656165-04f668c6",
+          "op": "test",
+          "revision": "AP",
+          "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
+          "suite": "formal"
+        },
+        {
+          "binding": {
+            "job": "800855",
+            "reservation": "r-48f6485760224d6f846589e1bbef1115",
+            "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+          },
+          "id": "20261105080701463-b828b1f4",
+          "op": "test",
+          "revision": "AQ",
+          "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae",
+          "suite": "formal"
+        },
+        {
+          "binding": {
+            "job": "800855",
+            "reservation": "r-48f6485760224d6f846589e1bbef1115",
+            "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+          },
+          "id": "20261105080706798-f5ce7c30",
+          "op": "stop"
+        }
+      ],
+      "actual_sbatch_entry": {
+        "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1",
+        "entry": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py",
+        "gpu_count": 3,
+        "hard_seconds": 7200,
+        "submitted_script_sha256": "28e6a514a31e610e294427c367c0a643297bf7d30b78f9551c1b5ead522fb403"
+      },
+      "verified": true,
+      "epoch": 1793837230.965935
+    },
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+    "deployment": "r13-ready-prime-20261105-r1",
+    "monitor_initial_pid": 51032,
+    "reserved_cny": "54.000000",
+    "worst_case_cny": "391.012675"
+  },
+  "startup_failure": "results/r13-ready-prime-800855-failure.json",
+  "startup_patch": "candidates/r13-ready-prime-admission.patch",
+  "startup_patch_proof": "results/r13-ready-prime-admission-patch-proof.json",
+  "queued_command_proof": {
+    "binding": {
+      "job": "801523",
+      "reservation": "r-86d6048b85b842ba9fcef72571003449",
+      "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+    },
+    "commands": [
+      {
+        "binding": {
+          "job": "801523",
+          "reservation": "r-86d6048b85b842ba9fcef72571003449",
+          "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+        },
+        "id": "20261105130349166-b43573a9",
+        "op": "test",
+        "revision": "AP",
+        "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "801523",
+          "reservation": "r-86d6048b85b842ba9fcef72571003449",
+          "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+        },
+        "id": "20261105130354792-ef789138",
+        "op": "test",
+        "revision": "AQ",
+        "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "801523",
+          "reservation": "r-86d6048b85b842ba9fcef72571003449",
+          "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+        },
+        "id": "20261105130400543-87b56980",
+        "op": "stop"
+      }
+    ],
+    "actual_sbatch_entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/window_controller.py",
+      "gpu_count": 3,
+      "hard_seconds": 7200,
+      "submitted_script_sha256": "e4917fca9f73c116af3bdb190dd45da588f7843c06129be75cfe39abf02e520e",
+      "excluded_failed_node": "ACD1-56"
+    },
+    "verified": true,
+    "epoch": 1793855102.8887854
+  },
+  "monitor_initial_pid": 7692,
+  "excluded_failed_node": "ACD1-56",
+  "startup_failure_root_cause_proven": false
 }

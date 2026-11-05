@@ -1,0 +1,77 @@
+{
+  "binding": {
+    "job": "801523",
+    "reservation": "r-86d6048b85b842ba9fcef72571003449",
+    "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+  },
+  "queued_commands": {
+    "binding": {
+      "job": "801523",
+      "reservation": "r-86d6048b85b842ba9fcef72571003449",
+      "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+    },
+    "commands": [
+      {
+        "binding": {
+          "job": "801523",
+          "reservation": "r-86d6048b85b842ba9fcef72571003449",
+          "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+        },
+        "id": "20261105130349166-b43573a9",
+        "op": "test",
+        "revision": "AP",
+        "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "801523",
+          "reservation": "r-86d6048b85b842ba9fcef72571003449",
+          "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+        },
+        "id": "20261105130354792-ef789138",
+        "op": "test",
+        "revision": "AQ",
+        "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "801523",
+          "reservation": "r-86d6048b85b842ba9fcef72571003449",
+          "payload_sha256": "5662f348501fba4a0b0c8a7570939f20e52d7f6f4d022776c5f142e8c97be52d"
+        },
+        "id": "20261105130400543-87b56980",
+        "op": "stop"
+      }
+    ],
+    "actual_sbatch_entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/window_controller.py",
+      "gpu_count": 3,
+      "hard_seconds": 7200,
+      "submitted_script_sha256": "e4917fca9f73c116af3bdb190dd45da588f7843c06129be75cfe39abf02e520e",
+      "excluded_failed_node": "ACD1-56"
+    },
+    "verified": true,
+    "epoch": 1793855102.8887854
+  },
+  "budget_authorization": {
+    "user_approved": true,
+    "phase_ceiling_cny": "500.00",
+    "max_gpus": 3,
+    "max_seconds": 7200,
+    "max_job_cost_cny": "14.400000",
+    "stage_cap_cny": "500.00",
+    "settled_compute_cost_cny": "337.068675",
+    "other_reserved_cost_cny": "39.600000",
+    "maximum_job_cost_cny": "14.400000",
+    "worst_case_cny": "391.068675",
+    "scope": "Existing session authorization: independent r2 startup admission diagnostics and unchanged AP/AQ comparison, one active repair-line job. Old versions preserved; GPU2/GPU4 read-only; two unrelated held jobs untouched.",
+    "purpose": "Exclude failed ACD1-56 and retain exact strict ownership query outcomes; no claimed node root-cause fix or model result from800855.",
+    "epoch": 1793854964.8692605
+  },
+  "observed_state": "PENDING",
+  "observed_reason": "Priority",
+  "epoch": 1793855122.234678
+}

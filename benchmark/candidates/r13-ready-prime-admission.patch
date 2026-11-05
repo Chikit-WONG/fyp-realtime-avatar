@@ -1,0 +1,959 @@
+--- a/check_admission.py
++++ b/check_admission.py
+@@ -0,0 +1,16 @@
++"""HPC3 CPU qualification of unchanged GPU rejection semantics and evidence writing."""
++import importlib.util,json
++from pathlib import Path
++H=Path(__file__).resolve().parent
++sp=importlib.util.spec_from_file_location("admission_stage",H/"stage.py");m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m)
++code="ROOT="+repr(m.ROOT)+r'''
++import hashlib,json,subprocess,sys
++from pathlib import Path
++p=Path(ROOT)/"payload"
++assert not (p/"job-binding.json").exists()
++x=subprocess.run([sys.executable,"-I","-B","-c","import sys,unittest;sys.path.insert(0,"+repr(str(p))+");s=unittest.defaultTestLoader.discover("+repr(str(p))+",pattern='test_gpu_admission.py');r=unittest.TextTestRunner().run(s);sys.exit(not r.wasSuccessful())"],capture_output=True,text=True,timeout=45)
++assert x.returncode==0,x.stderr
++rows=json.loads((p/"payload-manifest.json").read_text())
++print(json.dumps(dict(passed=True,gpu_used=False,unit_tests=14,stdout=x.stdout,stderr=x.stderr,payload_sha256=hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(",",":")).encode()).hexdigest())))
++'''
++r=json.loads(m.transport().run(code,70));(H/"preflight-admission.json").write_text(json.dumps(r,indent=2)+"\n");print(json.dumps(r))
+--- a/export.py
++++ b/export.py
+@@ -24,14 +24,14 @@
+     if f.is_file() and not f.is_symlink():files[n]=f
+ for n in ('job-binding.json','payload-manifest.json','cpu-preflight.json','browser-qualification.json'):
+     add(r/'payload'/n,'qualification/'+n)
+-for n in ('gpu-identity.json','network-plan.json','controller-end-reason.json','processes-reaped.json'):
++for n in ('gpu-identity.json','network-plan.json','controller-end-reason.json','processes-reaped.json','gpu-admission.jsonl'):
+     add(s/'window'/n,'window/'+n)
+ steps=[s/STEP] if STEP else sorted(s.glob('step-*'))
+ for d in steps:
+     assert re.fullmatch(r'step-[0-9]{3}-[A-Z][A-Za-z0-9_-]{0,31}',d.name) and d.resolve().parent==s
+     if STEP:assert (d/'step-complete.json').is_file(),'cannot snapshot an incomplete recording'
+     for f in d.iterdir():
+-        if f.name in ('allocator-runtime.json','step-complete.json','service-ready.json','renderer-identity.json','gpu-preflight.json','gpu-preflight.log','browser-result.json','step-services-reaped.json','browser.log'):
++        if f.name in ('gpu-admission.jsonl','allocator-runtime.json','step-complete.json','service-ready.json','renderer-identity.json','gpu-preflight.json','gpu-preflight.log','browser-result.json','step-services-reaped.json','browser.log'):
+             add(f,d.name+'/'+f.name)
+     for folder in (d/'captures').glob('*'):
+         assert folder.name in ('warmup','pair-1','pair-2','pair-3','stress-early','stress-late')
+--- a/freeze.py
++++ b/freeze.py
+@@ -15,7 +15,7 @@
+ rows=[x for x in rows if '/payload/' not in x['path']]
+ for f in sorted(P.rglob('*')):
+     if f.is_file() and f.name!='payload-manifest.json':
+-        rows.append(dict(path='../fyp-r13-ready-prime-20261105-r1/payload/'+f.relative_to(P).as_posix(),
++        rows.append(dict(path='../fyp-r13-ready-prime-20261105-r2/payload/'+f.relative_to(P).as_posix(),
+                          bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+ (P/'payload-manifest.json').write_text(json.dumps(rows,indent=2)+'\n')
+ print(json.dumps(dict(payload_sha256=hashlib.sha256(json.dumps(rows,sort_keys=True,separators=(',',':')).encode()).hexdigest(),files=len(rows))))
+--- a/operator.py
++++ b/operator.py
+@@ -12,8 +12,8 @@
+     assert old in source,old
+     source=source.replace(old,new)
+ for old,new in [
+-    ("fyp-dh-engine-sr2-ab-20261026-r1","fyp-r13-ready-prime-20261105-r1"),
+-    ("dh-engine-live041-hopper-fp8-full-20261026-r14","r13-ready-prime-20261105-r1"),
++    ("fyp-dh-engine-sr2-ab-20261026-r1","fyp-r13-ready-prime-20261105-r2"),
++    ("dh-engine-live041-hopper-fp8-full-20261026-r14","r13-ready-prime-20261105-r2"),
+     ("Decimal('190.00')","Decimal('500.00')"),("==9000","==7200"),
+     ("'18.000000'","'14.400000'"),("Decimal('18.00')","Decimal('14.40')"),
+     ("minutes='150'","minutes='120'"),("fyp-dh-sr-ab-r14","fyp-r13-restart-latency"),
+@@ -32,6 +32,8 @@
+ start=source.index("def fresh_browser_gate():")
+ end=source.index("def submit():",start)
+ source=source[:start]+"""def fresh_browser_gate():
++ admission=json.loads((H/'preflight-admission.json').read_text())
++ assert admission['passed'] and admission['gpu_used'] is False and admission['unit_tests']==14
+  linker=json.loads((H/'preflight-tts-link.json').read_text())
+  assert linker['passed'] and linker['gpu_used'] is False
+  assert linker['unit_tests']==15 and linker['proof']['regular_project_inputs']
+@@ -52,6 +54,7 @@
+  proof_window=json.loads((H/'preflight-window.json').read_text())
+  assert proof_window['exit']==0 and proof_window['payload_sha256']==proof['payload_sha256']
+  assert entry['payload_sha256']==proof['payload_sha256']
++ assert admission['payload_sha256']==proof['payload_sha256']
+  assert linker['payload_sha256']==proof['payload_sha256']
+  allocator=json.loads((H/'preflight-allocator.json').read_text())
+  assert allocator['passed'] and allocator['gpu_used'] is False and allocator['payload_sha256']==proof['payload_sha256']
+@@ -86,7 +89,7 @@
+ source=source[:source.index("if __name__=='__main__':")]
+ scope={"__file__":str(HERE/"operator.py"),"__name__":"owned_r13_operator"}
+ exec(compile(source,str(HERE/"operator.py"),"exec"),scope)
+-assert scope['ROOT']=='/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1' and scope['LABEL']=='r13-ready-prime-20261105-r1'
++assert scope['ROOT']=='/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2' and scope['LABEL']=='r13-ready-prime-20261105-r2'
+ 
+ def main():
+     action=sys.argv[1]
+--- a/payload/arm_A.py
++++ b/payload/arm_A.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1');ARM='A';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2');ARM='A';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -105,7 +105,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="0"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/arm_V.py
++++ b/payload/arm_V.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -110,7 +110,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="1"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/arm_W.py
++++ b/payload/arm_W.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1');ARM='W';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2');ARM='W';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -126,7 +126,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="1"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/gateway_worker_contract.py
++++ b/payload/gateway_worker_contract.py
+@@ -95,7 +95,7 @@
+     assert meta['id'] == 'spk_bcec238c7c9543fe' and meta['prompt_text'].strip() and meta['duration'] == 3.48
+     default = Path('/data/models/chatterbox-20260921/reference/reference_female_50_60_clean.wav')
+     assert hashlib.sha256(default.read_bytes()).hexdigest() == 'ec4804f2c4a8d5df6e6c797dfca443ca8915aa5033c2cbfea9ecb9aa448a5360'
+-    script = '/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py'
++    script = '/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py'
+     worker_python = '/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/bin/python'
+     with tempfile.TemporaryDirectory(prefix='dh-r6-contract-', dir='/state') as directory:
+         root = Path(directory)
+--- a/payload/gpu_admission.py
++++ b/payload/gpu_admission.py
+@@ -0,0 +1,52 @@
++"""Record exact startup GPU queries while retaining the original empty-process gate."""
++import json
++import os
++from pathlib import Path
++import re
++import socket
++import subprocess
++import time
++
++UUID = re.compile(r"GPU-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
++PHASES = ("bootstrap", "renderer")
++
++
++def _text(value):
++    if isinstance(value, bytes):
++        return value.decode("utf-8", errors="replace")
++    return value or ""
++
++
++def _write(state, row):
++    # Failure to retain admission evidence must not authorize model startup.
++    with (Path(state) / "gpu-admission.jsonl").open("a", encoding="utf-8") as stream:
++        stream.write(json.dumps(dict(epoch=time.time(), hostname=socket.gethostname(),
++            job=os.environ.get("SLURM_JOB_ID"),
++            cuda_visible_devices=os.environ.get("CUDA_VISIBLE_DEVICES"),
++            slurm_job_gpus=os.environ.get("SLURM_JOB_GPUS"),
++            slurm_step_gpus=os.environ.get("SLURM_STEP_GPUS"), **row)) + "\n")
++
++
++def record_devices(state, devices):
++    _write(state, dict(phase="bootstrap", event="cuda_identity_enumerated", devices=devices))
++
++
++def require_idle(uid, state, phase):
++    assert UUID.fullmatch(uid) and phase in PHASES
++    command = ["nvidia-smi", "--id=" + uid, "--query-compute-apps=pid",
++               "--format=csv,noheader,nounits"]
++    try:
++        raw = subprocess.check_output(command, text=True, timeout=15)
++    except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as exc:
++        _write(state, dict(phase=phase, event="compute_process_query", gpu_uuid=uid,
++            command=command, query_succeeded=False, error=type(exc).__name__,
++            returncode=getattr(exc, "returncode", None),
++            stdout=_text(getattr(exc, "output", None)),
++            stderr=_text(getattr(exc, "stderr", None)), accepted=False))
++        raise
++    # Preserve every nonempty response as a failure, including unknown text.
++    accepted = not raw.strip()
++    _write(state, dict(phase=phase, event="compute_process_query", gpu_uuid=uid,
++        command=command, query_succeeded=True, returncode=0, stdout=raw,
++        accepted=accepted))
++    assert accepted, "GPU process query is nonempty; see gpu-admission.jsonl"
+--- a/payload/interactive.sbatch
++++ b/payload/interactive.sbatch
+@@ -9,12 +9,12 @@
+ #SBATCH --mem=256G
+ #SBATCH --time=02:00:00
+ #SBATCH --no-requeue
+-#SBATCH --exclude=ACD1-12,ACD1-13,ACD1-59
++#SBATCH --exclude=ACD1-12,ACD1-13,ACD1-59,ACD1-56
+ #SBATCH --signal=B:TERM@60
+ set -euo pipefail
+ umask 077
+ module load apptainer/1.4.5
+-R=/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1
++R=/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2
+ [ "$(readlink -f "$R")" = "$R" ] && [ ! -L "$R" ] || exit 2
+ cd "$R"
+ exec python3 -I -B "$R/payload/window_controller.py"
+--- a/payload/launch_contract.py
++++ b/payload/launch_contract.py
+@@ -12,7 +12,7 @@
+     for line in ['#!/bin/bash','set -euo pipefail','umask 077','module load apptainer/1.4.5',
+                  'cd "$R"','exec python3 -I -B "$R/payload/window_controller.py"',
+                  '#SBATCH --gres=gpu:3','#SBATCH --time=02:00:00','#SBATCH --no-requeue',
+-                 '#SBATCH --signal=B:TERM@60']:
++                 '#SBATCH --signal=B:TERM@60','#SBATCH --exclude=ACD1-12,ACD1-13,ACD1-59,ACD1-56']:
+         assert line in text.splitlines(), 'missing exact launcher line: '+line
+     assert '[ "$(readlink -f "$R")" = "$R" ] && [ ! -L "$R" ] || exit 2' in text
+     assert text.count('window_controller.py')==1
+--- a/payload/payload-manifest.json
++++ b/payload/payload-manifest.json
+@@ -19,382 +19,392 @@
+     "sha256": "de9e0e7deb0121a9ae6f755f8179415d87d0c4a17dcfa1cb6a78e2863fc139ec"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/acceptance-input-r8.js",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/acceptance-input-r8.js",
+     "bytes": 14020,
+     "sha256": "201bd648ddf75ce017e11a3caa3ebbd75361fd63b7ac6524c2e6a89e0eda6ddd"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/allocator_probe.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/allocator_probe.py",
+     "bytes": 1294,
+     "sha256": "145dfbca62a93241774d2af0903ecd77784c98e5a06777b1361a4098be5766f9"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/allocator_worker.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/allocator_worker.py",
+     "bytes": 509,
+     "sha256": "9453a72ba1ed658900776a38c5bc15baafb7fa333bd05183a8031f70eb9cfd4f"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/arm_A.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/arm_A.py",
+     "bytes": 21045,
+-    "sha256": "bfd6ae8efd283d5856db32c32e30295ebfaa6b510afb302c5b03fd9c6898e31e"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/arm_V.py",
++    "sha256": "9da339349793294dcbb0ecd5e7c64ba8633615c35f7b0780344a767690830b8e"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/arm_V.py",
+     "bytes": 22174,
+-    "sha256": "24b8fdd68fec32909eb6404f6e384a1518d5a850edd5475ed7b99545917d951e"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/arm_W.py",
++    "sha256": "abda8c400789f9b5b387c4c457a30877110c7c7d26717cf39f5f42e3ef23ffdd"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/arm_W.py",
+     "bytes": 23049,
+-    "sha256": "caaa74292806859e58f75bce49fce379a2794bc30119e793b93df50712391e49"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/av_acceptance.html",
++    "sha256": "9a6d602e9a846840071a5402c5b57e3a019b5570d047edfa91361f66aca51e9a"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/av_acceptance.html",
+     "bytes": 1872,
+     "sha256": "b26f6e46560663a1359b36d1519f838a52796e01ef129e1a356f745d2679e23a"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/browser.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/browser.py",
+     "bytes": 9365,
+     "sha256": "7c7d39b1aeb7ec1d92a08fe7492914c3b305d1143e89773892c766edfa04dabb"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/browser_ports.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/browser_ports.py",
+     "bytes": 1407,
+     "sha256": "7077c98b0df9db2a68e2ffb9c7f827f2119554e505c3537e56ae658c412dc925"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/cpu_check.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/cpu_check.py",
+     "bytes": 4651,
+     "sha256": "80f4d377ef46e929fe05d55c1fd973ce3d49ca6abe36ba641a15034f9f772a47"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/cpu_peer.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/cpu_peer.py",
+     "bytes": 5280,
+     "sha256": "2913eac342733066e1c0dc475e22f16dd7577b696297d8004dbfad2c6569669b"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/cuda-link-libs/lib64/libcudart.so",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/cuda-link-libs/lib64/libcudart.so",
+     "bytes": 728800,
+     "sha256": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/cuda-link-libs/lib64/libcudart.so.12",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/cuda-link-libs/lib64/libcudart.so.12",
+     "bytes": 728800,
+     "sha256": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/cuda-link-libs/lib64/stubs/libcuda.so",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/cuda-link-libs/lib64/stubs/libcuda.so",
+     "bytes": 66272,
+     "sha256": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/cuda_probe.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/cuda_probe.py",
+     "bytes": 1364,
+     "sha256": "6df52fae1c75e86c0abc98245076c4119dfafbb44f2c937e4e962705126f8915"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/duplex-audio.js",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/duplex-audio.js",
+     "bytes": 1279,
+     "sha256": "344ce9f8e4a2d94fbf74272f5a9628e11cb3619009ea2d9589d648386ca9b7b8"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/feature-A.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/feature-A.json",
+     "bytes": 1954,
+     "sha256": "1a68c5a7283e75750a35808808b629d26afde071d41bcd81a4f5f42ed8e34830"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/feature-V.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/feature-V.json",
+     "bytes": 2072,
+     "sha256": "f85b347f59e0329c00df973a2d803b969d0be2066d3599e7678a77525751281d"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/feature-W.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/feature-W.json",
+     "bytes": 2073,
+     "sha256": "40bf7bc0694784f8bdb8e855380879845968ad7c76c0903787df0e7fe8b6e7d5"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures/p01.wav",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures/p01.wav",
+     "bytes": 113534,
+     "sha256": "9c0c09d713261a06cb6156e807bb1f87eeb497bc9611a4143426526976bdde5c"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures/p02.wav",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures/p02.wav",
+     "bytes": 131962,
+     "sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures/p03.wav",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures/p03.wav",
+     "bytes": 107508,
+     "sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures/p10.wav",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures/p10.wav",
+     "bytes": 142634,
+     "sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures/p11.wav",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures/p11.wav",
+     "bytes": 241610,
+     "sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures/p12.wav",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures/p12.wav",
+     "bytes": 214786,
+     "sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/fixtures.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/fixtures.json",
+     "bytes": 2676,
+     "sha256": "43725cdad3f2fad364d00124b5e51d359bddf8a2191cb63ff2796312ba19d2e2"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/gateway-rewind-V.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/gateway-rewind-V.py",
+     "bytes": 40396,
+     "sha256": "7b44f3f724fb5c101d003fe66f3ffe282eae298f29a2ef1f9ea383a10a0627c2"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py",
+     "bytes": 11777,
+-    "sha256": "de479edbd3877ffda6202ae9015cad1d00ffb895b68b00d8632d714edb2faabb"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/host_history_gpu_preflight.py",
++    "sha256": "12d7488c50914fb557bf7776cb1011778fc4f7bc3978bfc15c9859dd33dc9364"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/gpu_admission.py",
++    "bytes": 2211,
++    "sha256": "6bd8f6897fe36d2a43b2ddad838b0c500f68c05a35cd5da5e36dacbc66f78d70"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/host_history_gpu_preflight.py",
+     "bytes": 1625,
+     "sha256": "f069405fdd6f369c7ad9341c53147cb9414fa5df37faef066a8449639cea1924"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/interactive.sbatch",
+-    "bytes": 567,
+-    "sha256": "28e6a514a31e610e294427c367c0a643297bf7d30b78f9551c1b5ead522fb403"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/launch_contract.py",
+-    "bytes": 1374,
+-    "sha256": "96fcbd4522769c06c2bf86b1989cba9f9652ba77cdb927ad83a2eeff47fdc5f7"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/listen_style.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/interactive.sbatch",
++    "bytes": 575,
++    "sha256": "e4917fca9f73c116af3bdb190dd45da588f7843c06129be75cfe39abf02e520e"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/launch_contract.py",
++    "bytes": 1426,
++    "sha256": "d40afc7c929ab095dc2e31f81657f2e71ecf0ffee9a04c48cfb028a6a3ebce2f"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/listen_style.py",
+     "bytes": 26688,
+     "sha256": "ecd295ebdcf5a029577a7b8f141b8515c1024168d9411c544c11d5597c8e463c"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/media-T.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/media-T.py",
+     "bytes": 97679,
+     "sha256": "8bcf3aa2d366d9ebf7f8267f34c98ab6c5cd2f977ef667e7e444fcd5505d8330"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/model_memory.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/model_memory.py",
+     "bytes": 99160,
+     "sha256": "cec49fe5245442b327b4dcc37138bacb2b7983b6cb708c47b274b7f6653393cf"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/network_ports.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/network_ports.py",
+     "bytes": 2894,
+     "sha256": "55f691b80f354a02b781e340752b9a616e994be8be1f94ae04a37443ec7b5b7d"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/orchestrator.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/orchestrator.py",
+     "bytes": 3900,
+     "sha256": "39e77979310e4a5641454ddbf4a1630dd57c55a36a281a8f67462a380cc6adf7"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/port_browser_smoke.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/port_browser_smoke.py",
+     "bytes": 2437,
+     "sha256": "7931f3f281980a5ebe4421f4bfd826ebbb0d15bbcb9d7722d147257f112d0e1c"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/qualify_revision.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/qualify_revision.py",
+     "bytes": 4915,
+-    "sha256": "ac4ad118912983553dfd75c406b355c697640ded08ba69819d5c3f493c10a3d5"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/run_browser.sh",
++    "sha256": "852618a3cc9ef9e413191cd07228a6534097812a77f1e1609ba81810fb14c9fb"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/run_browser.sh",
+     "bytes": 728,
+-    "sha256": "7639499334603c17a8c85fbb36405c38290bb03238b995d560fb3d3b566cda1e"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/runtime_base.py",
+-    "bytes": 22361,
+-    "sha256": "ad642da1981bed200778b898d2ed8757f49046c4e477ece79011a724405a6c3c"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_allocator_contract.py",
++    "sha256": "51a881d6f6c560c49546b0eded7f5b508ce2e13c4076a489a71e6bf208372c08"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/runtime_base.py",
++    "bytes": 22327,
++    "sha256": "d1cefc25e0a0f5b72f3e1d12a17729adb962b848ff11320ce5433a7f36ccc8c9"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_allocator_contract.py",
+     "bytes": 1418,
+     "sha256": "d20822736dfd9d9918f4a3c9bfc05b2477858d786936a4583958c80da2110875"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_browser_ports.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_browser_ports.py",
+     "bytes": 3636,
+     "sha256": "cfac3e0c02ba3b6bad951d7351022580cf2b3c7efd34f7181cd4389b002bce6d"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_cadence.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_cadence.py",
+     "bytes": 3747,
+     "sha256": "2cbcc323cb3e605050656c8034d7fefb1a96f97b1c72de0768109ef0a2a1ff55"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_coalesced_undo.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_coalesced_undo.py",
+     "bytes": 4217,
+     "sha256": "3aff988c4aecad7050d0363711fc6e3fd8db66cc2d5e46fb6cf0a08e9c6efee5"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_empty_window.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_empty_window.py",
+     "bytes": 2747,
+     "sha256": "96078c79da0dbe97e0e7da762eacac3df20bb3fd7946dd7321eebc53806931c8"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_finite_endpoint.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_finite_endpoint.py",
+     "bytes": 4764,
+     "sha256": "7e13cb2d7979aba1d3300115b2c90e8b7dde833b8a6cdf186efa97abffb23983"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_frame_budget.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_frame_budget.py",
+     "bytes": 6401,
+     "sha256": "a07a7f259eae642057954baafc87ef76340b8939a59c42c91abc30f09352b547"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_gesture_history.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_gesture_history.py",
+     "bytes": 7266,
+     "sha256": "7f8271075e3161b55bd0b63ae6cc77100842b42521a81ec89d97c61c2f5891b7"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_history_span.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_gpu_admission.py",
++    "bytes": 4947,
++    "sha256": "403cf4bda51ce07adfd4dade6b11c335ba7964df9986c723c024a06f2b6d83f2"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_history_span.py",
+     "bytes": 5892,
+     "sha256": "c38fe2485990703f69a9a67d1c8151dd4738cc4615edb5438d1644152391c17e"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_host_allocator.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_host_allocator.py",
+     "bytes": 1036,
+     "sha256": "c637860f376b2c3002426602adbeb99c48583115dc501022186debff063dae2c"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_host_pool.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_host_pool.py",
+     "bytes": 4256,
+     "sha256": "153f008f676b37eab054b1ed5d56d377a8e12af94f75ba3fa82e49f384bff6ef"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_launch_contract.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_launch_contract.py",
+     "bytes": 1598,
+     "sha256": "78424204c7bd544ba295133cdfde73e0fb444e3dea998b261db03dd8d0de8a46"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_natural_handoff.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_natural_handoff.py",
+     "bytes": 4961,
+     "sha256": "2d44d5f7a2392f2db789e60fb851a65c5038f25efe2a8ee2d30cc432f4d956a2"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_owned_action.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_owned_action.py",
+     "bytes": 6121,
+     "sha256": "ab740d8a4eeb58ee6c25af2b2f0caf5ed1d3b71977456617545cbb83fb16d2cb"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_owned_action_endpoint.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_owned_action_endpoint.py",
+     "bytes": 5092,
+     "sha256": "a12a3c3e5bfb76050b9dac22420866895159e7304c954d9405708421e365dea9"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_pageable_history.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_pageable_history.py",
+     "bytes": 4431,
+     "sha256": "64df7f5f40294e93130cd0375a9aa905628bf6f123dcbdf7b9a179d9c1dc1286"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_producer_profile.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_producer_profile.py",
+     "bytes": 788,
+     "sha256": "738507639da458001a0b0169bbd54b9a3debb198494bd82ac8b48d4930cbcdc6"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_prompt_state.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_prompt_state.py",
+     "bytes": 7253,
+     "sha256": "39d8f5cc2d8c336da879e4d12da40e6db386dcd4bebdcc8d9cec8c4f2160a950"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_resident_undo.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_resident_undo.py",
+     "bytes": 3751,
+     "sha256": "7c4558bcb8ec94a79090d59ba9068e6ff34bd85306e337933f56844258bbfde4"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_restart_latency.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_restart_latency.py",
+     "bytes": 10611,
+     "sha256": "71c3b21d5dbe64d48581d395beb40d551d93c5aadde5070c1acb5e286e4b9bb5"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_restart_prime.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_restart_prime.py",
+     "bytes": 3376,
+     "sha256": "121a144071eeccbae7eb09b8a51135dc2fba13090a9a5abe8fbbf348c0270bb7"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_segmented_host.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_segmented_host.py",
+     "bytes": 6450,
+     "sha256": "9c84078ebea567485ab7f2450ff9603e0334897fa751b9697cb25dfd58233377"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_tts_link.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_tts_link.py",
+     "bytes": 4651,
+-    "sha256": "88a83ae364c79a3232b4413d253362a2fde95f102e812f20fbcb5a3e94ac1a87"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/test_window_protocol.py",
++    "sha256": "342f0bd66f64daa145f655ff602d1caea8bd200d0e34ac7311bc7447c6f83c01"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/test_window_protocol.py",
+     "bytes": 5364,
+     "sha256": "86cfff1f960f985df84b7fec1a0389580605311a0a2961d03155a36f0930f5b8"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/tiny-check-764448.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/tiny-check-764448.json",
+     "bytes": 369,
+     "sha256": "7affa9a801cb22c657c10dcdce99315932067667c1ab1f4c0bccfd5762096641"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/transition-contract.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/transition-contract.py",
+     "bytes": 2890,
+     "sha256": "3ac1d2459beedef7eaa2b30df67c11fce77a8166ca0c0f1ccedc65709ca657d5"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/tts-link-libraries.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/tts-link-libraries.json",
+     "bytes": 860,
+     "sha256": "4faaa578498d3c1ec0f2da0f1f6a25cb29e15f12fdc8a70192f435960fda0aff"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/tts_link.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/tts_link.py",
+     "bytes": 2449,
+-    "sha256": "43a54b3fd0060c63d885cf96510aa8da73afc7c1143448c8db9077564930a441"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/tts_link_probe.py",
++    "sha256": "6e524303a6c3ae2ca17575892c3e17507c92a834987251f5070868c6f7203a0a"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/tts_link_probe.py",
+     "bytes": 3108,
+     "sha256": "92c743dd2b9121382e6b1dfa809804a20268fd0a67071ca0a878f64ae6c82818"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/window_controller.py",
+-    "bytes": 17426,
+-    "sha256": "9034f840aaec4f88a92fcae92389a45a2faccdb8df05aa006378881381bcf0ad"
+-  },
+-  {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/window_protocol.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/window_controller.py",
++    "bytes": 17316,
++    "sha256": "ec0030a66bb833dff1ae1ca41d148505caaad97b99a0d0c936815d326eb69443"
++  },
++  {
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/window_protocol.py",
+     "bytes": 3952,
+     "sha256": "3fb579834720219455de035940dc21313cceb6dafe1fdc10aa8d527443c31dd0"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/worker-api-V.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/worker-api-V.py",
+     "bytes": 190104,
+     "sha256": "cc2152ec53c8507b66905cbaadabeffaec97ffd383a8550238104e8a504fedd0"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/worker-demo-V.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/worker-demo-V.py",
+     "bytes": 289659,
+     "sha256": "95ae564e459201fc5bc54021c15049a2751c0c60a1a7a8f2dd8b63ba4fdfa5c1"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/worker-rewind-V.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/worker-rewind-V.py",
+     "bytes": 19387,
+     "sha256": "f2fc03cc5d189a4bb2f220f3ee0b5f8171c9ac60f3a76858349a42b4630630c5"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/worker-step0-profile.py",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/worker-step0-profile.py",
+     "bytes": 23582,
+     "sha256": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6"
+   },
+   {
+-    "path": "../fyp-r13-ready-prime-20261105-r1/payload/zh-voice-metadata.json",
++    "path": "../fyp-r13-ready-prime-20261105-r2/payload/zh-voice-metadata.json",
+     "bytes": 161,
+     "sha256": "678d478bd14ce6bf00831d47b823214541d12f817ddbbdaf13d01d7db53f4b7f"
+   }
+--- a/payload/qualify_revision.py
++++ b/payload/qualify_revision.py
+@@ -25,7 +25,7 @@
+         worker=b.env_for('liveact',['0','1','2'],'127.0.0.1','cpu','cpu');worker.update(cfg['worker'])
+         gateway=b.env_for('engine',['0','1','2'],'127.0.0.1','cpu','cpu');gateway.update(cfg['gateway'])
+         gateway.update(CUDA_VISIBLE_DEVICES='',DH_CPU_WORKER_ENV_JSON=json.dumps(worker),DH_CPU_OWNED_PROMPT_STATE_CHECK='1',DH_CPU_EXPECT_PROMPT_MEMORY='1' if label in ('AP','AQ') else '0')
+-        code='from pathlib import Path;import engine.app;exec(compile(Path(\'/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py\').read_text(),"contract","exec"));print("REVISION_GATEWAY_CPU_OK");import unittest;suite=unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload\',pattern="test_*endpoint.py");suite.addTests(unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload\',pattern="test_natural_handoff.py"));suite.addTests(unittest.defaultTestLoader.discover("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload",pattern="test_empty_window.py"));result=unittest.TextTestRunner(verbosity=2).run(suite);assert result.wasSuccessful()'
++        code='from pathlib import Path;import engine.app;exec(compile(Path(\'/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py\').read_text(),"contract","exec"));print("REVISION_GATEWAY_CPU_OK");import unittest;suite=unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload\',pattern="test_*endpoint.py");suite.addTests(unittest.defaultTestLoader.discover(\'/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload\',pattern="test_natural_handoff.py"));suite.addTests(unittest.defaultTestLoader.discover("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload",pattern="test_empty_window.py"));result=unittest.TextTestRunner(verbosity=2).run(suite);assert result.wasSuccessful()'
+         for role,env,body in [
+             ('engine',gateway,[str(b.OLD/'conda/engine/bin/python'),'-B','-c',code]),
+             ('liveact',dict(worker,CUDA_VISIBLE_DEVICES='',PYTHONPATH='/opt/liveact'),[str(b.OLD/'conda/liveact/bin/python'),'-B','-m','pytest','-q','-p','no:cacheprovider',
+--- a/payload/run_browser.sh
++++ b/payload/run_browser.sh
+@@ -1,6 +1,6 @@
+ #!/bin/bash
+ set -euo pipefail
+-R=/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1
++R=/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2
+ B=/data/user/ckwong627/workdir/fyp-legacy-headless-recording-20261030-r1
+ export CUDA_VISIBLE_DEVICES='' NVIDIA_VISIBLE_DEVICES=none
+ export APPTAINER_CACHEDIR="$R/cache/apptainer"
+--- a/payload/runtime_base.py
++++ b/payload/runtime_base.py
+@@ -6,7 +6,7 @@
+ import argparse,csv,hashlib,importlib.util,io,ipaddress,json,os,re,secrets,signal,socket,subprocess,time
+ from datetime import datetime
+ from pathlib import Path
+-R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
++R=Path('/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1');OLD=Path('/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1');S=Path('/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2');ARM='V';OPS=S/'payload';APP=R/'full-runtime/app'
+ s=importlib.util.spec_from_file_location('shared_readonly',OLD/'ops-r7/runtime_controller.py');b=importlib.util.module_from_spec(s);s.loader.exec_module(b)
+ PORTS={'engine':18580,'liveact':18510,'llm':18501,'voxcpm-tts':18505,'voxcpm-omni':18506,'turn':18578}
+ RELAY_MIN,RELAY_MAX=30210,30229
+@@ -61,6 +61,8 @@
+   p=subprocess.run(cmd+[str(OLD/'conda/engine/bin/python'),'-I','-B',str(OPS/'cuda_probe.py')],env=env,capture_output=True,text=True,timeout=45)
+   assert p.returncode==0,(p.returncode,p.stdout[-1500:],p.stderr[-1500:]);return json.loads(p.stdout)
+  devices=probe(original,3);assert len(devices)==3 and len({d['uuid'] for d in devices})==3
++ import gpu_admission
++ gpu_admission.record_devices(state,devices)
+  rows=[]
+  for d in devices:
+   assert UUID.fullmatch(d['uuid']) and d['compute_capability']==[9,0] and re.search(r'\bH100\b',d['name']) and 75*1024**3<=d['total_bytes']<=82*1024**3
+@@ -69,7 +71,7 @@
+   uid,name,used,total,mig,pci,driver,index=[x.strip() for x in v[0]]
+   assert uid.lower()==d['uuid'].lower() and 'H100' in name and '80GB' in name and float(used)<=2000 and 75*1024<=float(total)<=82*1024 and mig=='Disabled'
+   assert pci.lower().lstrip('0')==d['pci'].lower().lstrip('0') and int(driver.split('.')[0])>=610 and index.isdecimal()
+-  assert not subprocess.check_output(['nvidia-smi','--id='+uid,'--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True,timeout=15).strip()
++  gpu_admission.require_idle(uid,state,"bootstrap")
+   rows.append(dict(d,nvml={'index':index,'driver':driver,'mig':mig,'used_mib':used}))
+  indices=[d['nvml']['index'] for d in rows];assert len(set(indices))==3 and os.environ['CUDA_VISIBLE_DEVICES']==original
+  assert probe(','.join(indices),3)==devices
+@@ -113,7 +115,7 @@
+   env={'CUDA_VISIBLE_DEVICES':'','PYTHONDONTWRITEBYTECODE':'1','PYTHONNOUSERSITE':'1','PYTHONPATH':'/app','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1','LD_LIBRARY_PATH':str(OLD/'multimedia/root/usr/lib/x86_64-linux-gnu')}
+   env.update(env_for('engine',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'));env['CUDA_VISIBLE_DEVICES']='';assert env['DH_TURN_URL']==f"turn:127.0.0.1:{PORTS['turn']}?transport=tcp" and env['DH_ENGINE_PORT']==str(PORTS['engine']) and env['VOXCPM_PORT']==str(PORTS['voxcpm-tts']);env['DH_CPU_WORKER_ENV_JSON']=json.dumps(env_for('liveact',['0','1','2'],'127.0.0.1','cpu-unused','cpu-unused'))
+   cmd,host=base_command('engine','cpu-check',env,gpu=False)
+-  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
++  code='from pathlib import Path;import engine.app;assert Path(engine.app.__file__).resolve()==Path("/app/engine/app.py");print("FULL_GATEWAY_CPU_IMPORT_OK");exec(compile(Path("/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/payload/gateway_worker_contract.py").read_text(),"gateway_worker_contract.py","exec"))'
+   check_key="DH_LISTEN_HOST_ACTIONS"
+   assert env[check_key]=="1" and env["FYP_R13_ARM"]==ARM and env["DH_LIVEACT_PLAYBACK_PACING"]=="1"
+   code+=";exec(compile(Path("+repr(str(OPS/'transition-contract.py'))+").read_text(),'transition-contract.py','exec'))"
+--- a/payload/test_gpu_admission.py
++++ b/payload/test_gpu_admission.py
+@@ -0,0 +1,83 @@
++import ast
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++from unittest.mock import patch
++import gpu_admission as gate
++
++P=Path(__file__).resolve().parent
++UID="GPU-01234567-89ab-cdef-0123-456789abcdef"
++
++class AdmissionEvidence(unittest.TestCase):
++    def setUp(self):
++        self.tmp=tempfile.TemporaryDirectory()
++        self.state=Path(self.tmp.name)
++    def tearDown(self):self.tmp.cleanup()
++    def receipt(self):return json.loads((self.state/"gpu-admission.jsonl").read_text().splitlines()[-1])
++    def test_empty_passes_same_uuid_command(self):
++        with patch.object(gate.subprocess,"check_output",return_value="") as query:
++            gate.require_idle(UID,self.state,"bootstrap")
++        query.assert_called_once_with(["nvidia-smi","--id="+UID,"--query-compute-apps=pid","--format=csv,noheader,nounits"],text=True,timeout=15)
++        self.assertTrue(self.receipt()["accepted"])
++    def test_whitespace_preserves_original_strip_rule(self):
++        with patch.object(gate.subprocess,"check_output",return_value="\n  "):
++            gate.require_idle(UID,self.state,"renderer")
++        self.assertTrue(self.receipt()["accepted"])
++    def test_one_pid_rejected_and_recorded(self):
++        with patch.object(gate.subprocess,"check_output",return_value="12345\n"):
++            with self.assertRaises(AssertionError):gate.require_idle(UID,self.state,"bootstrap")
++        self.assertEqual(self.receipt()["stdout"],"12345\n")
++        self.assertFalse(self.receipt()["accepted"])
++    def test_multiple_pids_rejected(self):
++        with patch.object(gate.subprocess,"check_output",return_value="12\n34\n"):
++            with self.assertRaises(AssertionError):gate.require_idle(UID,self.state,"renderer")
++        self.assertFalse(self.receipt()["accepted"])
++    def test_unknown_message_is_not_assumed_idle(self):
++        with patch.object(gate.subprocess,"check_output",return_value="No running processes found"):
++            with self.assertRaises(AssertionError):gate.require_idle(UID,self.state,"bootstrap")
++    def test_query_error_still_raises(self):
++        err=subprocess.CalledProcessError(3,["nvidia-smi"],output="failed\n")
++        with patch.object(gate.subprocess,"check_output",side_effect=err):
++            with self.assertRaises(subprocess.CalledProcessError):gate.require_idle(UID,self.state,"bootstrap")
++        self.assertEqual(self.receipt()["returncode"],3)
++    def test_timeout_records_partial_output_and_raises(self):
++        err=subprocess.TimeoutExpired(["nvidia-smi"],15,output=b"123\n")
++        with patch.object(gate.subprocess,"check_output",side_effect=err):
++            with self.assertRaises(subprocess.TimeoutExpired):gate.require_idle(UID,self.state,"renderer")
++        self.assertEqual(self.receipt()["stdout"],"123\n")
++        self.assertFalse(self.receipt()["accepted"])
++    def test_missing_executable_fails(self):
++        with patch.object(gate.subprocess,"check_output",side_effect=FileNotFoundError()):
++            with self.assertRaises(FileNotFoundError):gate.require_idle(UID,self.state,"bootstrap")
++        self.assertFalse(self.receipt()["accepted"])
++    def test_log_failure_cannot_admit_gpu(self):
++        with patch.object(gate.subprocess,"check_output",return_value=""),patch.object(gate,"_write",side_effect=OSError("disk")):
++            with self.assertRaises(OSError):gate.require_idle(UID,self.state,"bootstrap")
++    def test_invalid_uuid_never_queries(self):
++        with patch.object(gate.subprocess,"check_output") as query:
++            with self.assertRaises(AssertionError):gate.require_idle("0",self.state,"bootstrap")
++        query.assert_not_called()
++    def test_invalid_phase_never_queries(self):
++        with patch.object(gate.subprocess,"check_output") as query:
++            with self.assertRaises(AssertionError):gate.require_idle(UID,self.state,"unknown")
++        query.assert_not_called()
++    def test_enumeration_receipt_before_admission(self):
++        devices=[{"uuid":UID,"ordinal":0}]
++        gate.record_devices(self.state,devices)
++        self.assertEqual(self.receipt()["devices"],devices)
++    def test_both_production_gates_use_helper(self):
++        base=ast.parse((P/"runtime_base.py").read_text())
++        ctrl=ast.parse((P/"window_controller.py").read_text())
++        calls=[n for t in (base,ctrl) for n in ast.walk(t) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=="require_idle"]
++        self.assertEqual(len(calls),2)
++        self.assertEqual(sorted(n.args[-1].value for n in calls),["bootstrap","renderer"])
++    def test_failed_node_is_excluded(self):
++        from launch_contract import validate
++        root="/data/user/ckwong627/workdir/fyp-"+P.parent.name.removeprefix("fyp-")
++        text=(P/"interactive.sbatch").read_text()
++        validate(text,root)
++        with self.assertRaises(AssertionError):validate(text.replace(",ACD1-56",""),root)
++
++if __name__=="__main__":unittest.main()
+--- a/payload/test_tts_link.py
++++ b/payload/test_tts_link.py
+@@ -3,7 +3,7 @@
+ P=Path(__file__).resolve().parent
+ sys.path.insert(0,str(P))
+ from tts_link import INPUTS,LIBRARY_CONTAINER,configure,toolkit_bind,validate_link_libraries
+-ROOT="/x/fyp-r13-ready-prime-20261105-r1"
++ROOT="/x/fyp-r13-ready-prime-20261105-r2"
+ class LinkConfig(unittest.TestCase):
+     def test_only_tts_changes(self):
+         e=dict(PATH="/bin",LD_LIBRARY_PATH="/driver")
+@@ -18,7 +18,7 @@
+         self.assertEqual(toolkit_bind("voxcpm-omni",ROOT),["/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro",ROOT+"/payload/cuda-link-libs:/opt/fyp-cuda-libs:ro"])
+         self.assertEqual(e["FLASHINFER_CUDA_ARCH_LIST"],"9.0a")
+     def test_foreign_experiment_rejected(self):
+-        for root in ("/x/fyp-r13-host-register-test","relative/fyp-r13-ready-prime-20261105-r1","/x/../fyp-r13-ready-prime-20261105-r1"):
++        for root in ("/x/fyp-r13-host-register-test","relative/fyp-r13-ready-prime-20261105-r2","/x/../fyp-r13-ready-prime-20261105-r2"):
+             with self.assertRaises(AssertionError):configure("voxcpm-omni",dict(PATH="/bin",LD_LIBRARY_PATH="/driver"),root)
+             with self.assertRaises(AssertionError):toolkit_bind("voxcpm-omni",root)
+     def test_preexisting_runtime_stub_rejected(self):
+--- a/payload/tts_link.py
++++ b/payload/tts_link.py
+@@ -11,7 +11,7 @@
+ }
+ def experiment_root(root):
+     root=Path(root)
+-    assert root.is_absolute() and root.name=="fyp-r13-ready-prime-20261105-r1"
++    assert root.is_absolute() and root.name=="fyp-r13-ready-prime-20261105-r2"
+     assert ".." not in root.parts
+     return root
+ 
+--- a/payload/window_controller.py
++++ b/payload/window_controller.py
+@@ -6,6 +6,7 @@
+ sys.path.insert(0,str(P))
+ import window_protocol as protocol
+ import runtime_base as base
++import gpu_admission
+ 
+ class Window:
+     def __init__(self):
+@@ -146,7 +147,7 @@
+         actual=json.loads(proc.stdout)
+         assert actual==[{k:v for k,v in e.items() if k!='nvml'} for e in expected]
+         for e in expected:
+-            assert not subprocess.check_output(['nvidia-smi','--id='+e['uuid'],'--query-compute-apps=pid','--format=csv,noheader,nounits'],text=True,timeout=15).strip(),'renderer GPU still has an owner process'
++            gpu_admission.require_idle(e["uuid"],self.current_state,"renderer")
+         base.save(self.current_state/'renderer-identity.json',dict(passed=True,devices=actual,backend_pids=self.backend_pids))
+ 
+     def gpu_check(self,revision):
+--- a/stage.py
++++ b/stage.py
+@@ -8,7 +8,7 @@
+ import sys
+ HERE=Path(__file__).resolve().parent
+ P=HERE/"payload"
+-ROOT="/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1"
++ROOT="/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2"
+ def transport():
+     spec=importlib.util.spec_from_file_location("transport",HERE.parent/"dh-engine-upstream-20261025-r1/remote_transport.py")
+     mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
