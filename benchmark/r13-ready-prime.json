@@ -1,0 +1,107 @@
+{
+  "state": "PENDING",
+  "baseline": "AP",
+  "candidate": "AQ",
+  "intent": {
+    "baseline": "AP",
+    "candidate": "AQ",
+    "counterexample_job": "800690",
+    "counterexample_wait_ms": [
+      226.892,
+      118.721,
+      35.49,
+      115.298,
+      117.361
+    ],
+    "changed_files": [
+      "worker-demo-V.py",
+      "worker-rewind-V.py"
+    ],
+    "scope": "Exact one-shot first 8-frame conditioning window silence after two owner restores before ACK; pure bounded preview before GPU mutation. Keeps prefix, finite action duration, memory limits and 80ms tail. Does not fix reserve timeout or allocation stalls.",
+    "prior": "AK was CPU-qualified but job 794537 never reached AK, so this is not a rerun of an already tested GPU candidate.",
+    "baseline_unchanged": true
+  },
+  "gpu_job": "800855",
+  "settled_cny": "337.012675",
+  "other_reserved_cny": "39.600000",
+  "cap_cny": "500.00",
+  "reason": "Priority",
+  "binding": {
+    "job": "800855",
+    "reservation": "r-48f6485760224d6f846589e1bbef1115",
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+  },
+  "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+  "deployment": "r13-ready-prime-20261105-r1",
+  "CPU_qualified": true,
+  "CPU_proof": "results/r13-ready-prime-cpu.json",
+  "patch": "candidates/r13-ready-prime.patch",
+  "patch_proof": "results/r13-ready-prime-patch-proof.json",
+  "queued_command_proof": {
+    "binding": {
+      "job": "800855",
+      "reservation": "r-48f6485760224d6f846589e1bbef1115",
+      "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+    },
+    "commands": [
+      {
+        "binding": {
+          "job": "800855",
+          "reservation": "r-48f6485760224d6f846589e1bbef1115",
+          "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+        },
+        "id": "20261105080656165-04f668c6",
+        "op": "test",
+        "revision": "AP",
+        "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "800855",
+          "reservation": "r-48f6485760224d6f846589e1bbef1115",
+          "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+        },
+        "id": "20261105080701463-b828b1f4",
+        "op": "test",
+        "revision": "AQ",
+        "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "800855",
+          "reservation": "r-48f6485760224d6f846589e1bbef1115",
+          "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+        },
+        "id": "20261105080706798-f5ce7c30",
+        "op": "stop"
+      }
+    ],
+    "actual_sbatch_entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py",
+      "gpu_count": 3,
+      "hard_seconds": 7200,
+      "submitted_script_sha256": "28e6a514a31e610e294427c367c0a643297bf7d30b78f9551c1b5ead522fb403"
+    },
+    "verified": true,
+    "epoch": 1793837230.965935
+  },
+  "monitor_initial_pid": 51032,
+  "reserved_cny": "54.000000",
+  "worst_case_cny": "391.012675",
+  "max_job_cost_cny": "14.400000",
+  "max_gpus": 3,
+  "soft_seconds": 7140,
+  "hard_seconds": 7200,
+  "commands": [
+    "AP formal",
+    "AQ formal",
+    "STOP"
+  ],
+  "review_tools": "deployment/r13-ready-prime-review-20261105-r1",
+  "GPU_effect_proven": false,
+  "actual_GPU_result": null,
+  "updated_epoch": 1793837449.226145
+}

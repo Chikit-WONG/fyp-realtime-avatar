@@ -1,0 +1,206 @@
+{
+  "AO": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 9647537862575543,
+          "run": "v-20261105-070328-e378ae0d",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1793833859488817271",
+            "historical_command": "1793833859488817271",
+            "release_id": "1793833861753473981",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 5776,
+              "command_id": "1793833861753473981",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 896,
+              "first_index": 7297,
+              "end_index": 7305,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5786,
+              "command_id": "1793833861753473981",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 897,
+              "first_index": 7305,
+              "end_index": 7321,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5799,
+              "command_id": "1793833861753473981",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 898,
+              "first_index": 7321,
+              "end_index": 7329,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5811,
+              "command_id": "1793833861753473981",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 899,
+              "first_index": 7329,
+              "end_index": 7337,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9647685006624640,
+          "run": "v-20261105-070328-e378ae0d",
+          "version": 1,
+          "command_id": "1793833859488817271",
+          "release_id": "1793833861753473981"
+        }
+      ],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9647767466023763,
+          "run": "v-20261105-070328-e378ae0d",
+          "version": 1,
+          "command_id": "1793833938738683693",
+          "release_id": "1793833944212874746"
+        }
+      ],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 9647774023928755,
+          "run": "v-20261105-070328-e378ae0d",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    }
+  },
+  "AP": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  }
+}

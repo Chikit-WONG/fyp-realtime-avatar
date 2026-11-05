@@ -1,0 +1,6156 @@
+{
+  "AO": {
+    "bindings": [],
+    "publications": [],
+    "publication_count": 0,
+    "terminal_count": 0,
+    "errors": [],
+    "http409": [
+      {
+        "line": 1557,
+        "text": "INFO:werkzeug:127.0.0.1 - - [05/Nov/2026 07:06:16] \"GET /api/runs/v-20261105-070328-e378ae0d/prompt-plan HTTP/1.1\" 409 -"
+      },
+      {
+        "line": 5588,
+        "text": "INFO:werkzeug:127.0.0.1 - - [05/Nov/2026 07:10:52] \"GET /api/runs/v-20261105-070328-e378ae0d/prompt-plan HTTP/1.1\" 409 -"
+      }
+    ],
+    "actual_branch_seen": false,
+    "owned_releases": [
+      {
+        "phase": "stress-early",
+        "release_id": "1793833861753473981",
+        "published": [],
+        "gateway_adopted": true,
+        "gateway_complete": true,
+        "worker_terminal": true
+      }
+    ],
+    "expected_memory": false,
+    "scope": "Publication logs establish owner/run/sequence and exact ActionPlan boundary. GET response metadata is not recorded, so do not claim it was directly observed. Gateway completion, HTTP status, source playback, restore ACKs and full-call gaps remain independent requirements. Missing owned-release trigger is untested, not passed."
+  },
+  "AP": {
+    "bindings": [
+      {
+        "event": "bound",
+        "run": "v-20261105-072231-b77478b6",
+        "owner_thread": 140425934403264,
+        "line": 863
+      }
+    ],
+    "publications": [
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 1,
+          "command_id": "1793834681004481056",
+          "stage_index": 48,
+          "first_index": 385,
+          "end_index": 393,
+          "terminal": false,
+          "line": 1131
+        },
+        "action_plan": {
+          "command_id": "1793834681004481056",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 48,
+          "first_index": 385,
+          "end_index": 393,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1132
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 2,
+          "command_id": "1793834689895385251",
+          "stage_index": 69,
+          "first_index": 561,
+          "end_index": 569,
+          "terminal": false,
+          "line": 1237
+        },
+        "action_plan": {
+          "command_id": "1793834689895385251",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 69,
+          "first_index": 561,
+          "end_index": 569,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1238
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 3,
+          "command_id": "1793834689895385251",
+          "stage_index": 70,
+          "first_index": 569,
+          "end_index": 577,
+          "terminal": false,
+          "line": 1243
+        },
+        "action_plan": {
+          "command_id": "1793834689895385251",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 70,
+          "first_index": 569,
+          "end_index": 577,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1244
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 4,
+          "command_id": "1793834689895385251",
+          "stage_index": 71,
+          "first_index": 577,
+          "end_index": 585,
+          "terminal": false,
+          "line": 1253
+        },
+        "action_plan": {
+          "command_id": "1793834689895385251",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 71,
+          "first_index": 577,
+          "end_index": 585,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1254
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 5,
+          "command_id": "1793834689895385251",
+          "stage_index": 72,
+          "first_index": 585,
+          "end_index": 593,
+          "terminal": false,
+          "line": 1259
+        },
+        "action_plan": {
+          "command_id": "1793834689895385251",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 72,
+          "first_index": 585,
+          "end_index": 593,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1260
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 6,
+          "command_id": "1793834689895385251",
+          "stage_index": 73,
+          "first_index": 593,
+          "end_index": 601,
+          "terminal": true,
+          "line": 1268
+        },
+        "action_plan": {
+          "command_id": "1793834689895385251",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 73,
+          "first_index": 593,
+          "end_index": 601,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1269
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 7,
+          "command_id": "1793834694929104085",
+          "stage_index": 80,
+          "first_index": 649,
+          "end_index": 657,
+          "terminal": false,
+          "line": 1303
+        },
+        "action_plan": {
+          "command_id": "1793834694929104085",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 80,
+          "first_index": 649,
+          "end_index": 657,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1304
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 8,
+          "command_id": "1793834698949864812",
+          "stage_index": 90,
+          "first_index": 729,
+          "end_index": 737,
+          "terminal": false,
+          "line": 1369
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 90,
+          "first_index": 729,
+          "end_index": 737,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1370
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 9,
+          "command_id": "1793834698949864812",
+          "stage_index": 91,
+          "first_index": 737,
+          "end_index": 753,
+          "terminal": false,
+          "line": 1385
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 91,
+          "first_index": 737,
+          "end_index": 753,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1386
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 10,
+          "command_id": "1793834698949864812",
+          "stage_index": 92,
+          "first_index": 753,
+          "end_index": 761,
+          "terminal": false,
+          "line": 1392
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 92,
+          "first_index": 753,
+          "end_index": 761,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1393
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 11,
+          "command_id": "1793834698949864812",
+          "stage_index": 93,
+          "first_index": 761,
+          "end_index": 769,
+          "terminal": false,
+          "line": 1398
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 93,
+          "first_index": 761,
+          "end_index": 769,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1399
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 12,
+          "command_id": "1793834698949864812",
+          "stage_index": 94,
+          "first_index": 769,
+          "end_index": 777,
+          "terminal": false,
+          "line": 1408
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 94,
+          "first_index": 769,
+          "end_index": 777,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1409
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 13,
+          "command_id": "1793834698949864812",
+          "stage_index": 95,
+          "first_index": 777,
+          "end_index": 785,
+          "terminal": false,
+          "line": 1413
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 95,
+          "first_index": 777,
+          "end_index": 785,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1414
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 14,
+          "command_id": "1793834698949864812",
+          "stage_index": 96,
+          "first_index": 785,
+          "end_index": 793,
+          "terminal": true,
+          "line": 1423
+        },
+        "action_plan": {
+          "command_id": "1793834698949864812",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 96,
+          "first_index": 785,
+          "end_index": 793,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1424
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 15,
+          "command_id": "1793834706306345185",
+          "stage_index": 107,
+          "first_index": 873,
+          "end_index": 881,
+          "terminal": false,
+          "line": 1471
+        },
+        "action_plan": {
+          "command_id": "1793834706306345185",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 107,
+          "first_index": 873,
+          "end_index": 881,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1472
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 16,
+          "command_id": "1793834706306345185",
+          "stage_index": 108,
+          "first_index": 881,
+          "end_index": 889,
+          "terminal": false,
+          "line": 1476
+        },
+        "action_plan": {
+          "command_id": "1793834706306345185",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 108,
+          "first_index": 881,
+          "end_index": 889,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1477
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 17,
+          "command_id": "1793834706306345185",
+          "stage_index": 109,
+          "first_index": 889,
+          "end_index": 897,
+          "terminal": true,
+          "line": 1483
+        },
+        "action_plan": {
+          "command_id": "1793834706306345185",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 109,
+          "first_index": 889,
+          "end_index": 897,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1484
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 18,
+          "command_id": "1793834718822469436",
+          "stage_index": 138,
+          "first_index": 1121,
+          "end_index": 1129,
+          "terminal": false,
+          "line": 1609
+        },
+        "action_plan": {
+          "command_id": "1793834718822469436",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 138,
+          "first_index": 1121,
+          "end_index": 1129,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1610
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 19,
+          "command_id": "1793834718822469436",
+          "stage_index": 139,
+          "first_index": 1129,
+          "end_index": 1137,
+          "terminal": false,
+          "line": 1616
+        },
+        "action_plan": {
+          "command_id": "1793834718822469436",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 139,
+          "first_index": 1129,
+          "end_index": 1137,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1617
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 20,
+          "command_id": "1793834718822469436",
+          "stage_index": 140,
+          "first_index": 1137,
+          "end_index": 1145,
+          "terminal": false,
+          "line": 1629
+        },
+        "action_plan": {
+          "command_id": "1793834718822469436",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 140,
+          "first_index": 1137,
+          "end_index": 1145,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1630
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 21,
+          "command_id": "1793834718822469436",
+          "stage_index": 141,
+          "first_index": 1145,
+          "end_index": 1153,
+          "terminal": false,
+          "line": 1635
+        },
+        "action_plan": {
+          "command_id": "1793834718822469436",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 141,
+          "first_index": 1145,
+          "end_index": 1153,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1636
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 22,
+          "command_id": "1793834718822469436",
+          "stage_index": 142,
+          "first_index": 1153,
+          "end_index": 1161,
+          "terminal": true,
+          "line": 1646
+        },
+        "action_plan": {
+          "command_id": "1793834718822469436",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 142,
+          "first_index": 1153,
+          "end_index": 1161,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1647
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 23,
+          "command_id": "1793834722707633861",
+          "stage_index": 147,
+          "first_index": 1193,
+          "end_index": 1201,
+          "terminal": false,
+          "line": 1683
+        },
+        "action_plan": {
+          "command_id": "1793834722707633861",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 147,
+          "first_index": 1193,
+          "end_index": 1201,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1684
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 24,
+          "command_id": "1793834726567752571",
+          "stage_index": 158,
+          "first_index": 1281,
+          "end_index": 1289,
+          "terminal": false,
+          "line": 1758
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 158,
+          "first_index": 1281,
+          "end_index": 1289,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1759
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 25,
+          "command_id": "1793834726567752571",
+          "stage_index": 159,
+          "first_index": 1289,
+          "end_index": 1305,
+          "terminal": false,
+          "line": 1772
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 159,
+          "first_index": 1289,
+          "end_index": 1305,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1773
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 26,
+          "command_id": "1793834726567752571",
+          "stage_index": 160,
+          "first_index": 1305,
+          "end_index": 1313,
+          "terminal": false,
+          "line": 1789
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 160,
+          "first_index": 1305,
+          "end_index": 1313,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1790
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 27,
+          "command_id": "1793834726567752571",
+          "stage_index": 161,
+          "first_index": 1313,
+          "end_index": 1321,
+          "terminal": false,
+          "line": 1795
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 161,
+          "first_index": 1313,
+          "end_index": 1321,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1796
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 28,
+          "command_id": "1793834726567752571",
+          "stage_index": 162,
+          "first_index": 1321,
+          "end_index": 1329,
+          "terminal": false,
+          "line": 1802
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 162,
+          "first_index": 1321,
+          "end_index": 1329,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1803
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 29,
+          "command_id": "1793834726567752571",
+          "stage_index": 163,
+          "first_index": 1329,
+          "end_index": 1337,
+          "terminal": false,
+          "line": 1810
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 163,
+          "first_index": 1329,
+          "end_index": 1337,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1811
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 30,
+          "command_id": "1793834726567752571",
+          "stage_index": 164,
+          "first_index": 1337,
+          "end_index": 1345,
+          "terminal": true,
+          "line": 1817
+        },
+        "action_plan": {
+          "command_id": "1793834726567752571",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 164,
+          "first_index": 1337,
+          "end_index": 1345,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1818
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 31,
+          "command_id": "1793834730281707429",
+          "stage_index": 162,
+          "first_index": 1321,
+          "end_index": 1337,
+          "terminal": false,
+          "line": 1857
+        },
+        "action_plan": {
+          "command_id": "1793834730281707429",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 162,
+          "first_index": 1321,
+          "end_index": 1337,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1858
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 32,
+          "command_id": "1793834739841933860",
+          "stage_index": 186,
+          "first_index": 1529,
+          "end_index": 1537,
+          "terminal": false,
+          "line": 1973
+        },
+        "action_plan": {
+          "command_id": "1793834739841933860",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 186,
+          "first_index": 1529,
+          "end_index": 1537,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1974
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 33,
+          "command_id": "1793834739841933860",
+          "stage_index": 187,
+          "first_index": 1537,
+          "end_index": 1545,
+          "terminal": false,
+          "line": 1980
+        },
+        "action_plan": {
+          "command_id": "1793834739841933860",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 187,
+          "first_index": 1537,
+          "end_index": 1545,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1981
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 34,
+          "command_id": "1793834739841933860",
+          "stage_index": 188,
+          "first_index": 1545,
+          "end_index": 1553,
+          "terminal": false,
+          "line": 1985
+        },
+        "action_plan": {
+          "command_id": "1793834739841933860",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 188,
+          "first_index": 1545,
+          "end_index": 1553,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1986
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 35,
+          "command_id": "1793834739841933860",
+          "stage_index": 189,
+          "first_index": 1553,
+          "end_index": 1561,
+          "terminal": false,
+          "line": 1991
+        },
+        "action_plan": {
+          "command_id": "1793834739841933860",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 189,
+          "first_index": 1553,
+          "end_index": 1561,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 1992
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 36,
+          "command_id": "1793834739841933860",
+          "stage_index": 190,
+          "first_index": 1561,
+          "end_index": 1569,
+          "terminal": true,
+          "line": 1999
+        },
+        "action_plan": {
+          "command_id": "1793834739841933860",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 190,
+          "first_index": 1561,
+          "end_index": 1569,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2000
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 37,
+          "command_id": "1793834752401269996",
+          "stage_index": 217,
+          "first_index": 1777,
+          "end_index": 1785,
+          "terminal": false,
+          "line": 2114
+        },
+        "action_plan": {
+          "command_id": "1793834752401269996",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 217,
+          "first_index": 1777,
+          "end_index": 1785,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2115
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 38,
+          "command_id": "1793834752401269996",
+          "stage_index": 218,
+          "first_index": 1785,
+          "end_index": 1793,
+          "terminal": false,
+          "line": 2119
+        },
+        "action_plan": {
+          "command_id": "1793834752401269996",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 218,
+          "first_index": 1785,
+          "end_index": 1793,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2120
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 39,
+          "command_id": "1793834752401269996",
+          "stage_index": 219,
+          "first_index": 1793,
+          "end_index": 1801,
+          "terminal": true,
+          "line": 2128
+        },
+        "action_plan": {
+          "command_id": "1793834752401269996",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 219,
+          "first_index": 1793,
+          "end_index": 1801,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2129
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 40,
+          "command_id": "1793834756387216814",
+          "stage_index": 228,
+          "first_index": 1865,
+          "end_index": 1873,
+          "terminal": false,
+          "line": 2172
+        },
+        "action_plan": {
+          "command_id": "1793834756387216814",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 228,
+          "first_index": 1865,
+          "end_index": 1873,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2173
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 41,
+          "command_id": "1793834765618572151",
+          "stage_index": 249,
+          "first_index": 2041,
+          "end_index": 2049,
+          "terminal": false,
+          "line": 2279
+        },
+        "action_plan": {
+          "command_id": "1793834765618572151",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 249,
+          "first_index": 2041,
+          "end_index": 2049,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2280
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 42,
+          "command_id": "1793834765618572151",
+          "stage_index": 250,
+          "first_index": 2049,
+          "end_index": 2057,
+          "terminal": false,
+          "line": 2288
+        },
+        "action_plan": {
+          "command_id": "1793834765618572151",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 250,
+          "first_index": 2049,
+          "end_index": 2057,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2289
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 43,
+          "command_id": "1793834765618572151",
+          "stage_index": 251,
+          "first_index": 2057,
+          "end_index": 2065,
+          "terminal": false,
+          "line": 2297
+        },
+        "action_plan": {
+          "command_id": "1793834765618572151",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 251,
+          "first_index": 2057,
+          "end_index": 2065,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2298
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 44,
+          "command_id": "1793834765618572151",
+          "stage_index": 252,
+          "first_index": 2065,
+          "end_index": 2073,
+          "terminal": false,
+          "line": 2307
+        },
+        "action_plan": {
+          "command_id": "1793834765618572151",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 252,
+          "first_index": 2065,
+          "end_index": 2073,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2308
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 45,
+          "command_id": "1793834765618572151",
+          "stage_index": 253,
+          "first_index": 2073,
+          "end_index": 2081,
+          "terminal": true,
+          "line": 2315
+        },
+        "action_plan": {
+          "command_id": "1793834765618572151",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 253,
+          "first_index": 2073,
+          "end_index": 2081,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2316
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 46,
+          "command_id": "1793834771423679744",
+          "stage_index": 266,
+          "first_index": 2177,
+          "end_index": 2185,
+          "terminal": false,
+          "line": 2376
+        },
+        "action_plan": {
+          "command_id": "1793834771423679744",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 266,
+          "first_index": 2177,
+          "end_index": 2185,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2377
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 47,
+          "command_id": "1793834775350758220",
+          "stage_index": 276,
+          "first_index": 2257,
+          "end_index": 2265,
+          "terminal": false,
+          "line": 2445
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 276,
+          "first_index": 2257,
+          "end_index": 2265,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2446
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 48,
+          "command_id": "1793834775350758220",
+          "stage_index": 277,
+          "first_index": 2265,
+          "end_index": 2281,
+          "terminal": false,
+          "line": 2452
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 277,
+          "first_index": 2265,
+          "end_index": 2281,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2453
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 49,
+          "command_id": "1793834775350758220",
+          "stage_index": 278,
+          "first_index": 2281,
+          "end_index": 2289,
+          "terminal": false,
+          "line": 2460
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 278,
+          "first_index": 2281,
+          "end_index": 2289,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2461
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 50,
+          "command_id": "1793834775350758220",
+          "stage_index": 279,
+          "first_index": 2289,
+          "end_index": 2297,
+          "terminal": false,
+          "line": 2468
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 279,
+          "first_index": 2289,
+          "end_index": 2297,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2469
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 51,
+          "command_id": "1793834775350758220",
+          "stage_index": 280,
+          "first_index": 2297,
+          "end_index": 2305,
+          "terminal": false,
+          "line": 2475
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 280,
+          "first_index": 2297,
+          "end_index": 2305,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2476
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 52,
+          "command_id": "1793834775350758220",
+          "stage_index": 281,
+          "first_index": 2305,
+          "end_index": 2313,
+          "terminal": false,
+          "line": 2482
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 281,
+          "first_index": 2305,
+          "end_index": 2313,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2483
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 53,
+          "command_id": "1793834775350758220",
+          "stage_index": 282,
+          "first_index": 2313,
+          "end_index": 2321,
+          "terminal": true,
+          "line": 2490
+        },
+        "action_plan": {
+          "command_id": "1793834775350758220",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 282,
+          "first_index": 2313,
+          "end_index": 2321,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2491
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 54,
+          "command_id": "1793834780206489129",
+          "stage_index": 288,
+          "first_index": 2361,
+          "end_index": 2369,
+          "terminal": false,
+          "line": 2521
+        },
+        "action_plan": {
+          "command_id": "1793834780206489129",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 288,
+          "first_index": 2361,
+          "end_index": 2369,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2522
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 55,
+          "command_id": "1793834780206489129",
+          "stage_index": 289,
+          "first_index": 2369,
+          "end_index": 2377,
+          "terminal": false,
+          "line": 2528
+        },
+        "action_plan": {
+          "command_id": "1793834780206489129",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 289,
+          "first_index": 2369,
+          "end_index": 2377,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2529
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 56,
+          "command_id": "1793834780206489129",
+          "stage_index": 290,
+          "first_index": 2377,
+          "end_index": 2385,
+          "terminal": false,
+          "line": 2534
+        },
+        "action_plan": {
+          "command_id": "1793834780206489129",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 290,
+          "first_index": 2377,
+          "end_index": 2385,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2535
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 57,
+          "command_id": "1793834780206489129",
+          "stage_index": 291,
+          "first_index": 2385,
+          "end_index": 2393,
+          "terminal": false,
+          "line": 2539
+        },
+        "action_plan": {
+          "command_id": "1793834780206489129",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 291,
+          "first_index": 2385,
+          "end_index": 2393,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2540
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 58,
+          "command_id": "1793834780206489129",
+          "stage_index": 292,
+          "first_index": 2393,
+          "end_index": 2401,
+          "terminal": true,
+          "line": 2547
+        },
+        "action_plan": {
+          "command_id": "1793834780206489129",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 292,
+          "first_index": 2393,
+          "end_index": 2401,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2548
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 59,
+          "command_id": "1793834792781254700",
+          "stage_index": 319,
+          "first_index": 2609,
+          "end_index": 2617,
+          "terminal": false,
+          "line": 2664
+        },
+        "action_plan": {
+          "command_id": "1793834792781254700",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 319,
+          "first_index": 2609,
+          "end_index": 2617,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2665
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 60,
+          "command_id": "1793834792781254700",
+          "stage_index": 320,
+          "first_index": 2617,
+          "end_index": 2625,
+          "terminal": false,
+          "line": 2671
+        },
+        "action_plan": {
+          "command_id": "1793834792781254700",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 320,
+          "first_index": 2617,
+          "end_index": 2625,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2672
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 61,
+          "command_id": "1793834792781254700",
+          "stage_index": 321,
+          "first_index": 2625,
+          "end_index": 2633,
+          "terminal": false,
+          "line": 2684
+        },
+        "action_plan": {
+          "command_id": "1793834792781254700",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 321,
+          "first_index": 2625,
+          "end_index": 2633,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2685
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 62,
+          "command_id": "1793834792781254700",
+          "stage_index": 322,
+          "first_index": 2633,
+          "end_index": 2641,
+          "terminal": false,
+          "line": 2690
+        },
+        "action_plan": {
+          "command_id": "1793834792781254700",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 322,
+          "first_index": 2633,
+          "end_index": 2641,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2691
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 63,
+          "command_id": "1793834792781254700",
+          "stage_index": 323,
+          "first_index": 2641,
+          "end_index": 2649,
+          "terminal": true,
+          "line": 2700
+        },
+        "action_plan": {
+          "command_id": "1793834792781254700",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 323,
+          "first_index": 2641,
+          "end_index": 2649,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2701
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 64,
+          "command_id": "1793834796549032163",
+          "stage_index": 329,
+          "first_index": 2689,
+          "end_index": 2697,
+          "terminal": false,
+          "line": 2743
+        },
+        "action_plan": {
+          "command_id": "1793834796549032163",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 329,
+          "first_index": 2689,
+          "end_index": 2697,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2744
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 65,
+          "command_id": "1793834803484304464",
+          "stage_index": 341,
+          "first_index": 2793,
+          "end_index": 2809,
+          "terminal": false,
+          "line": 2868
+        },
+        "action_plan": {
+          "command_id": "1793834803484304464",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 341,
+          "first_index": 2793,
+          "end_index": 2809,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2869
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 66,
+          "command_id": "1793834813170666812",
+          "stage_index": 366,
+          "first_index": 3009,
+          "end_index": 3017,
+          "terminal": false,
+          "line": 2990
+        },
+        "action_plan": {
+          "command_id": "1793834813170666812",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 366,
+          "first_index": 3009,
+          "end_index": 3017,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2991
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 67,
+          "command_id": "1793834813170666812",
+          "stage_index": 367,
+          "first_index": 3017,
+          "end_index": 3025,
+          "terminal": false,
+          "line": 2996
+        },
+        "action_plan": {
+          "command_id": "1793834813170666812",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 367,
+          "first_index": 3017,
+          "end_index": 3025,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 2997
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 68,
+          "command_id": "1793834813170666812",
+          "stage_index": 368,
+          "first_index": 3025,
+          "end_index": 3033,
+          "terminal": true,
+          "line": 3004
+        },
+        "action_plan": {
+          "command_id": "1793834813170666812",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 368,
+          "first_index": 3025,
+          "end_index": 3033,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3005
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 69,
+          "command_id": "1793834825752681425",
+          "stage_index": 397,
+          "first_index": 3257,
+          "end_index": 3265,
+          "terminal": false,
+          "line": 3127
+        },
+        "action_plan": {
+          "command_id": "1793834825752681425",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 397,
+          "first_index": 3257,
+          "end_index": 3265,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3128
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 70,
+          "command_id": "1793834825752681425",
+          "stage_index": 398,
+          "first_index": 3265,
+          "end_index": 3273,
+          "terminal": false,
+          "line": 3135
+        },
+        "action_plan": {
+          "command_id": "1793834825752681425",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 398,
+          "first_index": 3265,
+          "end_index": 3273,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3136
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 71,
+          "command_id": "1793834825752681425",
+          "stage_index": 399,
+          "first_index": 3273,
+          "end_index": 3281,
+          "terminal": false,
+          "line": 3147
+        },
+        "action_plan": {
+          "command_id": "1793834825752681425",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 399,
+          "first_index": 3273,
+          "end_index": 3281,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3148
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 72,
+          "command_id": "1793834825752681425",
+          "stage_index": 400,
+          "first_index": 3281,
+          "end_index": 3289,
+          "terminal": false,
+          "line": 3154
+        },
+        "action_plan": {
+          "command_id": "1793834825752681425",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 400,
+          "first_index": 3281,
+          "end_index": 3289,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3155
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 73,
+          "command_id": "1793834825752681425",
+          "stage_index": 401,
+          "first_index": 3289,
+          "end_index": 3297,
+          "terminal": true,
+          "line": 3164
+        },
+        "action_plan": {
+          "command_id": "1793834825752681425",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 401,
+          "first_index": 3289,
+          "end_index": 3297,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3165
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 74,
+          "command_id": "1793834829711379693",
+          "stage_index": 407,
+          "first_index": 3337,
+          "end_index": 3345,
+          "terminal": false,
+          "line": 3207
+        },
+        "action_plan": {
+          "command_id": "1793834829711379693",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 407,
+          "first_index": 3337,
+          "end_index": 3345,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3208
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 75,
+          "command_id": "1793834842230311715",
+          "stage_index": 440,
+          "first_index": 3609,
+          "end_index": 3617,
+          "terminal": false,
+          "line": 3368
+        },
+        "action_plan": {
+          "command_id": "1793834842230311715",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 440,
+          "first_index": 3609,
+          "end_index": 3617,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3369
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 76,
+          "command_id": "1793834842230311715",
+          "stage_index": 441,
+          "first_index": 3617,
+          "end_index": 3625,
+          "terminal": false,
+          "line": 3377
+        },
+        "action_plan": {
+          "command_id": "1793834842230311715",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 441,
+          "first_index": 3617,
+          "end_index": 3625,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3378
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 77,
+          "command_id": "1793834842230311715",
+          "stage_index": 442,
+          "first_index": 3625,
+          "end_index": 3633,
+          "terminal": false,
+          "line": 3385
+        },
+        "action_plan": {
+          "command_id": "1793834842230311715",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 442,
+          "first_index": 3625,
+          "end_index": 3633,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3386
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 78,
+          "command_id": "1793834842230311715",
+          "stage_index": 443,
+          "first_index": 3633,
+          "end_index": 3641,
+          "terminal": false,
+          "line": 3390
+        },
+        "action_plan": {
+          "command_id": "1793834842230311715",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 443,
+          "first_index": 3633,
+          "end_index": 3641,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3391
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 79,
+          "command_id": "1793834842230311715",
+          "stage_index": 444,
+          "first_index": 3641,
+          "end_index": 3649,
+          "terminal": true,
+          "line": 3398
+        },
+        "action_plan": {
+          "command_id": "1793834842230311715",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 444,
+          "first_index": 3641,
+          "end_index": 3649,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3399
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 80,
+          "command_id": "1793834845929257164",
+          "stage_index": 449,
+          "first_index": 3681,
+          "end_index": 3689,
+          "terminal": false,
+          "line": 3445
+        },
+        "action_plan": {
+          "command_id": "1793834845929257164",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 449,
+          "first_index": 3681,
+          "end_index": 3689,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3446
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 81,
+          "command_id": "1793834848286891312",
+          "stage_index": 455,
+          "first_index": 3729,
+          "end_index": 3737,
+          "terminal": false,
+          "line": 3488
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 455,
+          "first_index": 3729,
+          "end_index": 3737,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3489
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 82,
+          "command_id": "1793834848286891312",
+          "stage_index": 456,
+          "first_index": 3737,
+          "end_index": 3745,
+          "terminal": false,
+          "line": 3497
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 456,
+          "first_index": 3737,
+          "end_index": 3745,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3498
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 83,
+          "command_id": "1793834848286891312",
+          "stage_index": 457,
+          "first_index": 3745,
+          "end_index": 3753,
+          "terminal": false,
+          "line": 3505
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 457,
+          "first_index": 3745,
+          "end_index": 3753,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3506
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 84,
+          "command_id": "1793834848286891312",
+          "stage_index": 458,
+          "first_index": 3753,
+          "end_index": 3769,
+          "terminal": false,
+          "line": 3510
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 458,
+          "first_index": 3753,
+          "end_index": 3769,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3511
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 85,
+          "command_id": "1793834848286891312",
+          "stage_index": 459,
+          "first_index": 3769,
+          "end_index": 3777,
+          "terminal": false,
+          "line": 3520
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 459,
+          "first_index": 3769,
+          "end_index": 3777,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3521
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 86,
+          "command_id": "1793834848286891312",
+          "stage_index": 460,
+          "first_index": 3777,
+          "end_index": 3785,
+          "terminal": false,
+          "line": 3527
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 460,
+          "first_index": 3777,
+          "end_index": 3785,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3528
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 87,
+          "command_id": "1793834848286891312",
+          "stage_index": 461,
+          "first_index": 3785,
+          "end_index": 3793,
+          "terminal": true,
+          "line": 3534
+        },
+        "action_plan": {
+          "command_id": "1793834848286891312",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 461,
+          "first_index": 3785,
+          "end_index": 3793,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3535
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 88,
+          "command_id": "1793834858442345390",
+          "stage_index": 480,
+          "first_index": 3937,
+          "end_index": 3945,
+          "terminal": false,
+          "line": 3620
+        },
+        "action_plan": {
+          "command_id": "1793834858442345390",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 480,
+          "first_index": 3937,
+          "end_index": 3945,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3621
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 89,
+          "command_id": "1793834858442345390",
+          "stage_index": 481,
+          "first_index": 3945,
+          "end_index": 3953,
+          "terminal": false,
+          "line": 3626
+        },
+        "action_plan": {
+          "command_id": "1793834858442345390",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 481,
+          "first_index": 3945,
+          "end_index": 3953,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3627
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 90,
+          "command_id": "1793834858442345390",
+          "stage_index": 482,
+          "first_index": 3953,
+          "end_index": 3961,
+          "terminal": true,
+          "line": 3633
+        },
+        "action_plan": {
+          "command_id": "1793834858442345390",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 482,
+          "first_index": 3953,
+          "end_index": 3961,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3634
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 91,
+          "command_id": "1793834869321531418",
+          "stage_index": 508,
+          "first_index": 4161,
+          "end_index": 4169,
+          "terminal": false,
+          "line": 3745
+        },
+        "action_plan": {
+          "command_id": "1793834869321531418",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 508,
+          "first_index": 4161,
+          "end_index": 4169,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3746
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 92,
+          "command_id": "1793834876561729064",
+          "stage_index": 520,
+          "first_index": 4265,
+          "end_index": 4281,
+          "terminal": false,
+          "line": 3880
+        },
+        "action_plan": {
+          "command_id": "1793834876561729064",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 520,
+          "first_index": 4265,
+          "end_index": 4281,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 3881
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 93,
+          "command_id": "1793834886674237327",
+          "stage_index": 546,
+          "first_index": 4489,
+          "end_index": 4497,
+          "terminal": false,
+          "line": 4011
+        },
+        "action_plan": {
+          "command_id": "1793834886674237327",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 546,
+          "first_index": 4489,
+          "end_index": 4497,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4012
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 94,
+          "command_id": "1793834886674237327",
+          "stage_index": 547,
+          "first_index": 4497,
+          "end_index": 4505,
+          "terminal": false,
+          "line": 4019
+        },
+        "action_plan": {
+          "command_id": "1793834886674237327",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 547,
+          "first_index": 4497,
+          "end_index": 4505,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4020
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 95,
+          "command_id": "1793834886674237327",
+          "stage_index": 548,
+          "first_index": 4505,
+          "end_index": 4513,
+          "terminal": false,
+          "line": 4027
+        },
+        "action_plan": {
+          "command_id": "1793834886674237327",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 548,
+          "first_index": 4505,
+          "end_index": 4513,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4028
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 96,
+          "command_id": "1793834886674237327",
+          "stage_index": 549,
+          "first_index": 4513,
+          "end_index": 4521,
+          "terminal": false,
+          "line": 4039
+        },
+        "action_plan": {
+          "command_id": "1793834886674237327",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 549,
+          "first_index": 4513,
+          "end_index": 4521,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4040
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 97,
+          "command_id": "1793834886674237327",
+          "stage_index": 550,
+          "first_index": 4521,
+          "end_index": 4529,
+          "terminal": true,
+          "line": 4049
+        },
+        "action_plan": {
+          "command_id": "1793834886674237327",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 550,
+          "first_index": 4521,
+          "end_index": 4529,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4050
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 98,
+          "command_id": "1793834903083149931",
+          "stage_index": 587,
+          "first_index": 4817,
+          "end_index": 4825,
+          "terminal": false,
+          "line": 4214
+        },
+        "action_plan": {
+          "command_id": "1793834903083149931",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 587,
+          "first_index": 4817,
+          "end_index": 4825,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4215
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 99,
+          "command_id": "1793834907627309411",
+          "stage_index": 597,
+          "first_index": 4905,
+          "end_index": 4913,
+          "terminal": false,
+          "line": 4294
+        },
+        "action_plan": {
+          "command_id": "1793834907627309411",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 597,
+          "first_index": 4905,
+          "end_index": 4913,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4295
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 100,
+          "command_id": "1793834907627309411",
+          "stage_index": 598,
+          "first_index": 4913,
+          "end_index": 4921,
+          "terminal": false,
+          "line": 4299
+        },
+        "action_plan": {
+          "command_id": "1793834907627309411",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 598,
+          "first_index": 4913,
+          "end_index": 4921,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4300
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 101,
+          "command_id": "1793834907627309411",
+          "stage_index": 599,
+          "first_index": 4921,
+          "end_index": 4929,
+          "terminal": false,
+          "line": 4303
+        },
+        "action_plan": {
+          "command_id": "1793834907627309411",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 599,
+          "first_index": 4921,
+          "end_index": 4929,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4304
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 102,
+          "command_id": "1793834907627309411",
+          "stage_index": 600,
+          "first_index": 4929,
+          "end_index": 4937,
+          "terminal": false,
+          "line": 4310
+        },
+        "action_plan": {
+          "command_id": "1793834907627309411",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 600,
+          "first_index": 4929,
+          "end_index": 4937,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4311
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 103,
+          "command_id": "1793834907627309411",
+          "stage_index": 601,
+          "first_index": 4937,
+          "end_index": 4945,
+          "terminal": true,
+          "line": 4316
+        },
+        "action_plan": {
+          "command_id": "1793834907627309411",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 601,
+          "first_index": 4937,
+          "end_index": 4945,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4317
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 104,
+          "command_id": "1793834918622512889",
+          "stage_index": 628,
+          "first_index": 5153,
+          "end_index": 5161,
+          "terminal": false,
+          "line": 4429
+        },
+        "action_plan": {
+          "command_id": "1793834918622512889",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 628,
+          "first_index": 5153,
+          "end_index": 5161,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4430
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 105,
+          "command_id": "1793834922627428844",
+          "stage_index": 637,
+          "first_index": 5225,
+          "end_index": 5233,
+          "terminal": false,
+          "line": 4492
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 637,
+          "first_index": 5225,
+          "end_index": 5233,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4493
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 106,
+          "command_id": "1793834922627428844",
+          "stage_index": 638,
+          "first_index": 5233,
+          "end_index": 5241,
+          "terminal": false,
+          "line": 4501
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 638,
+          "first_index": 5233,
+          "end_index": 5241,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4502
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 107,
+          "command_id": "1793834922627428844",
+          "stage_index": 639,
+          "first_index": 5241,
+          "end_index": 5257,
+          "terminal": false,
+          "line": 4507
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 639,
+          "first_index": 5241,
+          "end_index": 5257,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4508
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 108,
+          "command_id": "1793834922627428844",
+          "stage_index": 640,
+          "first_index": 5257,
+          "end_index": 5265,
+          "terminal": false,
+          "line": 4516
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 640,
+          "first_index": 5257,
+          "end_index": 5265,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4517
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 109,
+          "command_id": "1793834922627428844",
+          "stage_index": 641,
+          "first_index": 5265,
+          "end_index": 5273,
+          "terminal": false,
+          "line": 4524
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 641,
+          "first_index": 5265,
+          "end_index": 5273,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4525
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 110,
+          "command_id": "1793834922627428844",
+          "stage_index": 642,
+          "first_index": 5273,
+          "end_index": 5281,
+          "terminal": false,
+          "line": 4531
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 642,
+          "first_index": 5273,
+          "end_index": 5281,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4532
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 111,
+          "command_id": "1793834922627428844",
+          "stage_index": 643,
+          "first_index": 5281,
+          "end_index": 5289,
+          "terminal": true,
+          "line": 4541
+        },
+        "action_plan": {
+          "command_id": "1793834922627428844",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 643,
+          "first_index": 5281,
+          "end_index": 5289,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4542
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 112,
+          "command_id": "1793834927255897769",
+          "stage_index": 648,
+          "first_index": 5321,
+          "end_index": 5329,
+          "terminal": false,
+          "line": 4569
+        },
+        "action_plan": {
+          "command_id": "1793834927255897769",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 648,
+          "first_index": 5321,
+          "end_index": 5329,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4570
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 113,
+          "command_id": "1793834927255897769",
+          "stage_index": 649,
+          "first_index": 5329,
+          "end_index": 5337,
+          "terminal": false,
+          "line": 4579
+        },
+        "action_plan": {
+          "command_id": "1793834927255897769",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 649,
+          "first_index": 5329,
+          "end_index": 5337,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4580
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 114,
+          "command_id": "1793834927255897769",
+          "stage_index": 650,
+          "first_index": 5337,
+          "end_index": 5345,
+          "terminal": false,
+          "line": 4587
+        },
+        "action_plan": {
+          "command_id": "1793834927255897769",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 650,
+          "first_index": 5337,
+          "end_index": 5345,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4588
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 115,
+          "command_id": "1793834927255897769",
+          "stage_index": 651,
+          "first_index": 5345,
+          "end_index": 5353,
+          "terminal": false,
+          "line": 4596
+        },
+        "action_plan": {
+          "command_id": "1793834927255897769",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 651,
+          "first_index": 5345,
+          "end_index": 5353,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4597
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 116,
+          "command_id": "1793834927255897769",
+          "stage_index": 652,
+          "first_index": 5353,
+          "end_index": 5361,
+          "terminal": true,
+          "line": 4605
+        },
+        "action_plan": {
+          "command_id": "1793834927255897769",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 652,
+          "first_index": 5353,
+          "end_index": 5361,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4606
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 117,
+          "command_id": "1793834943666326046",
+          "stage_index": 689,
+          "first_index": 5649,
+          "end_index": 5657,
+          "terminal": false,
+          "line": 4770
+        },
+        "action_plan": {
+          "command_id": "1793834943666326046",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 689,
+          "first_index": 5649,
+          "end_index": 5657,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4771
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 118,
+          "command_id": "1793834950613059452",
+          "stage_index": 707,
+          "first_index": 5793,
+          "end_index": 5801,
+          "terminal": false,
+          "line": 4886
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 707,
+          "first_index": 5793,
+          "end_index": 5801,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4887
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 119,
+          "command_id": "1793834950613059452",
+          "stage_index": 708,
+          "first_index": 5801,
+          "end_index": 5809,
+          "terminal": false,
+          "line": 4902
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "ecdd3c0f336ef31b92106ea43b64c0a034971051",
+          "terminal": false,
+          "stage_index": 708,
+          "first_index": 5801,
+          "end_index": 5809,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4903
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 120,
+          "command_id": "1793834950613059452",
+          "stage_index": 709,
+          "first_index": 5809,
+          "end_index": 5817,
+          "terminal": false,
+          "line": 4915
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "ecdd3c0f336ef31b92106ea43b64c0a034971051",
+          "terminal": false,
+          "stage_index": 709,
+          "first_index": 5809,
+          "end_index": 5817,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4916
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 121,
+          "command_id": "1793834950613059452",
+          "stage_index": 710,
+          "first_index": 5817,
+          "end_index": 5833,
+          "terminal": false,
+          "line": 4926
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "ecdd3c0f336ef31b92106ea43b64c0a034971051",
+          "terminal": false,
+          "stage_index": 710,
+          "first_index": 5817,
+          "end_index": 5833,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4927
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 122,
+          "command_id": "1793834950613059452",
+          "stage_index": 711,
+          "first_index": 5833,
+          "end_index": 5841,
+          "terminal": false,
+          "line": 4936
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 711,
+          "first_index": 5833,
+          "end_index": 5841,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4937
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 123,
+          "command_id": "1793834950613059452",
+          "stage_index": 712,
+          "first_index": 5841,
+          "end_index": 5849,
+          "terminal": false,
+          "line": 4942
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 712,
+          "first_index": 5841,
+          "end_index": 5849,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4943
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 124,
+          "command_id": "1793834950613059452",
+          "stage_index": 713,
+          "first_index": 5849,
+          "end_index": 5857,
+          "terminal": true,
+          "line": 4951
+        },
+        "action_plan": {
+          "command_id": "1793834950613059452",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 713,
+          "first_index": 5849,
+          "end_index": 5857,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4952
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 125,
+          "command_id": "1793834953592579917",
+          "stage_index": 710,
+          "first_index": 5817,
+          "end_index": 5833,
+          "terminal": false,
+          "line": 4978
+        },
+        "action_plan": {
+          "command_id": "1793834953592579917",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 710,
+          "first_index": 5817,
+          "end_index": 5833,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 4979
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 126,
+          "command_id": "1793834964529579970",
+          "stage_index": 737,
+          "first_index": 6049,
+          "end_index": 6057,
+          "terminal": false,
+          "line": 5134
+        },
+        "action_plan": {
+          "command_id": "1793834964529579970",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 737,
+          "first_index": 6049,
+          "end_index": 6057,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5135
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 127,
+          "command_id": "1793834964529579970",
+          "stage_index": 738,
+          "first_index": 6057,
+          "end_index": 6065,
+          "terminal": false,
+          "line": 5139
+        },
+        "action_plan": {
+          "command_id": "1793834964529579970",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 738,
+          "first_index": 6057,
+          "end_index": 6065,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5140
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 128,
+          "command_id": "1793834964529579970",
+          "stage_index": 739,
+          "first_index": 6065,
+          "end_index": 6073,
+          "terminal": true,
+          "line": 5147
+        },
+        "action_plan": {
+          "command_id": "1793834964529579970",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 739,
+          "first_index": 6065,
+          "end_index": 6073,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5148
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 129,
+          "command_id": "1793834977052611190",
+          "stage_index": 768,
+          "first_index": 6297,
+          "end_index": 6305,
+          "terminal": false,
+          "line": 5271
+        },
+        "action_plan": {
+          "command_id": "1793834977052611190",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 768,
+          "first_index": 6297,
+          "end_index": 6305,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5272
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 130,
+          "command_id": "1793834977052611190",
+          "stage_index": 769,
+          "first_index": 6305,
+          "end_index": 6313,
+          "terminal": false,
+          "line": 5280
+        },
+        "action_plan": {
+          "command_id": "1793834977052611190",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 769,
+          "first_index": 6305,
+          "end_index": 6313,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5281
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 131,
+          "command_id": "1793834977052611190",
+          "stage_index": 770,
+          "first_index": 6313,
+          "end_index": 6321,
+          "terminal": false,
+          "line": 5292
+        },
+        "action_plan": {
+          "command_id": "1793834977052611190",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 770,
+          "first_index": 6313,
+          "end_index": 6321,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5293
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 132,
+          "command_id": "1793834977052611190",
+          "stage_index": 771,
+          "first_index": 6321,
+          "end_index": 6329,
+          "terminal": false,
+          "line": 5298
+        },
+        "action_plan": {
+          "command_id": "1793834977052611190",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 771,
+          "first_index": 6321,
+          "end_index": 6329,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5299
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 133,
+          "command_id": "1793834977052611190",
+          "stage_index": 772,
+          "first_index": 6329,
+          "end_index": 6337,
+          "terminal": true,
+          "line": 5307
+        },
+        "action_plan": {
+          "command_id": "1793834977052611190",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 772,
+          "first_index": 6329,
+          "end_index": 6337,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5308
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 134,
+          "command_id": "1793834980948534132",
+          "stage_index": 778,
+          "first_index": 6377,
+          "end_index": 6385,
+          "terminal": false,
+          "line": 5347
+        },
+        "action_plan": {
+          "command_id": "1793834980948534132",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 778,
+          "first_index": 6377,
+          "end_index": 6385,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5348
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 135,
+          "command_id": "1793834993514721924",
+          "stage_index": 810,
+          "first_index": 6641,
+          "end_index": 6649,
+          "terminal": false,
+          "line": 5514
+        },
+        "action_plan": {
+          "command_id": "1793834993514721924",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 810,
+          "first_index": 6641,
+          "end_index": 6649,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5515
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 136,
+          "command_id": "1793834993514721924",
+          "stage_index": 811,
+          "first_index": 6649,
+          "end_index": 6657,
+          "terminal": false,
+          "line": 5520
+        },
+        "action_plan": {
+          "command_id": "1793834993514721924",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 811,
+          "first_index": 6649,
+          "end_index": 6657,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5521
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 137,
+          "command_id": "1793834993514721924",
+          "stage_index": 812,
+          "first_index": 6657,
+          "end_index": 6665,
+          "terminal": false,
+          "line": 5526
+        },
+        "action_plan": {
+          "command_id": "1793834993514721924",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 812,
+          "first_index": 6657,
+          "end_index": 6665,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5527
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 138,
+          "command_id": "1793834993514721924",
+          "stage_index": 813,
+          "first_index": 6665,
+          "end_index": 6673,
+          "terminal": false,
+          "line": 5531
+        },
+        "action_plan": {
+          "command_id": "1793834993514721924",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 813,
+          "first_index": 6665,
+          "end_index": 6673,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5532
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 139,
+          "command_id": "1793834993514721924",
+          "stage_index": 814,
+          "first_index": 6673,
+          "end_index": 6681,
+          "terminal": true,
+          "line": 5537
+        },
+        "action_plan": {
+          "command_id": "1793834993514721924",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 814,
+          "first_index": 6673,
+          "end_index": 6681,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5538
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 140,
+          "command_id": "1793834995407761083",
+          "stage_index": 816,
+          "first_index": 6689,
+          "end_index": 6697,
+          "terminal": false,
+          "line": 5552
+        },
+        "action_plan": {
+          "command_id": "1793834995407761083",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 816,
+          "first_index": 6689,
+          "end_index": 6697,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5553
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 141,
+          "command_id": "1793834999412058647",
+          "stage_index": 825,
+          "first_index": 6761,
+          "end_index": 6769,
+          "terminal": false,
+          "line": 5620
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 825,
+          "first_index": 6761,
+          "end_index": 6769,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5621
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 142,
+          "command_id": "1793834999412058647",
+          "stage_index": 826,
+          "first_index": 6769,
+          "end_index": 6777,
+          "terminal": false,
+          "line": 5627
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 826,
+          "first_index": 6769,
+          "end_index": 6777,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5628
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 143,
+          "command_id": "1793834999412058647",
+          "stage_index": 827,
+          "first_index": 6777,
+          "end_index": 6785,
+          "terminal": false,
+          "line": 5633
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 827,
+          "first_index": 6777,
+          "end_index": 6785,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5634
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 144,
+          "command_id": "1793834999412058647",
+          "stage_index": 828,
+          "first_index": 6785,
+          "end_index": 6801,
+          "terminal": false,
+          "line": 5639
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "67cdc1b544d5f9ea1b90fd375e22d6c98256e967",
+          "terminal": false,
+          "stage_index": 828,
+          "first_index": 6785,
+          "end_index": 6801,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5640
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 145,
+          "command_id": "1793834999412058647",
+          "stage_index": 829,
+          "first_index": 6801,
+          "end_index": 6809,
+          "terminal": false,
+          "line": 5649
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 829,
+          "first_index": 6801,
+          "end_index": 6809,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5650
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 146,
+          "command_id": "1793834999412058647",
+          "stage_index": 830,
+          "first_index": 6809,
+          "end_index": 6817,
+          "terminal": false,
+          "line": 5655
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 830,
+          "first_index": 6809,
+          "end_index": 6817,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5656
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 147,
+          "command_id": "1793834999412058647",
+          "stage_index": 831,
+          "first_index": 6817,
+          "end_index": 6825,
+          "terminal": true,
+          "line": 5664
+        },
+        "action_plan": {
+          "command_id": "1793834999412058647",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 831,
+          "first_index": 6817,
+          "end_index": 6825,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5665
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 148,
+          "command_id": "1793835006072758586",
+          "stage_index": 841,
+          "first_index": 6897,
+          "end_index": 6905,
+          "terminal": false,
+          "line": 5709
+        },
+        "action_plan": {
+          "command_id": "1793835006072758586",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 841,
+          "first_index": 6897,
+          "end_index": 6905,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5710
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 149,
+          "command_id": "1793835006072758586",
+          "stage_index": 842,
+          "first_index": 6905,
+          "end_index": 6913,
+          "terminal": false,
+          "line": 5713
+        },
+        "action_plan": {
+          "command_id": "1793835006072758586",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 842,
+          "first_index": 6905,
+          "end_index": 6913,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5714
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 150,
+          "command_id": "1793835006072758586",
+          "stage_index": 843,
+          "first_index": 6913,
+          "end_index": 6921,
+          "terminal": true,
+          "line": 5722
+        },
+        "action_plan": {
+          "command_id": "1793835006072758586",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 843,
+          "first_index": 6913,
+          "end_index": 6921,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5723
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 151,
+          "command_id": "1793835018626194655",
+          "stage_index": 872,
+          "first_index": 7145,
+          "end_index": 7153,
+          "terminal": false,
+          "line": 5847
+        },
+        "action_plan": {
+          "command_id": "1793835018626194655",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 872,
+          "first_index": 7145,
+          "end_index": 7153,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5848
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 152,
+          "command_id": "1793835018626194655",
+          "stage_index": 873,
+          "first_index": 7153,
+          "end_index": 7161,
+          "terminal": false,
+          "line": 5854
+        },
+        "action_plan": {
+          "command_id": "1793835018626194655",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "52f728a4192bf8408a176ffa1e00f42ede4c6ed4",
+          "terminal": false,
+          "stage_index": 873,
+          "first_index": 7153,
+          "end_index": 7161,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5855
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 153,
+          "command_id": "1793835018626194655",
+          "stage_index": 874,
+          "first_index": 7161,
+          "end_index": 7169,
+          "terminal": false,
+          "line": 5861
+        },
+        "action_plan": {
+          "command_id": "1793835018626194655",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 874,
+          "first_index": 7161,
+          "end_index": 7169,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5862
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 154,
+          "command_id": "1793835018626194655",
+          "stage_index": 875,
+          "first_index": 7169,
+          "end_index": 7177,
+          "terminal": false,
+          "line": 5872
+        },
+        "action_plan": {
+          "command_id": "1793835018626194655",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ccb82eac72f198922b6124566201fffa8c9c337b",
+          "terminal": false,
+          "stage_index": 875,
+          "first_index": 7169,
+          "end_index": 7177,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5873
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 155,
+          "command_id": "1793835018626194655",
+          "stage_index": 876,
+          "first_index": 7177,
+          "end_index": 7185,
+          "terminal": true,
+          "line": 5881
+        },
+        "action_plan": {
+          "command_id": "1793835018626194655",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 876,
+          "first_index": 7177,
+          "end_index": 7185,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5882
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 156,
+          "command_id": "1793835022208412374",
+          "stage_index": 882,
+          "first_index": 7225,
+          "end_index": 7233,
+          "terminal": false,
+          "line": 5921
+        },
+        "action_plan": {
+          "command_id": "1793835022208412374",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 882,
+          "first_index": 7225,
+          "end_index": 7233,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 5922
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 157,
+          "command_id": "1793835029103945423",
+          "stage_index": 899,
+          "first_index": 7361,
+          "end_index": 7369,
+          "terminal": false,
+          "line": 6032
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 899,
+          "first_index": 7361,
+          "end_index": 7369,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "skip",
+            "requested": 8,
+            "emitted": 8,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 8
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6033
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 158,
+          "command_id": "1793835029103945423",
+          "stage_index": 900,
+          "first_index": 7369,
+          "end_index": 7377,
+          "terminal": false,
+          "line": 6046
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "ecdd3c0f336ef31b92106ea43b64c0a034971051",
+          "terminal": false,
+          "stage_index": 900,
+          "first_index": 7369,
+          "end_index": 7377,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6047
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 159,
+          "command_id": "1793835029103945423",
+          "stage_index": 901,
+          "first_index": 7377,
+          "end_index": 7385,
+          "terminal": false,
+          "line": 6061
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "ecdd3c0f336ef31b92106ea43b64c0a034971051",
+          "terminal": false,
+          "stage_index": 901,
+          "first_index": 7377,
+          "end_index": 7385,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6062
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 160,
+          "command_id": "1793835029103945423",
+          "stage_index": 902,
+          "first_index": 7385,
+          "end_index": 7401,
+          "terminal": false,
+          "line": 6075
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "ecdd3c0f336ef31b92106ea43b64c0a034971051",
+          "terminal": false,
+          "stage_index": 902,
+          "first_index": 7385,
+          "end_index": 7401,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6076
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 161,
+          "command_id": "1793835029103945423",
+          "stage_index": 903,
+          "first_index": 7401,
+          "end_index": 7409,
+          "terminal": false,
+          "line": 6086
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 903,
+          "first_index": 7401,
+          "end_index": 7409,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6087
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 162,
+          "command_id": "1793835029103945423",
+          "stage_index": 904,
+          "first_index": 7409,
+          "end_index": 7417,
+          "terminal": false,
+          "line": 6093
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "2843afd436cfd827ad24cf2456d3fbff1b57a5dd",
+          "terminal": false,
+          "stage_index": 904,
+          "first_index": 7409,
+          "end_index": 7417,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6094
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 163,
+          "command_id": "1793835029103945423",
+          "stage_index": 905,
+          "first_index": 7417,
+          "end_index": 7425,
+          "terminal": true,
+          "line": 6101
+        },
+        "action_plan": {
+          "command_id": "1793835029103945423",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 905,
+          "first_index": 7417,
+          "end_index": 7425,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6102
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 164,
+          "command_id": "1793835033350453558",
+          "stage_index": 905,
+          "first_index": 7417,
+          "end_index": 7433,
+          "terminal": false,
+          "line": 6144
+        },
+        "action_plan": {
+          "command_id": "1793835033350453558",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 905,
+          "first_index": 7417,
+          "end_index": 7433,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6145
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 165,
+          "command_id": "1793835046438297902",
+          "stage_index": 937,
+          "first_index": 7689,
+          "end_index": 7697,
+          "terminal": false,
+          "line": 6318
+        },
+        "action_plan": {
+          "command_id": "1793835046438297902",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 937,
+          "first_index": 7689,
+          "end_index": 7697,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6319
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 166,
+          "command_id": "1793835046438297902",
+          "stage_index": 938,
+          "first_index": 7697,
+          "end_index": 7705,
+          "terminal": false,
+          "line": 6325
+        },
+        "action_plan": {
+          "command_id": "1793835046438297902",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "8855d24246fc010a490482080bfcd04b49b13658",
+          "terminal": false,
+          "stage_index": 938,
+          "first_index": 7697,
+          "end_index": 7705,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6326
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 167,
+          "command_id": "1793835046438297902",
+          "stage_index": 939,
+          "first_index": 7705,
+          "end_index": 7713,
+          "terminal": false,
+          "line": 6333
+        },
+        "action_plan": {
+          "command_id": "1793835046438297902",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 939,
+          "first_index": 7705,
+          "end_index": 7713,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6334
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 168,
+          "command_id": "1793835046438297902",
+          "stage_index": 940,
+          "first_index": 7713,
+          "end_index": 7721,
+          "terminal": false,
+          "line": 6342
+        },
+        "action_plan": {
+          "command_id": "1793835046438297902",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "ed23075d56c90b8b68ba9caa5648e13ef1d74542",
+          "terminal": false,
+          "stage_index": 940,
+          "first_index": 7713,
+          "end_index": 7721,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6343
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 169,
+          "command_id": "1793835046438297902",
+          "stage_index": 941,
+          "first_index": 7721,
+          "end_index": 7729,
+          "terminal": true,
+          "line": 6353
+        },
+        "action_plan": {
+          "command_id": "1793835046438297902",
+          "phase": 2,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 941,
+          "first_index": 7721,
+          "end_index": 7729,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6354
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 170,
+          "command_id": "1793835062458550218",
+          "stage_index": 977,
+          "first_index": 8009,
+          "end_index": 8017,
+          "terminal": false,
+          "line": 6512
+        },
+        "action_plan": {
+          "command_id": "1793835062458550218",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 977,
+          "first_index": 8009,
+          "end_index": 8017,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6513
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 171,
+          "command_id": "1793835062458550218",
+          "stage_index": 978,
+          "first_index": 8017,
+          "end_index": 8025,
+          "terminal": false,
+          "line": 6517
+        },
+        "action_plan": {
+          "command_id": "1793835062458550218",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 978,
+          "first_index": 8017,
+          "end_index": 8025,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 16,
+            "remaining": 16,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6518
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 172,
+          "command_id": "1793835062458550218",
+          "stage_index": 979,
+          "first_index": 8025,
+          "end_index": 8033,
+          "terminal": false,
+          "line": 6523
+        },
+        "action_plan": {
+          "command_id": "1793835062458550218",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "6cfa50429e5257e3c159d98ee531187e25b06245",
+          "terminal": false,
+          "stage_index": 979,
+          "first_index": 8025,
+          "end_index": 8033,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6524
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 173,
+          "command_id": "1793835063177593883",
+          "stage_index": 980,
+          "first_index": 8033,
+          "end_index": 8041,
+          "terminal": false,
+          "line": 6536
+        },
+        "action_plan": {
+          "command_id": "1793835063177593883",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": false,
+          "stage_index": 980,
+          "first_index": 8033,
+          "end_index": 8041,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6537
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 174,
+          "command_id": "1793835075036207042",
+          "stage_index": 1008,
+          "first_index": 8265,
+          "end_index": 8273,
+          "terminal": false,
+          "line": 6684
+        },
+        "action_plan": {
+          "command_id": "1793835075036207042",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 1008,
+          "first_index": 8265,
+          "end_index": 8273,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 8,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6685
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 175,
+          "command_id": "1793835075036207042",
+          "stage_index": 1009,
+          "first_index": 8273,
+          "end_index": 8281,
+          "terminal": false,
+          "line": 6689
+        },
+        "action_plan": {
+          "command_id": "1793835075036207042",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "b3440f8da8ef1cd0792e33d6044b852e7522b422",
+          "terminal": false,
+          "stage_index": 1009,
+          "first_index": 8273,
+          "end_index": 8281,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 16,
+            "emitted": 16,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          },
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6690
+        }
+      },
+      {
+        "publication": {
+          "event": "published",
+          "run": "v-20261105-072231-b77478b6",
+          "owner_thread": 140425934403264,
+          "sequence": 176,
+          "command_id": "1793835075036207042",
+          "stage_index": 1010,
+          "first_index": 8281,
+          "end_index": 8289,
+          "terminal": true,
+          "line": 6698
+        },
+        "action_plan": {
+          "command_id": "1793835075036207042",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 1010,
+          "first_index": 8281,
+          "end_index": 8289,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "run": "v-20261105-072231-b77478b6",
+          "line": 6699
+        }
+      }
+    ],
+    "publication_count": 176,
+    "terminal_count": 30,
+    "errors": [],
+    "http409": [],
+    "actual_branch_seen": true,
+    "owned_releases": [],
+    "expected_memory": true,
+    "scope": "Publication logs establish owner/run/sequence and exact ActionPlan boundary. GET response metadata is not recorded, so do not claim it was directly observed. Gateway completion, HTTP status, source playback, restore ACKs and full-call gaps remain independent requirements. Missing owned-release trigger is untested, not passed."
+  }
+}

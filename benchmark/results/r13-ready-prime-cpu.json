@@ -1,0 +1,588 @@
+{
+  "semantic": {
+    "qualifies_for_GPU": true,
+    "GPU_effect_or_continuity_proven": false,
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+    "cpu": {
+      "AP": {
+        "worker_cpu_passed": 366,
+        "GPU_skipped": 19,
+        "gateway_cpu_passed": 38,
+        "real_HTTP_two_conda": true,
+        "actual_owner_memory_observer": true,
+        "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4"
+      },
+      "AQ": {
+        "worker_cpu_passed": 406,
+        "GPU_skipped": 19,
+        "gateway_cpu_passed": 38,
+        "real_HTTP_two_conda": true,
+        "actual_owner_memory_observer": true,
+        "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae"
+      }
+    },
+    "new_cpu_tests": 40,
+    "unchanged_baseline_files": 9,
+    "candidate_changed_files": [
+      "worker-rewind-V.py",
+      "worker-demo-V.py"
+    ],
+    "action_duration_and_prefix_guards_unchanged": true,
+    "exact_patch_proof": "patch-proof.json",
+    "TTS_tests": 15,
+    "entry_tests": 8,
+    "controller_tests": 13,
+    "port_tests": 8,
+    "Chromium_navigations": 20,
+    "browser_sessions": [
+      {
+        "phase": "warmup",
+        "fps": 20.01,
+        "frames": 219,
+        "complete": true
+      },
+      {
+        "phase": "pair-1",
+        "fps": 20.0,
+        "frames": 1290,
+        "complete": true
+      },
+      {
+        "phase": "stress-early",
+        "fps": 20.0,
+        "frames": 1405,
+        "complete": true
+      },
+      {
+        "phase": "stress-late",
+        "fps": 20.0,
+        "frames": 1436,
+        "complete": true
+      }
+    ],
+    "cpu_processes_reaped": true,
+    "process_receipt": "cpu-process-check.json",
+    "evidence": {
+      "preflight-allocator.json": "e0fcb8c223069f58491a125375a57585941b6bbea6ab73663747bf1a9c72c332",
+      "preflight-arms.json": "386947209056be30bbad9cefcca5dd22a2e22ef543b596e986e09c63f5ce8836",
+      "preflight-browser.json": "747ac2c5cdda372359f31039ce5f43126210e84ab36b367ac4f3e874a46c4e07",
+      "preflight-entry.json": "f9cd5d6b50a7a745e528b4e97b3cd5b45efd97114efceb1b0e4de8eb6f0f6203",
+      "preflight-ports.json": "46035aa3b16fb2afbed78e305f7d2637fb7c6ccd2f46d2fa2b2881ddc2ee5e7f",
+      "preflight-tts-link.json": "2d2c8ab1c69891a1cbe54b4ad04c8cb660a65b9efd554ed667b5a99f63737c50",
+      "preflight-window.json": "be504de9c89078a221b7f3e748c1761b02dd7c94ed919889c005340f58592682"
+    },
+    "limits": "One-shot silence only after two-owner exact restore and before ACK; no repeated-poll funding, altered gesture duration or weakened ownership/prefix/scenario/GPU checks. AO idle-reserve fatal and long allocation stalls remain unresolved.",
+    "epoch": 1793837148.8595705
+  },
+  "processes": {
+    "cpu_end_receipts": [
+      {
+        "path": "state/qualification-1793836637210451564/A/cpu-end.json",
+        "gpu_used": false,
+        "all_reaped": true
+      }
+    ],
+    "experiment_processes": [],
+    "account_queue": "773549|fyp-public-3model-r1|PENDING|(JobHeldUser)|gres/gpu:3\n765656|fyp-dh-sr-ab-r14|PENDING|(JobHeldUser)|gres/gpu:3",
+    "epoch": 1793837095.4373214
+  },
+  "entry": {
+    "passed": true,
+    "gpu_used": false,
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+    "old_launcher_rejected": true,
+    "actual_new_controller_guard": true,
+    "entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py",
+      "gpu_count": 3,
+      "hard_seconds": 7200
+    },
+    "CPU_unit_tests": 8,
+    "unit_stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.009s\n\nOK\n",
+    "actual_shell_exit": 1,
+    "actual_shell_stderr": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py\", line 252, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py\", line 232, in main\n    w=Window();reason='Completed'\n  File \"/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/payload/window_controller.py\", line 12, in __init__\n    self.job=os.environ['SLURM_JOB_ID']\n             ~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 717, in __getitem__\nKeyError: 'SLURM_JOB_ID'\n",
+    "slurm_environment_removed": true,
+    "children_started": false
+  },
+  "controller": {
+    "exit": 0,
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+    "stdout": "",
+    "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.085s\n\nOK\n"
+  },
+  "allocator": {
+    "passed": true,
+    "gpu_used": false,
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+    "arms": [
+      {
+        "label": "AP",
+        "proof": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793836557.1465747
+        },
+        "dispatch_passed": true,
+        "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8\", \"cuda_initialized\": false, \"epoch\": 1793836557.1465747, \"passed\": true, \"pinned_num_register_threads\": 8, \"pinned_use_cuda_host_register\": true, \"torch_version\": \"2.8.0+cu128\"}\nWRAPPER_DISPATCH_OK\n",
+        "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+      },
+      {
+        "label": "AQ",
+        "proof": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793836559.7983165
+        },
+        "dispatch_passed": true,
+        "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8\", \"cuda_initialized\": false, \"epoch\": 1793836559.7983165, \"passed\": true, \"pinned_num_register_threads\": 8, \"pinned_use_cuda_host_register\": true, \"torch_version\": \"2.8.0+cu128\"}\nWRAPPER_DISPATCH_OK\n",
+        "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+      }
+    ]
+  },
+  "ports": {
+    "passed": true,
+    "gpu_used": false,
+    "cpu_unit_tests": 8,
+    "blocked_6665_confirmed": true,
+    "browser_security_unchanged": true,
+    "browser_version": "156.0.8078.4",
+    "page_navigations": 20,
+    "observations": [
+      {
+        "port": 28954,
+        "page_loaded": true
+      },
+      {
+        "port": 27360,
+        "page_loaded": true
+      },
+      {
+        "port": 22637,
+        "page_loaded": true
+      },
+      {
+        "port": 34809,
+        "page_loaded": true
+      },
+      {
+        "port": 37357,
+        "page_loaded": true
+      },
+      {
+        "port": 56567,
+        "page_loaded": true
+      },
+      {
+        "port": 51902,
+        "page_loaded": true
+      },
+      {
+        "port": 37974,
+        "page_loaded": true
+      },
+      {
+        "port": 37614,
+        "page_loaded": true
+      },
+      {
+        "port": 50046,
+        "page_loaded": true
+      },
+      {
+        "port": 32074,
+        "page_loaded": true
+      },
+      {
+        "port": 44195,
+        "page_loaded": true
+      },
+      {
+        "port": 58713,
+        "page_loaded": true
+      },
+      {
+        "port": 59338,
+        "page_loaded": true
+      },
+      {
+        "port": 38659,
+        "page_loaded": true
+      },
+      {
+        "port": 39994,
+        "page_loaded": true
+      },
+      {
+        "port": 24429,
+        "page_loaded": true
+      },
+      {
+        "port": 47181,
+        "page_loaded": true
+      },
+      {
+        "port": 29915,
+        "page_loaded": true
+      },
+      {
+        "port": 41906,
+        "page_loaded": true
+      }
+    ]
+  },
+  "TTS": {
+    "passed": true,
+    "gpu_used": false,
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce",
+    "unit_tests": 15,
+    "proof": {
+      "passed": true,
+      "gpu_used": false,
+      "cuda_initialized": false,
+      "libraries": {
+        "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+      },
+      "regular_project_inputs": true,
+      "paths": {
+        "legacy": [
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+            "exists": false,
+            "is_file": false,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+            "exists": false,
+            "is_file": false,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+            "exists": false,
+            "is_file": false,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+          }
+        ],
+        "project": [
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+          }
+        ],
+        "epoch": 1793836468.339049
+      },
+      "artifact": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+      "artifact_sha256": "95da3522c9d12ced2a5508df8bd04c26f2361aafa641a59ae37ec74811c4454d",
+      "negative_control_failed": true,
+      "positive_link_passed": true,
+      "torch_version": "2.13.0+cu132",
+      "epoch": 1793836541.2608843
+    },
+    "production_nv_probe": {
+      "passed": true,
+      "gpu_used": false,
+      "cuda_initialized": false,
+      "libraries": {
+        "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+      },
+      "regular_project_inputs": true,
+      "paths": {
+        "legacy": [
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": true,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": true,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+          }
+        ],
+        "project": [
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+          }
+        ],
+        "epoch": 1793836542.3806453
+      },
+      "artifact": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+      "artifact_sha256": "95da3522c9d12ced2a5508df8bd04c26f2361aafa641a59ae37ec74811c4454d",
+      "negative_control_failed": true,
+      "positive_link_passed": true,
+      "torch_version": "2.13.0+cu132",
+      "epoch": 1793836546.0353096
+    },
+    "masked_legacy_lib64_probe": {
+      "passed": true,
+      "gpu_used": false,
+      "cuda_initialized": false,
+      "libraries": {
+        "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+      },
+      "regular_project_inputs": true,
+      "paths": {
+        "legacy": [
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+            "exists": false,
+            "is_file": false,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+            "exists": false,
+            "is_file": false,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+            "exists": false,
+            "is_file": false,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+          }
+        ],
+        "project": [
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+          }
+        ],
+        "epoch": 1793836547.426972
+      },
+      "artifact": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+      "artifact_sha256": "95da3522c9d12ced2a5508df8bd04c26f2361aafa641a59ae37ec74811c4454d",
+      "negative_control_failed": true,
+      "positive_link_passed": true,
+      "torch_version": "2.13.0+cu132",
+      "epoch": 1793836550.9657984
+    },
+    "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/state/cpu-tts-link-1793836467339370964/window",
+    "stderr": ""
+  },
+  "revisions": {
+    "AP": {
+      "label": "AP",
+      "digest": "3e40f21418f53569cf11a45506bc9ec3e99390dd14ebe06c632f5099ef7746f4",
+      "passed": true,
+      "gpu_used": false,
+      "records": [
+        {
+          "role": "engine",
+          "exit": 0,
+          "tail": "PROMPT_STATE_REAL_HTTP {\"memory\": true, \"actual_gateway_observer\": true, \"terminal_and_played_boundary_required\": true, \"invalid_disk_ignored_in_favor_of_exact_owner_snapshot\": true}\n{\"gateway_worker_contract\": true, \"real_HTTP_two_actual_conda_prefixes\": true, \"old_resolution_rejected\": true, \"old_schedule_rejected_by_worker_policy\": true, \"corrected_request_admitted\": true, \"both_authorized_voice_refs_verified\": true, \"gpu_used\": false, \"real_model_or_video_inference\": false}\nREVISION_GATEWAY_CPU_OK\n",
+          "error": "t_announced_window_is_authoritative (test_empty_window.Cases) ... ok\ntest_disabled_policy_unchanged (test_empty_window.Cases) ... ok\ntest_generation_reset_keeps_fresh_grace (test_empty_window.Cases) ... ok\ntest_metadata_grace_retained (test_empty_window.Cases) ... ok\ntest_no_duplicate_feed_when_audio_already_covers_next_stage (test_empty_window.Cases) ... ok\ntest_only_exact_existing_source_target (test_empty_window.Cases) ... ok\ntest_repeated_poll_cannot_grow_funding_without_new_decoded_frames (test_empty_window.Cases) ... ok\ntest_reproduces_recorded_two_second_wait (test_empty_window.Cases) ... ok\ntest_sufficient_inventory_keeps_original_admission (test_empty_window.Cases) ... ok\ntest_unadvertised_protocol_unchanged (test_empty_window.Cases) ... ok\ntest_unknown_inventory_does_not_activate_new_path (test_empty_window.Cases) ... ok\ntest_wrong_run_unchanged (test_empty_window.Cases) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 0.882s\n\nOK\n"
+        },
+        {
+          "role": "liveact",
+          "exit": 0,
+          "tail": ".......s..s.s........................................................... [ 18%]\n...........................ss........................................... [ 37%]\n..................................................ss..........ssssss.... [ 56%]\n........................................................................ [ 74%]\n........................................................s [ 89%]\ns............ss.......................ss                                 [100%]\n=============================== warnings summary ===============================\nopt/liveact/tests/test_playback_rewind.py::test_dirty_range_contract_matches_active_fp8_quantization\n  /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n366 passed, 19 skipped, 1 warning, 15 subtests passed in 20.17s\n",
+          "error": ""
+        }
+      ],
+      "epoch": 1793836414.3921983
+    },
+    "AQ": {
+      "label": "AQ",
+      "digest": "6fc87a338e8dc7ecd71bf46be0b5a5840505273bae96db6db8bb7cf2e1ca64ae",
+      "passed": true,
+      "gpu_used": false,
+      "records": [
+        {
+          "role": "engine",
+          "exit": 0,
+          "tail": "PROMPT_STATE_REAL_HTTP {\"memory\": true, \"actual_gateway_observer\": true, \"terminal_and_played_boundary_required\": true, \"invalid_disk_ignored_in_favor_of_exact_owner_snapshot\": true}\n{\"gateway_worker_contract\": true, \"real_HTTP_two_actual_conda_prefixes\": true, \"old_resolution_rejected\": true, \"old_schedule_rejected_by_worker_policy\": true, \"corrected_request_admitted\": true, \"both_authorized_voice_refs_verified\": true, \"gpu_used\": false, \"real_model_or_video_inference\": false}\nREVISION_GATEWAY_CPU_OK\n",
+          "error": "t_announced_window_is_authoritative (test_empty_window.Cases) ... ok\ntest_disabled_policy_unchanged (test_empty_window.Cases) ... ok\ntest_generation_reset_keeps_fresh_grace (test_empty_window.Cases) ... ok\ntest_metadata_grace_retained (test_empty_window.Cases) ... ok\ntest_no_duplicate_feed_when_audio_already_covers_next_stage (test_empty_window.Cases) ... ok\ntest_only_exact_existing_source_target (test_empty_window.Cases) ... ok\ntest_repeated_poll_cannot_grow_funding_without_new_decoded_frames (test_empty_window.Cases) ... ok\ntest_reproduces_recorded_two_second_wait (test_empty_window.Cases) ... ok\ntest_sufficient_inventory_keeps_original_admission (test_empty_window.Cases) ... ok\ntest_unadvertised_protocol_unchanged (test_empty_window.Cases) ... ok\ntest_unknown_inventory_does_not_activate_new_path (test_empty_window.Cases) ... ok\ntest_wrong_run_unchanged (test_empty_window.Cases) ... ok\n\n----------------------------------------------------------------------\nRan 38 tests in 0.918s\n\nOK\n"
+        },
+        {
+          "role": "liveact",
+          "exit": 0,
+          "tail": ".......s..s.s........................................................... [ 16%]\n...........................ss........................................... [ 33%]\n..................................................ss..........ssssss.... [ 50%]\n........................................................................ [ 67%]\n........................................................s [ 81%]\ns............ss.......................ss................................ [ 98%]\n........                                                                 [100%]\n=============================== warnings summary ===============================\nopt/liveact/tests/test_playback_rewind.py::test_dirty_range_contract_matches_active_fp8_quantization\n  /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n406 passed, 19 skipped, 1 warning, 15 subtests passed in 16.07s\n",
+          "error": ""
+        }
+      ],
+      "epoch": 1793836440.2925525
+    }
+  },
+  "browser": {
+    "arm": "cpu",
+    "usable": true,
+    "all_cases_passed": true,
+    "sessions": [
+      {
+        "phase": "warmup",
+        "passed": true,
+        "browser_http_port": 25464,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261104235721921",
+        "metrics_sha": "2a18455955a9c0d3dc4586313333f1d3fadf6afbf723ff35bb7bb639fd334b55",
+        "video_sha": "fe5c2c57278ab8baccc97c79eeac5a6ce3570cb43bd50a9c2d84e42f91841750",
+        "media_decode": true,
+        "rendered_fps_median": 20.01,
+        "stamped": 219,
+        "frames": 219,
+        "maps": 219,
+        "inputs": [
+          "p01"
+        ],
+        "interrupts": 0
+      },
+      {
+        "phase": "pair-1",
+        "passed": true,
+        "browser_http_port": 44324,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261104235734563",
+        "metrics_sha": "d1803eca5eab5537909ada82b4b136ec2390fa99f6106c9b27b82c2e289afcf4",
+        "video_sha": "eb7006d4e25913f0e1ae387935781a56177f4a9403a8aa509c3c1345ff9df06d",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 1290,
+        "frames": 1290,
+        "maps": 1290,
+        "inputs": [
+          "p02",
+          "p10",
+          "p03",
+          "p02"
+        ],
+        "interrupts": 1
+      },
+      {
+        "phase": "stress-early",
+        "passed": true,
+        "browser_http_port": 44729,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261104235840857",
+        "metrics_sha": "fd156a50bb355cbec814c9b1c81862b1d3edd8bd9094b04cb07a15da5308f597",
+        "video_sha": "452145b6e4d12f9a91ae1455c771afe867cb645e21b06da8fef6220869408539",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 1405,
+        "frames": 1405,
+        "maps": 1406,
+        "inputs": [
+          "p02",
+          "p11",
+          "p12",
+          "p02"
+        ],
+        "interrupts": 2
+      },
+      {
+        "phase": "stress-late",
+        "passed": true,
+        "browser_http_port": 56834,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261104235953083",
+        "metrics_sha": "775973d1e6aec206ea4b996251467b6009ee80ae8b6c72e47f36aaa88885b9d6",
+        "video_sha": "15ebbc03780a4766e05dc5f2d82b0266c2359daf0ca3bf8609e52b091a07b255",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 1436,
+        "frames": 1436,
+        "maps": 1437,
+        "inputs": [
+          "p02",
+          "p11",
+          "p12",
+          "p02"
+        ],
+        "interrupts": 2
+      }
+    ],
+    "passed": true,
+    "gpu_used": false,
+    "root": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r1/state/qualification-1793836637210451564/A",
+    "payload_sha256": "0ad09de79afb03d7e216f117daf8af00305e260290f2bcf129ebc9ba3acae1ce"
+  }
+}

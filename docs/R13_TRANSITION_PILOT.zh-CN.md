@@ -430,4 +430,27 @@ AP以AO为逐字节不变基线，仅改`worker-api-V.py`及`worker-demo-V.py`�
 
 r1 CPU提取的发布器夹具遗漏了生产对象已有的lock／identity；r2又把新观察器测试误用于没有此接口的旧A路径。失败记录均保留，未占GPU。独立r3显式要求AO／AP运行观察器并核对预期内存传输，旧A／V／W的原HTTP检查仍完整执行，各草稿AO／AP源码逐字节一致。最终CPU资格与新作业绑定见[AP协议](../benchmark/r13-prompt-state.json)；CPU通过不代表画面通过。
 
-最终独立r3 CPU通过AO349／AP366 worker、网关各38项。AO跳过19项GPU专用及17项AP专用，AP跳过19项GPU专用。入口8、控制器13、端口8、20次实际Chromium导航、15项TTS链接／完整性检查、实际allocator dispatch、旧A／V／W路径及四通20FPS CPU WebRTC均通过，真实CPU子进程已回收。**800690是本线唯一作业，正常PENDING Priority**，远端真实Slurm入口及AO formal／AP formal／STOP已核实。每版1预热、3正式、早晚各1；普通3H100，7140秒软限／7200秒硬限，最高14.40元。已结算330.454675元，加全部54元预留，最坏384.454675元。唯一隐藏monitor有OS锁，只在终态空队列后结算导出，不续租、不按预计开始时间唤醒。尚无AP GPU结果。
+最终独立r3 CPU通过AO349／AP366 worker、网关各38项。AO跳过19项GPU专用及17项AP专用，AP跳过19项GPU专用。入口8、控制器13、端口8、20次实际Chromium导航、15项TTS链接／完整性检查、实际allocator dispatch、旧A／V／W路径及四通20FPS CPU WebRTC均通过，真实CPU子进程已回收。**提交当时800690是本线唯一作业，PENDING Priority；现已完成，结果见下节**，远端真实Slurm入口及AO formal／AP formal／STOP已核实。每版1预热、3正式、早晚各1；普通3H100，7140秒软限／7200秒硬限，最高14.40元。已结算330.454675元，加全部54元预留，最坏384.454675元。唯一隐藏monitor有OS锁，只在终态空队列后结算导出，不续租、不按预计开始时间唤醒。该提交时点尚无AP GPU结果；下节记录现已完成的实际结果。
+
+## 拥有者内存状态实测
+
+**800690已完成并释放全部GPU**，3279秒结算6.558元，96文件及archive `bdec5a8eb0f2a6f421e9c14687bb147c1c36b24050d179cc8630a3289b686ec2` SHA通过，六个子进程回收。**仍未通过连续性验收。**12通保留服务器注入提问和模型解码声音，但只有11通输入完整：AO第一正式未发送最后一个普通问题。缺尾通保留为失败证据，两版第一轮均不进入完整配对统计；正式配对仅第2、3轮，预热与早晚追加分开。
+
+[AO／AP原速配对](../assets/demos/r13-prompt-state-AO-AP-full.mp4) · [听AP声音](../assets/demos/r13-prompt-state-AO-AP-right-audio.mp4) · [AO第一正式失败全片](../assets/demos/r13-prompt-state-AO-pair1-failure-full.mp4) · [AP第一正式全片](../assets/demos/r13-prompt-state-AP-pair1-full.mp4) · [AO晚插话全片](../assets/demos/r13-prompt-state-AO-late-full.mp4) · [结果](../benchmark/results/r13-prompt-state-result.json) · [整通检查](../benchmark/results/r13-prompt-state-full-call.json)
+
+AP实际176次状态发布与同run、owner、sequence的ActionPlan匹配，含30条terminal，未见prompt-plan409；AO有两条409。**AP本轮未触发owned-release分支**，不能声称内存观察与当前手势接管的组合已通过GPU验证。AO早插话实际32+8帧接管完成，terminal7337且网关complete。AO12／AP13次接受ACK前都有两条owner恢复完成；实际GPU测试317／334项通过，AO跳过17项AP专用。两版真实allocator均true／8，2-latent分段及已记录combined上限通过。分配最大1376.59／1589.86ms主要位于早期，不能按时长相近解释其他完整停顿；入队不是DMA完成。
+
+仅完整匹配的正式第2、3轮：普通首声中位数AO2.6105／AP2.580秒，恢复4.031／3.271秒，取消可归因样本仅2／1。AP自己三通完整正式的恢复中位数3.401秒属于不同描述样本。固定组序、回答不同，不能证明稳定总体改善。正式画面仍停AO0.700～0.717秒、AP0.550～0.767秒。AO第一正式源1446→1457前跳0.55秒，早／晚追加各2帧身份未知；AP本轮无未知帧或≥500ms已知源前跳，不代表历史故障消失。源前跳包含正常50ms帧步长。
+
+AO第一正式末尾**至少60201.8ms无新显示回调**，最后source1605；RTP接收、解码及字节采样平段59000ms，音频遥测继续。实际失败是`idle reserve unavailable for continuous handoff`，不能直接把另一时刻的409当作超时根因；未测得恢复。AO晚插话另有8816→8817停2000ms、8824→8826停1916.7ms。首窗口8817未就绪2071.57ms，而stage1082 producer总计196.50ms。后续stage1084 first8833综合2556.33ms，其中model／existing-sync2541.22ms；这些边界不能合并成同一根因，更不是纯kernel计时。
+
+12段有效配对保留全部等待和双方音轨，2653帧／25FPS＝106.12秒，精确PCM拼接最大实测偏移0ms。三段完整反例保留失败尾部和无声区间，声音相关性≥.99999913、编码偏移21.333ms，全片解码通过。实际审看23张匿名全区间／尾部／总览与4张密集反例，仅抽帧检查，**不是独立人工完整原速声画或物理麦克风／扬声器验收**。GET响应metadata未记录，发布日志不能冒充直接响应观测。
+
+独立下一候选**AP／AQ**只处理已记录的恢复首窗口35.49～226.89ms等待：GPU写入前纯预览保存计划，双owner成功恢复后在原PCM锁内恰好补足首8帧所需静音，再ACK。已播前缀、手势时长、窗口边界、队列、80ms旧音尾及所有内存上限不变。它把早前CPU通过但未运行到GPU的AK机制移植至AP；794537没有执行AK。它不宣称修复另一个聆听缓冲超时或分配停顿。[补丁](../benchmark/candidates/r13-ready-prime.patch) · [实际应用逐字节证明](../benchmark/results/r13-ready-prime-patch-proof.json) · [当前资格与作业](../benchmark/r13-ready-prime.json)。
+
+
+## 首窗口补齐准入
+
+新AP／AQ各通过366／406项worker CPU检查及38项网关检查，各19项GPU专用跳过；AQ新增40项。真实两Conda HTTP验证内存状态与原网关等待terminal和已播边界；入口8、控制器13、端口8、20次Chromium导航、15项TTS链接／完整性、实际allocator dispatch及旧A／V／W路由全部通过。四通串行CPU WebRTC为20.01／20.00／20.00／20.00 FPS，输入完整、音画解码通过，实际CPU子进程已回收。AP九文件逐字节等于800690的AP，AQ只改变两文件，补丁独立LF应用九文件逐字节一致。[CPU证据](../benchmark/results/r13-ready-prime-cpu.json)。
+
+**本线唯一新作业800855正常PENDING Priority，未分配GPU。** 真实Slurm入口及AP formal／AQ formal／STOP已逐项核实；每版1预热、3正式、早晚各1，双方声音和完整等待由获卡节点自主录制。3H100，7140秒软限／7200秒硬限，单次最高14.40元；累计已结算337.012675元，含其他39.60元及本次14.40元预留后最坏391.012675元，硬上限500元。隐藏OS锁监控只在终态空队列后结算／导出／SHA，不续租。CPU通过不是GPU效果，原手势、前缀、双owner精确恢复和全部内存限制保留。

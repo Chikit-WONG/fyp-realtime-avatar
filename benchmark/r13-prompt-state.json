@@ -2,7 +2,7 @@
   "baseline": "AO",
   "candidate": "AP",
   "deployment": "r13-prompt-state-20261105-r3",
-  "state": "PENDING",
+  "state": "COMPLETED",
   "accepted": false,
   "job": "800690",
   "payload_sha256": "e78e4e1d94406f0c588947865a4fb21851eb3158a7c6ecec7f87582c6b993a9c",
@@ -18,12 +18,11 @@
   "max_gpus": 3,
   "max_seconds": 7200,
   "max_job_cost_cny": "14.400000",
-  "settled_cny": "330.454675",
+  "settled_cny": "337.012675",
   "other_reserved_cny": "39.600000",
-  "next_job_worst_case_cny": "384.454675",
   "cap_cny": "500",
   "scope": "Exact generation-owner state publication/read. No change to gateway guards, GPU precision, prefix, action durations or buffer limits. Fault injection does not establish the exact original IO cause.",
-  "reason": "Priority",
+  "reason": null,
   "binding": {
     "job": "800690",
     "reservation": "r-b468f9183bb8457a8980fdc6f3425d16",
@@ -32,8 +31,6 @@
   "monitor_initial_pid": 30232,
   "CPU_qualified": true,
   "cpu_proof": "results/r13-prompt-state-cpu.json",
-  "all_reserved_cny": "54.000000",
-  "worst_case_cny": "384.454675",
   "queued_command_proof": {
     "binding": {
       "job": "800690",
@@ -91,7 +88,31 @@
     "AP formal",
     "STOP"
   ],
-  "actual_GPU_result": null,
+  "actual_GPU_result": {
+    "AO_passed": 317,
+    "AO_AP_only_skipped": 17,
+    "AP_passed": 334,
+    "accepted": false
+  },
   "review_tools": "deployment/r13-prompt-state-review-20261105-r1",
-  "no_renew": true
+  "no_renew": true,
+  "gpu_released": true,
+  "actual_cost_cny": "6.558000",
+  "result": "results/r13-prompt-state-result.json",
+  "submission_budget": {
+    "next_job_worst_case_cny": "384.454675",
+    "all_reserved_cny": "54.000000",
+    "worst_case_cny": "384.454675"
+  },
+  "monitor_finished": true,
+  "all_children_reaped": true,
+  "elapsed_seconds": 3279,
+  "input_sequences_complete": 11,
+  "captures": 12,
+  "formal_matched_pairs": [
+    "pair-2",
+    "pair-3"
+  ],
+  "active_job": null,
+  "next_comparison": "r13-ready-prime.json"
 }
