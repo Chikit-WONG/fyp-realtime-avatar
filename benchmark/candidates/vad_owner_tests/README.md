@@ -1,0 +1,7 @@
+# VAD ownership candidate CPU checks
+
+This private copy preserves the exact test/source/fixture bytes used on HPC3 for r5. The production patch applies to the SHA-locked original `engine/speaker_filter.py` and adds `engine/vad_owner.py`. Set `DH_VAD_OWNER_THREAD=1` only for AR; the default path stays synchronous. Use an independent overlay and do not edit the preserved GPU2 runtime.
+
+Run `python -B tests/test_vad_owner.py` and `python -B tests/test_concurrent_sources.py` from any directory with NumPy installed. Together they contain 33 tests. The real parity test additionally needs the existing CPU Silero/ONNX/Torch environment: create `evidence/`, set `CUDA_VISIBLE_DEVICES` to an empty string, and run `python -B tests/real_vad_parity.py`. It checks 560 frames, 12 resets, and 1120 hidden-state arrays using the six unchanged fixtures. Do not install or modify the old production environment to run these checks.
+
+The exact patch was applied with command-local `core.autocrlf=false` and `core.eol=lf`; global Git settings were unchanged. The CPU WebRTC proof is an integration facade with actual VAD and Session framing, not full ASR/avatar output or a physical microphone test. CPU checks do not establish the cause or removal of the observed 1708ms GPU-session event-loop stall. Final read-only remote process/queue/budget checks were interrupted by SSH connection closure, so no GPU job or reservation has been made.

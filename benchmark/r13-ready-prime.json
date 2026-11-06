@@ -176,5 +176,11 @@
   "startup_failure_root_cause_proven": false,
   "last_job": "801523",
   "GPU_branch_activation_observed": true,
-  "next": "Independent CPU investigation of synchronous gateway VAD/event-loop blocking. Preserve VAD outputs/order/reset/ownership and all model, prefix, action and GPU guards; no candidate GPU job or reservation exists yet."
+  "next": {
+    "candidate": "AR",
+    "baseline": "AQ",
+    "state": "CPU_TESTS_COMPLETE_FINAL_REMOTE_AUDIT_PENDING",
+    "details": "r13-vad-owner.json",
+    "GPU_submitted": false
+  }
 }

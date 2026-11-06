@@ -1,0 +1,41 @@
+{
+  "failures": [
+    {
+      "deployment": "r13-vad-owner-20261106-r1",
+      "phase": "concurrent microphone and injected input",
+      "reason": "Single-call admission rejected legitimate overlap. Independent r2 added bounded FIFO over whole frame handling; preserved original failure log.",
+      "evidence": "deployment/r13-vad-owner-20261106-r1/evidence/concurrent-input-failure.log",
+      "production_source_changed": true,
+      "scope": "Prototype CPU failure; no GPU job"
+    },
+    {
+      "deployment": "r13-vad-owner-20261106-r3",
+      "phase": "local qualification command",
+      "reason": "missing newline between ROOT assignment and imports",
+      "before_any_tests": true
+    },
+    {
+      "deployment": "r13-vad-owner-20261106-r3",
+      "phase": "AQ runtime HTTP test",
+      "reason": "aiohttp absent; replaced only in independent r4 test harness with installed libraries",
+      "pid": 3750148,
+      "reaped": true
+    },
+    {
+      "deployment": "r13-vad-owner-20261106-r4",
+      "phase": "real model proof output after successful numeric checks",
+      "reason": "empty evidence directory is not part of file upload; created only that runtime output directory in local qualification supervisor",
+      "pid": 3794319,
+      "reaped": true
+    },
+    {
+      "deployment": "r13-vad-owner-20261106-r4",
+      "phase": "window protocol copied fixture",
+      "reason": "Test still pointed at AP. Independent r5 changes only fixture label to AQ/AR plus namespace. All 22 production revision files unchanged; 13 controller checks now passed.",
+      "production_source_changed": false
+    }
+  ],
+  "GPU_used": false,
+  "epoch": 1793944815.1002445,
+  "production_source_changed_since_r3": false
+}

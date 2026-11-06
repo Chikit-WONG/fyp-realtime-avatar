@@ -484,3 +484,16 @@ AP／AQ实际GPU检查334／374项通过；内存状态发布188／181条，各3
 [15段原速配对](../assets/demos/r13-ready-prime-AP-AQ-full.mp4) · [听AQ侧](../assets/demos/r13-ready-prime-AP-AQ-right.mp4)。3342帧／25FPS＝133.68秒，精确PCM拼接偏移0ms；五段全片保留双方声音和全部等待，逐片声音相关性、源至导出偏移及解码检查见[声音核验](../benchmark/results/r13-ready-prime-801523-full-video-check.json)。实际审看18张匿名全区间／尾部／总览及4张密集反例，仅抽帧检查，**尚非独立人工完整原速声画或物理麦克风／扬声器验收**。播放器累计30组420章节，处理器逻辑复核与实际浏览器播放验收分开。
 
 实际ACD1-28准入日志包含三个bootstrap GPU UUID及每版两个匹配的renderer UUID，七次原始进程查询均为空并通过。三个普通项目TTS库与sampling SHA均和CPU资格一致，实际语音请求返回HTTP 200。此证据不能识别或修复先前ACD1-56的未知条件。[计算节点运行证明](../benchmark/results/r13-ready-prime-801523-startup-runtime-proof.json)。
+
+
+## AQ／AR：VAD 顺序与线程隔离候选
+
+801523 仍未通过连续性验收。AQ 第三正式的 1708ms 事件循环延迟附近，一次采样栈位于同步 VAD／ONNX 推理，另一较短采样位于日志写入。单次采样不能把整段停顿都归因于 VAD，生成等待和主机分配问题也仍保留。
+
+新候选 **AR** 以冻结 AQ 为基线，只在网关启用一个专用 VAD 线程。推理和重置按序归同一线程；完整输入处理以 FIFO 串行，最多容纳当前一帧及七帧等待。取消须等真实推理结束才释放位置，重置／代际变化丢弃过期结果，关闭等待线程实际退出。默认仍走旧同步路径。VAD 模型、阈值、概率计算、1280 样本分块及输入顺序不改；原九文件中八个源文件逐字节不变，配置仅为 AR 加开关，GPU 精度、两 owner、动作时长、已播前缀和内存上限不变。[补丁](../benchmark/candidates/r13-vad-owner.patch) · [可复现 CPU 检查](../benchmark/candidates/vad_owner_tests/README.md)
+
+独立 r5 的实际 HPC3 CPU 检查中，AQ／AR 各 406 项 worker、38 项网关通过，每版 19 项 GPU 专用跳过。新增 33 项覆盖并发、FIFO、重置、取消、关闭和失败负例；现有 Silero ONNX 对 560 帧、12 次重置及 1120 次内部状态数组核对完全一致，其中 368 帧来自六段原录音。实际两路 HTTP 检查包含并发输入，四通 CPU WebRTC 均为 20 FPS、输入完整、音画可解码，真实 VAD 线程均已退出。CPU WebRTC 使用实际 VAD 和 Session 分块的测试接口，不能等同完整 ASR／数字人或物理麦克风验收。[CPU 证据](../benchmark/results/r13-vad-owner-cpu.json)
+
+r1 只容许一个调用时拒绝了麦克风与注入并发，已保留失败并在独立 r2 改成有界 FIFO。r3／r4 的测试辅助程序缺依赖、输出目录和旧标签错误也保留；r5 没有改动 r3／r4 的 22 个生产 revision 文件。补丁实际应用后逐字节相符，旧冻结包和 Conda 未改。[失败记录](../benchmark/results/r13-vad-owner-cpu-harness-failures.json)
+
+**目前没有 AR GPU 作业或预留。**最终只读进程、队列和预算审计时，HPC3 SSH 连续关闭连接，未完成提交资格最后一步，未据旧队列状态提交。累计仍为 343.772675 元，含其他预留后最坏 383.372675 元；若之后通过全部守卫再运行一次，上界 397.772675 元。CPU 通过不代表原 1708ms 故障已重现或修复。[当前接续状态](../benchmark/r13-vad-owner.json)

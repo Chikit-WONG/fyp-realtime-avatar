@@ -1,0 +1,314 @@
+--- a/engine/speaker_filter.py
++++ b/engine/speaker_filter.py
+@@ -78,6 +78,12 @@
+         stream = getattr(self, '_dh_speaker_input', None)
+         if stream is not None:
+             stream.clear()
++            if stream.vad_owner is not None:
++                stream._vad_closed = True
++                try:
++                    return await close(self, *args, **kwargs)
++                finally:
++                    await stream.close_vad_owner()
+         return await close(self, *args, **kwargs)
+ 
+     Session.close = filtered_close
+@@ -91,11 +97,17 @@
+     def __init__(self, source):
+         self.source = source
+         self.value = 0.0
++        self.owner = None
++        self.invalidate = None
+ 
+     def __call__(self, frame):
+         return self.value
+ 
+     def reset(self):
++        if self.owner is not None:
++            self.owner.reset()
++            self.invalidate()
++            return
+         return self.source.reset()
+ 
+     def __getattr__(self, name):
+@@ -129,6 +141,35 @@
+         self.clear()
+         self.last_keep = True
+         self.last_vad = 0.0
++        mode = os.getenv('DH_VAD_OWNER_THREAD', '0')
++        if mode not in {'0', '1'}:
++            raise ValueError('DH_VAD_OWNER_THREAD must be 0 or 1')
++        self.vad_owner = None
++        self._vad_closed = False
++        self._vad_stale_results = 0
++        self._vad_stale_inputs = 0
++        self._vad_inputs_admitted = 0
++        self._vad_inputs_peak = 0
++        self._vad_frame_samples = self.rate * self.frame_ms // 1000
++        self._vad_input_lock = None
++        if mode == '1':
++            import asyncio
++            self._vad_input_lock = asyncio.Lock()
++            from .vad_owner import OwnedVad
++            self.vad_owner = OwnedVad(self.vad.source, name='vad-owner-' + str(getattr(session, 'sid', '?')))
++            self.vad.owner = self.vad_owner
++            self.vad.invalidate = self.clear
++            log.info('[%s] FypVadOwner start %s', getattr(session, 'sid', '?'), self.vad_owner.snapshot())
++
++    async def close_vad_owner(self):
++        self._vad_closed = True
++        self.clear()
++        try:
++            await self.vad_owner.aclose()
++        finally:
++            log.info('[%s] FypVadOwner close stale_results=%s stale_inputs=%s input_peak=%s input_cap=8 %s',
++                     getattr(self.session, 'sid', '?'), self._vad_stale_results,
++                     self._vad_stale_inputs, self._vad_inputs_peak, self.vad_owner.snapshot())
+ 
+     def clear(self):
+         self.generation = getattr(self, 'generation', 0) + 1
+@@ -242,12 +283,45 @@
+         self.speech_samples = 0
+ 
+     async def on_frame(self, frame, downstream, *, trusted=False):
++        if self.vad_owner is None:
++            return await self._on_frame(frame, downstream, trusted=trusted)
++        import numpy as np
++        if self._vad_closed or getattr(self.session, '_closed', False):
++            raise RuntimeError('VAD input after session close')
++        # One current frame plus at most seven waiting frames. The whole
++        # downstream decision stays in FIFO order, including ReplayVad.value.
++        if self._vad_inputs_admitted >= 8:
++            raise RuntimeError('VAD input queue bound reached')
++        if frame.ndim != 1 or frame.dtype != np.dtype('int16') or not 0 < frame.size <= self._vad_frame_samples:
++            raise ValueError('VAD requires one bounded int16 PCM frame')
++        generation = self.generation
++        owned = frame.copy()
++        self._vad_inputs_admitted += 1
++        self._vad_inputs_peak = max(self._vad_inputs_peak, self._vad_inputs_admitted)
++        try:
++            async with self._vad_input_lock:
++                if generation != self.generation or self._vad_closed or getattr(self.session, '_closed', False):
++                    self._vad_stale_inputs += 1
++                    return
++                return await self._on_frame(owned, downstream, trusted=trusted)
++        finally:
++            self._vad_inputs_admitted -= 1
++
++    async def _on_frame(self, frame, downstream, *, trusted=False):
+         import asyncio
+         import numpy as np
+         import time
+         generation = self.generation
+         self.input_index += 1
+-        raw_prob = float(self.vad.source(frame))
++        if self.vad_owner is None:
++            raw_prob = float(self.vad.source(frame))
++        else:
++            if self._vad_closed or getattr(self.session, '_closed', False):
++                raise RuntimeError('VAD input after session close')
++            raw_prob = await self.vad_owner.infer(frame)
++            if generation != self.generation or self._vad_closed or getattr(self.session, '_closed', False):
++                self._vad_stale_results += 1
++                return
+         turn = getattr(self.session, 'turn', None)
+         user_speaking = bool(getattr(turn, 'user_speaking', False))
+         if not user_speaking:
+--- /dev/null
++++ b/engine/vad_owner.py
+@@ -0,0 +1,195 @@
++"""One mutable VAD owner, one admitted frame, ordered nonblocking resets.
++
++No executor queue is used. Reset requests are counted without storing PCM or
++closures; the single admitted frame carries the count that preceded it. The
++owner applies exactly that many resets before the frame and later resets after
++it. Cancelling an await never cancels native inference or frees its slot early.
++"""
++from __future__ import annotations
++
++import asyncio
++import threading
++import time
++
++
++class OwnedVad:
++    def __init__(self, source, *, name="vad-owner"):
++        self.source = source
++        self.loop = asyncio.get_running_loop()
++        self.caller_thread = threading.get_ident()
++        self._cv = threading.Condition()
++        self._request = None
++        self._busy = False
++        self._waiter_active = False
++        self._native_done = False
++        self._closing = False
++        self._failure = None
++        self._resets_requested = 0
++        self._resets_applied = 0
++        self._submitted = 0
++        self._completed = 0
++        self._max_infer_ms = 0.0
++        self._max_inflight = 0
++        self._exited = self.loop.create_future()
++        self._thread = threading.Thread(target=self._run, name=name, daemon=True)
++        self._thread.start()
++        self.owner_thread = self._thread.ident
++
++    def _check_caller(self):
++        if threading.get_ident() != self.caller_thread:
++            raise RuntimeError("VAD control called from a foreign thread")
++        if asyncio.get_running_loop() is not self.loop:
++            raise RuntimeError("VAD control called from a foreign event loop")
++
++    @staticmethod
++    def _consume_exception(future):
++        if not future.cancelled():
++            future.exception()
++
++    @staticmethod
++    def _deliver(future, result=None, error=None):
++        if future.done():
++            return
++        if error is None:
++            future.set_result(result)
++        else:
++            future.set_exception(error)
++
++    async def infer(self, frame):
++        self._check_caller()
++        with self._cv:
++            if self._closing:
++                raise RuntimeError("VAD owner is closing")
++            if self._failure is not None:
++                raise RuntimeError("VAD owner failed") from self._failure
++            if self._busy:
++                raise RuntimeError("concurrent VAD input is not admitted")
++            future = self.loop.create_future()
++            future.add_done_callback(self._consume_exception)
++            # Freeze the same numeric input before any await or foreign-thread use.
++            owned_frame = frame.copy()
++            self._submitted += 1
++            self._busy = True
++            self._waiter_active = True
++            self._native_done = False
++            self._max_inflight = max(self._max_inflight, 1)
++            self._request = (owned_frame, future, self._resets_requested)
++            self._cv.notify()
++        # Keep the admitted slot until native completion even if its caller is
++        # cancelled. A subsequent FIFO frame cannot overtake the native call.
++        cancelled = False
++        try:
++            while True:
++                try:
++                    result = await asyncio.shield(future)
++                    break
++                except asyncio.CancelledError:
++                    cancelled = True
++            if cancelled:
++                raise asyncio.CancelledError
++            return result
++        finally:
++            with self._cv:
++                self._waiter_active = False
++                if self._native_done:
++                    self._busy = False
++
++    def reset(self):
++        self._check_caller()
++        with self._cv:
++            if self._closing:
++                raise RuntimeError("VAD owner is closing")
++            if self._failure is not None:
++                raise RuntimeError("VAD owner failed") from self._failure
++            self._resets_requested += 1
++            self._cv.notify()
++
++    def _run(self):
++        try:
++            while True:
++                with self._cv:
++                    while True:
++                        request = self._request
++                        target = request[2] if request is not None else self._resets_requested
++                        if self._failure is not None:
++                            if request is not None:
++                                self._request = None
++                                self._native_done = True
++                                if not self._waiter_active:
++                                    self._busy = False
++                                self.loop.call_soon_threadsafe(self._deliver, request[1], None, self._failure)
++                            return
++                        if self._resets_applied < target:
++                            action = "reset"
++                            break
++                        if request is not None:
++                            self._request = None
++                            action = "infer"
++                            break
++                        if self._closing:
++                            return
++                        self._cv.wait()
++                if action == "reset":
++                    try:
++                        self.source.reset()
++                    except BaseException as exc:
++                        with self._cv:
++                            self._failure = exc
++                    else:
++                        with self._cv:
++                            self._resets_applied += 1
++                    continue
++                frame, future, _ = request
++                start = time.monotonic()
++                try:
++                    result = float(self.source(frame))
++                    error = None
++                except BaseException as exc:
++                    result, error = None, exc
++                elapsed = (time.monotonic() - start) * 1000
++                with self._cv:
++                    self._max_infer_ms = max(self._max_infer_ms, elapsed)
++                    self._completed += 1
++                    self._native_done = True
++                    if not self._waiter_active:
++                        self._busy = False
++                    if error is not None:
++                        self._failure = error
++                self.loop.call_soon_threadsafe(self._deliver, future, result, error)
++        finally:
++            self.loop.call_soon_threadsafe(self._deliver, self._exited)
++
++    async def aclose(self):
++        self._check_caller()
++        with self._cv:
++            self._closing = True
++            self._cv.notify()
++        # Defer cancellation until the actual native call and owner thread end.
++        cancelled = False
++        while True:
++            try:
++                await asyncio.shield(self._exited)
++                break
++            except asyncio.CancelledError:
++                cancelled = True
++        joined = asyncio.create_task(asyncio.to_thread(self._thread.join))
++        while True:
++            try:
++                await asyncio.shield(joined)
++                break
++            except asyncio.CancelledError:
++                cancelled = True
++        assert not self._thread.is_alive()
++        if cancelled:
++            raise asyncio.CancelledError
++
++    def snapshot(self):
++        self._check_caller()
++        with self._cv:
++            return dict(caller_thread=self.caller_thread, owner_thread=self.owner_thread,
++                        submitted=self._submitted, completed=self._completed,
++                        resets_requested=self._resets_requested, resets_applied=self._resets_applied,
++                        max_inflight=self._max_inflight, busy=self._busy,
++                        max_infer_ms=self._max_infer_ms, closing=self._closing,
++                        thread_alive=self._thread.is_alive(),
++                        failed=None if self._failure is None else type(self._failure).__name__)
