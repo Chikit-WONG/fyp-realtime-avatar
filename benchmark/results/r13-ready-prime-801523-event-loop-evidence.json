@@ -1,0 +1,268 @@
+{
+  "events": {
+    "AP": [
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2441231557146388,
+        "age_ms": 150,
+        "stack": [
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:612:serve_websocket",
+          "rtcpeerconnection.py:295:__init__",
+          "rtcdtlstransport.py:190:generateCertificate",
+          "__init__.py:11:default_backend",
+          "__init__.py:7:<module>",
+          "backend.py:19:<module>",
+          "__init__.py:11:<module>",
+          "base.py:12:<module>",
+          "modes.py:9:<module>"
+        ]
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2441231962084301,
+        "lag_ms": 663
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2441250009542227,
+        "lag_ms": 322
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2441250023525162,
+        "age_ms": 292,
+        "stack": [
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:618:serve_websocket",
+          "rtcpeerconnection.py:478:addTrack",
+          "rtcpeerconnection.py:1200:__createTransceiver",
+          "rtcrtpreceiver.py:282:__init__",
+          "rate.py:511:__init__",
+          "rate.py:468:__init__",
+          "rate.py:491:reset",
+          "rate.py:491:<listcomp>",
+          "_weakrefset.py:39:_remove"
+        ]
+      }
+    ],
+    "AQ": [
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442323884014683,
+        "age_ms": 151,
+        "stack": [
+          "errors.py:151:__call__",
+          "exceptions.py:63:__call__",
+          "_exception_handler.py:42:wrapped_app",
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:615:serve_websocket",
+          "media.py:416:__init__",
+          "media.py:460:_decode",
+          "Image.py:3526:open",
+          "Image.py:350:preinit",
+          "BmpImagePlugin.py:30:<module>"
+        ]
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442324204601890,
+        "lag_ms": 477
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442337294603119,
+        "lag_ms": 251
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442337363081628,
+        "age_ms": 293,
+        "stack": [
+          "runpy.py:196:_run_module_as_main",
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "rtcrtpsender.py:371:_run_rtp",
+          "rtcrtpsender.py:309:_next_encoded_frame",
+          "__init__.py:173:get_encoder",
+          "opus.py:33:__init__",
+          "_weakrefset.py:39:_remove"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442501301400065,
+        "age_ms": 179,
+        "stack": [
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "media.py:1938:consume_microphone",
+          "session.py:1674:on_audio",
+          "speaker_filter.py:73:filtered_frame",
+          "speaker_filter.py:250:on_frame",
+          "vad.py:69:__call__",
+          "vad.py:77:_infer",
+          "utils_vad.py:81:__call__",
+          "onnxruntime_inference_collection.py:287:run"
+        ]
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442502072016963,
+        "lag_ms": 1708
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442502379231991,
+        "lag_ms": 257
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442502423780731,
+        "age_ms": 275,
+        "stack": [
+          "playback_rewind.py:136:events",
+          "idle_pacing.py:94:observe_worker",
+          "listen_budget.py:93:observe",
+          "av_trace.py:30:event",
+          "__init__.py:1477:info",
+          "__init__.py:1624:_log",
+          "__init__.py:1634:handle",
+          "__init__.py:1701:callHandlers",
+          "__init__.py:971:handle",
+          "__init__.py:1104:emit"
+        ]
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442505775676137,
+        "lag_ms": 120
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442509584258577,
+        "age_ms": 195,
+        "stack": [
+          "runpy.py:196:_run_module_as_main",
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "fanout.py:69:pump",
+          "media.py:342:recv"
+        ]
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442509726393933,
+        "lag_ms": 338
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442510063510865,
+        "age_ms": 199,
+        "stack": [
+          "runpy.py:196:_run_module_as_main",
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "media.py:1930:consume_microphone"
+        ]
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442510092600146,
+        "lag_ms": 179
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442512605682445,
+        "lag_ms": 114
+      },
+      {
+        "stage": "loop_lag",
+        "mono_ns": 2442649230068972,
+        "lag_ms": 160
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 2442649308118165,
+        "age_ms": 169,
+        "stack": [
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:721:serve_websocket",
+          "agent_control.py:621:__init__",
+          "opening.py:67:__init__",
+          "listening_feedback.py:496:__init__",
+          "spec_open.py:702:__init__",
+          "speaker_filter.py:60:initialize",
+          "session.py:856:__init__",
+          "main.py:56:vad_factory",
+          "vad.py:83:build_vad",
+          "vad.py:47:__init__",
+          "model.py:32:load_silero_vad",
+          "utils_vad.py:22:__init__",
+          "onnxruntime_inference_collection.py:485:__init__",
+          "onnxruntime_inference_collection.py:573:_create_inference_session"
+        ]
+      }
+    ]
+  },
+  "scope": "Actual main-event-loop delay and periodic stack samples. A sampled stack identifies the active path at one instant, not the entire lag duration or sole root cause. AQ third formal: 1708ms loop lag with VAD/ONNX stack; another sample at logging.emit. Frame identities remain unknown for three callbacks."
+}

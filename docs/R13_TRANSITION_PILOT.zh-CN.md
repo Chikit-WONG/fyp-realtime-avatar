@@ -463,6 +463,24 @@ AO第一正式末尾**至少60201.8ms无新显示回调**，最后source1605；R
 
 实际HPC3 CPU通过14项准入检查，AP366／AQ406项worker、每版38项网关，以及真实两Conda HTTP拥有状态／terminal／已播边界检查；每版跳过19项GPU专用。入口8、控制器13、端口8、20次真实Chromium导航、15项TTS及实际allocator dispatch均通过。四通串行合成WebRTC均20FPS，输入完整、音画解码通过，实际CPU子进程已回收。新TTS sampling SHA为b70fe55fabc13b564caf0302870d02e164555c7e83aa3a8f86348bf58ae23258，仍须核实真实计算节点普通库和runtime回执。旧冻结包、模型及Conda未改。CPU通过既不是原未知GPU返回的精确重现，也不是连续性验收。[CPU证据](../benchmark/results/r13-ready-prime-admission-cpu.json)。
 
-当前本线唯一活动作业801523正常PENDING Priority，发布时尚未获卡。AP formal、AQ formal和STOP、实际Slurm脚本、节点排除及作业／预留／payload绑定均已核实后释放。每版1预热、3正式、早晚各1，双方声音和全部等待保留。3H100，7140秒软限／7200秒硬限，单次最多14.40元。已结算337.068675元，加全部54元预留后最坏391.068675元，硬上限500元。独立暂挂773549／765656未触碰。隐藏OS锁监控只在终态空队列后结算、导出并核验SHA，不续租。[准入及绑定回执](../benchmark/results/r13-ready-prime-admission-binding.json)。
+以下保留提交时的历史记录；801523现已完成，结果见后节。提交时本线唯一活动作业801523为PENDING Priority，尚未获卡。AP formal、AQ formal和STOP、实际Slurm脚本、节点排除及作业／预留／payload绑定均已核实后释放。每版1预热、3正式、早晚各1，双方声音和全部等待保留。3H100，7140秒软限／7200秒硬限，单次最多14.40元。已结算337.068675元，加全部54元预留后最坏391.068675元，硬上限500元。独立暂挂773549／765656未触碰。隐藏OS锁监控只在终态空队列后结算、导出并核验SHA，不续租。[准入及绑定回执](../benchmark/results/r13-ready-prime-admission-binding.json)。
 
-最新模型结果仍是800690，800855没有新增录像。全部29组对照、405章节及完整反例保留。后续必须先检查整通回调停顿、源前跳、未知帧和终止前无回调，再解释事件窗口，并在发布统计前执行scoped_summary。AQ实际补齐样本数、首窗口ready／输出、双owner恢复后ACK、动作帧数与已播terminal仍须GPU验证。AP／AQ拥有者状态发布和owned接管须按run、owner、sequence、command及源边界对应，没触发即未验证。既往停顿和存活故障均未宣布消除。
+在上述提交时，最新模型结果为800690，800855没有新增录像。全部29组对照、405章节及完整反例保留。后续必须先检查整通回调停顿、源前跳、未知帧和终止前无回调，再解释事件窗口，并在发布统计前执行scoped_summary。AQ实际补齐样本数、首窗口ready／输出、双owner恢复后ACK、动作帧数与已播terminal仍须GPU验证。AP／AQ拥有者状态发布和owned接管须按run、owner、sequence、command及源边界对应，没触发即未验证。既往停顿和存活故障均未宣布消除。
+
+## AP／AQ首窗口补齐实测：仍未通过
+
+801523于北京时间2026年11月5日14:20:30至15:16:22在ACD1-28运行并COMPLETED，3352秒结算6.704元。队列空、GPU释放，六子进程全部回收。99文件和归档SHA `3f9a8b40e5363308870342ebed1d35a1725872c441956533d761bdc9773d918d`通过。12通输入序列完整：6通正式、4通早晚插话、2通预热。三轮正式均纳入匹配统计，预热和追加分开。此前本机monitor中断，最后是status_retry，stderr为空且无退出回执；原因未知。本次只补缺少的结算、导出和分析，没有重跑或重复结算。当前本线没有GPU作业；累计343.772675元，其他预留39.60元后最坏383.372675元，硬上限500元。
+
+**连续性仍未通过。** 正式插话画面停顿AP为0.517～1.933秒，AQ为0.550～0.733秒；普通首声中位数2.860／2.699秒，恢复首声3.561／3.699秒。取消可归因样本1／3，通知前自然声音暂停未计入。固定组序和不同生成回答不能证明总体改善。[完整结论](../benchmark/results/r13-ready-prime-801523-verdict.json) · [筛选后的分组统计](../benchmark/results/r13-ready-prime-801523-summary.json) · [整通审计](../benchmark/results/r13-ready-prime-801523-full-call-audit.json)。
+
+AQ第三正式在11.8798～13.9964秒停2116.6ms，下一帧身份未知；15.2129～16.9629秒另停1750ms，源3848→3849，服务发帧间隔1743.780ms；34.4122～35.7788秒另停1366.6ms，源4176→4177。该通三帧身份仍未知，不把相差一帧的RTP候选强行拼接。AP预热停2783.1ms，AP第一正式插话停1933.2ms。本轮未见已知身份的≥500ms源前跳或≥250ms终止前无回调，不证明过去的故障已消失。源前跳包括正常50ms步长。[AQ第三正式全片](../assets/demos/r13-ready-prime-AQ-pair3-full.mp4) · [AP第一正式全片](../assets/demos/r13-ready-prime-AP-pair1-full.mp4) · [AP预热全片](../assets/demos/r13-ready-prime-AP-warmup-full.mp4)。
+
+AQ的5次restart_prime已实际执行：24000Hz下补19200／9600／19200／19200／19200个样本，keep＋appended＝total精确相等。两版各15个接受ACK前都对应两个owner恢复完成。AQ首窗口not_ready至ready为26.811～52.010ms，AP为86.669～1405.180ms；这里包含既有特征处理，不能当成纯PCM等待或总体恢复改善。两版提前插话都实际完成32＋8帧接管，AP终态6145、AQ5865，网关均记录complete；不是靠缩短手势通过。[prime证明](../benchmark/results/r13-ready-prime-801523-restart-prime-proof.json) · [两owner与逐边界对应](../benchmark/results/r13-ready-prime-801523-runtime-correlation.json) · [接管证明](../benchmark/results/r13-ready-prime-801523-owned-action-proof.json) · [AP提前插话全片](../assets/demos/r13-ready-prime-AP-early-full.mp4) · [AQ提前插话全片](../assets/demos/r13-ready-prime-AQ-early-full.mp4)。
+
+AP／AQ实际GPU检查334／374项通过；内存状态发布188／181条，各32条terminal，无prompt-plan409，状态按run／owner_thread／sequence／command／源边界匹配ActionPlan。GET响应metadata未保存，不能把发布日志当作直接响应观测。真实allocator均host-register true／8、host分段2，已记录的32GiB合计、8GiB闲置池、每卡16GiB历史／10GiB空闲及128帧／32条限制通过。最大分配仍1613.697／1637.983ms，主要发生在早期，不能用相近时长解释后面所有停顿。复制入队不是DMA完成，model/existing_sync也不是纯kernel时间。
+
+新线索在网关而非只在快照分配：AQ第三正式期间记录1708ms事件循环延迟，一次采样栈位于同步VAD的ONNX推理调用，另一较短采样在日志写入。一条栈只描述采样瞬间，不能证明整个1708ms都花在VAD，亦不能解释全部停顿。源3849的首窗口未就绪4733.630ms，但对应producer阶段总计仅191.339ms，和实际发帧停顿必须分别分析。下一步先在独立候选做CPU隔离验证，保持VAD语义、顺序、reset、取消和线程归属；目前未创建新GPU作业。[原始事件栈证据](../benchmark/results/r13-ready-prime-801523-event-loop-evidence.json)。
+
+[15段原速配对](../assets/demos/r13-ready-prime-AP-AQ-full.mp4) · [听AQ侧](../assets/demos/r13-ready-prime-AP-AQ-right.mp4)。3342帧／25FPS＝133.68秒，精确PCM拼接偏移0ms；五段全片保留双方声音和全部等待，逐片声音相关性、源至导出偏移及解码检查见[声音核验](../benchmark/results/r13-ready-prime-801523-full-video-check.json)。实际审看18张匿名全区间／尾部／总览及4张密集反例，仅抽帧检查，**尚非独立人工完整原速声画或物理麦克风／扬声器验收**。播放器累计30组420章节，处理器逻辑复核与实际浏览器播放验收分开。
+
+实际ACD1-28准入日志包含三个bootstrap GPU UUID及每版两个匹配的renderer UUID，七次原始进程查询均为空并通过。三个普通项目TTS库与sampling SHA均和CPU资格一致，实际语音请求返回HTTP 200。此证据不能识别或修复先前ACD1-56的未知条件。[计算节点运行证明](../benchmark/results/r13-ready-prime-801523-startup-runtime-proof.json)。

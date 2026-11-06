@@ -1,0 +1,285 @@
+{
+  "passed": true,
+  "node": "ACD1-28",
+  "gpu_uuids": [
+    "GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+    "GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+    "GPU-38b8876e-a2ba-97c9-2f02-618095da8f92"
+  ],
+  "bootstrap_queries": 3,
+  "renderer_queries_each": 2,
+  "raw_query_records": {
+    "step-001-AP/gpu-admission.jsonl": [
+      {
+        "epoch": 1793860437.1964674,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      },
+      {
+        "epoch": 1793860437.2724104,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    ],
+    "step-002-AQ/gpu-admission.jsonl": [
+      {
+        "epoch": 1793861892.0087264,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      },
+      {
+        "epoch": 1793861892.0727265,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    ],
+    "window/gpu-admission.jsonl": [
+      {
+        "epoch": 1793859654.5754542,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "cuda_identity_enumerated",
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:18:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          },
+          {
+            "ordinal": 1,
+            "uuid": "GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:2A:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          },
+          {
+            "ordinal": 2,
+            "uuid": "GPU-38b8876e-a2ba-97c9-2f02-618095da8f92",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:5D:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "epoch": 1793859654.7408435,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-329b6cd5-005f-5e56-94cf-45d70968e8e9",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      },
+      {
+        "epoch": 1793859654.8696556,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-6617ca71-a381-a66e-107b-ad1fd3d76f21",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      },
+      {
+        "epoch": 1793859654.9929101,
+        "hostname": "ACD1-28",
+        "job": "801523",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "0,1,3",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-38b8876e-a2ba-97c9-2f02-618095da8f92",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-38b8876e-a2ba-97c9-2f02-618095da8f92",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    ]
+  },
+  "TTS_runtime": {
+    "passed": true,
+    "gpu_used": false,
+    "cuda_initialized": false,
+    "libraries": {
+      "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+    },
+    "regular_project_inputs": true,
+    "paths": {
+      "legacy": [
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+        }
+      ],
+      "project": [
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+        }
+      ],
+      "epoch": 1793859661.323649
+    },
+    "artifact": "/data/user/ckwong627/workdir/fyp-r13-ready-prime-20261105-r2/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+    "artifact_sha256": "b70fe55fabc13b564caf0302870d02e164555c7e83aa3a8f86348bf58ae23258",
+    "negative_control_failed": true,
+    "positive_link_passed": true,
+    "torch_version": "2.13.0+cu132",
+    "epoch": 1793859706.258813
+  },
+  "CPU_sampling_SHA_matches": true,
+  "real_speech_HTTP_200_count": 81,
+  "last_success": {
+    "raw_LF_line": 4110,
+    "text": "\u001b[0;36m(APIServer pid=1724978)\u001b[0;0m INFO:     127.0.0.1:60956 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+  },
+  "line_convention": "Raw LF split, includes CR bytes",
+  "scope": "Admission and TTS startup observed on ACD1-28 only; not proof of repaired ACD1-56 or other node toolkit layout."
+}

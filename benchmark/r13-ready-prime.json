@@ -1,5 +1,5 @@
 {
-  "state": "PENDING",
+  "state": "COMPLETED_NOT_ACCEPTED",
   "baseline": "AP",
   "candidate": "AQ",
   "intent": {
@@ -21,11 +21,11 @@
     "prior": "AK was CPU-qualified but job 794537 never reached AK, so this is not a rerun of an already tested GPU candidate.",
     "baseline_unchanged": true
   },
-  "gpu_job": "801523",
-  "settled_cny": "337.068675",
+  "gpu_job": null,
+  "settled_cny": "343.772675",
   "other_reserved_cny": "39.600000",
   "cap_cny": "500.00",
-  "reason": "Priority",
+  "reason": null,
   "binding": {
     "job": "801523",
     "reservation": "r-86d6048b85b842ba9fcef72571003449",
@@ -37,8 +37,8 @@
   "CPU_proof": "results/r13-ready-prime-admission-cpu.json",
   "patch": "candidates/r13-ready-prime.patch",
   "patch_proof": "results/r13-ready-prime-patch-proof.json",
-  "reserved_cny": "54.000000",
-  "worst_case_cny": "391.068675",
+  "reserved_cny": "39.600000",
+  "worst_case_cny": "383.372675",
   "max_job_cost_cny": "14.400000",
   "max_gpus": 3,
   "soft_seconds": 7140,
@@ -50,8 +50,8 @@
   ],
   "review_tools": "deployment/r13-ready-prime-review-20261105-r2",
   "GPU_effect_proven": false,
-  "actual_GPU_result": null,
-  "updated_epoch": 1793855546.5719678,
+  "actual_GPU_result": "results/r13-ready-prime-801523-verdict.json",
+  "updated_epoch": 1793941317.9309807,
   "submission_800855_preserved": {
     "state": "PENDING",
     "binding": {
@@ -173,5 +173,8 @@
   },
   "monitor_initial_pid": 7692,
   "excluded_failed_node": "ACD1-56",
-  "startup_failure_root_cause_proven": false
+  "startup_failure_root_cause_proven": false,
+  "last_job": "801523",
+  "GPU_branch_activation_observed": true,
+  "next": "Independent CPU investigation of synchronous gateway VAD/event-loop blocking. Preserve VAD outputs/order/reset/ownership and all model, prefix, action and GPU guards; no candidate GPU job or reservation exists yet."
 }
