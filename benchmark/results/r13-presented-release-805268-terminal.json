@@ -1,0 +1,72 @@
+{
+  "status": {
+    "job": "805268",
+    "state": "COMPLETED",
+    "reason": "None",
+    "start": "2026-11-06T21:29:32",
+    "queue": "",
+    "accounting": [
+      "805268",
+      "COMPLETED",
+      "3246",
+      "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+      "2026-11-06T21:29:32",
+      "2026-11-06T22:23:38",
+      "ACD1-61"
+    ],
+    "active_arm": "window",
+    "arms": {
+      "window": {
+        "processes-reaped.json": {
+          "all_reaped": true,
+          "children": {
+            "engine": {
+              "pid": 1075351,
+              "exit": -15
+            },
+            "liveact": {
+              "pid": 1017140,
+              "exit": -15
+            },
+            "voxcpm-tts": {
+              "pid": 522781,
+              "exit": -15
+            },
+            "voxcpm-omni": {
+              "pid": 282609,
+              "exit": -9
+            },
+            "llm": {
+              "pid": 161737,
+              "exit": 0
+            },
+            "turn": {
+              "pid": 161736,
+              "exit": -15
+            }
+          },
+          "epoch": 1793975017.6678967
+        },
+        "controller-end-reason.json": {
+          "type": "Completed",
+          "epoch": 1793975017.673856
+        }
+      }
+    }
+  },
+  "budget": {
+    "settled_compute_cost": "356.682675",
+    "pending_reserved_cost": "39.600000"
+  },
+  "checked_utc": "2026-11-06T14:26:17.372816+00:00",
+  "gpu_released": true,
+  "children_reaped": 6,
+  "settled_once": true,
+  "elapsed_seconds": 3246,
+  "actual_cost_cny": "6.492000",
+  "archive_sha256": "bfca2a112123e2607276cfc1f4ef2ceb6a8fcdd81c8a435e9a25e24fa8fa65fd",
+  "files_sha_verified": 99,
+  "no_active_line_reservation": true,
+  "worst_cny": "396.282675",
+  "no_repeated_settle_or_export": true
+}

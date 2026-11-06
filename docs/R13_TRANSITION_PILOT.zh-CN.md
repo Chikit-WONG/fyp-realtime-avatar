@@ -504,7 +504,7 @@ AR六个会话实际处理4806帧VAD，native峰值1、输入峰值1／上限8�
 
 **纠正此前“已播终态”的表述：** 冻结网关adopt_owned_release实际检查live.video_frames生成游标。两版早插话worker确实生成32+8帧，terminal边界6145／5849，但gateway complete时最新浏览器反馈仅6123／5827，最后已发送帧6125／5829；首次收到到达或越过终态的反馈在1004.634／1063.892ms之后。此为反馈收取时间，不是物理显示延迟。旧代码和旧报告全部保留，不能把complete单独当作已播证明。下一独立候选优先加强这一门限。[精确边界证据](../benchmark/results/r13-vad-owner-804722-owned-completion-boundary.json)。
 
-剩余事件循环采样涉及图像解码、WebSocket压缩／发送及fanout，不用单栈归因整段停顿。最大分配2120.441／2084.516ms主要在早期，不解释后续所有停顿；model／existing-sync包含排队，copy入队不是DMA完成。已只读核对实际共享源码及冻结绑定media-T逐SHA相同；尚无新候选实现、CPU资格或GPU作业。
+剩余事件循环采样涉及图像解码、WebSocket压缩／发送及fanout，不用单栈归因整段停顿。最大分配2120.441／2084.516ms主要在早期，不解释后续所有停顿；model／existing-sync包含排队，copy入队不是DMA完成。已只读核对实际共享源码及冻结绑定media-T逐SHA相同；该历史审查时点尚无新候选实现、CPU资格或GPU作业。
 
 原速对照15段，共3268帧／25FPS=130.72秒，精确PCM拼接偏移0ms；六通完整反例保留双方声音及全部等待，全部解码通过。有声片段源至导出偏移18／21／21.333ms；AQ预热一段近静音区间偏移估计有歧义，证据明确保留。实际审看18张匿名和6张密集抽帧图，不是独立人工完整原速声画或物理麦克风／扬声器验收。既有播放器保留全部旧数据，现31组435章节，仅逻辑检查。[AQ对照声音](../assets/demos/r13-vad-owner-AQ-AR-full.mp4) · [AR对照声音](../assets/demos/r13-vad-owner-AQ-AR-right.mp4) · [AR早插话全片](../assets/demos/r13-vad-owner-AR-stress-early-full.mp4) · [AR晚插话全片](../assets/demos/r13-vad-owner-AR-stress-late-full.mp4) · [AR第三正式全片](../assets/demos/r13-vad-owner-AR-pair-3-full.mp4) · [AQ第一正式全片](../assets/demos/r13-vad-owner-AQ-pair-1-full.mp4) · [AQ早插话全片](../assets/demos/r13-vad-owner-AQ-stress-early-full.mp4) · [AQ预热全片](../assets/demos/r13-vad-owner-AQ-warmup-full.mp4)。
 
@@ -513,8 +513,33 @@ AR六个会话实际处理4806帧VAD，native峰值1、输入峰值1／上限8�
 每版获卡后自主执行1预热、3正式、早晚各1，录下双方声音及全部等待；普通3H100、7140秒软限和7200秒硬限。隐藏OS锁监控器只在终态且队列空后结算、导出与核对SHA，不续租。累计343.772675元，全部预留54元，最坏397.772675元，低于500元硬上限；两项无关暂挂作业未触碰。CPU通过不代表原1708ms故障已重现或修复，AR尚无GPU效果结论。[当前接续状态](../benchmark/r13-vad-owner.json)
 
 
+**历史提交快照，以下805268终态结果取代该时点状态。**
+
 **独立 AR／AS 作业805268已进入普通队列（本次核对为Priority，尚无GPU分配）。** AS只加强接管动作的完成门限：显式terminal及生成完成之外，还必须有原生RTP映射的近期浏览器呈现反馈，到达终态半开边界的最后一帧，并核对同run、owner及代际。AR完整保留804722的11文件；AS只改网关观察器和独立开关，其余9个源码、动作时长、VAD、模型、KV／scale及全部上限不变。它不代表所有解码、日志或分配停顿已解决。[当前状态](../benchmark/r13-presented-release.json)。
 
 HPC3 CPU资格已通过：两版worker各406项（各跳过19项GPU专用），AR网关原38项、AS69项（新增31项），真实双Conda HTTP及四通完整20FPS合成WebRTC。实际AS观察器和NativePlaybackFeedback均已触发，浏览器反馈到达终态source79或以后才完成；这不是物理显示或GPU数字人验收。最终独立进程／队列／95模型源码及预算审计通过。累计350.190675元、全部预留54元，最坏404.190675元，低于500元。AR formal、AS formal和STOP已逐项核实实际Slurm入口。尚无新GPU结果或录像。
 
 [Exact patch](../benchmark/candidates/r13-presented-release.patch) · [CPU qualification](../benchmark/results/r13-presented-release-semantic-qualification.json) · [Byte preservation](../benchmark/results/r13-presented-release-presented-patch-proof.json)
+
+
+## AR／AS已播终态门限实测805268
+
+805268在ACD1-61于2026年11月6日北京时间21:29:32至22:23:38完成，3246秒、6.492元只结算一次，GPU释放、本线队列空、六子进程回收。99文件及archive SHA bfca2a112123e2607276cfc1f4ef2ceb6a8fcdd81c8a435e9a25e24fa8fa65fd通过。累计356.682675元，加其他预留39.60元最坏396.282675元；本线无活动作业或预留。[终态](../benchmark/results/r13-presented-release-805268-terminal.json)
+
+连续性仍未通过。12通捕获、11通输入完整、6通正式完整；AR晚插话恢复失败，最后p02未发送，合法前缀保留为失败。三对正式及早插话可配对，晚插话双方排除统计和影片，AS晚恢复3.199秒另列描述。正式打断停AR0.6666～1.0834／AS0.7333～0.8000秒；普通首声中位数2.4475／2.6875秒（各6次）、恢复5.781／4.082秒（各3次）、可归因取消0.599／0.6285秒（各2次）。固定组序和不同回答不证明总体改善。[筛选统计](../benchmark/results/r13-presented-release-805268-summary.json)
+
+整通反例：AR预热source560→561停3.1166秒；AR晚最后浏览器source7977后至少57.7699秒无回调，接收／解码／字节／回调采样平段57.0001秒，fatal为idle reserve unavailable for continuous handoff，网关detach而worker继续，恢复未测得。AS第一正式3帧未知、第四普通回答停1.5833秒；AS第二正式2288→2325停3.4499秒、源前进1.85秒含正常50ms步长，不用附近RTP候选强接未知帧。[整通](../benchmark/results/r13-presented-release-805268-full-call-audit.json) · [失败](../benchmark/results/r13-presented-release-805268-terminal-failure-proof.json)
+
+AS早插话一例实际触发新门限：run v-20261106-221436-51d69d07、command1793974880162281199、generation10，实际动作32+8帧、exclusive end5849；同代际emitted5848及原生presented5848均先于native-presented-v1 complete。这只验证该次分支，不等于整体连续性。AR两次legacy complete只证明生成，终态反馈晚776.283／889.451ms到达；反馈收取时间不是物理显示时刻。[边界证据](../benchmark/results/r13-presented-release-805268-presented-terminal-proof.json)
+
+AS自然结束handoff时audio endpoint／lip_until116.25秒，最后发送画面114.40秒，随后36帧2289～2324确实生成但未发送，被音频边界过滤。此为丢弃边界，非全部生成等待原因。worker stage279 first2289 producer196.008ms与stage281 first2305 decoder-gate4070.321ms／total4282.758ms分别解释，按原始LF日志次序定位；源／发帧generation0与worker listen_window generation3不同字段。[详细时间线](../benchmark/results/r13-presented-release-805268-AS-pair-2-jump-detail.json)
+
+两版GPU374项通过；AR6／AS13接受ACK前均双owner恢复完成，各5次prime算术精确。VAD各六会话4727／4919帧、native及输入峰值1、线程全退出，reset／取消／并发>1未触发GPU验证。内存发布198／183、terminal34／33按run／owner／sequence／command／源边界对应，无409；GET metadata未落盘不称直接观测。allocator true／8、分段2及原上限通过，分配最大1973.128／1865.674ms多在早期，不解释全部后续停顿。copy入队非DMA完成，model／existing_sync含排队。[运行](../benchmark/results/r13-presented-release-805268-compact-runtime-proof.json)
+
+7次原始GPU进程查询均空；3个普通项目TTS库及sampling SHA d3dc50238a07d50979296d73a0906f3c5916bae43d707459ae3dba76d72a5d21和CPU相同，61条speech HTTP200。冻结launcher路径不含链接stub，但无实际进程环境dump。启动警告保留，节点证据仅适用ACD1-61。[启动](../benchmark/results/r13-presented-release-805268-startup-runtime-proof.json)
+
+18张匿名及6张密集图已实际抽帧审看，非独立人工全片原速声画或物理麦克风／扬声器验收。12段配对2812帧／25FPS=112.48秒，原速、全部等待、双方声音保留，PCM拼接0ms。六通全片解码通过；四区间有声抽样相关性≥0.99993389465、偏移21.333333ms。AR预热近静音RMS5.225e-6／相关性0.827694保留，偏移不可靠。播放器32组447章节、原31组数据未变，只做逻辑验证。[音频及导出](../benchmark/results/r13-presented-release-805268-full-video-check.json)
+
+下一独立候选调查自然结束保留迟到源帧，尚无新实现、CPU资格或提交。idle reserve fatal及图像／日志／decoder／分配等待分别保留，不放宽归属、终态、精确KV／scale、动作长度或内存上限。
+
+[AR-AS-full](../assets/demos/r13-presented-release-AR-AS-full.mp4) · [AR-AS-right](../assets/demos/r13-presented-release-AR-AS-right.mp4) · [AR-warmup-full](../assets/demos/r13-presented-release-AR-warmup-full.mp4) · [AR-stress-late-full](../assets/demos/r13-presented-release-AR-stress-late-full.mp4) · [AS-pair-1-full](../assets/demos/r13-presented-release-AS-pair-1-full.mp4) · [AS-pair-2-full](../assets/demos/r13-presented-release-AS-pair-2-full.mp4) · [AR-stress-early-full](../assets/demos/r13-presented-release-AR-stress-early-full.mp4) · [AS-stress-early-full](../assets/demos/r13-presented-release-AS-stress-early-full.mp4)

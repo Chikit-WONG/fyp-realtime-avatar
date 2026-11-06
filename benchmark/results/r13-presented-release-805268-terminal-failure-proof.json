@@ -1,0 +1,225 @@
+{
+  "arm": "AR",
+  "phase": "stress-late",
+  "input_complete": false,
+  "missing_final_p02": true,
+  "last_browser_callback": {
+    "t_ms": 52065.2,
+    "expected_display_t_ms": 52081.9,
+    "presentation_t_ms": 52056.9,
+    "mediaTime": 51.05,
+    "rtpTimestamp": 1429681078,
+    "presentedFrames": 965,
+    "source_run_code": 1989,
+    "source_index": 7977,
+    "width": 352,
+    "height": 608,
+    "mapped_at_callback": true
+  },
+  "last_observed_emission": {
+    "stage": "emitted",
+    "mono_ns": 2703696392875994,
+    "turn": null,
+    "generation": 6,
+    "run": "v-20261106-215557-e0400fae",
+    "index": 7977,
+    "source_pts_ms": 398850.0,
+    "rtp_pts": 4593600,
+    "buffered": 8,
+    "mode": "listen"
+  },
+  "terminal_gap": {
+    "start_ms": 51606.9,
+    "observed_end_ms": 109376.8,
+    "no_further_callback_ms": 57769.9,
+    "right_censored": true,
+    "source_advance_ms": null,
+    "last_source_known": true,
+    "definition": "No later callback before last page telemetry; no invented source advance or recovery."
+  },
+  "RTP_receive_decode_bytes_callback_plateau": {
+    "first": {
+      "t_ms": 52395.90000009537,
+      "callbacks": 965,
+      "framesDecoded": 965,
+      "framesReceived": 965,
+      "framesDropped": 0,
+      "bytesReceived": 7045405,
+      "packetsLost": 0,
+      "jitter": 0.009,
+      "freezeCount": 8,
+      "totalFreezesDuration": 2.871
+    },
+    "last": {
+      "t_ms": 109396,
+      "callbacks": 965,
+      "framesDecoded": 965,
+      "framesReceived": 965,
+      "framesDropped": 0,
+      "bytesReceived": 7045405,
+      "packetsLost": 0,
+      "jitter": 0.009,
+      "freezeCount": 8,
+      "totalFreezesDuration": 2.871
+    },
+    "duration_ms": 57000.09999990463
+  },
+  "audio_level_samples_after_last_callback": 2889,
+  "last_audio_level_sample": {
+    "t_ms": 109835.10000038147,
+    "rms": 0,
+    "peak": 0,
+    "audio_context_s": 109.608
+  },
+  "engine_context_raw_LF": [
+    {
+      "line": 50907,
+      "text": "2026-11-06 22:05:19,640 INFO engine.av_trace: avtrace {\"stage\":\"selected\",\"mono_ns\":2703696392515988,\"run\":\"v-20261106-215557-e0400fae\",\"index\":7977,\"generation\":6,\"pts_ms\":398850,\"buffered\":8,\"mode\":\"listen\",\"width\":352,\"height\":608}"
+    },
+    {
+      "line": 50908,
+      "text": "2026-11-06 22:05:19,641 INFO engine.av_trace: avtrace {\"stage\":\"emitted\",\"mono_ns\":2703696392875994,\"turn\":null,\"generation\":6,\"run\":\"v-20261106-215557-e0400fae\",\"index\":7977,\"source_pts_ms\":398850.0,\"rtp_pts\":4593600,\"buffered\":8,\"mode\":\"listen\"}"
+    },
+    {
+      "line": 50909,
+      "text": "2026-11-06 22:05:19,645 INFO engine.av_trace: avtrace {\"stage\":\"listen_window\",\"mono_ns\":2703696397530754,\"run\":\"v-20261106-215557-e0400fae\",\"generation\":6,\"index\":976,\"first\":7993,\"end\":8001,\"required\":400.45,\"ready\":false,\"idle_proof\":null,\"producer_ready\":null,\"decoder_idle\":null,\"decoder_pending\":null}"
+    },
+    {
+      "line": 50910,
+      "text": "2026-11-06 22:05:19,648 INFO engine.av_trace: avtrace {\"stage\":\"audio_output\",\"mono_ns\":2703696400806388,\"turn\":null,\"rtp_pts\":2449920,\"content_start_sample\":null,\"content_end_sample\":null,\"rms\":0.0}"
+    },
+    {
+      "line": 50911,
+      "text": "2026-11-06 22:05:19,655 INFO engine.av_trace: avtrace {\"stage\":\"handoff_reserve_state\",\"mono_ns\":2703696407590427,\"budget_ms\":350.0,\"pending\":false,\"display\":\"listen\",\"awaiting\":false,\"offset\":386.05,\"lip_until\":388.85,\"retiring\":null,\"drawn\":398.85,\"buffered\":8,\"decoded\":399.25,\"fed\":399.65,\"speaking\":false,\"paused\":false,\"same_pacer\":true}"
+    },
+    {
+      "line": 50912,
+      "text": "2026-11-06 22:05:19,660 INFO engine.av_trace: avtrace {\"stage\":\"listen_window\",\"mono_ns\":2703696412412504,\"run\":\"v-20261106-215557-e0400fae\",\"generation\":6,\"index\":976,\"first\":7993,\"end\":8001,\"required\":400.45,\"ready\":false,\"idle_proof\":1,\"producer_ready\":false,\"decoder_idle\":false,\"decoder_pending\":true}"
+    },
+    {
+      "line": 50913,
+      "text": "2026-11-06 22:05:19,668 INFO engine.av_trace: avtrace {\"stage\":\"audio_output\",\"mono_ns\":2703696419927644,\"turn\":null,\"rtp_pts\":2450880,\"content_start_sample\":null,\"content_end_sample\":null,\"rms\":0.0}"
+    },
+    {
+      "line": 50914,
+      "text": "2026-11-06 22:05:19,675 INFO engine.av_trace: avtrace {\"stage\":\"handoff_reserve_state\",\"mono_ns\":2703696427348248,\"budget_ms\":350.0,\"pending\":false,\"display\":\"listen\",\"awaiting\":false,\"offset\":386.05,\"lip_until\":388.85,\"retiring\":null,\"drawn\":398.85,\"buffered\":8,\"decoded\":399.25,\"fed\":399.65,\"speaking\":false,\"paused\":false,\"same_pacer\":true}"
+    },
+    {
+      "line": 50915,
+      "text": "2026-11-06 22:05:19,676 ERROR server.session: reply failed"
+    },
+    {
+      "line": 50916,
+      "text": "Traceback (most recent call last):"
+    },
+    {
+      "line": 50917,
+      "text": "  File \"/app/server/session.py\", line 3340, in _run_reply"
+    },
+    {
+      "line": 50918,
+      "text": "    await avatar_feed_task"
+    },
+    {
+      "line": 50919,
+      "text": "  File \"/app/server/session.py\", line 2930, in feed_live"
+    },
+    {
+      "line": 50920,
+      "text": "    await _flush(force=False)"
+    },
+    {
+      "line": 50921,
+      "text": "  File \"/app/server/session.py\", line 2918, in _flush"
+    },
+    {
+      "line": 50922,
+      "text": "    await avatar_live.feed(take)"
+    },
+    {
+      "line": 50923,
+      "text": "  File \"/app/engine/spec_open.py\", line 616, in feed"
+    },
+    {
+      "line": 50924,
+      "text": "    return await self._deferred.feed(pcm)"
+    },
+    {
+      "line": 50925,
+      "text": "  File \"/app/engine/av_handoff.py\", line 52, in feed"
+    },
+    {
+      "line": 50926,
+      "text": "    await self._feed_locked(pcm)"
+    },
+    {
+      "line": 50927,
+      "text": "  File \"/app/engine/av_handoff.py\", line 63, in _feed_locked"
+    },
+    {
+      "line": 50928,
+      "text": "    await self.before_open(lambda: self.pending is pending)"
+    },
+    {
+      "line": 50929,
+      "text": "  File \"/app/engine/spec_open.py\", line 206, in _wait_idle_budget"
+    },
+    {
+      "line": 50930,
+      "text": "    raise TimeoutError(\"idle reserve unavailable for continuous handoff\")"
+    },
+    {
+      "line": 50931,
+      "text": "TimeoutError: idle reserve unavailable for continuous handoff"
+    },
+    {
+      "line": 50932,
+      "text": "2026-11-06 22:05:19,719 INFO engine.av_trace: avtrace {\"stage\":\"listen_window\",\"mono_ns\":2703696471530226,\"run\":\"v-20261106-215557-e0400fae\",\"generation\":6,\"index\":976,\"first\":7993,\"end\":8001,\"required\":400.45,\"ready\":true,\"idle_proof\":null,\"producer_ready\":null,\"decoder_idle\":null,\"decoder_pending\":null}"
+    },
+    {
+      "line": 50933,
+      "text": "2026-11-06 22:05:19,721 INFO engine.av_trace: avtrace {\"stage\":\"selected\",\"mono_ns\":2703696473760135,\"run\":\"v-20261106-215557-e0400fae\",\"index\":7978,\"generation\":6,\"pts_ms\":398900,\"buffered\":7,\"mode\":\"listen\",\"width\":352,\"height\":608}"
+    },
+    {
+      "line": 50934,
+      "text": "2026-11-06 22:05:19,722 INFO engine.av_trace: avtrace {\"stage\":\"emitted\",\"mono_ns\":2703696474140538,\"turn\":null,\"generation\":6,\"run\":\"v-20261106-215557-e0400fae\",\"index\":7978,\"source_pts_ms\":398900.0,\"rtp_pts\":4597200,\"buffered\":7,\"mode\":\"listen\"}"
+    },
+    {
+      "line": 50935,
+      "text": "2026-11-06 22:05:19,725 INFO engine.av_trace: avtrace {\"stage\":\"listen_service\",\"mono_ns\":2703696476842499,\"run\":\"v-20261106-215557-e0400fae\",\"generation\":6,\"index\":975,\"frames\":8,\"seconds\":0.3479423951357603}"
+    },
+    {
+      "line": 50936,
+      "text": "2026-11-06 22:05:19,725 INFO engine.av_trace: avtrace {\"stage\":\"idle_admission\",\"mono_ns\":2703696477254837,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":398750,\"decoded_ms\":399250,\"target_ms\":400450,\"watermark_ms\":800}"
+    },
+    {
+      "line": 50937,
+      "text": "2026-11-06 22:05:19,725 INFO engine.av_trace: avtrace {\"stage\":\"fyp_interrupt_guard\",\"mono_ns\":2703696477439505,\"run\":\"v-20261106-215557-e0400fae\",\"video_missing\":false,\"drawn_missing\":false,\"retiring_missing\":true,\"epoch_missing\":true,\"action_busy\":false,\"scene_busy\":false,\"pause_busy\":false}"
+    },
+    {
+      "line": 50938,
+      "text": "2026-11-06 22:05:19,726 INFO engine.speaker_filter: [ce14878c] FypVadOwner close stale_results=0 stale_inputs=0 input_peak=1 input_cap=8 {'caller_thread': 140228473161536, 'owner_thread': 140205164058304, 'submitted': 633, 'completed': 633, 'resets_requested': 0, 'resets_applied': 0, 'max_inflight': 1, 'busy': False, 'max_infer_ms': 5.302447825670242, 'closing': True, 'thread_alive': False, 'failed': None}"
+    },
+    {
+      "line": 50939,
+      "text": "2026-11-06 22:05:19,727 INFO server.avatar.live: [ce14878c] live avatar detached, keeping run v-20261106-215557-e0400fae"
+    },
+    {
+      "line": 50940,
+      "text": "2026-11-06 22:05:19,831 INFO engine.listen_style: handoff-cue sid=parked host=True prompt='Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.'"
+    },
+    {
+      "line": 50941,
+      "text": "2026-11-06 22:05:19,832 INFO engine.av_trace: avtrace {\"stage\":\"pilot_idle_cue_sent\",\"mono_ns\":2703696583897248,\"sid\":\"parked\",\"run\":\"v-20261106-215557-e0400fae\",\"host\":true,\"cue\":\"Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.\"}"
+    },
+    {
+      "line": 50942,
+      "text": "2026-11-06 22:05:20,581 INFO server.avatar.live: [parked] chunk 978 used prompt: Continuous fixed-camera shot of the same person looking stra"
+    },
+    {
+      "line": 50943,
+      "text": "2026-11-06 22:05:20,881 INFO server.avatar.live: [parked] chunk 979 used prompt: Continuous fixed-camera shot of the same person looking stra"
+    }
+  ],
+  "scope": "idle reserve unavailable for continuous handoff is the observed fatal. Gateway detached while worker generation continued. No measured recovery; plateau/terminal durations are right-censored observation, not source advancement. Subsequent emitter 7978 was not a browser callback identity."
+}

@@ -1,0 +1,680 @@
+{
+  "node": "ACD1-61",
+  "device_enumerations": [
+    {
+      "epoch": 1793971797.3544698,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "cuda_identity_enumerated",
+      "devices": [
+        {
+          "ordinal": 0,
+          "uuid": "GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+          "name": "NVIDIA H100 80GB HBM3",
+          "pci": "0000:2A:00.0",
+          "total_bytes": 85009367040,
+          "compute_capability": [
+            9,
+            0
+          ]
+        },
+        {
+          "ordinal": 1,
+          "uuid": "GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+          "name": "NVIDIA H100 80GB HBM3",
+          "pci": "0000:5D:00.0",
+          "total_bytes": 85009367040,
+          "compute_capability": [
+            9,
+            0
+          ]
+        },
+        {
+          "ordinal": 2,
+          "uuid": "GPU-91ec0ed2-9a0d-8d43-8273-5ffaa74bc2ca",
+          "name": "NVIDIA H100 80GB HBM3",
+          "pci": "0000:BA:00.0",
+          "total_bytes": 85009367040,
+          "compute_capability": [
+            9,
+            0
+          ]
+        }
+      ],
+      "evidence_file": "window\\gpu-admission.jsonl"
+    }
+  ],
+  "empty_raw_process_queries": [
+    {
+      "epoch": 1793971797.500388,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "window\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793971797.6012297,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "window\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793971797.7026658,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-91ec0ed2-9a0d-8d43-8273-5ffaa74bc2ca",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-91ec0ed2-9a0d-8d43-8273-5ffaa74bc2ca",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "window\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793972531.138838,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-001-AR\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793972531.2119234,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-001-AR\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793973985.444177,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-1a3147a2-f4ca-11bc-523e-c80b1905b8c5",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-002-AS\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793973985.5349414,
+      "hostname": "ACD1-61",
+      "job": "805268",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,3,6",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-28a0e9c5-2b08-1ebd-8491-ef10b56e40cb",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-002-AS\\gpu-admission.jsonl"
+    }
+  ],
+  "tts_link_runtime": {
+    "passed": true,
+    "gpu_used": false,
+    "cuda_initialized": false,
+    "libraries": {
+      "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+    },
+    "regular_project_inputs": true,
+    "paths": {
+      "legacy": [
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+        }
+      ],
+      "project": [
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+        }
+      ],
+      "epoch": 1793971804.119659
+    },
+    "artifact": "/data/user/ckwong627/workdir/fyp-r13-presented-release-20261106-r1/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+    "artifact_sha256": "d3dc50238a07d50979296d73a0906f3c5916bae43d707459ae3dba76d72a5d21",
+    "negative_control_failed": true,
+    "positive_link_passed": true,
+    "torch_version": "2.13.0+cu132",
+    "epoch": 1793971847.9505973
+  },
+  "cpu_library_and_sampling_sha_match": true,
+  "steps": {
+    "AR": {
+      "gpu_preflight": {
+        "passed": true,
+        "revision": "AR",
+        "epoch": 1793972653.4102364
+      },
+      "GPU_worker_tests": 374,
+      "service_ready": {
+        "job": "805268",
+        "revision": "AR",
+        "revision_digest": "b4e94fd2f71f5fc62b736a758bed73ed3ec2824ea7294df046b93f67a93bad72",
+        "ports": {
+          "engine": 58826,
+          "liveact": 3269,
+          "llm": 47129,
+          "voxcpm-tts": 13537,
+          "voxcpm-omni": 51421,
+          "turn": 40029
+        },
+        "output_resolution": [
+          352,
+          608
+        ],
+        "ready_epoch": 1793973509.4584813,
+        "deadline_epoch": 1793978912.0,
+        "backend_pids": {
+          "llm": 161737,
+          "voxcpm-omni": 282609,
+          "voxcpm-tts": 522781,
+          "turn": 161736
+        },
+        "health": {
+          "ok": true,
+          "active": false
+        }
+      },
+      "allocator": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1793972655.7031379
+      },
+      "engine_sha256": "5464f17b8ea0f95e692517496a68ee54b92dd6fa86800cd4a25e7d6619eacdd3"
+    },
+    "AS": {
+      "gpu_preflight": {
+        "passed": true,
+        "revision": "AS",
+        "epoch": 1793974080.7194178
+      },
+      "GPU_worker_tests": 374,
+      "service_ready": {
+        "job": "805268",
+        "revision": "AS",
+        "revision_digest": "5221bcb40b676906aa6f5dede21a1a7d347709805aa53271e5d35d9faae226d7",
+        "ports": {
+          "engine": 58826,
+          "liveact": 3269,
+          "llm": 47129,
+          "voxcpm-tts": 13537,
+          "voxcpm-omni": 51421,
+          "turn": 40029
+        },
+        "output_resolution": [
+          352,
+          608
+        ],
+        "ready_epoch": 1793974585.333591,
+        "deadline_epoch": 1793978912.0,
+        "backend_pids": {
+          "llm": 161737,
+          "voxcpm-omni": 282609,
+          "voxcpm-tts": 522781,
+          "turn": 161736
+        },
+        "health": {
+          "ok": true,
+          "active": false
+        }
+      },
+      "allocator": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1793974083.9805472
+      },
+      "engine_sha256": "e53067df1ebbe63109906dcfdf3782ecd7dd31655645eb762b7a361b2577b636"
+    }
+  },
+  "speech_HTTP200_records": [
+    {
+      "arm": "AR",
+      "line": 832,
+      "text": "2026-11-06 21:58:50,591 INFO engine.turn_endpoint: turn floor not holding (floor elapsed): mode=adaptive lang='zh' state=State.ARMED speaking=True silence=1200ms speech=1840ms floor=700ms text='请用一句话介绍你自己'"
+    },
+    {
+      "arm": "AR",
+      "line": 3325,
+      "text": "2026-11-06 21:59:14,409 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2703331161485427,\"offset_ms\":44850.0,\"audio_pos_ms\":6980.0,\"lead_ms\":250.0,\"head_pts_ms\":45200.0,\"oldest_pts_ms\":44600.0,\"queued_frames\":13,\"queued_ms\":6520.0}"
+    },
+    {
+      "arm": "AR",
+      "line": 3781,
+      "text": "2026-11-06 21:59:18,642 INFO engine.av_trace: avtrace {\"stage\":\"speech_catchup_sample\",\"mono_ns\":2703335394226919,\"run\":\"v-20261106-215557-e0400fae\",\"index\":964,\"pts_ms\":48200,\"eligible\":5}"
+    },
+    {
+      "arm": "AR",
+      "line": 8188,
+      "text": "2026-11-06 21:59:51,261 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703368013068732,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":79650,\"fed_ms\":82620,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 8365,
+      "text": "2026-11-06 21:59:52,593 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703369345182111,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":80000,\"fed_ms\":83104,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 8421,
+      "text": "2026-11-06 21:59:53,044 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703369796145587,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":80450,\"fed_ms\":83588,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 8501,
+      "text": "2026-11-06 21:59:53,578 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703370330165295,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":80950,\"fed_ms\":84072,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 11663,
+      "text": "2026-11-06 22:00:18,251 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2703395003055946,\"offset_ms\":104850.0,\"audio_pos_ms\":70820.0,\"lead_ms\":250.0,\"head_pts_ms\":105200.0,\"oldest_pts_ms\":104650.0,\"queued_frames\":12,\"queued_ms\":3960.0}"
+    },
+    {
+      "arm": "AR",
+      "line": 13418,
+      "text": "2026-11-06 22:00:33,505 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2703410257408001,\"offset_ms\":120050.0,\"audio_pos_ms\":6980.0,\"lead_ms\":250.0,\"head_pts_ms\":120400.0,\"oldest_pts_ms\":119850.0,\"queued_frames\":12,\"queued_ms\":3320.0}"
+    },
+    {
+      "arm": "AR",
+      "line": 17692,
+      "text": "2026-11-06 22:01:05,472 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703442224703181,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":151250,\"fed_ms\":154228,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 17850,
+      "text": "2026-11-06 22:01:06,728 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703443480674438,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":151450,\"fed_ms\":154712,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 17901,
+      "text": "2026-11-06 22:01:07,119 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703443871368536,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":151800,\"fed_ms\":155196,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 17986,
+      "text": "2026-11-06 22:01:07,758 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703444509913605,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":152500,\"fed_ms\":155680,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 18025,
+      "text": "2026-11-06 22:01:08,025 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703444777432000,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":152700,\"fed_ms\":156165,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 23456,
+      "text": "2026-11-06 22:01:52,332 INFO engine.av_trace: avtrace {\"stage\":\"speech_catchup_sample\",\"mono_ns\":2703489084625469,\"run\":\"v-20261106-215557-e0400fae\",\"index\":3904,\"pts_ms\":195200,\"eligible\":9}"
+    },
+    {
+      "arm": "AR",
+      "line": 28497,
+      "text": "2026-11-06 22:02:27,820 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703524572748769,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":230850,\"fed_ms\":233664,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 28636,
+      "text": "2026-11-06 22:02:28,893 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2703525645757497,\"offset_ms\":230850.0,\"audio_pos_ms\":47680.0,\"lead_ms\":250.0,\"head_pts_ms\":231200.0,\"oldest_pts_ms\":230550.0,\"queued_frames\":14,\"queued_ms\":6200.0}"
+    },
+    {
+      "arm": "AR",
+      "line": 28713,
+      "text": "2026-11-06 22:02:29,384 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703526136046002,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":231000,\"fed_ms\":234148,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 28770,
+      "text": "2026-11-06 22:02:29,939 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703526691383247,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":231550,\"fed_ms\":234632,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 28822,
+      "text": "2026-11-06 22:02:30,351 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703527103293989,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":231950,\"fed_ms\":235116,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 28888,
+      "text": "2026-11-06 22:02:30,902 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703527654740790,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":232500,\"fed_ms\":235600,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 28945,
+      "text": "2026-11-06 22:02:31,357 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703528108949142,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":232950,\"fed_ms\":236085,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 29015,
+      "text": "2026-11-06 22:02:31,828 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703528580227897,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":233400,\"fed_ms\":236534,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 34812,
+      "text": "2026-11-06 22:03:18,226 INFO engine.av_trace: avtrace {\"stage\":\"speech_catchup_sample\",\"mono_ns\":2703574978048636,\"run\":\"v-20261106-215557-e0400fae\",\"index\":5604,\"pts_ms\":280200,\"eligible\":5}"
+    },
+    {
+      "arm": "AR",
+      "line": 38341,
+      "text": "2026-11-06 22:03:44,452 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2703601204357432,\"offset_ms\":306850.0,\"audio_pos_ms\":37880.0,\"lead_ms\":250.0,\"head_pts_ms\":307200.0,\"oldest_pts_ms\":306650.0,\"queued_frames\":12,\"queued_ms\":10102.083333333332}"
+    },
+    {
+      "arm": "AR",
+      "line": 39557,
+      "text": "2026-11-06 22:03:53,064 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703609816765370,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":315650,\"fed_ms\":318632,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 39724,
+      "text": "2026-11-06 22:03:54,323 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703611075363986,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":316000,\"fed_ms\":319116,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 39778,
+      "text": "2026-11-06 22:03:54,757 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2703611509260331,\"run\":\"v-20261106-215557-e0400fae\",\"cursor_ms\":316450,\"fed_ms\":319600,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AR",
+      "line": 43159,
+      "text": "2026-11-06 22:04:19,984 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2703636735796641,\"offset_ms\":342050.0,\"audio_pos_ms\":73420.0,\"lead_ms\":250.0,\"head_pts_ms\":343200.0,\"oldest_pts_ms\":341750.0,\"queued_frames\":30,\"queued_ms\":3800.0}"
+    },
+    {
+      "arm": "AS",
+      "line": 779,
+      "text": "2026-11-06 22:16:39,846 INFO engine.turn_endpoint: turn floor not holding (floor elapsed): mode=adaptive lang='zh' state=State.ARMED speaking=True silence=1200ms speech=1840ms floor=700ms text='请用一句话介绍你自己'"
+    },
+    {
+      "arm": "AS",
+      "line": 862,
+      "text": "2026-11-06 22:16:40,368 INFO server.session: [b1d49fa4] latency {\"event\":\"turn_latency\",\"sid\":\"b1d49fa4\",\"lang\":\"zh\",\"status\":\"reply_done\",\"turn_seq\":1,\"first_cut_shadow_kind\":null,\"first_cut_shadow_lead_ms\":null,\"speech_end_to_commit_ms\":1195,\"commit_to_asr_final_ms\":0,\"commit_to_llm_first_ms\":null,\"commit_to_first_sentence_ms\":39,\"llm_first_to_first_sentence_ms\":747,\"first_sentence_to_tts_request_ms\":null,\"tts_request_to_first_pcm_ms\":null,\"first_sentence_source\":\"spec_pcm\",\"commit_to_first_audio_ms\":5,\"speech_end_to_first_audio_ms\":1200,\"ttff_ms\":108261,\"first_frame_ms\":null,\"first_latent_ms\":281,\"first_chunk_ms\":1712,\"commit_to_first_chunk_ms\":516,\"liveact_ms\":511,\"client_play_wait_ms\":null,\"speech_end_to_lip_play_ms\":null,\"speculative_hit\":true,\"audio_source\":\"spec_pcm\",\"spec_start_to_llm_first_ms\":93,\"spec_llm_first_to_sent_ms\":47,\"spec_sent_to_pcm_ms\":129,\"speech_end_to_spec_start_ms\":394,\"tts_status\":\"ok\",\"tts_complete\":true}"
+    },
+    {
+      "arm": "AS",
+      "line": 942,
+      "text": "2026-11-06 22:16:40,903 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2704377655600697,\"offset_ms\":18050.0,\"audio_pos_ms\":5740.0,\"lead_ms\":250.0,\"head_pts_ms\":18800.0,\"oldest_pts_ms\":17750.0,\"queued_frames\":22,\"queued_ms\":2200.0}"
+    },
+    {
+      "arm": "AS",
+      "line": 6721,
+      "text": "2026-11-06 22:17:28,774 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2704425526786534,\"offset_ms\":61650.0,\"audio_pos_ms\":41340.0,\"lead_ms\":250.0,\"head_pts_ms\":62000.0,\"oldest_pts_ms\":61350.0,\"queued_frames\":14,\"queued_ms\":6106.25}"
+    },
+    {
+      "arm": "AS",
+      "line": 7741,
+      "text": "2026-11-06 22:17:35,784 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704432536765377,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":68450,\"fed_ms\":71432,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 7891,
+      "text": "2026-11-06 22:17:36,934 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704433686759278,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":68500,\"fed_ms\":71916,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 7937,
+      "text": "2026-11-06 22:17:37,262 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704434014198325,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":68850,\"fed_ms\":72400,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 8007,
+      "text": "2026-11-06 22:17:37,749 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704434501604334,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":69350,\"fed_ms\":72885,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 16674,
+      "text": "2026-11-06 22:18:46,719 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2704503471006777,\"offset_ms\":136450.0,\"audio_pos_ms\":32580.0,\"lead_ms\":250.0,\"head_pts_ms\":137200.0,\"oldest_pts_ms\":136150.0,\"queued_frames\":22,\"queued_ms\":6210.0}"
+    },
+    {
+      "arm": "AS",
+      "line": 17576,
+      "text": "2026-11-06 22:18:53,029 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704509781382114,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":143250,\"fed_ms\":145930,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 17757,
+      "text": "2026-11-06 22:18:54,240 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704510992774347,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":143250,\"fed_ms\":146710,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 17795,
+      "text": "2026-11-06 22:18:54,511 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704511263808378,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":143250,\"fed_ms\":147194,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 17872,
+      "text": "2026-11-06 22:18:55,041 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704511793667260,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":143750,\"fed_ms\":147678,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 22987,
+      "text": "2026-11-06 22:19:34,964 INFO server.session: [cecd1a1d] latency {\"event\":\"turn_latency\",\"sid\":\"cecd1a1d\",\"lang\":\"zh\",\"status\":\"reply_done\",\"turn_seq\":1,\"first_cut_shadow_kind\":null,\"first_cut_shadow_lead_ms\":null,\"speech_end_to_commit_ms\":1200,\"commit_to_asr_final_ms\":0,\"commit_to_llm_first_ms\":null,\"commit_to_first_sentence_ms\":1,\"llm_first_to_first_sentence_ms\":631,\"first_sentence_to_tts_request_ms\":null,\"tts_request_to_first_pcm_ms\":null,\"first_sentence_source\":\"spec_pcm\",\"commit_to_first_audio_ms\":2,\"speech_end_to_first_audio_ms\":1202,\"ttff_ms\":108261,\"first_frame_ms\":null,\"first_latent_ms\":281,\"first_chunk_ms\":1638,\"commit_to_first_chunk_ms\":437,\"liveact_ms\":435,\"client_play_wait_ms\":null,\"speech_end_to_lip_play_ms\":null,\"speculative_hit\":true,\"audio_source\":\"spec_pcm\",\"spec_start_to_llm_first_ms\":90,\"spec_llm_first_to_sent_ms\":62,\"spec_sent_to_pcm_ms\":131,\"speech_end_to_spec_start_ms\":479,\"tts_status\":\"ok\",\"tts_complete\":true}"
+    },
+    {
+      "arm": "AS",
+      "line": 27564,
+      "text": "2026-11-06 22:20:08,260 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704585012429303,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":218050,\"fed_ms\":221192,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 27751,
+      "text": "2026-11-06 22:20:09,527 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704586279490195,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":218400,\"fed_ms\":221676,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 27793,
+      "text": "2026-11-06 22:20:09,833 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704586585618494,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":218750,\"fed_ms\":222160,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 27835,
+      "text": "2026-11-06 22:20:10,120 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704586872026282,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":219050,\"fed_ms\":222645,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 33049,
+      "text": "2026-11-06 22:20:50,524 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2704627276439073,\"offset_ms\":260850.00000000003,\"audio_pos_ms\":6960.0,\"lead_ms\":250.0,\"head_pts_ms\":262000.0,\"oldest_pts_ms\":260550.0,\"queued_frames\":30,\"queued_ms\":3480.0}"
+    },
+    {
+      "arm": "AS",
+      "line": 38057,
+      "text": "2026-11-06 22:21:27,112 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704663864301591,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":297250,\"fed_ms\":300224,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 38119,
+      "text": "2026-11-06 22:21:27,570 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2704664322112008,\"offset_ms\":297250.0,\"audio_pos_ms\":44000.0,\"lead_ms\":250.0,\"head_pts_ms\":297600.0,\"oldest_pts_ms\":296950.0,\"queued_frames\":14,\"queued_ms\":5240.0}"
+    },
+    {
+      "arm": "AS",
+      "line": 38210,
+      "text": "2026-11-06 22:21:28,154 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704664906175391,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":297500,\"fed_ms\":300708,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 38246,
+      "text": "2026-11-06 22:21:28,399 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704665151489433,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":297750,\"fed_ms\":301192,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 38318,
+      "text": "2026-11-06 22:21:28,907 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704665659572999,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":298200,\"fed_ms\":301676,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 38364,
+      "text": "2026-11-06 22:21:29,235 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704665987340133,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":298550,\"fed_ms\":302160,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 43562,
+      "text": "2026-11-06 22:22:09,475 INFO engine.av_trace: avtrace {\"stage\":\"speech_bind\",\"mono_ns\":2704706226975467,\"offset_ms\":340450.0,\"audio_pos_ms\":6960.0,\"lead_ms\":250.0,\"head_pts_ms\":342000.0,\"oldest_pts_ms\":340150.0,\"queued_frames\":38,\"queued_ms\":3800.0}"
+    },
+    {
+      "arm": "AS",
+      "line": 48938,
+      "text": "2026-11-06 22:22:48,539 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704745291714210,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":379650,\"fed_ms\":382632,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 49117,
+      "text": "2026-11-06 22:22:49,740 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704746492670325,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":379700,\"fed_ms\":383600,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 49195,
+      "text": "2026-11-06 22:22:50,291 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704747043316981,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":380300,\"fed_ms\":384085,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 49228,
+      "text": "2026-11-06 22:22:50,521 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704747273612777,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":380500,\"fed_ms\":384534,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 49264,
+      "text": "2026-11-06 22:22:50,768 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704747519962760,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":380750,\"fed_ms\":385018,\"budget_ms\":3200}"
+    },
+    {
+      "arm": "AS",
+      "line": 49306,
+      "text": "2026-11-06 22:22:51,065 INFO engine.av_trace: avtrace {\"stage\":\"speech_admission_wait\",\"mono_ns\":2704747817473237,\"run\":\"v-20261106-221436-51d69d07\",\"cursor_ms\":381100,\"fed_ms\":385502,\"budget_ms\":3200}"
+    }
+  ],
+  "speech_HTTP200_count": 61,
+  "runtime_library_path_scope": "Frozen runtime_base.py:85 specifies multimedia:/usr/local/cuda/lib64:/.singularity.d/libs without driver stubs. Actual project input paths and sampling link artifact checked on allocated node and services became healthy; no separately persisted /proc process environment dump, so not claimed. Driver stub is a link input only.",
+  "scope": "This allocated node only; not evidence that all nodes are fixed."
+}
