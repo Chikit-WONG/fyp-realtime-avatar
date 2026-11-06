@@ -591,3 +591,28 @@ AU复用原DeferredAvatarLive字节缓冲、真实PCM阈值、短回答flush及r
 r1 headless负例、r2日志字段夹具遗漏、r3合成接口遗漏生产已有pacing开关的失败均保留；r4只补测试env及命名空间，24生产文件与r3／r2逐字节一致。独立最终CPU-end／ps／账号队列／95模型source_check／新旧冻结SHA及预算均通过。入口8、控制器13、端口8、Chromium20、GPU准入14、TTS15、allocator和旧A/V/W双Conda HTTP通过。CPU samplingSHA `ff9d4a288d7fff537d12d5189090a253f93d04c26cb59a927de9f11d0f75de04`，GPU仍须核对真实路径／SHA／启动。
 
 已预排AT formal、AU formal、STOP各一次，普通3H100最多120分钟14.40元，7140软／7200硬限；每版1预热3正式早晚各1，双方声音和全部等待保留，自主退出、不续租。实际GPU ordinary wait/admit/begin／PCM字节／归属／原reserve及等待期间发帧必须结合整通RTP／显示检查，短尾flush和未触发分支单列，不能仅凭CPU分支称改善。
+
+
+## ATAU普通PCM实测806698
+
+806698于2026年11月7日北京时间04:20:50～05:09:19在ACD1-64完成，2909秒只结算5.818元。GPU释放、本线队列空、六子进程回收；99文件及archive SHA dcd4c824ea927ef90b3312d6f3a339a8aa369171294c698a2853f57f5af79e6a通过。累计368.652675元+其他预留39.60元=408.252675元，本线无活动分配。[终态](../benchmark/results/r13-ordinary-pcm-806698-terminal.json)
+
+12通捕获、11通输入内容与顺序完整、5通正式完整。仅第一／第三正式两对进入配对统计，第二正式双方排除。AU第二正式只发送p02／p10，p10无回复，未发送p03及末尾p02；合法前缀仍保留失败。早晚及预热单列。正式插话停AT0.6833～0.8499／AU0.5666～0.6167秒；普通首声中位数2.488／4.3615秒（各4），恢复3.583／4.071秒（各2），取消可归因各1。通知前自然停声不算取消速度；固定组序、不同回答不能证明总体改善。[筛选统计](../benchmark/results/r13-ordinary-pcm-806698-summary.json)
+
+整通反例：AT预热504→505停1833.2ms、服务1835.132ms；AT第一正式1664→1665停716.6ms发生在第四输入前。AT早插话5920→5937停783.3ms、源前进850ms含正常50ms和16个中间索引，发帧代际0→11；offer committed5921／preferred5922，下一安全共同历史5937，不能重播已播前缀补洞。AU第一正式1432→1434停1083.3ms。AU晚9016→9017停2516.6ms、服务2539.450ms，在第四输入69.5716～72.6940秒之后，首声80.0444秒。AU第二正式3帧、第三正式1帧身份未知，不能拿相邻RTP强接。[整通](../benchmark/results/r13-ordinary-pcm-806698-full-call-audit.json) · [第四回答](../benchmark/results/r13-ordinary-pcm-806698-fourth-answer-scope.json)
+
+AU第二正式39869.6ms最后回调精确映射2874，直到87671.7ms无后续回调，至少47802.1ms；接收／解码／字节／回调采样平段47000.1ms。原reserve抛出idle reserve unavailable for continuous handoff，关闭会话并detach，worker继续。失败等待只发送2794～2874共81帧。后续会话复用run／源代际，辅助脚本曾把其后帧算入失败等待，现按真实run_switch更正并保留旧证明；未伪造恢复。[失败](../benchmark/results/r13-ordinary-pcm-806698-terminal-failure-proof.json)
+
+AU实际14次等待、13次准入及原deferred begin，并有前置原reserve就绪，PCM字节数一致；一次失败。原门限19200字节，短回答force flush／低于门限GPU分支未触发。GPU未落盘精确PCM内容，字节数一致不能称逐字节内容一致。部分长等待只有少量发帧，门限生效不等于连续性通过；AT开关关闭。[PCM](../benchmark/results/r13-ordinary-pcm-806698-ordinary-pcm-proof.json)
+
+两版早插话各一条32+8帧严格owned完成。AT release1793998262807731514／gen11／end5977所需5976，原生与同代际emitted5977先于complete；AU release1793999213830388934／gen9／end6753所需6752，原生与emitted6753先到，不冒充精确5976／6752反馈或物理显示时刻。自然尾部AT3900一帧53.428ms；AU805～806两帧129.038ms、6183～6185三帧196.210ms、7823～7825三帧196.873ms、9228一帧71.703ms，均逐帧发送并精确浏览器映射。806／9228无精确原生反馈，稍后808／9229另列；drained仅发送。五张0.1秒卡中精确尾部近闭嘴，部分后续嘴部仍有变化，不算全片声画验收。[已播](../benchmark/results/r13-ordinary-pcm-806698-presented-terminal-proof.json) · [自然尾部](../benchmark/results/r13-ordinary-pcm-806698-natural-tail-timing-detail.json)
+
+两版GPU各374通过；14／11接受ACK均在两owner恢复后，5／4次prime样本算术精确。VAD六会话各4821／4665帧、native／输入峰值1、上限8、线程全退出；reset／取消／并发>1未触发GPU。内存发布184／189、terminal32／34、无409，GET metadata未落盘。host-register true／8、2-latent及原内存上限保留，最大分配1997.513／1747.989ms多在早期；copy入队非DMA完成，model/existing_sync含排队。[运行](../benchmark/results/r13-ordinary-pcm-806698-compact-runtime-proof.json)
+
+7次bootstrap／renderer原始进程查询全空；三个普通项目TTS库和sampling实际SHA ff9d4a288d7fff537d12d5189090a253f93d04c26cb59a927de9f11d0f75de04与CPU一致，83条speech HTTP200。没有实际进程env dump。OOM／自动调优／Triton／listen cue警告保留；最终engine／liveact原字节NUL为0，早先运行中有界尾部异常保留且不用于推断最后活动。AU瞬时栈包含fanout、SRTP unprotect和后续新会话VAD构造，不能据此归因整段lag。[启动](../benchmark/results/r13-ordinary-pcm-806698-startup-runtime-proof.json)
+
+27张匿名图先审后解盲，随后6张密集图及5张自然尾部图，仅抽帧，不是独立人工全片原速声画或物理实测。12段配对2669帧／25FPS=106.76秒、精确PCM拼接0ms；七通反例全片保留双方声音／全部等待，完整解码通过。四时间区间有声抽样相关性≥.9997175269、偏移21.333ms；AT预热近静音RMS约1e-6、-132.29ms估计不可靠，AU失败后两区间静音。实际查看两比较片首帧标题正确。播放器34组474章节逻辑通过、旧33组未变，不称实际浏览器播放验收。
+
+下一步按真实会话和源边界独立调查reserve饥饿，原5秒无进展／10秒硬失败、reserve门限、双owner／精确KV-scale／动作长度／已播前缀及内存限制不放宽。本次发布尚无新候选资格或新预留。
+
+[AT-AU-full.mp4](../assets/demos/r13-ordinary-pcm-AT-AU-full.mp4) · [AT-AU-right.mp4](../assets/demos/r13-ordinary-pcm-AT-AU-right.mp4) · [AT-warmup-full.mp4](../assets/demos/r13-ordinary-pcm-AT-warmup-full.mp4) · [AT-pair-1-full.mp4](../assets/demos/r13-ordinary-pcm-AT-pair-1-full.mp4) · [AT-stress-early-full.mp4](../assets/demos/r13-ordinary-pcm-AT-stress-early-full.mp4) · [AU-pair-1-full.mp4](../assets/demos/r13-ordinary-pcm-AU-pair-1-full.mp4) · [AU-pair-2-full.mp4](../assets/demos/r13-ordinary-pcm-AU-pair-2-full.mp4) · [AU-stress-early-full.mp4](../assets/demos/r13-ordinary-pcm-AU-stress-early-full.mp4) · [AU-stress-late-full.mp4](../assets/demos/r13-ordinary-pcm-AU-stress-late-full.mp4)

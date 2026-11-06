@@ -1,0 +1,723 @@
+{
+  "event": {
+    "event": {
+      "start_ms": 36820.0,
+      "end_ms": 37603.3,
+      "display_gap_ms": 783.3,
+      "callback_gap_ms": 783.2,
+      "source_advance_ms": 850.0,
+      "source_indices": [
+        5920,
+        5937
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 773.336,
+      "crossed_boundaries": []
+    },
+    "boundaries": [
+      {
+        "frame": {
+          "t_ms": 37271.7,
+          "expected_display_t_ms": 37288.3,
+          "presentation_t_ms": 37256.2,
+          "mediaTime": 36.172,
+          "rtpTimestamp": 1931994227,
+          "presentedFrames": 724,
+          "source_run_code": 52538,
+          "source_index": 5920,
+          "width": 352,
+          "height": 608,
+          "mapped_at_callback": true
+        },
+        "emitted": {
+          "stage": "emitted",
+          "mono_ns": 9890615601345179,
+          "turn": null,
+          "generation": 0,
+          "run": "v-20261107-044355-f82c9615",
+          "index": 5920,
+          "source_pts_ms": 296000.0,
+          "rtp_pts": 3265200,
+          "buffered": 41,
+          "mode": "listen"
+        },
+        "source": {
+          "stage": "source",
+          "mono_ns": 9890614171606941,
+          "run": "v-20261107-044355-f82c9615",
+          "index": 5920,
+          "generation": 0,
+          "pts_ms": 296000,
+          "buffered": 31
+        }
+      },
+      {
+        "frame": {
+          "t_ms": 38054.9,
+          "expected_display_t_ms": 38071.6,
+          "presentation_t_ms": 38038.6,
+          "mediaTime": 36.952,
+          "rtpTimestamp": 1932064427,
+          "presentedFrames": 725,
+          "source_run_code": 52538,
+          "source_index": 5937,
+          "width": 352,
+          "height": 608,
+          "mapped_at_callback": true
+        },
+        "emitted": {
+          "stage": "emitted",
+          "mono_ns": 9890616374681117,
+          "turn": null,
+          "generation": 11,
+          "run": "v-20261107-044355-f82c9615",
+          "index": 5937,
+          "source_pts_ms": 296850.0,
+          "rtp_pts": 3335400,
+          "buffered": 5,
+          "mode": "listen"
+        },
+        "source": {
+          "stage": "source",
+          "mono_ns": 9890616371471434,
+          "run": "v-20261107-044355-f82c9615",
+          "index": 5937,
+          "generation": 11,
+          "pts_ms": 296850,
+          "buffered": 1
+        }
+      }
+    ],
+    "rtc": [
+      {
+        "t_ms": 36393.5,
+        "callbacks": 706,
+        "framesDecoded": 706,
+        "framesReceived": 706,
+        "framesDropped": 0,
+        "bytesReceived": 4574460,
+        "packetsLost": 0,
+        "jitter": 0.009,
+        "freezeCount": 0,
+        "totalFreezesDuration": 0,
+        "recording_ms": 35925.20000076294
+      },
+      {
+        "t_ms": 37393.39999961853,
+        "callbacks": 724,
+        "framesDecoded": 724,
+        "framesReceived": 724,
+        "framesDropped": 0,
+        "bytesReceived": 4738610,
+        "packetsLost": 0,
+        "jitter": 0.009,
+        "freezeCount": 0,
+        "totalFreezesDuration": 0,
+        "recording_ms": 36925.10000038147
+      },
+      {
+        "t_ms": 38393.39999961853,
+        "callbacks": 732,
+        "framesDecoded": 732,
+        "framesReceived": 732,
+        "framesDropped": 0,
+        "bytesReceived": 4830826,
+        "packetsLost": 0,
+        "jitter": 0.009,
+        "freezeCount": 1,
+        "totalFreezesDuration": 0.782,
+        "recording_ms": 37925.10000038147
+      }
+    ]
+  },
+  "trace_records": [
+    {
+      "raw_LF": 36080,
+      "stage": "listen_window",
+      "mono_ns": 9890615569647758,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 10,
+      "index": 728,
+      "first": 5969,
+      "end": 5977,
+      "required": 298.85,
+      "ready": false,
+      "idle_proof": null,
+      "producer_ready": null,
+      "decoder_idle": null,
+      "decoder_pending": null
+    },
+    {
+      "raw_LF": 36082,
+      "stage": "audio_fade",
+      "mono_ns": 9890615590165129,
+      "samples": 3840,
+      "duration_ms": 80.0
+    },
+    {
+      "raw_LF": 36083,
+      "stage": "fyp_short_tail_cut",
+      "mono_ns": 9890615590217508,
+      "run": "v-20261107-044355-f82c9615",
+      "kept_ms": 80.0
+    },
+    {
+      "raw_LF": 36084,
+      "stage": "fyp_owned_action_offer",
+      "mono_ns": 9890615597262706,
+      "run": "v-20261107-044355-f82c9615",
+      "version": 1,
+      "command_id": "1793998260151914339",
+      "release_id": "1793998262807731514"
+    },
+    {
+      "raw_LF": 36085,
+      "stage": "fyp_retiring_source_floor",
+      "mono_ns": 9890615597454227,
+      "run": "v-20261107-044355-f82c9615",
+      "drawn_frame": 5918,
+      "committed_frame": 5921,
+      "preferred_frame": 5922,
+      "real_pcm_end_sec": 296.04,
+      "transport_source_sec": 296.21000000000004,
+      "bounded_source_sec": 296.04,
+      "queued_ms": 80.0
+    },
+    {
+      "raw_LF": 36089,
+      "stage": "listen_window",
+      "mono_ns": 9890615603933476,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 10,
+      "index": 728,
+      "first": 5969,
+      "end": 5977,
+      "required": 298.85,
+      "ready": true,
+      "idle_proof": null,
+      "producer_ready": null,
+      "decoder_idle": null,
+      "decoder_pending": null
+    },
+    {
+      "raw_LF": 36091,
+      "stage": "listen_service",
+      "mono_ns": 9890615612053948,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 10,
+      "index": 727,
+      "frames": 8,
+      "seconds": 0.27374978736042976
+    },
+    {
+      "raw_LF": 36103,
+      "stage": "audio_boundary_tail",
+      "mono_ns": 9890615840990315,
+      "duration_ms": 0.0
+    },
+    {
+      "raw_LF": 36104,
+      "stage": "fyp_owned_presented_gate_start",
+      "mono_ns": 9890615841629463,
+      "run": "v-20261107-044355-f82c9615",
+      "command_id": "1793998262807731514",
+      "generation": 11,
+      "after_mono": 9890615.841623737,
+      "floor": 5920
+    },
+    {
+      "raw_LF": 36105,
+      "stage": "fyp_owned_release_adopted",
+      "mono_ns": 9890615841710094,
+      "run": "v-20261107-044355-f82c9615",
+      "version": 1,
+      "command_id": "1793998260151914339",
+      "release_id": "1793998262807731514"
+    },
+    {
+      "raw_LF": 36109,
+      "stage": "idle_admission",
+      "mono_ns": 9890615865535842,
+      "run": "v-20261107-044355-f82c9615",
+      "cursor_ms": 296850,
+      "decoded_ms": 296850,
+      "target_ms": 298850,
+      "watermark_ms": 800
+    },
+    {
+      "raw_LF": 36111,
+      "stage": "listen_window",
+      "mono_ns": 9890615894838265,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 11,
+      "index": 724,
+      "first": 5937,
+      "end": 5945,
+      "required": 297.25,
+      "ready": false,
+      "idle_proof": null,
+      "producer_ready": null,
+      "decoder_idle": null,
+      "decoder_pending": null
+    },
+    {
+      "raw_LF": 36114,
+      "stage": "listen_window",
+      "mono_ns": 9890615940779438,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 11,
+      "index": 724,
+      "first": 5937,
+      "end": 5945,
+      "required": 297.25,
+      "ready": true,
+      "idle_proof": null,
+      "producer_ready": null,
+      "decoder_idle": null,
+      "decoder_pending": null
+    },
+    {
+      "raw_LF": 36134,
+      "stage": "listen_low_water",
+      "mono_ns": 9890616323946090,
+      "run": "v-20261107-044355-f82c9615",
+      "index": 724,
+      "queued": 0.0,
+      "ready_age": 0.3831635918468237,
+      "margin": 0.35
+    },
+    {
+      "raw_LF": 36137,
+      "stage": "listen_window",
+      "mono_ns": 9890616352763462,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 11,
+      "index": 725,
+      "first": 5945,
+      "end": 5961,
+      "required": 298.45,
+      "ready": false,
+      "idle_proof": null,
+      "producer_ready": null,
+      "decoder_idle": null,
+      "decoder_pending": null
+    },
+    {
+      "raw_LF": 36139,
+      "stage": "listen_service",
+      "mono_ns": 9890616365188978,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 11,
+      "index": 724,
+      "frames": 8,
+      "seconds": 0.45073884911835194
+    },
+    {
+      "raw_LF": 36151,
+      "stage": "listen_window",
+      "mono_ns": 9890616386252261,
+      "run": "v-20261107-044355-f82c9615",
+      "generation": 11,
+      "index": 725,
+      "first": 5945,
+      "end": 5961,
+      "required": 298.45,
+      "ready": true,
+      "idle_proof": null,
+      "producer_ready": null,
+      "decoder_idle": null,
+      "decoder_pending": null
+    }
+  ],
+  "worker_excerpts": [
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5141,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:02] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5142,
+          "text": "[FypProducerPhase] {\"index\": 729, \"frames\": 8, \"device\": \"cuda:1\", \"journal_capture_ms\": 7.84681923687458, \"configure_enqueue_ms\": 0.044208019971847534, \"decoder_gate_wait_ms\": 0.0029783695936203003, \"model_and_existing_sync_ms\": 166.2349384278059, \"total_ms\": 174.12894405424595}"
+        },
+        {
+          "line": 5143,
+          "text": "[FypResidentUndo] {\"legacy_bytes\": 7768780800, \"copied_bytes\": 4590643200, \"copy_segments\": 640, \"device_read_bytes\": 4590643200, \"host_read_bytes\": 0, \"last_capture\": {\"size\": 2471884800, \"device_stored\": true, \"device_resident_before\": 13418803200, \"driver_free_before\": 36046700544, \"device_cap\": 17179869184, \"device_headroom\": 10737418240, \"device_capture_count\": 708, \"host_fallback_count\": 53, \"history_frames\": 128, \"history_entries\": 15, \"history_source_span\": 128, \"history_evictions\": {\"entries\": 0, \"bytes\": 0, \"horizon\": 712}, \"host_pool_bytes\": 3178137600, \"host_pool_cap\": 8589934592, \"pool_reused_bytes\": 0, \"new_host_bytes\": 0, \"host_segment_latents\": 2, \"snapshot_ranges\": 1, \"original_ranges\": 1, \"snapshot_parts\": 160, \"owner_device\": \"cuda:1\", \"history_bytes\": 18362572800, \"combined_bytes\": 21540710400, \"combined_cap\": 34359738368, \"storage_allocate_ms\": 0.0, \"copy_enqueue_ms\": 0.0}}"
+        },
+        {
+          "line": 5144,
+          "text": "[FypResidentUndo] {\"legacy_bytes\": 5296896000, \"copied_bytes\": 4590643200, \"copy_segments\": 640, \"device_read_bytes\": 4590643200, \"host_read_bytes\": 0, \"last_capture\": {\"size\": 706252800, \"device_stored\": true, \"device_resident_before\": 15184435200, \"driver_free_before\": 16670654464, \"device_cap\": 17179869184, \"device_headroom\": 10737418240, \"device_capture_count\": 697, \"host_fallback_count\": 56, \"history_frames\": 128, \"history_entries\": 15, \"history_source_span\": 128, \"history_evictions\": {\"entries\": 0, \"bytes\": 0, \"horizon\": 711}, \"host_pool_bytes\": 3178137600, \"host_pool_cap\": 8589934592, \"pool_reused_bytes\": 0, \"new_host_bytes\": 0, \"host_segment_latents\": 2, \"snapshot_ranges\": 1, \"original_ranges\": 1, \"snapshot_parts\": 160, \"owner_device\": \"cuda:0\", \"history_bytes\": 18362572800, \"combined_bytes\": 21540710400, \"combined_cap\": 34359738368, \"storage_allocate_ms\": 0.0, \"copy_enqueue_ms\": 0.0}}"
+        },
+        {
+          "line": 5145,
+          "text": "[PlaybackRewind][v-20261107-044355-f82c9615] {\"accepted\": true, \"generation\": 11, \"first_frame\": 5937, \"keep_seconds\": 296.85, \"total_audio_seconds\": 297.25, \"mode\": \"interrupt\", \"restore_ms\": 220.40725126862526, \"audio_wait\": \"resync\", \"interrupt_restart\": true, \"restart_prime\": {\"version\": 1, \"first_frame\": 5937, \"end_frame\": 5945, \"required_frame\": 5945, \"required_audio_sec\": 297.25, \"keep_samples\": 7124400, \"total_samples\": 7134000, \"appended_samples\": 9600, \"sample_rate\": 24000}, \"gesture_history\": true, \"gesture_history_used\": true, \"owned_action\": {\"version\": 1, \"command_id\": \"1793998260151914339\", \"release_id\": \"1793998262807731514\", \"release_stages\": 2, \"historical_command\": \"1793998260151914339\"}}INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"POST /api/runs/v-20261107-044355-f82c9615/audio/rewind/commit HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5146,
+          "text": ""
+        },
+        {
+          "line": 5147,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 724 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5148,
+          "text": "[FypCadence] {\"stage\": 724, \"first_frame\": 5937, \"frames\": 8, \"pending\": [4]}"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5149,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5150,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"\u001b[35m\u001b[1mPOST /api/runs/v-20261107-044355-f82c9615/audio HTTP/1.1\u001b[0m\" 202 -"
+        },
+        {
+          "line": 5151,
+          "text": "[PromptCache] miss 31.9 ms (hit=58 miss=12 entries=12/128) sha1=a4b934b8 len=491 text='Continuous fixed-camera shot of the same person as the reference image. Moves th'"
+        },
+        {
+          "line": 5152,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 724 prompt -> Continuous fixed-camera shot of the same person as the reference image. Moves th (lookahead=False event=hold)"
+        },
+        {
+          "line": 5153,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 129, \"command_id\": \"1793998262807731514\", \"stage_index\": 724, \"first_index\": 5937, \"end_index\": 5945, \"terminal\": false}"
+        },
+        {
+          "line": 5154,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 2, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 724, \"first_index\": 5937, \"end_index\": 5945, \"prefetched\": false, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 8, \"remaining\": 24, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5155,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5156,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"\u001b[35m\u001b[1mPOST /api/runs/v-20261107-044355-f82c9615/chunk-burst HTTP/1.1\u001b[0m\" 202 -"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5150,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"\u001b[35m\u001b[1mPOST /api/runs/v-20261107-044355-f82c9615/audio HTTP/1.1\u001b[0m\" 202 -"
+        },
+        {
+          "line": 5151,
+          "text": "[PromptCache] miss 31.9 ms (hit=58 miss=12 entries=12/128) sha1=a4b934b8 len=491 text='Continuous fixed-camera shot of the same person as the reference image. Moves th'"
+        },
+        {
+          "line": 5152,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 724 prompt -> Continuous fixed-camera shot of the same person as the reference image. Moves th (lookahead=False event=hold)"
+        },
+        {
+          "line": 5153,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 129, \"command_id\": \"1793998262807731514\", \"stage_index\": 724, \"first_index\": 5937, \"end_index\": 5945, \"terminal\": false}"
+        },
+        {
+          "line": 5154,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 2, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 724, \"first_index\": 5937, \"end_index\": 5945, \"prefetched\": false, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 8, \"remaining\": 24, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5155,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5156,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"\u001b[35m\u001b[1mPOST /api/runs/v-20261107-044355-f82c9615/chunk-burst HTTP/1.1\u001b[0m\" 202 -"
+        },
+        {
+          "line": 5157,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5160,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5161,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5162,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 725 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5163,
+          "text": "[FypCadence] {\"stage\": 725, \"first_frame\": 5945, \"frames\": 16, \"pending\": [2, 2]}"
+        },
+        {
+          "line": 5164,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 130, \"command_id\": \"1793998262807731514\", \"stage_index\": 725, \"first_index\": 5945, \"end_index\": 5961, \"terminal\": false}"
+        },
+        {
+          "line": 5165,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 4, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 725, \"first_index\": 5945, \"end_index\": 5961, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 24, \"remaining\": 8, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5166,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5167,
+          "text": "[FypProducerPhase] {\"index\": 725, \"frames\": 16, \"device\": \"cuda:1\", \"journal_capture_ms\": 13.635106384754181, \"configure_enqueue_ms\": 0.04415586590766907, \"decoder_gate_wait_ms\": 0.0024847686290740967, \"model_and_existing_sync_ms\": 318.2145245373249, \"total_ms\": 331.89627155661583}"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5161,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5162,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 725 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5163,
+          "text": "[FypCadence] {\"stage\": 725, \"first_frame\": 5945, \"frames\": 16, \"pending\": [2, 2]}"
+        },
+        {
+          "line": 5164,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 130, \"command_id\": \"1793998262807731514\", \"stage_index\": 725, \"first_index\": 5945, \"end_index\": 5961, \"terminal\": false}"
+        },
+        {
+          "line": 5165,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 4, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 725, \"first_index\": 5945, \"end_index\": 5961, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 24, \"remaining\": 8, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5166,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5167,
+          "text": "[FypProducerPhase] {\"index\": 725, \"frames\": 16, \"device\": \"cuda:1\", \"journal_capture_ms\": 13.635106384754181, \"configure_enqueue_ms\": 0.04415586590766907, \"decoder_gate_wait_ms\": 0.0024847686290740967, \"model_and_existing_sync_ms\": 318.2145245373249, \"total_ms\": 331.89627155661583}"
+        },
+        {
+          "line": 5168,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 725 stream step0 wait 15 ms compute 332 ms"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5172,
+          "text": "[FypProducerPhase] {\"index\": 726, \"frames\": 8, \"device\": \"cuda:1\", \"journal_capture_ms\": 16.985617578029633, \"configure_enqueue_ms\": 0.06352923810482025, \"decoder_gate_wait_ms\": 0.003997236490249634, \"model_and_existing_sync_ms\": 171.60446010529995, \"total_ms\": 188.65760415792465}"
+        },
+        {
+          "line": 5173,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5174,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 726 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5175,
+          "text": "[FypCadence] {\"stage\": 726, \"first_frame\": 5961, \"frames\": 8, \"pending\": [2, 2, 2]}"
+        },
+        {
+          "line": 5176,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 131, \"command_id\": \"1793998262807731514\", \"stage_index\": 726, \"first_index\": 5961, \"end_index\": 5969, \"terminal\": false}"
+        },
+        {
+          "line": 5177,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 2, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 726, \"first_index\": 5961, \"end_index\": 5969, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 32, \"remaining\": 0, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5178,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 726 stream step0 wait 0 ms compute 189 ms"
+        },
+        {
+          "line": 5179,
+          "text": "[PromptLookahead][v-20261107-044355-f82c9615] stage=727 command=1793998262807731514 phase=1 sha1=bc4b38367d10a70483834806988f47ba102d9779"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5173,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:03] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5174,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 726 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5175,
+          "text": "[FypCadence] {\"stage\": 726, \"first_frame\": 5961, \"frames\": 8, \"pending\": [2, 2, 2]}"
+        },
+        {
+          "line": 5176,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 131, \"command_id\": \"1793998262807731514\", \"stage_index\": 726, \"first_index\": 5961, \"end_index\": 5969, \"terminal\": false}"
+        },
+        {
+          "line": 5177,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 2, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 726, \"first_index\": 5961, \"end_index\": 5969, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 32, \"remaining\": 0, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5178,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 726 stream step0 wait 0 ms compute 189 ms"
+        },
+        {
+          "line": 5179,
+          "text": "[PromptLookahead][v-20261107-044355-f82c9615] stage=727 command=1793998262807731514 phase=1 sha1=bc4b38367d10a70483834806988f47ba102d9779"
+        },
+        {
+          "line": 5180,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:04] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5175,
+          "text": "[FypCadence] {\"stage\": 726, \"first_frame\": 5961, \"frames\": 8, \"pending\": [2, 2, 2]}"
+        },
+        {
+          "line": 5176,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 131, \"command_id\": \"1793998262807731514\", \"stage_index\": 726, \"first_index\": 5961, \"end_index\": 5969, \"terminal\": false}"
+        },
+        {
+          "line": 5177,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 0, \"latent_count\": 2, \"prompt_sha1\": \"a4b934b8696c796492d521d09ded79b0e8e3cce6\", \"terminal\": false, \"stage_index\": 726, \"first_index\": 5961, \"end_index\": 5969, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\", \"frame_budget\": {\"kind\": \"phase\", \"requested\": 32, \"emitted\": 32, \"remaining\": 0, \"overshoot\": 0, \"unit\": 16}}"
+        },
+        {
+          "line": 5178,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 726 stream step0 wait 0 ms compute 189 ms"
+        },
+        {
+          "line": 5179,
+          "text": "[PromptLookahead][v-20261107-044355-f82c9615] stage=727 command=1793998262807731514 phase=1 sha1=bc4b38367d10a70483834806988f47ba102d9779"
+        },
+        {
+          "line": 5180,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:04] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5181,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:04] \"\u001b[35m\u001b[1mPOST /api/runs/v-20261107-044355-f82c9615/chunk-burst HTTP/1.1\u001b[0m\" 202 -"
+        },
+        {
+          "line": 5182,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:04] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5183,
+          "text": "[FypProducerPhase] {\"index\": 727, \"frames\": 8, \"device\": \"cuda:1\", \"journal_capture_ms\": 36.93167492747307, \"configure_enqueue_ms\": 0.05279667675495148, \"decoder_gate_wait_ms\": 0.0032801181077957153, \"model_and_existing_sync_ms\": 178.06485667824745, \"total_ms\": 215.05260840058327}"
+        },
+        {
+          "line": 5184,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 727 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5185,
+          "text": "[FypCadence] {\"stage\": 727, \"first_frame\": 5969, \"frames\": 8, \"pending\": [2, 2]}"
+        },
+        {
+          "line": 5186,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 727 prompt -> Continue naturally from the current pose. If a hand or arm is raised, smoothly f (lookahead=True event=revert)"
+        },
+        {
+          "line": 5187,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 132, \"command_id\": \"1793998262807731514\", \"stage_index\": 727, \"first_index\": 5969, \"end_index\": 5977, \"terminal\": true}"
+        },
+        {
+          "line": 5188,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 1, \"latent_count\": 2, \"prompt_sha1\": \"bc4b38367d10a70483834806988f47ba102d9779\", \"terminal\": true, \"stage_index\": 727, \"first_index\": 5969, \"end_index\": 5977, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\"}"
+        },
+        {
+          "line": 5189,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:04] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5190,
+          "text": "[LatencyProbe] {\"pipeline_vae_transfer\": 0.4720836877822876, \"pipeline_vae_sr\": 0.5164220929145813, \"vae_decode\": 36.99497692286968, \"stream_audio_encode\": 13.954084366559982, \"stream_audio_wait\": 16.15355536341667, \"jpeg_encode\": 54.93743158876896, \"wan_stage_726_step_1\": 216.65854007005692, \"run_id\": \"v-20261107-044355-f82c9615\", \"stage\": 726, \"wan_compiled\": true}"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AT\\private-diagnostics\\liveact.log",
+      "sha256": "840fabdb779ad8b8502ade77686adc867c1f5f32caa0eb2d9ef774f48c5e60e8",
+      "raw_LF_lines": [
+        {
+          "line": 5184,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 727 runtime chunk burst [2, 2] turn=3"
+        },
+        {
+          "line": 5185,
+          "text": "[FypCadence] {\"stage\": 727, \"first_frame\": 5969, \"frames\": 8, \"pending\": [2, 2]}"
+        },
+        {
+          "line": 5186,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 727 prompt -> Continue naturally from the current pose. If a hand or arm is raised, smoothly f (lookahead=True event=revert)"
+        },
+        {
+          "line": 5187,
+          "text": "[FypPromptStateMemory] {\"event\": \"published\", \"run\": \"v-20261107-044355-f82c9615\", \"owner_thread\": 140349992335040, \"sequence\": 132, \"command_id\": \"1793998262807731514\", \"stage_index\": 727, \"first_index\": 5969, \"end_index\": 5977, \"terminal\": true}"
+        },
+        {
+          "line": 5188,
+          "text": "[ActionPlan][v-20261107-044355-f82c9615] {\"command_id\": \"1793998262807731514\", \"phase\": 1, \"latent_count\": 2, \"prompt_sha1\": \"bc4b38367d10a70483834806988f47ba102d9779\", \"terminal\": true, \"stage_index\": 727, \"first_index\": 5969, \"end_index\": 5977, \"prefetched\": true, \"relocation_version\": 1, \"relocation_status\": \"\"}"
+        },
+        {
+          "line": 5189,
+          "text": "INFO:werkzeug:127.0.0.1 - - [07/Nov/2026 04:51:04] \"GET /api/runs/v-20261107-044355-f82c9615/prompt-plan HTTP/1.1\" 200 -"
+        },
+        {
+          "line": 5190,
+          "text": "[LatencyProbe] {\"pipeline_vae_transfer\": 0.4720836877822876, \"pipeline_vae_sr\": 0.5164220929145813, \"vae_decode\": 36.99497692286968, \"stream_audio_encode\": 13.954084366559982, \"stream_audio_wait\": 16.15355536341667, \"jpeg_encode\": 54.93743158876896, \"wan_stage_726_step_1\": 216.65854007005692, \"run_id\": \"v-20261107-044355-f82c9615\", \"stage\": 726, \"wan_compiled\": true}"
+        },
+        {
+          "line": 5191,
+          "text": "[Generate][v-20261107-044355-f82c9615] stage 727 stream step0 wait 0 ms compute 215 ms"
+        }
+      ]
+    }
+  ],
+  "source_advance_includes_normal_50ms": true,
+  "intermediate_indices": 16,
+  "scope": "Actual emission generation0 to11; worker listen_window generation is a separate field. Offer commits5921/preferred5922; inspect common safe history and ACK in raw worker occurrence. No natural-tail start at this cut, no replay of already-played prefix allowed."
+}

@@ -1,0 +1,1425 @@
+{
+  "job": "806698",
+  "baseline": "AT",
+  "candidate": "AU",
+  "accepted": false,
+  "state": "COMPLETED",
+  "node": "ACD1-64",
+  "start_beijing": "2026-11-07T04:20:50+08:00",
+  "end_beijing": "2026-11-07T05:09:19+08:00",
+  "elapsed_seconds": 2909,
+  "actual_cost_cny": "5.818000",
+  "settled_once": true,
+  "gpu_released": true,
+  "repair_queue_empty": true,
+  "all_six_children_reaped": true,
+  "files_sha_verified": 99,
+  "archive_sha256": "dcd4c824ea927ef90b3312d6f3a339a8aa369171294c698a2853f57f5af79e6a",
+  "budget": {
+    "settled_cny": "368.652675",
+    "other_reserved_cny": "39.600000",
+    "repair_reserved_cny": "0",
+    "worst_case_cny": "408.252675",
+    "cap_cny": "500",
+    "future_one_qualified_job_worst_case_cny": "422.652675"
+  },
+  "captured_calls": 12,
+  "input_complete": 11,
+  "formal_complete": 5,
+  "formal_pairs": 2,
+  "formal_paired_names": [
+    "pair-1",
+    "pair-3"
+  ],
+  "holdout_pairs": 2,
+  "warmups": 2,
+  "excluded_pair": "pair-2",
+  "failed_call": "AU pair-2",
+  "input_audit": "input-sequence-audit.json",
+  "scoped_summary": {
+    "AT": {
+      "formal": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.488,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.6225,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.447,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.5229999999999997,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.569,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.5645,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 3.583,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.7285,
+          "n": 2
+        },
+        "call_names": [
+          "pair-1",
+          "pair-3"
+        ],
+        "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+      },
+      "formal_complete_descriptive": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.5295,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.6565000000000003,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.209,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.305,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.5285,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.559,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.685,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.831,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Individual complete formal calls; not paired-equivalent across arms."
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.5084999999999997,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.6235,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.3514999999999997,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.4524999999999997,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5475000000000001,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.49,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.9065000000000003,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.0540000000000003,
+          "n": 2
+        },
+        "call_names": [
+          "stress-early",
+          "stress-late"
+        ]
+      },
+      "warmup": {
+        "calls": 1,
+        "complete": 1,
+        "ordinary_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "ordinary_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "stop_old_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "old_picture_replaced": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_picture": {
+          "median_s": null,
+          "n": 0
+        }
+      },
+      "failed_or_incomplete": [],
+      "formal_captured": 3
+    },
+    "AU": {
+      "formal": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 4.3615,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 4.522,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.9130000000000003,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 3.0475000000000003,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.589,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.6145,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 4.071,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 4.2620000000000005,
+          "n": 2
+        },
+        "call_names": [
+          "pair-1",
+          "pair-3"
+        ],
+        "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+      },
+      "formal_complete_descriptive": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 4.3615,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 4.522,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.9130000000000003,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 3.0475000000000003,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.589,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.6145,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 4.071,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 4.2620000000000005,
+          "n": 2
+        },
+        "call_names": [
+          "pair-1",
+          "pair-3"
+        ],
+        "scope": "Individual complete formal calls; not paired-equivalent across arms."
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 3.5300000000000002,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 3.681,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.4695,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.6305,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.489,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.8890000000000002,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.0365,
+          "n": 2
+        },
+        "call_names": [
+          "stress-early",
+          "stress-late"
+        ]
+      },
+      "warmup": {
+        "calls": 1,
+        "complete": 1,
+        "ordinary_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "ordinary_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "stop_old_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "old_picture_replaced": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_picture": {
+          "median_s": null,
+          "n": 0
+        }
+      },
+      "failed_or_incomplete": [
+        "pair-2"
+      ],
+      "formal_captured": 3
+    }
+  },
+  "formal_interrupt_display_hold_ms": {
+    "AT": [
+      683.3,
+      849.9
+    ],
+    "AU": [
+      616.7,
+      566.6
+    ]
+  },
+  "whole_call_audit": "full-call-audit.json",
+  "known_source_advances_at_least_500ms": [
+    {
+      "arm": "AT",
+      "phase": "stress-early",
+      "start_ms": 36820.0,
+      "end_ms": 37603.3,
+      "display_gap_ms": 783.3,
+      "callback_gap_ms": 783.2,
+      "source_advance_ms": 850.0,
+      "source_indices": [
+        5920,
+        5937
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 773.336,
+      "crossed_boundaries": []
+    }
+  ],
+  "unknown_frames": 4,
+  "terminal_callback_gaps": 1,
+  "terminal_failure": "terminal-failure-proof.json",
+  "counterexamples": [
+    {
+      "arm": "AT",
+      "phase": "warmup",
+      "start_ms": 9235.5,
+      "end_ms": 11068.7,
+      "display_gap_ms": 1833.2,
+      "callback_gap_ms": 1833.3,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        504,
+        505
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": false,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 1835.132,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-1",
+      "start_ms": 36850.3,
+      "end_ms": 37533.6,
+      "display_gap_ms": 683.3,
+      "callback_gap_ms": 683.3,
+      "source_advance_ms": 150.0,
+      "source_indices": [
+        1358,
+        1361
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 663.922,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-1",
+      "start_ms": 52699.7,
+      "end_ms": 53416.3,
+      "display_gap_ms": 716.6,
+      "callback_gap_ms": 716.6,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        1664,
+        1665
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": false,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 714.837,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-2",
+      "start_ms": 34365.9,
+      "end_ms": 35132.5,
+      "display_gap_ms": 766.6,
+      "callback_gap_ms": 766.7,
+      "source_advance_ms": 200.0,
+      "source_indices": [
+        2869,
+        2873
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 761.238,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-3",
+      "start_ms": 35641.3,
+      "end_ms": 36491.2,
+      "display_gap_ms": 849.9,
+      "callback_gap_ms": 849.9,
+      "source_advance_ms": 150.0,
+      "source_indices": [
+        4382,
+        4385
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 832.082,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "stress-early",
+      "start_ms": 36820.0,
+      "end_ms": 37603.3,
+      "display_gap_ms": 783.3,
+      "callback_gap_ms": 783.2,
+      "source_advance_ms": 850.0,
+      "source_indices": [
+        5920,
+        5937
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 773.336,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "stress-late",
+      "start_ms": 37995.9,
+      "end_ms": 38562.5,
+      "display_gap_ms": 566.6,
+      "callback_gap_ms": 566.6,
+      "source_advance_ms": 150.0,
+      "source_indices": [
+        7558,
+        7561
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 555.771,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "pair-1",
+      "start_ms": 39884.7,
+      "end_ms": 40501.4,
+      "display_gap_ms": 616.7,
+      "callback_gap_ms": 616.7,
+      "source_advance_ms": 150.0,
+      "source_indices": [
+        1286,
+        1289
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 599.284,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "pair-1",
+      "start_ms": 47751.1,
+      "end_ms": 48834.4,
+      "display_gap_ms": 1083.3,
+      "callback_gap_ms": 1083.4,
+      "source_advance_ms": 100.0,
+      "source_indices": [
+        1432,
+        1434
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": false,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 1077.297,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "pair-2",
+      "start_ms": 33186.4,
+      "end_ms": 34236.5,
+      "display_gap_ms": 1050.1,
+      "callback_gap_ms": 1049.9,
+      "source_advance_ms": null,
+      "source_indices": [
+        2794,
+        null
+      ],
+      "identities_known": [
+        true,
+        false
+      ],
+      "same_run": false,
+      "generation_changed": null,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": null,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "pair-2",
+      "start_ms": 38103.0,
+      "end_ms": 39036.2,
+      "display_gap_ms": 933.2,
+      "callback_gap_ms": 933.2,
+      "source_advance_ms": null,
+      "source_indices": [
+        2859,
+        null
+      ],
+      "identities_known": [
+        true,
+        false
+      ],
+      "same_run": false,
+      "generation_changed": null,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": null,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "pair-3",
+      "start_ms": 41513.8,
+      "end_ms": 42080.4,
+      "display_gap_ms": 566.6,
+      "callback_gap_ms": 566.6,
+      "source_advance_ms": 150.0,
+      "source_indices": [
+        5126,
+        5129
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 564.766,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "stress-early",
+      "start_ms": 37990.8,
+      "end_ms": 38757.4,
+      "display_gap_ms": 766.6,
+      "callback_gap_ms": 766.6,
+      "source_advance_ms": 100.0,
+      "source_indices": [
+        6711,
+        6713
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 752.594,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "stress-late",
+      "start_ms": 40221.6,
+      "end_ms": 40821.7,
+      "display_gap_ms": 600.1,
+      "callback_gap_ms": 600.0,
+      "source_advance_ms": 250.0,
+      "source_indices": [
+        8372,
+        8377
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 616.076,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AU",
+      "phase": "stress-late",
+      "start_ms": 72803.7,
+      "end_ms": 75320.3,
+      "display_gap_ms": 2516.6,
+      "callback_gap_ms": 2516.5,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        9016,
+        9017
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": false,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 2539.45,
+      "crossed_boundaries": []
+    }
+  ],
+  "ordinary_pcm": {
+    "AT_enabled": false,
+    "AU_waits": 14,
+    "AU_complete": 13,
+    "AU_failure_wait": 6,
+    "failed_session_emitted": 81,
+    "failed_last": 2874,
+    "proof": "ordinary-pcm-proof.json",
+    "exact_GPU_PCM_content_observed": false,
+    "short_force_flush_branch": "untriggered/unverified",
+    "scope": "Actual wait/admit/original begin/reserve counts and ownership; GPU byte counts match, content not directly dumped. Failed wait bounded by run_switch, not next reused run/generation."
+  },
+  "natural_tail": {
+    "records": [
+      {
+        "arm": "AT",
+        "occurrence": 1,
+        "run": "v-20261107-044355-f82c9615",
+        "generation": 0,
+        "first": 3900,
+        "last": 3900,
+        "emitted_indices": [
+          3900
+        ],
+        "elapsed_ms": 53.42768,
+        "exact_terminal_native": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9890514649555943,
+            "run": "v-20261107-044355-f82c9615",
+            "index": 3900,
+            "pts_ms": 195000,
+            "rtp_timestamp": 1075599089
+          }
+        ],
+        "first_later_native_at_or_above_terminal": {
+          "raw_LF": 22945,
+          "stage": "video_presented",
+          "mono_ns": 9890514649555943,
+          "run": "v-20261107-044355-f82c9615",
+          "index": 3900,
+          "pts_ms": 195000,
+          "rtp_timestamp": 1075599089
+        },
+        "browser": [
+          {
+            "phase": "pair-3",
+            "browser_ms": 12070.3,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9890514622106822,
+              "turn": "99efca25ebc6:1",
+              "generation": 0,
+              "run": "v-20261107-044355-f82c9615",
+              "index": 3900,
+              "source_pts_ms": 195000.0,
+              "rtp_pts": 993600,
+              "buffered": 21,
+              "mode": "sync"
+            }
+          }
+        ],
+        "scope": "drained proves send only. Later feedback is never substituted as exact terminal feedback. Browser exact mapping is separate from physical presentation."
+      },
+      {
+        "arm": "AU",
+        "occurrence": 1,
+        "run": "v-20261107-045947-ae7126ba",
+        "generation": 2,
+        "first": 805,
+        "last": 806,
+        "emitted_indices": [
+          805,
+          806
+        ],
+        "elapsed_ms": 129.038324,
+        "exact_terminal_native": [],
+        "first_later_native_at_or_above_terminal": {
+          "raw_LF": 3910,
+          "stage": "video_presented",
+          "mono_ns": 9891290286083726,
+          "run": "v-20261107-045947-ae7126ba",
+          "index": 808,
+          "pts_ms": 40400,
+          "rtp_timestamp": 2477194118
+        },
+        "browser": [
+          {
+            "phase": "pair-1",
+            "browser_ms": 16416.6,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891290021142968,
+              "turn": "31122ff9536a:2",
+              "generation": 2,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 805,
+              "source_pts_ms": 40250.0,
+              "rtp_pts": 1375200,
+              "buffered": 20,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "pair-1",
+            "browser_ms": 16466.6,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891290072790207,
+              "turn": "31122ff9536a:2",
+              "generation": 2,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 806,
+              "source_pts_ms": 40300.0,
+              "rtp_pts": 1378800,
+              "buffered": 19,
+              "mode": "sync"
+            }
+          }
+        ],
+        "scope": "drained proves send only. Later feedback is never substituted as exact terminal feedback. Browser exact mapping is separate from physical presentation."
+      },
+      {
+        "arm": "AU",
+        "occurrence": 2,
+        "run": "v-20261107-045947-ae7126ba",
+        "generation": 0,
+        "first": 6183,
+        "last": 6185,
+        "emitted_indices": [
+          6183,
+          6184,
+          6185
+        ],
+        "elapsed_ms": 196.210104,
+        "exact_terminal_native": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9891540477390277,
+            "run": "v-20261107-045947-ae7126ba",
+            "index": 6185,
+            "pts_ms": 309250,
+            "rtp_timestamp": 3629322609
+          }
+        ],
+        "first_later_native_at_or_above_terminal": {
+          "raw_LF": 29831,
+          "stage": "video_presented",
+          "mono_ns": 9891540477390277,
+          "run": "v-20261107-045947-ae7126ba",
+          "index": 6185,
+          "pts_ms": 309250,
+          "rtp_timestamp": 3629322609
+        },
+        "browser": [
+          {
+            "phase": "stress-early",
+            "browser_ms": 12117.6,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891540319252669,
+              "turn": "463bb9a973b6:1",
+              "generation": 0,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6183,
+              "source_pts_ms": 309150.0,
+              "rtp_pts": 999000,
+              "buffered": 18,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "stress-early",
+            "browser_ms": 12167.5,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891540369269312,
+              "turn": "463bb9a973b6:1",
+              "generation": 0,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6184,
+              "source_pts_ms": 309200.0,
+              "rtp_pts": 1002600,
+              "buffered": 17,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "stress-early",
+            "browser_ms": 12200.9,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891540419329198,
+              "turn": "463bb9a973b6:1",
+              "generation": 0,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6185,
+              "source_pts_ms": 309250.0,
+              "rtp_pts": 1008000,
+              "buffered": 16,
+              "mode": "sync"
+            }
+          }
+        ],
+        "scope": "drained proves send only. Later feedback is never substituted as exact terminal feedback. Browser exact mapping is separate from physical presentation."
+      },
+      {
+        "arm": "AU",
+        "occurrence": 3,
+        "run": "v-20261107-045947-ae7126ba",
+        "generation": 0,
+        "first": 7823,
+        "last": 7825,
+        "emitted_indices": [
+          7823,
+          7824,
+          7825
+        ],
+        "elapsed_ms": 196.872725,
+        "exact_terminal_native": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9891621913086265,
+            "run": "v-20261107-045947-ae7126ba",
+            "index": 7825,
+            "pts_ms": 391250,
+            "rtp_timestamp": 2257375891
+          }
+        ],
+        "first_later_native_at_or_above_terminal": {
+          "raw_LF": 40494,
+          "stage": "video_presented",
+          "mono_ns": 9891621913086265,
+          "run": "v-20261107-045947-ae7126ba",
+          "index": 7825,
+          "pts_ms": 391250,
+          "rtp_timestamp": 2257375891
+        },
+        "browser": [
+          {
+            "phase": "stress-late",
+            "browser_ms": 13253.7,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891621754894262,
+              "turn": "0562e95a6795:1",
+              "generation": 0,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 7823,
+              "source_pts_ms": 391150.0,
+              "rtp_pts": 1103400,
+              "buffered": 18,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "stress-late",
+            "browser_ms": 13320.4,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891621804883262,
+              "turn": "0562e95a6795:1",
+              "generation": 0,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 7824,
+              "source_pts_ms": 391200.0,
+              "rtp_pts": 1108800,
+              "buffered": 17,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "stress-late",
+            "browser_ms": 13353.7,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891621855266358,
+              "turn": "0562e95a6795:1",
+              "generation": 0,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 7825,
+              "source_pts_ms": 391250.0,
+              "rtp_pts": 1112400,
+              "buffered": 24,
+              "mode": "sync"
+            }
+          }
+        ],
+        "scope": "drained proves send only. Later feedback is never substituted as exact terminal feedback. Browser exact mapping is separate from physical presentation."
+      },
+      {
+        "arm": "AU",
+        "occurrence": 4,
+        "run": "v-20261107-045947-ae7126ba",
+        "generation": 11,
+        "first": 9228,
+        "last": 9228,
+        "emitted_indices": [
+          9228
+        ],
+        "elapsed_ms": 71.703023,
+        "exact_terminal_native": [],
+        "first_later_native_at_or_above_terminal": {
+          "raw_LF": 50270,
+          "stage": "video_presented",
+          "mono_ns": 9891694917346140,
+          "run": "v-20261107-045947-ae7126ba",
+          "index": 9229,
+          "pts_ms": 461450,
+          "rtp_timestamp": 2263947691
+        },
+        "browser": [
+          {
+            "phase": "stress-late",
+            "browser_ms": 86334.2,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9891694813060877,
+              "turn": "0562e95a6795:4",
+              "generation": 11,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 9228,
+              "source_pts_ms": 461400.0,
+              "rtp_pts": 7678800,
+              "buffered": 77,
+              "mode": "sync"
+            }
+          }
+        ],
+        "scope": "drained proves send only. Later feedback is never substituted as exact terminal feedback. Browser exact mapping is separate from physical presentation."
+      }
+    ],
+    "scope": "Raw occurrence, run and generation order. A missing exact native endpoint remains missing; only independently mapped browser frames are exact."
+  },
+  "owned_presented": {
+    "AT": {
+      "gate_starts": [
+        {
+          "stage": "fyp_owned_presented_gate_start",
+          "mono_ns": 9890615841629463,
+          "run": "v-20261107-044355-f82c9615",
+          "command_id": "1793998262807731514",
+          "generation": 11,
+          "after_mono": 9890615.841623737,
+          "floor": 5920
+        }
+      ],
+      "completion_records": [
+        {
+          "complete": {
+            "stage": "fyp_owned_release_complete",
+            "mono_ns": 9890618525678872,
+            "run": "v-20261107-044355-f82c9615",
+            "command_id": "1793998262807731514",
+            "end_index": 5977,
+            "presented_index": 5977,
+            "presented_pts": 298.85,
+            "presented_observed_mono": 9890618.461267076,
+            "generation": 11,
+            "drawn_index": 5979,
+            "generated_frames": 6001,
+            "terminal_last_frame": 5976,
+            "gate": "native-presented-v1"
+          },
+          "gate_starts": [
+            {
+              "stage": "fyp_owned_presented_gate_start",
+              "mono_ns": 9890615841629463,
+              "run": "v-20261107-044355-f82c9615",
+              "command_id": "1793998262807731514",
+              "generation": 11,
+              "after_mono": 9890615.841623737,
+              "floor": 5920
+            }
+          ],
+          "last_feedback_before_complete": [
+            {
+              "stage": "video_presented",
+              "mono_ns": 9890618461271407,
+              "run": "v-20261107-044355-f82c9615",
+              "index": 5977,
+              "pts_ms": 298850,
+              "rtp_timestamp": 1932248027
+            }
+          ],
+          "first_terminal_feedback_after_complete": [
+            {
+              "stage": "video_presented",
+              "mono_ns": 9890618562114750,
+              "run": "v-20261107-044355-f82c9615",
+              "index": 5979,
+              "pts_ms": 298950,
+              "rtp_timestamp": 1932257027
+            }
+          ],
+          "strict_feedback_matches": [
+            {
+              "stage": "video_presented",
+              "mono_ns": 9890618461271407,
+              "run": "v-20261107-044355-f82c9615",
+              "index": 5977,
+              "pts_ms": 298850,
+              "rtp_timestamp": 1932248027
+            }
+          ],
+          "emission_matches": [
+            {
+              "stage": "emitted",
+              "mono_ns": 9890618407773855,
+              "turn": null,
+              "generation": 11,
+              "run": "v-20261107-044355-f82c9615",
+              "index": 5977,
+              "source_pts_ms": 298850.0,
+              "rtp_pts": 3519000,
+              "buffered": 24,
+              "mode": "listen"
+            }
+          ],
+          "problems": [],
+          "strictly_observed": true
+        }
+      ],
+      "branch_triggered": true,
+      "all_strict_completions_observed": true,
+      "uncompleted_gates": [],
+      "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AT and AU retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+    },
+    "AU": {
+      "gate_starts": [
+        {
+          "stage": "fyp_owned_presented_gate_start",
+          "mono_ns": 9891566881466021,
+          "run": "v-20261107-045947-ae7126ba",
+          "command_id": "1793999213830388934",
+          "generation": 9,
+          "after_mono": 9891566.88145848,
+          "floor": 6711
+        }
+      ],
+      "completion_records": [
+        {
+          "complete": {
+            "stage": "fyp_owned_release_complete",
+            "mono_ns": 9891569543045402,
+            "run": "v-20261107-045947-ae7126ba",
+            "command_id": "1793999213830388934",
+            "end_index": 6753,
+            "presented_index": 6753,
+            "presented_pts": 337.65,
+            "presented_observed_mono": 9891569.47826433,
+            "generation": 9,
+            "drawn_index": 6755,
+            "generated_frames": 6785,
+            "terminal_last_frame": 6752,
+            "gate": "native-presented-v1"
+          },
+          "gate_starts": [
+            {
+              "stage": "fyp_owned_presented_gate_start",
+              "mono_ns": 9891566881466021,
+              "run": "v-20261107-045947-ae7126ba",
+              "command_id": "1793999213830388934",
+              "generation": 9,
+              "after_mono": 9891566.88145848,
+              "floor": 6711
+            }
+          ],
+          "last_feedback_before_complete": [
+            {
+              "stage": "video_presented",
+              "mono_ns": 9891569478270433,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6753,
+              "pts_ms": 337650,
+              "rtp_timestamp": 3631932609
+            }
+          ],
+          "first_terminal_feedback_after_complete": [
+            {
+              "stage": "video_presented",
+              "mono_ns": 9891569585415556,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6755,
+              "pts_ms": 337750,
+              "rtp_timestamp": 3631941609
+            }
+          ],
+          "strict_feedback_matches": [
+            {
+              "stage": "video_presented",
+              "mono_ns": 9891569478270433,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6753,
+              "pts_ms": 337650,
+              "rtp_timestamp": 3631932609
+            }
+          ],
+          "emission_matches": [
+            {
+              "stage": "emitted",
+              "mono_ns": 9891569421763376,
+              "turn": null,
+              "generation": 9,
+              "run": "v-20261107-045947-ae7126ba",
+              "index": 6753,
+              "source_pts_ms": 337650.0,
+              "rtp_pts": 3618000,
+              "buffered": 24,
+              "mode": "listen"
+            }
+          ],
+          "problems": [],
+          "strictly_observed": true
+        }
+      ],
+      "branch_triggered": true,
+      "all_strict_completions_observed": true,
+      "uncompleted_gates": [],
+      "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AT and AU retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+    }
+  },
+  "runtime": {
+    "arms": {
+      "AT": {
+        "gpu_tests": 374,
+        "accepted_ACKs": 14,
+        "both_owners_before_ACK": true,
+        "prime_count": 5,
+        "prime_appended_samples": [
+          9600,
+          19200,
+          19200,
+          9600,
+          19200
+        ],
+        "first_window_wait_ms": [
+          48.987615,
+          46.553159,
+          30.550228,
+          45.941173,
+          52.665969
+        ],
+        "VAD_sessions": 6,
+        "VAD_frames": 4821,
+        "max_native": 1,
+        "max_input": 1,
+        "input_cap": 8,
+        "max_native_ms": 7.727695629000664,
+        "actual_threads_exited": true,
+        "reset_count": 0,
+        "reset_cancel_concurrency_branches": "untriggered GPU / CPU negatives retained",
+        "memory_publications": 184,
+        "terminals": 32,
+        "memory_errors": [],
+        "http409": [],
+        "segments": {
+          "capture_rows": 161,
+          "segmented_rows": 161,
+          "owners": [
+            "cuda:0",
+            "cuda:1"
+          ],
+          "violations": [],
+          "observed_candidate_active": true,
+          "max_allocate_ms": 1997.5127391517162,
+          "max_copy_enqueue_ms": 190.37406146526337,
+          "max_capture_ms": 2134.3252640217543,
+          "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+        },
+        "allocator": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793997240.4233322
+        }
+      },
+      "AU": {
+        "gpu_tests": 374,
+        "accepted_ACKs": 11,
+        "both_owners_before_ACK": true,
+        "prime_count": 4,
+        "prime_appended_samples": [
+          19200,
+          19200,
+          19200,
+          19200
+        ],
+        "first_window_wait_ms": [
+          44.828277,
+          47.448561,
+          46.755714,
+          59.895529
+        ],
+        "VAD_sessions": 6,
+        "VAD_frames": 4665,
+        "max_native": 1,
+        "max_input": 1,
+        "input_cap": 8,
+        "max_native_ms": 562.3854827135801,
+        "actual_threads_exited": true,
+        "reset_count": 0,
+        "reset_cancel_concurrency_branches": "untriggered GPU / CPU negatives retained",
+        "memory_publications": 189,
+        "terminals": 34,
+        "memory_errors": [],
+        "http409": [],
+        "segments": {
+          "capture_rows": 174,
+          "segmented_rows": 174,
+          "owners": [
+            "cuda:0",
+            "cuda:1"
+          ],
+          "violations": [],
+          "observed_candidate_active": true,
+          "max_allocate_ms": 1747.9886543005705,
+          "max_copy_enqueue_ms": 241.38780683279037,
+          "max_capture_ms": 1862.0736133307219,
+          "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+        },
+        "allocator": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793998429.4984562
+        }
+      }
+    },
+    "limits": {
+      "idle_pool_GiB": 8,
+      "combined_GiB": 32,
+      "per_GPU_history_GiB": 16,
+      "driver_free_GiB": 10,
+      "source_frames": 128,
+      "entries": 32,
+      "host_segment_latents": 2
+    },
+    "scope": "Existing detailed pool/history/frame/publication proofs and both exact GPU KV/scale suites remain required. Segment count alone is not exact endpoint proof; copy enqueue is not DMA completion; model/existing_sync includes queued work. GET metadata not directly persisted."
+  },
+  "startup": "startup-runtime-proof.json",
+  "event_loop_evidence": "event-loop-evidence.json",
+  "review": {
+    "blind_observations": "blind-observations.json",
+    "blind_sha256": "9ab3533f9915b8d14c95a7eb484c78a2901f0377d4b86e2cc828a9f07671952a",
+    "anonymous_images_actually_viewed": 27,
+    "dense_images_actually_viewed": 6,
+    "natural_tail_images_actually_viewed": 5,
+    "scope": "Sampled anonymous full interruption/recovery and15s tail or entire failed recording, then dense and natural-tail cards. No independent human full-speed AV or physical microphone/speaker/display acceptance.",
+    "paired_chapters": 12,
+    "paired_frames": 2669,
+    "fps": 25,
+    "paired_seconds": 106.76,
+    "PCM_join_max_offset_ms": 0,
+    "full_counterexample_videos": 7,
+    "all_full_decodes_passed": true,
+    "voiced_min_correlation": 0.999717526875669,
+    "source_export_offsets_ms": [
+      21.333333333333332
+    ],
+    "audio_scope": "Four temporal samples per full recording. AT warmup near-silence RMS1e-6 has unreliable-132.29ms correlation estimate retained; failed AU pair2 latter quarters silent. Not exhaustive full-film offset measurement."
+  },
+  "next": {
+    "state": "independent_candidate_investigation",
+    "candidate_implemented": false,
+    "CPU_qualified": false,
+    "GPU_job": null,
+    "priority": "Investigate original reserve starvation using exact failed-session trace; history-stage forward cut and all other waits remain separate."
+  },
+  "limitations": [
+    "Fixed group order and different replies do not establish overall improvement.",
+    "AU pair2 legal input prefix is a failure, never a full pair or recovery.",
+    "Unknown3 AU pair2 plus1 AU pair3 remain unknown, no nearest RTP join.",
+    "Drained proves sending, not presentation; AU endpoints806 and9228 lack exact native records, later808/9229 separate.",
+    "Each arm strict-owned32+8 completed at feedback5977/6753, one beyond required5976/6752; not exact required-endpoint feedback.",
+    "VAD reset/cancel/concurrency>1 untriggered GPU.",
+    "GET metadata and actual process environment dump absent.",
+    "copy enqueue is not DMA completion; model/existing_sync includes queueing; single stack is not whole-lag causality.",
+    "All startup and inference warnings remain."
+  ],
+  "updated_epoch": 1794002919.9474256
+}
