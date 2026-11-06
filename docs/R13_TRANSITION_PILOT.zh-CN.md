@@ -577,3 +577,5 @@ AT早插话一例32+8帧严格complete：command1793988572821130060、generation
 下一步独立候选调查普通开口等待首PCM，保留reserve、归属、终态、动作长度、精确KV／scale与全部内存上限；历史阶段前跳和其他等待单独保留。本次发布时尚无下一候选实现、CPU资格或GPU提交。
 
 [AS-AT-full.mp4](../assets/demos/r13-natural-tail-AS-AT-full.mp4) · [AS-AT-right.mp4](../assets/demos/r13-natural-tail-AS-AT-right.mp4) · [AS-pair-1-full.mp4](../assets/demos/r13-natural-tail-AS-pair-1-full.mp4) · [AS-stress-early-full.mp4](../assets/demos/r13-natural-tail-AS-stress-early-full.mp4) · [AT-warmup-full.mp4](../assets/demos/r13-natural-tail-AT-warmup-full.mp4) · [AT-pair-1-full.mp4](../assets/demos/r13-natural-tail-AT-pair-1-full.mp4) · [AT-pair-3-full.mp4](../assets/demos/r13-natural-tail-AT-pair-3-full.mp4) · [AT-stress-early-full.mp4](../assets/demos/r13-natural-tail-AT-stress-early-full.mp4)
+
+805924 比较片标题纠正：AS 是严格已呈现释放门限基线，AT 增加自然尾部逐帧发送。此前沿用的 VAD/已播门限名称错误。15 章节、3375 帧、源锚点、时长及双声轨 PCM 字节均不变，精确拼接偏移仍为 0ms。原片保留于提交 69950562 和本地 label-original-AS-AT 目录。
