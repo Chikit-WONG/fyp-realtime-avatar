@@ -545,6 +545,8 @@ AS自然结束handoff时audio endpoint／lip_until116.25秒，最后发送画面
 [AR-AS-full](../assets/demos/r13-presented-release-AR-AS-full.mp4) · [AR-AS-right](../assets/demos/r13-presented-release-AR-AS-right.mp4) · [AR-warmup-full](../assets/demos/r13-presented-release-AR-warmup-full.mp4) · [AR-stress-late-full](../assets/demos/r13-presented-release-AR-stress-late-full.mp4) · [AS-pair-1-full](../assets/demos/r13-presented-release-AS-pair-1-full.mp4) · [AS-pair-2-full](../assets/demos/r13-presented-release-AS-pair-2-full.mp4) · [AR-stress-early-full](../assets/demos/r13-presented-release-AR-stress-early-full.mp4) · [AS-stress-early-full](../assets/demos/r13-presented-release-AS-stress-early-full.mp4)
 
 
+**历史提交快照，以下805924终态结果取代该时点状态。**
+
 **独立 AS／AT 作业 805924 当前为 PENDING（Priority）。** AT针对805268自然结束时迟到源帧被过滤的精确反例：2289～2324均已生成却未发送。新路径在既有容量内（实际环境60帧）逐帧发送，固定10秒失败关闭，不增加JPEG缓存。音频、worker／VAD／模型、动作时长、原生已呈现接管门限及全部内存和归属检查保持。AS基线11文件与805268逐字节一致，AT只改media-T.py及开关。保留迟到画面可能延长声音结束后的嘴部动作，必须在GPU录像中测量；它不解决所有生成等待或独立的idle-reserve fatal。[当前状态](../benchmark/r13-natural-tail.json)。
 
 新HPC3 CPU资格通过：两版worker各406项（各跳过19项GPU专用），AS网关70项通过／34项AT专用跳过，AT104项通过；35项自然尾帧测试及原31项已呈现门限保留。真实双Conda HTTP、33项VAD并发／reset／close、560帧真实Silero及12次reset／1120次数组精确比对、四通完整合成WebRTC均通过。实际AT媒体recv在注入180ms延迟后逐帧发送120～125，原生浏览器反馈到达125或以后；这证明合成媒体下的机制，不是原GPU故障精确重现、完整数字人／ASR或物理显示验收。独立进程／队列／95模型源码与预算审计通过。累计356.682675元，全部预留54元后最坏410.682675元，低于500元。尚无新GPU结果或媒体。
@@ -552,3 +554,26 @@ AS自然结束handoff时audio endpoint／lip_until116.25秒，最后发送画面
 r1本地显式接管失败和r2容量负例失败均保留。r3仅按实际既有容量构造负例，22个生产revision文件与r2逐字节一致，没有增加生产容量。
 
 [Exact patch](../benchmark/candidates/r13-natural-tail.patch) · [CPU qualification](../benchmark/results/r13-natural-tail-semantic-qualification.json) · [Exact byte proof](../benchmark/results/r13-natural-tail-natural-tail-patch-proof.json)
+
+
+## ASAT自然尾帧实测805924
+
+805924于2026年11月7日北京时间01:20:34～02:11:50在ACD1-64完成，3076秒、6.152元只结算一次；GPU释放、队列空、六子进程回收。99文件及archive SHA2362b09c8566ed049c0d06a4c05f9dffa25e300b704ed3c36527b55dd1e60d07通过。累计362.834675元加其他预留39.60元，最坏402.434675元，本线无活动分配。[终态](../benchmark/results/r13-natural-tail-805924-terminal.json)
+
+12通输入及顺序全部完整：6正式、4早晚、2预热。三对正式插话停AS0.7001～0.7833／AT0.6500～0.7999秒；普通首声中位数2.598／2.579秒（各6）、恢复3.462／4.001秒（各3），可归因取消0.549秒（3）／0.508秒（1）。通知前自然停声不算取消速度。固定组序、不同回答及动作不证明总体改善，早晚及预热另列。[筛选统计](../benchmark/results/r13-natural-tail-805924-summary.json)
+
+整通仍有反例：AT预热400→401停2666.6ms、服务2665.560ms；AT第三正式4381→4393停733.3ms，源前进600ms含正常50ms，11个中间源索引；AS第一正式1501→1505停783.3ms。AT第一正式545→546浏览器停433.3ms、服务49.954ms，随后546→550跨266.7ms。AT早插话第四普通开口6632→6633停500ms。AT第一正式58.5017～59.1350秒停顿发生在第四输入63.4712秒之前，不能误标。本轮无未知身份或终止前无回调，不证明历史故障消失。[整通](../benchmark/results/r13-natural-tail-805924-full-call-audit.json) · [第四输入范围](../benchmark/results/r13-natural-tail-805924-fourth-answer-scope.json)
+
+AT自然尾部两次实际触发：3916单帧及5450～5452三帧，逐帧发送与浏览器精确映射齐全，drain耗时61.834／180.596ms。第一例精确原生终帧3916存在；第二例5452未记录，首先到达的是稍后5453，不能插值补齐。drained只证明发送。0.1秒密集抽帧中这些范围未见明显延长张嘴，不能当成逐帧嘴部分析、全片原速声画或物理显示验收。AS关闭该分支。[顺序](../benchmark/results/r13-natural-tail-805924-natural-tail-proof.json) · [时序范围](../benchmark/results/r13-natural-tail-805924-natural-tail-timing-detail.json)
+
+第三正式前跳属于独立插话边界：已承诺4382要求最低4383，两个owner共同历史点从4377到4393，因此offer选择4393；回到4377会违反已播前缀。发帧代际9→10与worker listen_window不同字段，重复stage532按原始LF次序解释。预热playback_open后约1931ms才收首PCM、约3086ms才释放PCM，包含嘴部就绪与原lead；实际源码已有延迟开口路径，但普通模式可绕过，原日志未直接记录分支选择状态。不能把全部等待归为纯kernel。[前跳](../benchmark/results/r13-natural-tail-805924-AT-pair-3-jump-detail.json) · [预热](../benchmark/results/r13-natural-tail-805924-AT-warmup-opening-detail.json)
+
+AT早插话一例32+8帧严格complete：command1793988572821130060、generation11、exclusive end6017／last6016；原生6017及同代际emitted6017先到，未称精确6016反馈存在。AS本轮未触发该门限。两版GPU各374通过，AS12／AT16接受ACK均在双owner恢复后，各5次prime精确。VAD各六会话5004／4965帧，native／输入峰值1、线程退出；reset／取消／并发>1未触发GPU。内存发布189／194、terminal33／34逐项对应，无409；GET metadata未落盘。register true／8、2-latent分段与原内存上限通过；最大分配1241.863／1575.414ms多在早期，copy入队非DMA完成，model／existing_sync含排队。[运行](../benchmark/results/r13-natural-tail-805924-compact-runtime-proof.json)
+
+7次bootstrap／renderer原始进程查询均空；三个普通项目TTS库及sampling SHA5961ab7388d381b5e82725e13d2c6a2b3824b1fe59d9dd33e8e11f3f2921eb4e与CPU一致，86条speech HTTP200。没有实际环境dump；启动OOM／JIT／listening边界警告保留。节点ACD1-64证据不泛化到全部节点；事件循环采样栈含证书导入、weakref，瞬时栈不代表整段延迟原因。[启动](../benchmark/results/r13-natural-tail-805924-startup-runtime-proof.json)
+
+实际审看23匿名图及6密集图，仅抽帧，不是独立人工全片原速声画或物理实测。15段配对3375帧／25FPS=135秒、精确PCM拼接0ms，双方声音和全部等待保留。六通全片解码通过，四时间区间有声抽样相关性≥0.99981428879、源至导出偏移21.333ms。播放器33组462章节逻辑通过、旧32组数据不变，未做实际浏览器播放验收。[完整导出](../benchmark/results/r13-natural-tail-805924-full-video-check.json)
+
+下一步独立候选调查普通开口等待首PCM，保留reserve、归属、终态、动作长度、精确KV／scale与全部内存上限；历史阶段前跳和其他等待单独保留。本次发布时尚无下一候选实现、CPU资格或GPU提交。
+
+[AS-AT-full.mp4](../assets/demos/r13-natural-tail-AS-AT-full.mp4) · [AS-AT-right.mp4](../assets/demos/r13-natural-tail-AS-AT-right.mp4) · [AS-pair-1-full.mp4](../assets/demos/r13-natural-tail-AS-pair-1-full.mp4) · [AS-stress-early-full.mp4](../assets/demos/r13-natural-tail-AS-stress-early-full.mp4) · [AT-warmup-full.mp4](../assets/demos/r13-natural-tail-AT-warmup-full.mp4) · [AT-pair-1-full.mp4](../assets/demos/r13-natural-tail-AT-pair-1-full.mp4) · [AT-pair-3-full.mp4](../assets/demos/r13-natural-tail-AT-pair-3-full.mp4) · [AT-stress-early-full.mp4](../assets/demos/r13-natural-tail-AT-stress-early-full.mp4)

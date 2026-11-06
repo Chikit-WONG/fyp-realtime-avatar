@@ -1,0 +1,180 @@
+{
+  "AS": {
+    "lags_at_least_250_ms": [
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 9879726294174573,
+          "lag_ms": 764
+        },
+        "preceding_samples": [
+          {
+            "stage": "loop_stack",
+            "mono_ns": 9879725791863934,
+            "age_ms": 151,
+            "stack": [
+              "asyncexitstack.py:18:__call__",
+              "routing.py:670:__call__",
+              "routing.py:2734:app",
+              "routing.py:354:handle",
+              "routing.py:184:app",
+              "_exception_handler.py:42:wrapped_app",
+              "routing.py:181:app",
+              "routing.py:796:app",
+              "app.py:332:websocket_endpoint",
+              "app.py:612:serve_websocket",
+              "rtcpeerconnection.py:295:__init__",
+              "rtcdtlstransport.py:190:generateCertificate",
+              "__init__.py:11:default_backend",
+              "__init__.py:7:<module>",
+              "backend.py:19:<module>",
+              "__init__.py:11:<module>",
+              "base.py:12:<module>",
+              "modes.py:9:<module>"
+            ]
+          }
+        ]
+      },
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 9879742741543506,
+          "lag_ms": 390
+        },
+        "preceding_samples": []
+      }
+    ],
+    "all_stack_samples": [
+      {
+        "stage": "loop_stack",
+        "mono_ns": 9879725791863934,
+        "age_ms": 151,
+        "stack": [
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:612:serve_websocket",
+          "rtcpeerconnection.py:295:__init__",
+          "rtcdtlstransport.py:190:generateCertificate",
+          "__init__.py:11:default_backend",
+          "__init__.py:7:<module>",
+          "backend.py:19:<module>",
+          "__init__.py:11:<module>",
+          "base.py:12:<module>",
+          "modes.py:9:<module>"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 9879742757543792,
+        "age_ms": 377,
+        "stack": [
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:618:serve_websocket",
+          "rtcpeerconnection.py:478:addTrack",
+          "rtcpeerconnection.py:1200:__createTransceiver",
+          "rtcrtpreceiver.py:282:__init__",
+          "rate.py:511:__init__",
+          "rate.py:468:__init__",
+          "rate.py:491:reset",
+          "rate.py:491:<listcomp>",
+          "_weakrefset.py:39:_remove"
+        ]
+      }
+    ],
+    "scope": "Sampling is instantaneous and does not prove full-stall causality. Compare full-call display/RTP/source intervals and other worker/logging waits separately. No new CUDA synchronization."
+  },
+  "AT": {
+    "lags_at_least_250_ms": [
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 9880654173594144,
+          "lag_ms": 393
+        },
+        "preceding_samples": [
+          {
+            "stage": "loop_stack",
+            "mono_ns": 9880654163583387,
+            "age_ms": 431,
+            "stack": [
+              "runpy.py:196:_run_module_as_main",
+              "runpy.py:86:_run_code",
+              "__main__.py:4:<module>",
+              "core.py:1631:__call__",
+              "core.py:1552:main",
+              "core.py:1415:invoke",
+              "core.py:910:invoke",
+              "main.py:440:main",
+              "main.py:621:run",
+              "server.py:77:run",
+              "_compat.py:60:asyncio_run",
+              "_weakrefset.py:39:_remove"
+            ]
+          }
+        ]
+      }
+    ],
+    "all_stack_samples": [
+      {
+        "stage": "loop_stack",
+        "mono_ns": 9880636189207796,
+        "age_ms": 151,
+        "stack": [
+          "errors.py:151:__call__",
+          "exceptions.py:63:__call__",
+          "_exception_handler.py:42:wrapped_app",
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:615:serve_websocket",
+          "media.py:416:__init__",
+          "media.py:462:_decode",
+          "Image.py:3526:open",
+          "Image.py:356:preinit",
+          "GifImagePlugin.py:36:<module>"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 9880654163583387,
+        "age_ms": 431,
+        "stack": [
+          "runpy.py:196:_run_module_as_main",
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "_weakrefset.py:39:_remove"
+        ]
+      }
+    ],
+    "scope": "Sampling is instantaneous and does not prove full-stall causality. Compare full-call display/RTP/source intervals and other worker/logging waits separately. No new CUDA synchronization."
+  }
+}

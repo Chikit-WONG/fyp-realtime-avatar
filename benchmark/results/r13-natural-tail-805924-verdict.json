@@ -1,0 +1,1946 @@
+{
+  "job": "805924",
+  "baseline": "AS",
+  "candidate": "AT",
+  "accepted": false,
+  "state": "COMPLETED",
+  "node": "ACD1-64",
+  "start_beijing": "2026-11-07T01:20:34+08:00",
+  "end_beijing": "2026-11-07T02:11:50+08:00",
+  "elapsed_seconds": 3076,
+  "actual_cost_cny": "6.152000",
+  "settled_once": true,
+  "gpu_released": true,
+  "repair_queue_empty": true,
+  "all_six_children_reaped": true,
+  "files_sha_verified": 99,
+  "archive_sha256": "2362b09c8566ed049c0d06a4c05f9dffa25e300b704ed3c36527b55dd1e60d07",
+  "budget": {
+    "settled_cny": "362.834675",
+    "other_reserved_cny": "39.600000",
+    "repair_reserved_cny": "0",
+    "worst_case_cny": "402.434675",
+    "cap_cny": "500",
+    "future_one_qualified_job_worst_case_cny": "416.834675"
+  },
+  "captured_calls": 12,
+  "input_complete": 12,
+  "formal_complete": 6,
+  "formal_pairs": 3,
+  "holdout_pairs": 2,
+  "warmups": 2,
+  "input_audit": "input-sequence-audit.json",
+  "scoped_summary": {
+    "AS": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.598,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.739,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.546,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.539,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.549,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.537,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.462,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.627,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+      },
+      "formal_complete_descriptive": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.598,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.739,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.546,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.539,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.549,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.537,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.462,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.627,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Individual complete formal calls; not paired-equivalent across arms."
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.586,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.7235,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.3235,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.4805,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5700000000000001,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.5235000000000001,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.4290000000000003,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.6045,
+          "n": 2
+        },
+        "call_names": [
+          "stress-early",
+          "stress-late"
+        ]
+      },
+      "warmup": {
+        "calls": 1,
+        "complete": 1,
+        "ordinary_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "ordinary_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "stop_old_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "old_picture_replaced": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_picture": {
+          "median_s": null,
+          "n": 0
+        }
+      },
+      "failed_or_incomplete": [],
+      "formal_captured": 3
+    },
+    "AT": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.5789999999999997,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.7235,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.372,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.454,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.508,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.527,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 4.001,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 4.206,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+      },
+      "formal_complete_descriptive": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.5789999999999997,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.7235,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.372,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.454,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.508,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.527,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 4.001,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 4.206,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Individual complete formal calls; not paired-equivalent across arms."
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.75,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.8905000000000003,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.479,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.6719999999999997,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.4995,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.46799999999999997,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 3.1390000000000002,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 3.2729999999999997,
+          "n": 2
+        },
+        "call_names": [
+          "stress-early",
+          "stress-late"
+        ]
+      },
+      "warmup": {
+        "calls": 1,
+        "complete": 1,
+        "ordinary_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "ordinary_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "stop_old_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "old_picture_replaced": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_picture": {
+          "median_s": null,
+          "n": 0
+        }
+      },
+      "failed_or_incomplete": [],
+      "formal_captured": 3
+    }
+  },
+  "formal_interrupt_display_hold_ms": {
+    "AS": [
+      783.3,
+      700.1,
+      733.3
+    ],
+    "AT": [
+      799.9,
+      650.0,
+      733.3
+    ]
+  },
+  "whole_call_audit": "full-call-audit.json",
+  "known_source_advances_at_least_500ms": [
+    {
+      "arm": "AT",
+      "phase": "pair-3",
+      "start_ms": 34992.6,
+      "end_ms": 35725.9,
+      "display_gap_ms": 733.3,
+      "callback_gap_ms": 733.3,
+      "source_advance_ms": 600.0,
+      "source_indices": [
+        4381,
+        4393
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 733.517,
+      "crossed_boundaries": []
+    }
+  ],
+  "unknown_frames": 0,
+  "terminal_callback_gaps": 0,
+  "counterexamples": [
+    {
+      "arm": "AS",
+      "phase": "pair-1",
+      "start_ms": 38002.7,
+      "end_ms": 38786.0,
+      "display_gap_ms": 783.3,
+      "callback_gap_ms": 783.4,
+      "source_advance_ms": 200.0,
+      "source_indices": [
+        1501,
+        1505
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 767.546,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AS",
+      "phase": "pair-1",
+      "start_ms": 41186.0,
+      "end_ms": 41702.6,
+      "display_gap_ms": 516.6,
+      "callback_gap_ms": 516.7,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        1552,
+        1553
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": false,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 520.585,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AS",
+      "phase": "pair-2",
+      "start_ms": 37024.1,
+      "end_ms": 37724.2,
+      "display_gap_ms": 700.1,
+      "callback_gap_ms": 699.9,
+      "source_advance_ms": 300.0,
+      "source_indices": [
+        3115,
+        3121
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 673.348,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AS",
+      "phase": "pair-3",
+      "start_ms": 37089.1,
+      "end_ms": 37822.4,
+      "display_gap_ms": 733.3,
+      "callback_gap_ms": 733.3,
+      "source_advance_ms": 200.0,
+      "source_indices": [
+        4717,
+        4721
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 732.883,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AS",
+      "phase": "stress-early",
+      "start_ms": 39802.0,
+      "end_ms": 40418.6,
+      "display_gap_ms": 616.6,
+      "callback_gap_ms": 616.7,
+      "source_advance_ms": 450.0,
+      "source_indices": [
+        6320,
+        6329
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 617.607,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AS",
+      "phase": "stress-late",
+      "start_ms": 38396.3,
+      "end_ms": 39096.3,
+      "display_gap_ms": 700.0,
+      "callback_gap_ms": 700.0,
+      "source_advance_ms": 150.0,
+      "source_indices": [
+        7982,
+        7985
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 696.851,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "warmup",
+      "start_ms": 6528.6,
+      "end_ms": 9195.2,
+      "display_gap_ms": 2666.6,
+      "callback_gap_ms": 2666.6,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        400,
+        401
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 2665.56,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-1",
+      "start_ms": 34352.7,
+      "end_ms": 34986.0,
+      "display_gap_ms": 633.3,
+      "callback_gap_ms": 633.3,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        1176,
+        1177
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 625.656,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-1",
+      "start_ms": 36885.9,
+      "end_ms": 37685.8,
+      "display_gap_ms": 799.9,
+      "callback_gap_ms": 800.0,
+      "source_advance_ms": 100.0,
+      "source_indices": [
+        1215,
+        1217
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 800.602,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-1",
+      "start_ms": 58501.7,
+      "end_ms": 59135.0,
+      "display_gap_ms": 633.3,
+      "callback_gap_ms": 616.7,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        1632,
+        1633
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": false,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 619.479,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-2",
+      "start_ms": 39158.8,
+      "end_ms": 39808.8,
+      "display_gap_ms": 650.0,
+      "callback_gap_ms": 649.9,
+      "source_advance_ms": 200.0,
+      "source_indices": [
+        2789,
+        2793
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 656.091,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "pair-3",
+      "start_ms": 34992.6,
+      "end_ms": 35725.9,
+      "display_gap_ms": 733.3,
+      "callback_gap_ms": 733.3,
+      "source_advance_ms": 600.0,
+      "source_indices": [
+        4381,
+        4393
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 733.517,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "stress-early",
+      "start_ms": 37884.3,
+      "end_ms": 38517.6,
+      "display_gap_ms": 633.3,
+      "callback_gap_ms": 633.4,
+      "source_advance_ms": 200.0,
+      "source_indices": [
+        5973,
+        5977
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 620.708,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "stress-early",
+      "start_ms": 71349.6,
+      "end_ms": 71849.6,
+      "display_gap_ms": 500.0,
+      "callback_gap_ms": 500.0,
+      "source_advance_ms": 50.0,
+      "source_indices": [
+        6632,
+        6633
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 500.755,
+      "crossed_boundaries": []
+    },
+    {
+      "arm": "AT",
+      "phase": "stress-late",
+      "start_ms": 39472.1,
+      "end_ms": 40255.4,
+      "display_gap_ms": 783.3,
+      "callback_gap_ms": 783.3,
+      "source_advance_ms": 200.0,
+      "source_indices": [
+        7605,
+        7609
+      ],
+      "identities_known": [
+        true,
+        true
+      ],
+      "same_run": true,
+      "generation_changed": true,
+      "presented_frames_advance": 1,
+      "server_emit_gap_ms": 787.837,
+      "crossed_boundaries": []
+    }
+  ],
+  "natural_tail": {
+    "AS_occurrences": 0,
+    "AT_occurrences": 2,
+    "AT_exact_drained": 2,
+    "records": [
+      {
+        "occurrence": 1,
+        "run": "v-20261107-020242-839a66ef",
+        "generation": 0,
+        "first": 3916,
+        "last": 3916,
+        "exact_emitted_indices": [
+          3916
+        ],
+        "drain_elapsed_ms": 61.824156,
+        "exact_terminal_native": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9880823308433822,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 3916,
+            "pts_ms": 195800,
+            "rtp_timestamp": 2628756793
+          }
+        ],
+        "first_native_at_or_above_terminal": {
+          "raw_LF": 23642,
+          "stage": "video_presented",
+          "mono_ns": 9880823308433822,
+          "run": "v-20261107-020242-839a66ef",
+          "index": 3916,
+          "pts_ms": 195800,
+          "rtp_timestamp": 2628756793
+        },
+        "browser": [
+          {
+            "phase": "pair-3",
+            "video_ms": 11919.9,
+            "index": 3916,
+            "after_normal_answer_end_anchor_ms": 979.6999999999989
+          }
+        ],
+        "sampled_mouth_scope": "Dense0.1s contact sheet shows no obvious prolonged open-mouth movement during these exact tail frames. This is sampled visual inspection only, not all-frame mouth classification, audio audition or physical display measurement."
+      },
+      {
+        "occurrence": 2,
+        "run": "v-20261107-020242-839a66ef",
+        "generation": 0,
+        "first": 5450,
+        "last": 5452,
+        "exact_emitted_indices": [
+          5450,
+          5451,
+          5452
+        ],
+        "drain_elapsed_ms": 180.592137,
+        "exact_terminal_native": [],
+        "first_native_at_or_above_terminal": {
+          "raw_LF": 33484,
+          "stage": "video_presented",
+          "mono_ns": 9880899731089548,
+          "run": "v-20261107-020242-839a66ef",
+          "index": 5453,
+          "pts_ms": 272650,
+          "rtp_timestamp": 1272650771
+        },
+        "browser": [
+          {
+            "phase": "stress-early",
+            "video_ms": 12309.2,
+            "index": 5450,
+            "after_normal_answer_end_anchor_ms": 968.9000000000015
+          },
+          {
+            "phase": "stress-early",
+            "video_ms": 12359.2,
+            "index": 5451,
+            "after_normal_answer_end_anchor_ms": 1018.9000000000015
+          },
+          {
+            "phase": "stress-early",
+            "video_ms": 12409.1,
+            "index": 5452,
+            "after_normal_answer_end_anchor_ms": 1068.800000000001
+          }
+        ],
+        "sampled_mouth_scope": "Dense0.1s contact sheet shows no obvious prolonged open-mouth movement during these exact tail frames. This is sampled visual inspection only, not all-frame mouth classification, audio audition or physical display measurement."
+      }
+    ],
+    "proof": "natural-tail-proof.json",
+    "scope": "Drained is send completion only. Exact native terminal is absent for second occurrence; later5453 is separately reported, not substituted for5452. Source-browser exact joins are distinct from sampled visual mouth observations. Normal-answer-end is the recording anchor, not a physical speaker measurement."
+  },
+  "owned_presented": {
+    "AS_branch": "untriggered/unverified",
+    "AT_actual_completions": 1,
+    "AT_strictly_verified": true,
+    "command": "1793988572821130060",
+    "generation": 11,
+    "actual_action_frames": [
+      32,
+      8
+    ],
+    "end_exclusive": 6017,
+    "required_last": 6016,
+    "feedback_before_complete": 6017,
+    "emitted_same_generation": 6017,
+    "proof": "presented-terminal-proof.json",
+    "scope": "Feedback at or beyond last required frame precedes completion; no claim that exact6016 feedback was logged or physical display was timed."
+  },
+  "runtime": {
+    "AS": {
+      "GPU_tests_passed": 374,
+      "accepted_ACKs": 12,
+      "all_ACKs_after_both_owners": true,
+      "prime": [
+        {
+          "phase": "pair-1",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 41.495155,
+          "restore_ms": 210.98778396844864,
+          "ack_to_source_ms": 443.4584541320801
+        },
+        {
+          "phase": "pair-2",
+          "appended_samples": 9600,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 43.640394,
+          "restore_ms": 121.67107686400414,
+          "ack_to_source_ms": 482.8334712982178
+        },
+        {
+          "phase": "pair-3",
+          "appended_samples": 9600,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 26.078861,
+          "restore_ms": 227.61734388768673,
+          "ack_to_source_ms": 484.8456058502197
+        },
+        {
+          "phase": "stress-early",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 24.881161,
+          "restore_ms": 86.19839884340763,
+          "ack_to_source_ms": 503.681676864624
+        },
+        {
+          "phase": "stress-late",
+          "appended_samples": 9600,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 45.841354,
+          "restore_ms": 105.19632697105408,
+          "ack_to_source_ms": 481.5921173095703
+        }
+      ],
+      "VAD": {
+        "sessions": 6,
+        "frames": 5004,
+        "native_peak": 1,
+        "input_peak": 1,
+        "input_cap": [
+          8
+        ],
+        "max_infer_ms": 6.0084424912929535,
+        "all_threads_exited": true,
+        "resets_requested": 0,
+        "reset_cancel_concurrent_gt_one_GPU_branches": "untriggered, unverified"
+      },
+      "memory_publications": 189,
+      "terminal_publications": 33,
+      "no409": true,
+      "GET_metadata_directly_recorded": false,
+      "segmentation": {
+        "capture_rows": 175,
+        "segmented_rows": 175,
+        "owners": [
+          "cuda:0",
+          "cuda:1"
+        ],
+        "violations": [],
+        "observed_candidate_active": true,
+        "max_allocate_ms": 1241.8631669133902,
+        "max_copy_enqueue_ms": 1400.8253701031208,
+        "max_capture_ms": 1438.99642303586,
+        "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+      },
+      "strict_owned_completions": 0,
+      "strict_owned_verified": false,
+      "natural_tail_occurrences": 0,
+      "natural_tail_exact_drained": 0,
+      "scope": "Recorded cap checks and actual GPU exact-transfer tests are both required. Copy enqueue is not DMA completion; model/existing_sync includes queued work. First-window timing includes existing feature processing. Missing branches remain unverified."
+    },
+    "AT": {
+      "GPU_tests_passed": 374,
+      "accepted_ACKs": 16,
+      "all_ACKs_after_both_owners": true,
+      "prime": [
+        {
+          "phase": "pair-1",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 267.698046,
+          "restore_ms": 107.64280520379543,
+          "ack_to_source_ms": 580.882661819458
+        },
+        {
+          "phase": "pair-2",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 56.467634,
+          "restore_ms": 102.82246395945549,
+          "ack_to_source_ms": 422.2573642730713
+        },
+        {
+          "phase": "pair-3",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 27.387998,
+          "restore_ms": 114.41790126264095,
+          "ack_to_source_ms": 426.81310272216797
+        },
+        {
+          "phase": "stress-early",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 40.23495,
+          "restore_ms": 38.91562670469284,
+          "ack_to_source_ms": 542.2046527862549
+        },
+        {
+          "phase": "stress-late",
+          "appended_samples": 19200,
+          "sample_rate": 24000,
+          "arithmetic_exact": true,
+          "not_ready_to_ready_ms": 35.543713,
+          "restore_ms": 256.265202537179,
+          "ack_to_source_ms": 499.8364143371582
+        }
+      ],
+      "VAD": {
+        "sessions": 6,
+        "frames": 4965,
+        "native_peak": 1,
+        "input_peak": 1,
+        "input_cap": [
+          8
+        ],
+        "max_infer_ms": 9.918048977851868,
+        "all_threads_exited": true,
+        "resets_requested": 0,
+        "reset_cancel_concurrent_gt_one_GPU_branches": "untriggered, unverified"
+      },
+      "memory_publications": 194,
+      "terminal_publications": 34,
+      "no409": true,
+      "GET_metadata_directly_recorded": false,
+      "segmentation": {
+        "capture_rows": 156,
+        "segmented_rows": 156,
+        "owners": [
+          "cuda:0",
+          "cuda:1"
+        ],
+        "violations": [],
+        "observed_candidate_active": true,
+        "max_allocate_ms": 1575.414039194584,
+        "max_copy_enqueue_ms": 225.74630938470364,
+        "max_capture_ms": 1732.7247615903616,
+        "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+      },
+      "strict_owned_completions": 1,
+      "strict_owned_verified": true,
+      "natural_tail_occurrences": 2,
+      "natural_tail_exact_drained": 2,
+      "scope": "Recorded cap checks and actual GPU exact-transfer tests are both required. Copy enqueue is not DMA completion; model/existing_sync includes queued work. First-window timing includes existing feature processing. Missing branches remain unverified."
+    }
+  },
+  "startup": {
+    "job": "805924",
+    "node": "ACD1-64",
+    "raw_admission": [
+      {
+        "file": "window/gpu-admission.jsonl",
+        "line": 1,
+        "event": {
+          "epoch": 1793985661.1671536,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "bootstrap",
+          "event": "cuda_identity_enumerated",
+          "devices": [
+            {
+              "ordinal": 0,
+              "uuid": "GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:18:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            },
+            {
+              "ordinal": 1,
+              "uuid": "GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:3A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            },
+            {
+              "ordinal": 2,
+              "uuid": "GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:9A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "file": "window/gpu-admission.jsonl",
+        "line": 2,
+        "event": {
+          "epoch": 1793985661.265528,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "bootstrap",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      },
+      {
+        "file": "window/gpu-admission.jsonl",
+        "line": 3,
+        "event": {
+          "epoch": 1793985661.3999486,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "bootstrap",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      },
+      {
+        "file": "window/gpu-admission.jsonl",
+        "line": 4,
+        "event": {
+          "epoch": 1793985661.534581,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "bootstrap",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      },
+      {
+        "file": "step-001-AS/gpu-admission.jsonl",
+        "line": 1,
+        "event": {
+          "epoch": 1793986444.6832252,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "renderer",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      },
+      {
+        "file": "step-001-AS/gpu-admission.jsonl",
+        "line": 2,
+        "event": {
+          "epoch": 1793986444.7408464,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "renderer",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      },
+      {
+        "file": "step-002-AT/gpu-admission.jsonl",
+        "line": 1,
+        "event": {
+          "epoch": 1793987794.0926652,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "renderer",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      },
+      {
+        "file": "step-002-AT/gpu-admission.jsonl",
+        "line": 2,
+        "event": {
+          "epoch": 1793987794.1298826,
+          "hostname": "ACD1-64",
+          "job": "805924",
+          "cuda_visible_devices": "0,1,2",
+          "slurm_job_gpus": "0,2,4",
+          "slurm_step_gpus": null,
+          "phase": "renderer",
+          "event": "compute_process_query",
+          "gpu_uuid": "GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+          "command": [
+            "nvidia-smi",
+            "--id=GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+            "--query-compute-apps=pid",
+            "--format=csv,noheader,nounits"
+          ],
+          "query_succeeded": true,
+          "returncode": 0,
+          "stdout": "",
+          "accepted": true
+        }
+      }
+    ],
+    "all_seven_queries_empty": true,
+    "steps": {
+      "AS": {
+        "GPU_tests_passed": 374,
+        "service_ready": {
+          "job": "805924",
+          "revision": "AS",
+          "revision_digest": "5221bcb40b676906aa6f5dede21a1a7d347709805aa53271e5d35d9faae226d7",
+          "ports": {
+            "engine": 23383,
+            "liveact": 25161,
+            "llm": 10101,
+            "voxcpm-tts": 32791,
+            "voxcpm-omni": 15843,
+            "turn": 50533
+          },
+          "output_resolution": [
+            352,
+            608
+          ],
+          "ready_epoch": 1793987359.3197978,
+          "deadline_epoch": 1793992774.0,
+          "backend_pids": {
+            "llm": 2863936,
+            "voxcpm-omni": 2921391,
+            "voxcpm-tts": 2987209,
+            "turn": 2863920
+          },
+          "health": {
+            "ok": true,
+            "active": false
+          }
+        },
+        "allocator": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793986598.468484
+        },
+        "renderer_identity": {
+          "passed": true,
+          "devices": [
+            {
+              "ordinal": 0,
+              "uuid": "GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:18:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            },
+            {
+              "ordinal": 1,
+              "uuid": "GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:3A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            }
+          ],
+          "backend_pids": {
+            "llm": 2863936,
+            "voxcpm-omni": 2921391,
+            "voxcpm-tts": 2987209,
+            "turn": 2863920
+          }
+        }
+      },
+      "AT": {
+        "GPU_tests_passed": 374,
+        "service_ready": {
+          "job": "805924",
+          "revision": "AT",
+          "revision_digest": "77b5618cdda907369adae160024ef20a1dfccbc8d18191aa6b14038066738d9f",
+          "ports": {
+            "engine": 23383,
+            "liveact": 25161,
+            "llm": 10101,
+            "voxcpm-tts": 32791,
+            "voxcpm-omni": 15843,
+            "turn": 50533
+          },
+          "output_resolution": [
+            352,
+            608
+          ],
+          "ready_epoch": 1793988274.2274122,
+          "deadline_epoch": 1793992774.0,
+          "backend_pids": {
+            "llm": 2863936,
+            "voxcpm-omni": 2921391,
+            "voxcpm-tts": 2987209,
+            "turn": 2863920
+          },
+          "health": {
+            "ok": true,
+            "active": false
+          }
+        },
+        "allocator": {
+          "passed": true,
+          "torch_version": "2.8.0+cu128",
+          "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+          "pinned_use_cuda_host_register": true,
+          "pinned_num_register_threads": 8,
+          "cuda_initialized": false,
+          "epoch": 1793987827.7039433
+        },
+        "renderer_identity": {
+          "passed": true,
+          "devices": [
+            {
+              "ordinal": 0,
+              "uuid": "GPU-132ceaf3-e308-3f1b-311a-8d7aedadf2bc",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:18:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            },
+            {
+              "ordinal": 1,
+              "uuid": "GPU-0df68f95-1180-72b5-2834-34986e9e546d",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:3A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ]
+            }
+          ],
+          "backend_pids": {
+            "llm": 2863936,
+            "voxcpm-omni": 2921391,
+            "voxcpm-tts": 2987209,
+            "turn": 2863920
+          }
+        }
+      }
+    },
+    "TTS_actual": {
+      "passed": true,
+      "gpu_used": false,
+      "cuda_initialized": false,
+      "libraries": {
+        "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+        "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+      },
+      "regular_project_inputs": true,
+      "paths": {
+        "legacy": [
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": true,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": true,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+          },
+          {
+            "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+          }
+        ],
+        "project": [
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+          },
+          {
+            "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+            "exists": true,
+            "is_file": true,
+            "is_symlink": false,
+            "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+          }
+        ],
+        "epoch": 1793985670.2308886
+      },
+      "artifact": "/data/user/ckwong627/workdir/fyp-r13-natural-tail-20261106-r3/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+      "artifact_sha256": "5961ab7388d381b5e82725e13d2c6a2b3824b1fe59d9dd33e8e11f3f2921eb4e",
+      "negative_control_failed": true,
+      "positive_link_passed": true,
+      "torch_version": "2.13.0+cu132",
+      "epoch": 1793985720.596545
+    },
+    "TTS_CPU_match": true,
+    "speech_HTTP200_records": [
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 268,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:28146 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 274,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:33596 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 323,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:33764 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 372,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:33764 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 421,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34066 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 470,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34066 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 519,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34066 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 568,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34206 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 617,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34206 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 666,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34456 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 715,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34456 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 764,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34658 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 813,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34658 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 862,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34958 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 911,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34958 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 961,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34958 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1010,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34958 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1059,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34958 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1108,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:34958 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1157,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35378 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1206,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35602 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1255,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35602 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1304,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35918 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1353,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35918 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1402,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35918 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1451,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35918 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1500,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:35918 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1549,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36312 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1598,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36510 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1647,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1696,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1745,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1794,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1843,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1892,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1941,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:36840 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 1990,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37258 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2039,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37258 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2088,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37462 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2137,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37792 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2186,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37792 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2235,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37922 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2284,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:37922 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2333,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:38224 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2382,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:38224 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2434,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41426 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2485,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41638 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2534,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41950 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2583,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41950 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2632,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41950 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2681,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41950 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2730,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:41950 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2779,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42288 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2828,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42500 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2877,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42500 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2926,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 2975,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3024,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3073,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3122,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:42962 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3171,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43246 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3220,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43246 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3269,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43510 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3318,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43800 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3367,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43800 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3416,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43800 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3465,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:43800 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3514,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44172 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3563,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44356 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3612,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44678 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3661,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44678 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3710,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44678 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3759,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44678 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3767,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44874 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3816,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44874 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3865,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:44874 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3914,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45178 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 3963,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45376 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4012,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45668 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4061,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45668 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4110,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45668 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4159,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45668 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4208,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4257,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4306,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:45810 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "file": "window/private-startup/voxcpm-omni.log",
+        "LF": 4355,
+        "text": "\u001b[0;36m(APIServer pid=2921526)\u001b[0;0m INFO:     127.0.0.1:46170 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      }
+    ],
+    "speech_HTTP200_count": 86,
+    "warnings_preserved": true,
+    "scope": "Actual ACD1-64 only. TTS link probe is CPU-side on the allocated node; actual service health and speech HTTP records are separate. No runtime process environment dump; frozen launcher LD paths are not direct environment observation. No assertion that historical startup warnings are fixed.",
+    "speech_log_correction": "Initial scan used gateway log; actual speech HTTP receipts are in exported voxcpm-omni startup/service log. Original intermediate scan retained."
+  },
+  "event_loop_evidence": "event-loop-evidence.json",
+  "review": {
+    "blind_observations": "blind-observations.json",
+    "blind_sha256": "ddbce58335682e90538459a2df054adb15c3213fe2623cb2341b778112829eda",
+    "anonymous_images_actually_viewed": 23,
+    "dense_images_actually_viewed": 6,
+    "scope": "Sampled anonymous0.25s handoff/0.5s tail and selected-change cards, followed by0.1s dense counterexamples. Not independent human full-speed audiovisual or physical microphone/speaker/display acceptance.",
+    "paired_chapters": 15,
+    "paired_frames": 3375,
+    "fps": 25,
+    "paired_seconds": 135.0,
+    "PCM_join_max_offset_ms": 0,
+    "full_counterexample_videos": 6,
+    "all_full_decodes_passed": true,
+    "audio_scope": "Four temporal samples per full recording, voiced signal correlation and source-export offsets; no claim of exhaustive all-sample offset measurement.",
+    "voiced_min_correlation": 0.9998142887911318,
+    "source_export_offsets_ms": [
+      21.333333333333332
+    ]
+  },
+  "next": {
+    "state": "independent_candidate_investigation",
+    "candidate_implemented": false,
+    "CPU_qualified": false,
+    "GPU_job": null,
+    "priority": "Investigate ordinary opening before PCM and interruption history stage boundary separately; retain all current guards."
+  },
+  "limitations": [
+    "Fixed group order and different replies/actions do not prove stable population improvement.",
+    "Normal source step50ms is included in reported source advances.",
+    "No unknown/end-gap this run does not prove historical failures removed.",
+    "AS strict-owned branch untriggered; AT one completion only.",
+    "Second natural tail lacks exact native endpoint5452; later5453 and exact browser mapping are distinct evidence.",
+    "VAD reset/cancel/concurrency>1 untriggered in GPU.",
+    "GET metadata and runtime process environment dump not directly persisted.",
+    "model/existing_sync includes queueing; copy enqueue is not DMA completion.",
+    "Single sampled stack is not whole-delay attribution.",
+    "AT formal1 58.5s hold is before fourth ordinary input; use fourth-answer-scope.json.",
+    "No new CPU-qualified candidate or GPU submission yet."
+  ],
+  "updated_epoch": 1793991418.5562508
+}

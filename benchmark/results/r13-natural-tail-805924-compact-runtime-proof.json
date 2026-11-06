@@ -1,0 +1,178 @@
+{
+  "AS": {
+    "GPU_tests_passed": 374,
+    "accepted_ACKs": 12,
+    "all_ACKs_after_both_owners": true,
+    "prime": [
+      {
+        "phase": "pair-1",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 41.495155,
+        "restore_ms": 210.98778396844864,
+        "ack_to_source_ms": 443.4584541320801
+      },
+      {
+        "phase": "pair-2",
+        "appended_samples": 9600,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 43.640394,
+        "restore_ms": 121.67107686400414,
+        "ack_to_source_ms": 482.8334712982178
+      },
+      {
+        "phase": "pair-3",
+        "appended_samples": 9600,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 26.078861,
+        "restore_ms": 227.61734388768673,
+        "ack_to_source_ms": 484.8456058502197
+      },
+      {
+        "phase": "stress-early",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 24.881161,
+        "restore_ms": 86.19839884340763,
+        "ack_to_source_ms": 503.681676864624
+      },
+      {
+        "phase": "stress-late",
+        "appended_samples": 9600,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 45.841354,
+        "restore_ms": 105.19632697105408,
+        "ack_to_source_ms": 481.5921173095703
+      }
+    ],
+    "VAD": {
+      "sessions": 6,
+      "frames": 5004,
+      "native_peak": 1,
+      "input_peak": 1,
+      "input_cap": [
+        8
+      ],
+      "max_infer_ms": 6.0084424912929535,
+      "all_threads_exited": true,
+      "resets_requested": 0,
+      "reset_cancel_concurrent_gt_one_GPU_branches": "untriggered, unverified"
+    },
+    "memory_publications": 189,
+    "terminal_publications": 33,
+    "no409": true,
+    "GET_metadata_directly_recorded": false,
+    "segmentation": {
+      "capture_rows": 175,
+      "segmented_rows": 175,
+      "owners": [
+        "cuda:0",
+        "cuda:1"
+      ],
+      "violations": [],
+      "observed_candidate_active": true,
+      "max_allocate_ms": 1241.8631669133902,
+      "max_copy_enqueue_ms": 1400.8253701031208,
+      "max_capture_ms": 1438.99642303586,
+      "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+    },
+    "strict_owned_completions": 0,
+    "strict_owned_verified": false,
+    "natural_tail_occurrences": 0,
+    "natural_tail_exact_drained": 0,
+    "scope": "Recorded cap checks and actual GPU exact-transfer tests are both required. Copy enqueue is not DMA completion; model/existing_sync includes queued work. First-window timing includes existing feature processing. Missing branches remain unverified."
+  },
+  "AT": {
+    "GPU_tests_passed": 374,
+    "accepted_ACKs": 16,
+    "all_ACKs_after_both_owners": true,
+    "prime": [
+      {
+        "phase": "pair-1",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 267.698046,
+        "restore_ms": 107.64280520379543,
+        "ack_to_source_ms": 580.882661819458
+      },
+      {
+        "phase": "pair-2",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 56.467634,
+        "restore_ms": 102.82246395945549,
+        "ack_to_source_ms": 422.2573642730713
+      },
+      {
+        "phase": "pair-3",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 27.387998,
+        "restore_ms": 114.41790126264095,
+        "ack_to_source_ms": 426.81310272216797
+      },
+      {
+        "phase": "stress-early",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 40.23495,
+        "restore_ms": 38.91562670469284,
+        "ack_to_source_ms": 542.2046527862549
+      },
+      {
+        "phase": "stress-late",
+        "appended_samples": 19200,
+        "sample_rate": 24000,
+        "arithmetic_exact": true,
+        "not_ready_to_ready_ms": 35.543713,
+        "restore_ms": 256.265202537179,
+        "ack_to_source_ms": 499.8364143371582
+      }
+    ],
+    "VAD": {
+      "sessions": 6,
+      "frames": 4965,
+      "native_peak": 1,
+      "input_peak": 1,
+      "input_cap": [
+        8
+      ],
+      "max_infer_ms": 9.918048977851868,
+      "all_threads_exited": true,
+      "resets_requested": 0,
+      "reset_cancel_concurrent_gt_one_GPU_branches": "untriggered, unverified"
+    },
+    "memory_publications": 194,
+    "terminal_publications": 34,
+    "no409": true,
+    "GET_metadata_directly_recorded": false,
+    "segmentation": {
+      "capture_rows": 156,
+      "segmented_rows": 156,
+      "owners": [
+        "cuda:0",
+        "cuda:1"
+      ],
+      "violations": [],
+      "observed_candidate_active": true,
+      "max_allocate_ms": 1575.414039194584,
+      "max_copy_enqueue_ms": 225.74630938470364,
+      "max_capture_ms": 1732.7247615903616,
+      "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+    },
+    "strict_owned_completions": 1,
+    "strict_owned_verified": true,
+    "natural_tail_occurrences": 2,
+    "natural_tail_exact_drained": 2,
+    "scope": "Recorded cap checks and actual GPU exact-transfer tests are both required. Copy enqueue is not DMA completion; model/existing_sync includes queued work. First-window timing includes existing feature processing. Missing branches remain unverified."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "calls": {
+    "AS": {
+      "pair-1": {
+        "input_start_ms": 67888.89999961853,
+        "speech_end_ms": 71011.27499961853,
+        "first_decoded_ms": 73609.89999961853,
+        "events_after_fourth_input": []
+      },
+      "pair-2": {
+        "input_start_ms": 64021.69999885559,
+        "speech_end_ms": 67144.07499885559,
+        "first_decoded_ms": 69741.5,
+        "events_after_fourth_input": []
+      },
+      "pair-3": {
+        "input_start_ms": 63866.70000076294,
+        "speech_end_ms": 66989.07500076294,
+        "first_decoded_ms": 69535.5,
+        "events_after_fourth_input": []
+      },
+      "stress-early": {
+        "input_start_ms": 69353.19999885559,
+        "speech_end_ms": 72475.57499885559,
+        "first_decoded_ms": 75149.5,
+        "events_after_fourth_input": []
+      },
+      "stress-late": {
+        "input_start_ms": 65818,
+        "speech_end_ms": 68940.375,
+        "first_decoded_ms": 71329.39999961853,
+        "events_after_fourth_input": []
+      }
+    },
+    "AT": {
+      "pair-1": {
+        "input_start_ms": 63471.20000076294,
+        "speech_end_ms": 66593.57500076294,
+        "first_decoded_ms": 68789.70000076294,
+        "events_after_fourth_input": []
+      },
+      "pair-2": {
+        "input_start_ms": 67434.10000038147,
+        "speech_end_ms": 70556.47500038147,
+        "first_decoded_ms": 73075.60000038147,
+        "events_after_fourth_input": []
+      },
+      "pair-3": {
+        "input_start_ms": 62221.89999961853,
+        "speech_end_ms": 65344.27499961853,
+        "first_decoded_ms": 67983.29999923706,
+        "events_after_fourth_input": []
+      },
+      "stress-early": {
+        "input_start_ms": 66660.09999847412,
+        "speech_end_ms": 69782.47499847412,
+        "first_decoded_ms": 72260.69999885559,
+        "events_after_fourth_input": [
+          {
+            "start_ms": 71349.6,
+            "end_ms": 71849.6,
+            "display_gap_ms": 500.0,
+            "callback_gap_ms": 500.0,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              6632,
+              6633
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 500.755,
+            "crossed_boundaries": []
+          }
+        ]
+      },
+      "stress-late": {
+        "input_start_ms": 70029.79999923706,
+        "speech_end_ms": 73152.17499923706,
+        "first_decoded_ms": 75831.39999961853,
+        "events_after_fourth_input": []
+      }
+    }
+  },
+  "correction": "AT formal1 58.5017-59.1350s hold precedes fourth ordinary input63.4712s. Do not call it a fourth-answer hold. AT early71.3496-71.8496s is after fourth input/speech end."
+}

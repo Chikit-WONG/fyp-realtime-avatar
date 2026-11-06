@@ -1,0 +1,88 @@
+{
+  "records": [
+    {
+      "occurrence": 1,
+      "run": "v-20261107-020242-839a66ef",
+      "generation": 0,
+      "first": 3916,
+      "last": 3916,
+      "exact_emitted_indices": [
+        3916
+      ],
+      "drain_elapsed_ms": 61.824156,
+      "exact_terminal_native": [
+        {
+          "stage": "video_presented",
+          "mono_ns": 9880823308433822,
+          "run": "v-20261107-020242-839a66ef",
+          "index": 3916,
+          "pts_ms": 195800,
+          "rtp_timestamp": 2628756793
+        }
+      ],
+      "first_native_at_or_above_terminal": {
+        "raw_LF": 23642,
+        "stage": "video_presented",
+        "mono_ns": 9880823308433822,
+        "run": "v-20261107-020242-839a66ef",
+        "index": 3916,
+        "pts_ms": 195800,
+        "rtp_timestamp": 2628756793
+      },
+      "browser": [
+        {
+          "phase": "pair-3",
+          "video_ms": 11919.9,
+          "index": 3916,
+          "after_normal_answer_end_anchor_ms": 979.6999999999989
+        }
+      ],
+      "sampled_mouth_scope": "Dense0.1s contact sheet shows no obvious prolonged open-mouth movement during these exact tail frames. This is sampled visual inspection only, not all-frame mouth classification, audio audition or physical display measurement."
+    },
+    {
+      "occurrence": 2,
+      "run": "v-20261107-020242-839a66ef",
+      "generation": 0,
+      "first": 5450,
+      "last": 5452,
+      "exact_emitted_indices": [
+        5450,
+        5451,
+        5452
+      ],
+      "drain_elapsed_ms": 180.592137,
+      "exact_terminal_native": [],
+      "first_native_at_or_above_terminal": {
+        "raw_LF": 33484,
+        "stage": "video_presented",
+        "mono_ns": 9880899731089548,
+        "run": "v-20261107-020242-839a66ef",
+        "index": 5453,
+        "pts_ms": 272650,
+        "rtp_timestamp": 1272650771
+      },
+      "browser": [
+        {
+          "phase": "stress-early",
+          "video_ms": 12309.2,
+          "index": 5450,
+          "after_normal_answer_end_anchor_ms": 968.9000000000015
+        },
+        {
+          "phase": "stress-early",
+          "video_ms": 12359.2,
+          "index": 5451,
+          "after_normal_answer_end_anchor_ms": 1018.9000000000015
+        },
+        {
+          "phase": "stress-early",
+          "video_ms": 12409.1,
+          "index": 5452,
+          "after_normal_answer_end_anchor_ms": 1068.800000000001
+        }
+      ],
+      "sampled_mouth_scope": "Dense0.1s contact sheet shows no obvious prolonged open-mouth movement during these exact tail frames. This is sampled visual inspection only, not all-frame mouth classification, audio audition or physical display measurement."
+    }
+  ],
+  "scope": "Drained is send completion only. Exact native terminal is absent for second occurrence; later5453 is separately reported, not substituted for5452. Source-browser exact joins are distinct from sampled visual mouth observations. Normal-answer-end is the recording anchor, not a physical speaker measurement."
+}

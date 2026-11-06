@@ -6,13 +6,11 @@
 
 **当前以 dh-engine r13 为工程改进主线。** 保留 r13 原版，在独立新版中改进姿态连续性、打断恢复和声音自然度。LiveAct r6b、MuseTalk R8c 保留作历史对照；公开来源的 LiveAct／FlashHead Lite／MuseTalk 分支用于可复现比较和方法迁移。
 
-<!-- r13-natural-tail-candidate -->
-**独立 AS／AT 作业 805924 当前为 PENDING（Priority）。** AT针对805268自然结束时迟到源帧被过滤的精确反例：2289～2324均已生成却未发送。新路径在既有容量内（实际环境60帧）逐帧发送，固定10秒失败关闭，不增加JPEG缓存。音频、worker／VAD／模型、动作时长、原生已呈现接管门限及全部内存和归属检查保持。AS基线11文件与805268逐字节一致，AT只改media-T.py及开关。保留迟到画面可能延长声音结束后的嘴部动作，必须在GPU录像中测量；它不解决所有生成等待或独立的idle-reserve fatal。[当前状态](benchmark/r13-natural-tail.json)。
+<!-- r13-natural-tail-result -->
+**AS／AT 作业805924已完成，连续性仍未通过。** 12通输入全部完整。AT两次自然尾部按顺序发送1帧、3帧，浏览器均精确映射；第二例没有精确终帧5452的原生反馈，稍后5453另列。AT预热仍停2.667秒，第三正式插话4381→4393源前进600ms（含正常50ms步长）。[结论](benchmark/results/r13-natural-tail-805924-verdict.json) · [原速配对](assets/demos/r13-natural-tail-AS-AT-full.mp4) · [AT预热全片](assets/demos/r13-natural-tail-AT-warmup-full.mp4) · [AT第三正式全片](assets/demos/r13-natural-tail-AT-pair-3-full.mp4)。
 
-新HPC3 CPU资格通过：两版worker各406项（各跳过19项GPU专用），AS网关70项通过／34项AT专用跳过，AT104项通过；35项自然尾帧测试及原31项已呈现门限保留。真实双Conda HTTP、33项VAD并发／reset／close、560帧真实Silero及12次reset／1120次数组精确比对、四通完整合成WebRTC均通过。实际AT媒体recv在注入180ms延迟后逐帧发送120～125，原生浏览器反馈到达125或以后；这证明合成媒体下的机制，不是原GPU故障精确重现、完整数字人／ASR或物理显示验收。独立进程／队列／95模型源码与预算审计通过。累计356.682675元，全部预留54元后最坏410.682675元，低于500元。尚无新GPU结果或媒体。
-
-r1本地显式接管失败和r2容量负例失败均保留。r3仅按实际既有容量构造负例，22个生产revision文件与r2逐字节一致，没有增加生产容量。
-<!-- /r13-natural-tail-candidate -->
+三对正式插话停AS0.700～0.783／AT0.650～0.800秒；普通首声中位数2.598／2.579秒、恢复3.462／4.001秒；可归因取消样本3／1。早晚与预热另列，固定组序及不同回答不证明总体改善。GPU释放、六子进程回收、99文件SHA通过，3076秒只结算6.152元。累计362.834675元加其他预留39.60元，最坏402.434675元，低于500元；本线无活动GPU作业或预留。[完整解释与测量边界](docs/R13_TRANSITION_PILOT.zh-CN.md#asat自然尾帧实测805924)。
+<!-- /r13-natural-tail-result -->
 
 首轮 r13 同条件对照后，继续保留原版播放策略。开启播放进度调度让旧声音停得更慢，画面接续也没有稳定改善。[逐轮结果和并排视频](docs/R13_PACING_PILOT.zh-CN.md)
 

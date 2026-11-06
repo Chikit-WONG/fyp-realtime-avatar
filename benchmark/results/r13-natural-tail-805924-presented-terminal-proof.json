@@ -1,0 +1,103 @@
+{
+  "AS": {
+    "gate_starts": [],
+    "completion_records": [],
+    "branch_triggered": false,
+    "all_strict_completions_observed": false,
+    "uncompleted_gates": [],
+    "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AS and AT retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+  },
+  "AT": {
+    "gate_starts": [
+      {
+        "stage": "fyp_owned_presented_gate_start",
+        "mono_ns": 9880925698970391,
+        "run": "v-20261107-020242-839a66ef",
+        "command_id": "1793988572821130060",
+        "generation": 11,
+        "after_mono": 9880925.698963996,
+        "floor": 5973
+      }
+    ],
+    "completion_records": [
+      {
+        "complete": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 9880928340584397,
+          "run": "v-20261107-020242-839a66ef",
+          "command_id": "1793988572821130060",
+          "end_index": 6017,
+          "presented_index": 6017,
+          "presented_pts": 300.85,
+          "presented_observed_mono": 9880928.298038293,
+          "generation": 11,
+          "drawn_index": 6018,
+          "generated_frames": 6041,
+          "terminal_last_frame": 6016,
+          "gate": "native-presented-v1"
+        },
+        "gate_starts": [
+          {
+            "stage": "fyp_owned_presented_gate_start",
+            "mono_ns": 9880925698970391,
+            "run": "v-20261107-020242-839a66ef",
+            "command_id": "1793988572821130060",
+            "generation": 11,
+            "after_mono": 9880925.698963996,
+            "floor": 5973
+          }
+        ],
+        "last_feedback_before_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9880928298045303,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 6017,
+            "pts_ms": 300850,
+            "rtp_timestamp": 1275222971
+          }
+        ],
+        "first_terminal_feedback_after_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9880928402200587,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 6019,
+            "pts_ms": 300950,
+            "rtp_timestamp": 1275231971
+          }
+        ],
+        "strict_feedback_matches": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9880928298045303,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 6017,
+            "pts_ms": 300850,
+            "rtp_timestamp": 1275222971
+          }
+        ],
+        "emission_matches": [
+          {
+            "stage": "emitted",
+            "mono_ns": 9880928244250622,
+            "turn": null,
+            "generation": 11,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 6017,
+            "source_pts_ms": 300850.0,
+            "rtp_pts": 3596400,
+            "buffered": 24,
+            "mode": "listen"
+          }
+        ],
+        "problems": [],
+        "strictly_observed": true
+      }
+    ],
+    "branch_triggered": true,
+    "all_strict_completions_observed": true,
+    "uncompleted_gates": [],
+    "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AS and AT retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+  }
+}

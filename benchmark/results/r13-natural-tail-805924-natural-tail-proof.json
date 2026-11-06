@@ -1,0 +1,288 @@
+{
+  "AS": {
+    "enabled": false,
+    "branch_triggered": false,
+    "occurrences": [],
+    "completed_exact_sequences": 0,
+    "missing_or_failed_completions": 0,
+    "scope": "Sequence audit by trace occurrence/run/source generation and exact indices. No near-RTP joining, no unknown-frame interpolation. Drained proves sends only; exact native terminal feedback is reported separately. Browser mapping may sample fewer frames. Delays, silent-mouth tail, action duration, full-call gaps, and all failures require audiovisual review; absent branch is unverified."
+  },
+  "AT": {
+    "enabled": true,
+    "branch_triggered": true,
+    "occurrences": [
+      {
+        "occurrence": 1,
+        "start_trace_LF": 23617,
+        "finish_trace_LF": 23638,
+        "start": {
+          "stage": "fyp_natural_tail_start",
+          "mono_ns": 9880823238420032,
+          "run": "v-20261107-020242-839a66ef",
+          "generation": 0,
+          "first_index": 3916,
+          "last_index": 3916,
+          "end_ms": 195850.00000000003,
+          "last_drawn_pts_ms": 195750.0,
+          "max_frames": 60,
+          "deadline_seconds": 10.0
+        },
+        "finish": {
+          "stage": "fyp_natural_tail_drained",
+          "mono_ns": 9880823300244188,
+          "run": "v-20261107-020242-839a66ef",
+          "generation": 0,
+          "first_index": 3916,
+          "last_index": 3916,
+          "frames": 1,
+          "elapsed_ms": 61.83428317308426
+        },
+        "prior_emitted": {
+          "stage": "emitted",
+          "mono_ns": 9880823201216422,
+          "turn": "df403d8d920c:1",
+          "generation": 0,
+          "run": "v-20261107-020242-839a66ef",
+          "index": 3915,
+          "source_pts_ms": 195750.0,
+          "rtp_pts": 979200,
+          "buffered": 14,
+          "mode": "sync"
+        },
+        "source_arrivals": [
+          {
+            "stage": "source",
+            "mono_ns": 9880821101173858,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 3916,
+            "generation": 0,
+            "pts_ms": 195800,
+            "buffered": 45
+          }
+        ],
+        "emitted": [
+          {
+            "stage": "emitted",
+            "mono_ns": 9880823252361428,
+            "turn": "df403d8d920c:1",
+            "generation": 0,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 3916,
+            "source_pts_ms": 195800.0,
+            "rtp_pts": 984600,
+            "buffered": 13,
+            "mode": "sync"
+          }
+        ],
+        "expected_indices": [
+          3916
+        ],
+        "exact_completed_emission": true,
+        "terminal_native_feedback": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 9880823308433822,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 3916,
+            "pts_ms": 195800,
+            "rtp_timestamp": 2628756793
+          }
+        ],
+        "browser_exactly_mapped": [
+          {
+            "phase": "pair-3",
+            "browser_ms": 11919.9,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9880823252361428,
+              "turn": "df403d8d920c:1",
+              "generation": 0,
+              "run": "v-20261107-020242-839a66ef",
+              "index": 3916,
+              "source_pts_ms": 195800.0,
+              "rtp_pts": 984600,
+              "buffered": 13,
+              "mode": "sync"
+            }
+          }
+        ],
+        "browser_tail_indices_observed": [
+          3916
+        ],
+        "problems": []
+      },
+      {
+        "occurrence": 2,
+        "start_trace_LF": 33446,
+        "finish_trace_LF": 33475,
+        "start": {
+          "stage": "fyp_natural_tail_start",
+          "mono_ns": 9880899490875827,
+          "run": "v-20261107-020242-839a66ef",
+          "generation": 0,
+          "first_index": 5450,
+          "last_index": 5452,
+          "end_ms": 272650.00000000006,
+          "last_drawn_pts_ms": 272450.0,
+          "max_frames": 60,
+          "deadline_seconds": 10.0
+        },
+        "finish": {
+          "stage": "fyp_natural_tail_drained",
+          "mono_ns": 9880899671467964,
+          "run": "v-20261107-020242-839a66ef",
+          "generation": 0,
+          "first_index": 5450,
+          "last_index": 5452,
+          "frames": 3,
+          "elapsed_ms": 180.59572763741016
+        },
+        "prior_emitted": {
+          "stage": "emitted",
+          "mono_ns": 9880899472714153,
+          "turn": "4e3da4323088:1",
+          "generation": 0,
+          "run": "v-20261107-020242-839a66ef",
+          "index": 5449,
+          "source_pts_ms": 272450.0,
+          "rtp_pts": 1006200,
+          "buffered": 16,
+          "mode": "sync"
+        },
+        "source_arrivals": [
+          {
+            "stage": "source",
+            "mono_ns": 9880897051556800,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 5450,
+            "generation": 0,
+            "pts_ms": 272500,
+            "buffered": 51
+          },
+          {
+            "stage": "source",
+            "mono_ns": 9880897051728301,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 5451,
+            "generation": 0,
+            "pts_ms": 272550,
+            "buffered": 52
+          },
+          {
+            "stage": "source",
+            "mono_ns": 9880897051868947,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 5452,
+            "generation": 0,
+            "pts_ms": 272600,
+            "buffered": 53
+          }
+        ],
+        "emitted": [
+          {
+            "stage": "emitted",
+            "mono_ns": 9880899523143975,
+            "turn": "4e3da4323088:1",
+            "generation": 0,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 5450,
+            "source_pts_ms": 272500.0,
+            "rtp_pts": 1011600,
+            "buffered": 15,
+            "mode": "sync"
+          },
+          {
+            "stage": "emitted",
+            "mono_ns": 9880899572603000,
+            "turn": "4e3da4323088:1",
+            "generation": 0,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 5451,
+            "source_pts_ms": 272550.0,
+            "rtp_pts": 1015200,
+            "buffered": 14,
+            "mode": "sync"
+          },
+          {
+            "stage": "emitted",
+            "mono_ns": 9880899623333915,
+            "turn": "4e3da4323088:1",
+            "generation": 0,
+            "run": "v-20261107-020242-839a66ef",
+            "index": 5452,
+            "source_pts_ms": 272600.0,
+            "rtp_pts": 1020600,
+            "buffered": 21,
+            "mode": "sync"
+          }
+        ],
+        "expected_indices": [
+          5450,
+          5451,
+          5452
+        ],
+        "exact_completed_emission": true,
+        "terminal_native_feedback": [],
+        "browser_exactly_mapped": [
+          {
+            "phase": "stress-early",
+            "browser_ms": 12309.2,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9880899523143975,
+              "turn": "4e3da4323088:1",
+              "generation": 0,
+              "run": "v-20261107-020242-839a66ef",
+              "index": 5450,
+              "source_pts_ms": 272500.0,
+              "rtp_pts": 1011600,
+              "buffered": 15,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "stress-early",
+            "browser_ms": 12359.2,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9880899572603000,
+              "turn": "4e3da4323088:1",
+              "generation": 0,
+              "run": "v-20261107-020242-839a66ef",
+              "index": 5451,
+              "source_pts_ms": 272550.0,
+              "rtp_pts": 1015200,
+              "buffered": 14,
+              "mode": "sync"
+            }
+          },
+          {
+            "phase": "stress-early",
+            "browser_ms": 12409.1,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 9880899623333915,
+              "turn": "4e3da4323088:1",
+              "generation": 0,
+              "run": "v-20261107-020242-839a66ef",
+              "index": 5452,
+              "source_pts_ms": 272600.0,
+              "rtp_pts": 1020600,
+              "buffered": 21,
+              "mode": "sync"
+            }
+          }
+        ],
+        "browser_tail_indices_observed": [
+          5450,
+          5451,
+          5452
+        ],
+        "problems": []
+      }
+    ],
+    "completed_exact_sequences": 2,
+    "missing_or_failed_completions": 0,
+    "scope": "Sequence audit by trace occurrence/run/source generation and exact indices. No near-RTP joining, no unknown-frame interpolation. Drained proves sends only; exact native terminal feedback is reported separately. Browser mapping may sample fewer frames. Delays, silent-mouth tail, action duration, full-call gaps, and all failures require audiovisual review; absent branch is unverified."
+  }
+}
