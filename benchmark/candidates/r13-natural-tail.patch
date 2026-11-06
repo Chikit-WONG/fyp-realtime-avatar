@@ -1,0 +1,350 @@
+diff --git a/a/feature.json b/b/feature.json
+index 5f90dab..9ee9634 100644
+--- a/a/feature.json
++++ b/b/feature.json
+@@ -1,62 +1,63 @@
+-{
+-  "worker": {
+-    "PYTORCH_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+-    "PYTORCH_CUDA_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+-    "LIVEACT_SR_SCALE": "1",
+-    "LIVEACT_SR_COMPILE": "0",
+-    "TORCH_SYMBOLIZE_MODE": "dladdr",
+-    "TORCH_WARM_POOL": "0",
+-    "TORCHINDUCTOR_COMPILE_THREADS": "1",
+-    "LIVEACT_HOPPER_FP8_STEP0": "1",
+-    "LIVEACT_STREAM_STEP0": "1",
+-    "LIVEACT_STREAM_STEP0_GRAPH": "0",
+-    "LIVEACT_EXTRA_REFERENCE_LATENTS": "2",
+-    "LIVEACT_DIT_WARM_ALL_PHASES": "1",
+-    "LIVEACT_PROMPT_CACHE": "1",
+-    "LIVEACT_STREAM_AUDIO_INCREMENTAL": "1",
+-    "LIVEACT_STREAM_AUDIO_ENCODE_AHEAD_SEC": "0.8",
+-    "LIVEACT_STREAM_SILENCE_CACHE": "1",
+-    "LIVEACT_PLAYBACK_REWIND": "1",
+-    "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "0",
+-    "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768",
+-    "LIVEACT_LISTEN_BUDGET": "1",
+-    "LIVEACT_INTERRUPT_RESTART": "1",
+-    "LIVEACT_IDLE_INTERRUPT_REWIND": "1",
+-    "LIVEACT_ALLOW_SHARED_VAE": "1",
+-    "LIVEACT_NVFP4_M256": "0",
+-    "LIVEACT_FP4_ATTN_EPILOGUE": "0",
+-    "LIVEACT_FP4_CROSS_KV_WIDE": "0",
+-    "LIVEACT_SAGE_V_FUSED": "0",
+-    "LIVEACT_FUSED_KV_INPUTS": "0",
+-    "LIVEACT_FAST_ROPE": "0",
+-    "LIVEACT_CONVKV_NHD": "0",
+-    "LIVEACT_ATTENTION_BACKEND": "sdpa",
+-    "LIVEACT_GESTURE_REWIND_HISTORY": "1"
+-  },
+-  "gateway": {
+-    "LIVEACT_RESOLUTION": "352x608",
+-    "LIVEACT_CHUNK_SCHEDULE": "1,2,4",
+-    "DH_PLAYBACK_REWIND": "1",
+-    "DH_PLAYBACK_OPENING_REWIND": "1",
+-    "DH_ADAPTIVE_LISTEN": "1",
+-    "DH_LISTEN_MIN_RESERVE_SEC": "1.2",
+-    "DH_IDLE_INTERRUPT_REWIND": "1",
+-    "DH_INTERRUPT_IDLE_RESTART": "1",
+-    "DH_HEAD_AUDIO_REPLACE": "0",
+-    "DH_OPENING_DECODER_DEADLINE": "0",
+-    "DH_AV_STARTUP_WARM_TIMEOUT_SECONDS": "900",
+-    "DH_AV_TRACE": "1",
+-    "DH_LISTEN_CUE_MIN_SEC": "6",
+-    "DH_LISTEN_CUE_MAX_SEC": "6",
+-    "DH_LISTEN_HOST_ACTION_MIN_SEC": "12.5",
+-    "DH_LISTEN_HOST_ACTION_MAX_SEC": "12.5",
+-    "DH_LIVEACT_PLAYBACK_PACING": "1",
+-    "DH_LISTEN_HOST_ACTIONS": "1",
+-    "FYP_R13_ARM": "AN",
+-    "FYP_THINK_RELEASE": "0",
+-    "FYP_SHORT_INTERRUPT_TAIL": "1",
+-    "DH_GESTURE_REWIND_HISTORY": "1",
+-    "DH_VAD_OWNER_THREAD": "1",
+-    "DH_OWNED_RELEASE_PRESENTED": "1"
+-  }
+-}
++{
++  "worker": {
++    "PYTORCH_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
++    "PYTORCH_CUDA_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
++    "LIVEACT_SR_SCALE": "1",
++    "LIVEACT_SR_COMPILE": "0",
++    "TORCH_SYMBOLIZE_MODE": "dladdr",
++    "TORCH_WARM_POOL": "0",
++    "TORCHINDUCTOR_COMPILE_THREADS": "1",
++    "LIVEACT_HOPPER_FP8_STEP0": "1",
++    "LIVEACT_STREAM_STEP0": "1",
++    "LIVEACT_STREAM_STEP0_GRAPH": "0",
++    "LIVEACT_EXTRA_REFERENCE_LATENTS": "2",
++    "LIVEACT_DIT_WARM_ALL_PHASES": "1",
++    "LIVEACT_PROMPT_CACHE": "1",
++    "LIVEACT_STREAM_AUDIO_INCREMENTAL": "1",
++    "LIVEACT_STREAM_AUDIO_ENCODE_AHEAD_SEC": "0.8",
++    "LIVEACT_STREAM_SILENCE_CACHE": "1",
++    "LIVEACT_PLAYBACK_REWIND": "1",
++    "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "0",
++    "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768",
++    "LIVEACT_LISTEN_BUDGET": "1",
++    "LIVEACT_INTERRUPT_RESTART": "1",
++    "LIVEACT_IDLE_INTERRUPT_REWIND": "1",
++    "LIVEACT_ALLOW_SHARED_VAE": "1",
++    "LIVEACT_NVFP4_M256": "0",
++    "LIVEACT_FP4_ATTN_EPILOGUE": "0",
++    "LIVEACT_FP4_CROSS_KV_WIDE": "0",
++    "LIVEACT_SAGE_V_FUSED": "0",
++    "LIVEACT_FUSED_KV_INPUTS": "0",
++    "LIVEACT_FAST_ROPE": "0",
++    "LIVEACT_CONVKV_NHD": "0",
++    "LIVEACT_ATTENTION_BACKEND": "sdpa",
++    "LIVEACT_GESTURE_REWIND_HISTORY": "1"
++  },
++  "gateway": {
++    "LIVEACT_RESOLUTION": "352x608",
++    "LIVEACT_CHUNK_SCHEDULE": "1,2,4",
++    "DH_PLAYBACK_REWIND": "1",
++    "DH_PLAYBACK_OPENING_REWIND": "1",
++    "DH_ADAPTIVE_LISTEN": "1",
++    "DH_LISTEN_MIN_RESERVE_SEC": "1.2",
++    "DH_IDLE_INTERRUPT_REWIND": "1",
++    "DH_INTERRUPT_IDLE_RESTART": "1",
++    "DH_HEAD_AUDIO_REPLACE": "0",
++    "DH_OPENING_DECODER_DEADLINE": "0",
++    "DH_AV_STARTUP_WARM_TIMEOUT_SECONDS": "900",
++    "DH_AV_TRACE": "1",
++    "DH_LISTEN_CUE_MIN_SEC": "6",
++    "DH_LISTEN_CUE_MAX_SEC": "6",
++    "DH_LISTEN_HOST_ACTION_MIN_SEC": "12.5",
++    "DH_LISTEN_HOST_ACTION_MAX_SEC": "12.5",
++    "DH_LIVEACT_PLAYBACK_PACING": "1",
++    "DH_LISTEN_HOST_ACTIONS": "1",
++    "FYP_R13_ARM": "AN",
++    "FYP_THINK_RELEASE": "0",
++    "FYP_SHORT_INTERRUPT_TAIL": "1",
++    "DH_GESTURE_REWIND_HISTORY": "1",
++    "DH_VAD_OWNER_THREAD": "1",
++    "DH_OWNED_RELEASE_PRESENTED": "1",
++    "DH_NATURAL_TAIL_DRAIN": "1"
++  }
++}
+diff --git a/a/media-T.py b/b/media-T.py
+index caf3493..85f1877 100644
+--- a/a/media-T.py
++++ b/b/media-T.py
+@@ -441,6 +441,8 @@ class AvatarVideoTrack(VideoStreamTrack):
+         self._drawn_pts: float | None = None
+         self._silence_from = 0.0
+         self._completed_speech_end: float | None = None
++        self._fyp_natural_tail = None
++        self._fyp_natural_tail_inhibited = False
+         self._spoken_once = False
+         self._user_talking = False
+         self._idle_wall: float | None = None
+@@ -471,7 +473,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+ 
+     @property
+     def handoff_pending(self) -> bool:
+-        return self._retiring_range is not None
++        return self._retiring_range is not None or self._fyp_natural_tail is not None
+ 
+     def set_continuous_handoff(self, active: bool) -> None:
+         if self._scene_busy is not None and self._scene_busy():
+@@ -482,6 +484,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+         self._idle_drop_ticks = 0
+ 
+     def stop(self) -> None:
++        self._fyp_clear_natural_tail("stop")
+         super().stop()
+         self._frame_ready.set()
+         self._display_changed.set()
+@@ -492,6 +495,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+ 
+     def set_run_id(self, run_id: str) -> None:
+         if run_id != self._source_run_id:
++            self._fyp_clear_natural_tail("run_switch")
+             self._source_generation = 0
+             self._generation_by_identity.clear()
+             self._drawn_generation = 0
+@@ -560,6 +564,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+         self._frame_ready.set()
+ 
+     def flush(self) -> None:
++        self._fyp_clear_natural_tail("flush")
+         from .claimed_idle import clear
+         clear(self)
+         self._frames.clear()
+@@ -589,6 +594,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+         if ((self._awaiting_epoch or self._display == "sync")
+                 and abs(pts_offset - self._pending_offset) < 0.05):
+             return
++        self._fyp_clear_natural_tail("new_turn")
+         # Frames already buffered when the turn opens belong to the previous
+         # idle prompt. The worker may already have consumed up to one stage
+         # past that picture; those frames are still the listening stage and
+@@ -768,6 +774,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+             # Browser WebRTC often leaks the avatar's own voice into VAD.
+             # Native listenHold would drop visemes and freeze the mouth.
+             return
++        self._fyp_clear_natural_tail("listen_hold")
+         owner = getattr(self, "_dh_listen_owner", None)
+         if owner is not None:
+             # A cue is a worker prompt. If it races the user's speech, the
+@@ -792,6 +799,7 @@ class AvatarVideoTrack(VideoStreamTrack):
+         has not started; legacy sessions retire only audible mouths. No picture
+         is copied or replayed; play through the confirmed silent splice.
+         """
++        self._fyp_clear_natural_tail("retire_speech")
+         audible_until = self._retiring_audio_until
+         self._retiring_audio_until = None
+         committed_tail = (self._continuous_handoff and self._turn_announced
+@@ -840,12 +848,16 @@ class AvatarVideoTrack(VideoStreamTrack):
+ 
+     def idle_budget_sec(self) -> float:
+         """Ready, unused genuine idle only; transition mouths are not reserves."""
++        if self._fyp_natural_tail is not None:
++            return 0.0
+         return sum(self._is_idle_pts(frame[1]) and not self._is_retiring_pts(frame[1])
+                    and (frame[3], frame[0]) not in self._seen_frames
+                    for frame in self._frames) / self.fps
+ 
+     def park_on_idle(self, idle_from: float) -> None:
+         """Barge-in: let the in-flight chunk finish, then return to listening."""
++        if idle_from > 0:
++            self._fyp_clear_natural_tail("explicit_splice")
+         if (
+             self._display == "listen" and not self._awaiting_epoch and self._retiring_range is None
+             and (not self._turn_announced or self._lip_until > self._pending_offset)
+@@ -878,6 +890,8 @@ class AvatarVideoTrack(VideoStreamTrack):
+ 
+     def continue_after_speech(self) -> None:
+         """The turn played out; everything up to the audio clock was mouth."""
++        if self._fyp_begin_natural_tail():
++            return
+         if (self._continuous_handoff and self._display == "sync"
+                 and self._epoch is not None and self._drawn_pts is not None):
+             if self._audio is not None:
+@@ -899,7 +913,114 @@ class AvatarVideoTrack(VideoStreamTrack):
+         self._settle_lookahead()
+         self._play_listen_loop(spoke=True)
+ 
++
++    def _fyp_clear_natural_tail(self, reason: str) -> None:
++        self._fyp_natural_tail_inhibited = reason in ("listen_hold", "retire_speech", "explicit_splice", "stop")
++        state = self._fyp_natural_tail
++        if state is not None:
++            av_trace.event("fyp_natural_tail_cancel", run=state["run"],
++                           generation=state["generation"], reason=reason,
++                           next_index=state["next"], last_index=state["last"])
++        self._fyp_natural_tail = None
++
++    def _fyp_natural_tail_error(self, reason: str) -> None:
++        state = self._fyp_natural_tail
++        av_trace.event("fyp_natural_tail_failure", run=self._source_run_id,
++                       generation=self._source_generation, reason=reason,
++                       next_index=state["next"] if state else None)
++        self._fyp_natural_tail = None
++        raise MediaStreamError("natural source tail: " + reason)
++
++    def _fyp_begin_natural_tail(self) -> bool:
++        # Opt-in only for an explicitly completed ordinary reply. No audio is
++        # held/replayed, no frame is copied, and interruption retirement stays
++        # on its existing guarded path. The extra state is metadata only.
++        if (os.environ.get("DH_NATURAL_TAIL_DRAIN", "0") != "1"
++                or self._fyp_natural_tail_inhibited):
++            return False
++        if self._fyp_natural_tail is not None:
++            return True  # Repeated status cannot renew the fixed deadline.
++        end = self._completed_speech_end
++        if (self._display != "sync" or self._epoch is None
++                or self._awaiting_epoch or self._user_talking
++                or self._silence_from > 0 or self._retiring_range is not None
++                or end is None or self._drawn is None or self._drawn_pts is None):
++            return False
++        owner = getattr(self, "_dh_listen_owner", None)
++        if owner is None or (self._scene_busy is not None and self._scene_busy()):
++            return False
++        if not math.isfinite(end) or not math.isfinite(self._drawn_pts):
++            self._fyp_natural_tail_error("nonfinite_boundary")
++        last = math.ceil((end - 1e-9) * self.fps) - 1
++        if last <= self._drawn:
++            return False
++        # Preserve the existing queue allowance: no new JPEG/history buffer.
++        if last - self._drawn > self._listen_capacity:
++            self._fyp_natural_tail_error("tail_exceeds_existing_capacity")
++        if (self._drawn_run_id != self._source_run_id
++                or self._drawn_generation != self._source_generation
++                or abs(self._drawn_pts - self._drawn / self.fps) > .001):
++            self._fyp_natural_tail_error("unbound_source_boundary")
++        now = time.monotonic()
++        self._fyp_natural_tail = dict(
++            run=self._source_run_id, generation=self._source_generation,
++            owner=owner, scene=self._scene_busy, epoch=self._epoch,
++            offset=self._pending_offset, end=end, first=self._drawn + 1,
++            next=self._drawn + 1, last=last, start=now, deadline=now + 10.0,
++            emitted_count=0)
++        av_trace.event("fyp_natural_tail_start", run=self._source_run_id,
++                       generation=self._source_generation, first_index=self._drawn + 1,
++                       last_index=last, end_ms=end * 1000,
++                       last_drawn_pts_ms=self._drawn_pts * 1000,
++                       max_frames=self._listen_capacity, deadline_seconds=10.0)
++        return True
++
++    def _fyp_tick_natural_tail(self) -> bool:
++        state = self._fyp_natural_tail
++        if (self._source_run_id != state["run"]
++                or self._source_generation != state["generation"]
++                or getattr(self, "_dh_listen_owner", None) is not state["owner"]
++                or self._scene_busy is not state["scene"]
++                or (self._scene_busy is not None and self._scene_busy())
++                or self._epoch != state["epoch"]
++                or self._pending_offset != state["offset"]
++                or self._completed_speech_end != state["end"]
++                or self._display != "sync" or self._awaiting_epoch
++                or self._user_talking or self._retiring_range is not None
++                or self._silence_from > 0):
++            self._fyp_natural_tail_error("context_changed")
++        if time.monotonic() >= state["deadline"]:
++            self._fyp_natural_tail_error("fixed_deadline_exceeded")
++        if state["next"] > state["last"]:
++            # The prior recv already emitted the final selected frame before
++            # this tick. This is send completion, never presentation proof.
++            av_trace.event("fyp_natural_tail_drained", run=state["run"],
++                           generation=state["generation"], first_index=state["first"],
++                           last_index=state["last"], frames=state["emitted_count"],
++                           elapsed_ms=(time.monotonic() - state["start"]) * 1000)
++            self._fyp_natural_tail = None
++            self.show_idle_motion()
++            return self._tick()
++        while self._frames and (self._frames[0][3], self._frames[0][0]) in self._seen_frames:
++            self._frames.pop(0)
++        if not self._frames or self._frames[0][0] > state["next"]:
++            return False  # Wait for the exact missing source; never bridge it.
++        frame = self._frames[0]
++        identity = (frame[3], frame[0])
++        if (frame[0] != state["next"] or frame[3] != state["run"]
++                or self._generation_by_identity.get(identity) != state["generation"]
++                or abs(frame[1] - frame[0] / self.fps) > .001
++                or frame[1] >= state["end"]):
++            self._fyp_natural_tail_error("source_identity_or_pts_mismatch")
++        if not self._draw(frame):
++            self._fyp_natural_tail_error("duplicate_selection")
++        state["next"] += 1
++        state["emitted_count"] += 1
++        return True
++
+     def show_idle_motion(self) -> None:
++        if self._fyp_begin_natural_tail():
++            return
+         if self._user_talking:
+             self.listen_hold()
+             return
+@@ -1095,6 +1216,8 @@ class AvatarVideoTrack(VideoStreamTrack):
+         return self._draw(self._frames[0])
+ 
+     def _tick(self) -> bool:
++        if self._fyp_natural_tail is not None:
++            return self._fyp_tick_natural_tail()
+         while self._frames and (
+             self._frames[0][3], self._frames[0][0]
+         ) in self._seen_frames:

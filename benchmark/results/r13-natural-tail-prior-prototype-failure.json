@@ -1,0 +1,11 @@
+{
+  "candidate": "r1",
+  "phase": "local_CPU_logic",
+  "tests": 35,
+  "failures": 1,
+  "failed_test": "test_explicit_splice_cancels_natural_mode",
+  "cause": "Explicit splice cleared state then show_idle_motion re-armed the same completed source tail.",
+  "fix": "Independent r2 adds per-turn inhibition on explicit splice/retirement/forced hold/stop; normal new turn/run/flush clears inhibition.",
+  "gpu_used": false,
+  "epoch": 1793979011.249157
+}

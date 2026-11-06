@@ -1,0 +1,53 @@
+{
+  "binding": {
+    "job": "805924",
+    "reservation": "r-b9ab2bc9ba014811b7cfdf7c56214c45",
+    "payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c"
+  },
+  "commands": [
+    {
+      "binding": {
+        "job": "805924",
+        "reservation": "r-b9ab2bc9ba014811b7cfdf7c56214c45",
+        "payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c"
+      },
+      "id": "20261106235815261-3cc507d6",
+      "op": "test",
+      "revision": "AS",
+      "digest": "5221bcb40b676906aa6f5dede21a1a7d347709805aa53271e5d35d9faae226d7",
+      "suite": "formal"
+    },
+    {
+      "binding": {
+        "job": "805924",
+        "reservation": "r-b9ab2bc9ba014811b7cfdf7c56214c45",
+        "payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c"
+      },
+      "id": "20261106235821087-088411b5",
+      "op": "test",
+      "revision": "AT",
+      "digest": "77b5618cdda907369adae160024ef20a1dfccbc8d18191aa6b14038066738d9f",
+      "suite": "formal"
+    },
+    {
+      "binding": {
+        "job": "805924",
+        "reservation": "r-b9ab2bc9ba014811b7cfdf7c56214c45",
+        "payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c"
+      },
+      "id": "20261106235826198-75d2a0de",
+      "op": "stop"
+    }
+  ],
+  "actual_sbatch_entry": {
+    "root": "/data/user/ckwong627/workdir/fyp-r13-natural-tail-20261106-r3",
+    "entry": "/data/user/ckwong627/workdir/fyp-r13-natural-tail-20261106-r3/payload/window_controller.py",
+    "gpu_count": 3,
+    "hard_seconds": 7200,
+    "soft_seconds": 7140,
+    "submitted_script_sha256": "d1157b983df3b5db8cfbe606e8d76d0f4bc713912e2595eab591252e6970cda5",
+    "excluded_failed_node": "ACD1-56"
+  },
+  "verified": true,
+  "epoch": 1793980710.0764349
+}

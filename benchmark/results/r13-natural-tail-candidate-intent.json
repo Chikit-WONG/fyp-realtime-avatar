@@ -1,0 +1,19 @@
+{
+  "baseline": "AS",
+  "candidate": "AT",
+  "state": "CPU_qualified_GPU_submitted",
+  "counterexample_job": "805268",
+  "changed": [
+    "media-T.py",
+    "feature.json"
+  ],
+  "baseline_eleven_files_exact": true,
+  "other_nine_files_exact": true,
+  "new_buffer": false,
+  "scope": "Preserve exact late completed-speech source frames in order within existing queue allowance and a fixed10s fail-closed deadline. This can lengthen visible silent-mouth tail; audio unchanged. No proof of GPU continuity or idle-reserve fix.",
+  "CPU_qualified": true,
+  "GPU_submitted": true,
+  "GPU_effect_proven": false,
+  "actual_existing_idle_capacity_frames": 60,
+  "frozen_payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c"
+}

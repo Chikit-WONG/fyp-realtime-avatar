@@ -1,0 +1,30 @@
+{
+  "local_manifest_files": 107,
+  "payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c",
+  "remote_source_check": {
+    "passed": true,
+    "payload_sha256": "f42367ff39c775f4a67b3d5a6c76b3f7705cd1c846a6a43bd04623065f604f9c",
+    "required_model_files": 95,
+    "both_arm_cpu_checks": true,
+    "gpu_used": false
+  },
+  "gate_passed": true,
+  "budget": {
+    "user_approved": true,
+    "phase_ceiling_cny": "500.00",
+    "max_gpus": 3,
+    "max_seconds": 7200,
+    "max_job_cost_cny": "14.400000",
+    "stage_cap_cny": "500.00",
+    "settled_compute_cost_cny": "356.682675",
+    "other_reserved_cost_cny": "39.600000",
+    "maximum_job_cost_cny": "14.400000",
+    "worst_case_cny": "410.682675",
+    "scope": "Session-authorized independent AS/AT natural completed-speech tail comparison after complete CPU qualification. One active repair-line job, old versions preserved and GPU2/GPU4 read-only.",
+    "purpose": "Preserve late natural completed-speech source frames with original capacity and fixed10s fail-closed bound. Retain strict owned-presented gate. Does not claim to fix reserve fatal or generation/deflate/allocation stalls.",
+    "epoch": 1793980579.0142927
+  },
+  "cpu_reaped": true,
+  "queue": "773549|fyp-public-3model-r1|PENDING|(JobHeldUser)|gres/gpu:3\n765656|fyp-dh-sr-ab-r14|PENDING|(JobHeldUser)|gres/gpu:3",
+  "epoch": 1793980579.0173428
+}

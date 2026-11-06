@@ -543,3 +543,12 @@ AS自然结束handoff时audio endpoint／lip_until116.25秒，最后发送画面
 下一独立候选调查自然结束保留迟到源帧，尚无新实现、CPU资格或提交。idle reserve fatal及图像／日志／decoder／分配等待分别保留，不放宽归属、终态、精确KV／scale、动作长度或内存上限。
 
 [AR-AS-full](../assets/demos/r13-presented-release-AR-AS-full.mp4) · [AR-AS-right](../assets/demos/r13-presented-release-AR-AS-right.mp4) · [AR-warmup-full](../assets/demos/r13-presented-release-AR-warmup-full.mp4) · [AR-stress-late-full](../assets/demos/r13-presented-release-AR-stress-late-full.mp4) · [AS-pair-1-full](../assets/demos/r13-presented-release-AS-pair-1-full.mp4) · [AS-pair-2-full](../assets/demos/r13-presented-release-AS-pair-2-full.mp4) · [AR-stress-early-full](../assets/demos/r13-presented-release-AR-stress-early-full.mp4) · [AS-stress-early-full](../assets/demos/r13-presented-release-AS-stress-early-full.mp4)
+
+
+**独立 AS／AT 作业 805924 当前为 PENDING（Priority）。** AT针对805268自然结束时迟到源帧被过滤的精确反例：2289～2324均已生成却未发送。新路径在既有容量内（实际环境60帧）逐帧发送，固定10秒失败关闭，不增加JPEG缓存。音频、worker／VAD／模型、动作时长、原生已呈现接管门限及全部内存和归属检查保持。AS基线11文件与805268逐字节一致，AT只改media-T.py及开关。保留迟到画面可能延长声音结束后的嘴部动作，必须在GPU录像中测量；它不解决所有生成等待或独立的idle-reserve fatal。[当前状态](../benchmark/r13-natural-tail.json)。
+
+新HPC3 CPU资格通过：两版worker各406项（各跳过19项GPU专用），AS网关70项通过／34项AT专用跳过，AT104项通过；35项自然尾帧测试及原31项已呈现门限保留。真实双Conda HTTP、33项VAD并发／reset／close、560帧真实Silero及12次reset／1120次数组精确比对、四通完整合成WebRTC均通过。实际AT媒体recv在注入180ms延迟后逐帧发送120～125，原生浏览器反馈到达125或以后；这证明合成媒体下的机制，不是原GPU故障精确重现、完整数字人／ASR或物理显示验收。独立进程／队列／95模型源码与预算审计通过。累计356.682675元，全部预留54元后最坏410.682675元，低于500元。尚无新GPU结果或媒体。
+
+r1本地显式接管失败和r2容量负例失败均保留。r3仅按实际既有容量构造负例，22个生产revision文件与r2逐字节一致，没有增加生产容量。
+
+[Exact patch](../benchmark/candidates/r13-natural-tail.patch) · [CPU qualification](../benchmark/results/r13-natural-tail-semantic-qualification.json) · [Exact byte proof](../benchmark/results/r13-natural-tail-natural-tail-patch-proof.json)
