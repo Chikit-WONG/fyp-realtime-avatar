@@ -1,0 +1,260 @@
+{
+  "state": "CPU_qualified_final_independent_audit_passed",
+  "GPU_used": false,
+  "payload_sha256": "41fc3796e32d05ef3a7f569f0644a571ef9bb8e5f1f1cbbc52c61fbc4eb49b47",
+  "sessions": [
+    {
+      "phase": "warmup",
+      "passed": true,
+      "browser_http_port": 42732,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261106193857118",
+      "metrics_sha": "e4f7dddcb1b1231ba93663cb31336c9abb099d8139cfde3dd126abc8b5878595",
+      "video_sha": "e05a349e8422605d6fce015ae335befbdab3e2d367f37d427d83ac7ca190812c",
+      "media_decode": true,
+      "rendered_fps_median": 20.0,
+      "stamped": 209,
+      "frames": 209,
+      "maps": 132,
+      "inputs": [
+        "p01"
+      ],
+      "interrupts": 0
+    },
+    {
+      "phase": "pair-1",
+      "passed": true,
+      "browser_http_port": 34443,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261106193912051",
+      "metrics_sha": "0346d7b144b02b55ea9d13f0b458280041d653a26dab8c6d10475f9defd2d49b",
+      "video_sha": "36b4a1019520935e0fb27510b412b065d457b2f26f13c243567c5cdbd2a3021e",
+      "media_decode": true,
+      "rendered_fps_median": 20.0,
+      "stamped": 1287,
+      "frames": 1287,
+      "maps": 691,
+      "inputs": [
+        "p02",
+        "p10",
+        "p03",
+        "p02"
+      ],
+      "interrupts": 1
+    },
+    {
+      "phase": "stress-early",
+      "passed": true,
+      "browser_http_port": 23165,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261106194018671",
+      "metrics_sha": "940068a4741a56f36688d8c918996891023167219400327b8b80bae726e0b7d3",
+      "video_sha": "95c8ecf9e9932be9d27d7b963b2ec66771fadb86f1558c1a491b477f3ed6d719",
+      "media_decode": true,
+      "rendered_fps_median": 20.0,
+      "stamped": 1402,
+      "frames": 1402,
+      "maps": 761,
+      "inputs": [
+        "p02",
+        "p11",
+        "p12",
+        "p02"
+      ],
+      "interrupts": 2
+    },
+    {
+      "phase": "stress-late",
+      "passed": true,
+      "browser_http_port": 25298,
+      "scenario_complete": true,
+      "page_errors": [],
+      "run": "20261106194131007",
+      "metrics_sha": "5eea72c3a73b057f90804a0fa78f02f8cd16cdffb77332695183881533e81f75",
+      "video_sha": "a1c22e8095f60b84ef0ba50c46cae082bd00de15db39c3d7a70abfd489d2d9f9",
+      "media_decode": true,
+      "rendered_fps_median": 20.0,
+      "stamped": 1432,
+      "frames": 1432,
+      "maps": 752,
+      "inputs": [
+        "p02",
+        "p11",
+        "p12",
+        "p02"
+      ],
+      "interrupts": 2
+    }
+  ],
+  "ordinary_sessions": [
+    {
+      "passed": true,
+      "gpu_used": false,
+      "session": "cpu-vad-39e9a4ffb1094062bdb6565a90adb302",
+      "actual_spec_open_sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+      "before_PCM_native_begins": 0,
+      "actual_begins": 1,
+      "PCM_exact": true,
+      "PCM_bytes": 38400,
+      "HTTP_requests": [
+        {
+          "session": "cpu-vad-39e9a4ffb1094062bdb6565a90adb302",
+          "kind": "begin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "session": "cpu-vad-39e9a4ffb1094062bdb6565a90adb302",
+          "kind": "feed",
+          "bytes": 38400,
+          "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+        },
+        {
+          "session": "cpu-vad-39e9a4ffb1094062bdb6565a90adb302",
+          "kind": "end",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "start_index": 127,
+      "index_before_threshold": 131,
+      "continued_media_frames": 4,
+      "original_reserve_gate": true,
+      "reserve_seconds": 1.2,
+      "injected_PCM_delay_seconds": 0.18,
+      "source_generation": 2,
+      "scope": "Actual AU wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+    },
+    {
+      "passed": true,
+      "gpu_used": false,
+      "session": "cpu-vad-aedb56b34b90441697cb944f8518cc77",
+      "actual_spec_open_sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+      "before_PCM_native_begins": 0,
+      "actual_begins": 1,
+      "PCM_exact": true,
+      "PCM_bytes": 38400,
+      "HTTP_requests": [
+        {
+          "session": "cpu-vad-aedb56b34b90441697cb944f8518cc77",
+          "kind": "begin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "session": "cpu-vad-aedb56b34b90441697cb944f8518cc77",
+          "kind": "feed",
+          "bytes": 38400,
+          "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+        },
+        {
+          "session": "cpu-vad-aedb56b34b90441697cb944f8518cc77",
+          "kind": "end",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "start_index": 127,
+      "index_before_threshold": 131,
+      "continued_media_frames": 4,
+      "original_reserve_gate": true,
+      "reserve_seconds": 1.2,
+      "injected_PCM_delay_seconds": 0.18,
+      "source_generation": 2,
+      "scope": "Actual AU wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+    },
+    {
+      "passed": true,
+      "gpu_used": false,
+      "session": "cpu-vad-d7073eb4c4b74f4083379b9b825d88c4",
+      "actual_spec_open_sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+      "before_PCM_native_begins": 0,
+      "actual_begins": 1,
+      "PCM_exact": true,
+      "PCM_bytes": 38400,
+      "HTTP_requests": [
+        {
+          "session": "cpu-vad-d7073eb4c4b74f4083379b9b825d88c4",
+          "kind": "begin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "session": "cpu-vad-d7073eb4c4b74f4083379b9b825d88c4",
+          "kind": "feed",
+          "bytes": 38400,
+          "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+        },
+        {
+          "session": "cpu-vad-d7073eb4c4b74f4083379b9b825d88c4",
+          "kind": "end",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "start_index": 127,
+      "index_before_threshold": 131,
+      "continued_media_frames": 4,
+      "original_reserve_gate": true,
+      "reserve_seconds": 1.2,
+      "injected_PCM_delay_seconds": 0.18,
+      "source_generation": 2,
+      "scope": "Actual AU wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+    },
+    {
+      "passed": true,
+      "gpu_used": false,
+      "session": "cpu-vad-e7b09292335341f499ec3b7069f24ba2",
+      "actual_spec_open_sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+      "before_PCM_native_begins": 0,
+      "actual_begins": 1,
+      "PCM_exact": true,
+      "PCM_bytes": 38400,
+      "HTTP_requests": [
+        {
+          "session": "cpu-vad-e7b09292335341f499ec3b7069f24ba2",
+          "kind": "begin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "session": "cpu-vad-e7b09292335341f499ec3b7069f24ba2",
+          "kind": "feed",
+          "bytes": 38400,
+          "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+        },
+        {
+          "session": "cpu-vad-e7b09292335341f499ec3b7069f24ba2",
+          "kind": "end",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "start_index": 127,
+      "index_before_threshold": 131,
+      "continued_media_frames": 4,
+      "original_reserve_gate": true,
+      "reserve_seconds": 1.2,
+      "injected_PCM_delay_seconds": 0.18,
+      "source_generation": 2,
+      "scope": "Actual AU wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+    }
+  ],
+  "source_evidence": {
+    "preflight-admission.json": "91f26336d3591cde74e6009348e60668f6f294386efbf1c03f0f7698ce951d67",
+    "preflight-vad.json": "443d2bcf51d98d6bcdbe552561a95d7cfe7a8a9cdca7e81c52d0e1ca53775041",
+    "preflight-entry.json": "693264b681df2d559c6d39d7bc38fca067773c7848c1dda8e9e188b6e57fcef5",
+    "preflight-window.json": "d9b8264d92079b4d9953c289fc9c1639d7252304fb475002a628f55c7972df64",
+    "preflight-ports.json": "06e6543d3fd0e9b337b22b5554d79f21efe8687c79078896124364eb5d43d86a",
+    "preflight-tts-link.json": "b66b0c9e167e435ec057f2809d297781237f4751eba49a33e88a3d670f7ecd67",
+    "preflight-allocator.json": "b2e0d3d38d62eabbefc2d0b59c7fd1c8f8b7e9fbf00bd212ba41aeb0868cac10",
+    "preflight-arms.json": "63b96c41c158e1348d34658fa5026a8710e348d2df531fbae49803bf4e03d06c",
+    "preflight-browser.json": "f18626b14a20bbc8d208ae66509f8ebd7f9a301b34812677505e8abe1fd68150"
+  },
+  "epoch": 1793994486.2574887,
+  "final_audit": "submission-preflight.json",
+  "cpu_process_receipt": "cpu-process-check.json"
+}

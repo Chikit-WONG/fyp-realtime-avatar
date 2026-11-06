@@ -1,0 +1,137 @@
+diff --git a/a/feature.json b/b/feature.json
+index 9ee9634..95acb3c 100644
+--- a/a/feature.json
++++ b/b/feature.json
+@@ -58,6 +58,7 @@
+     "DH_GESTURE_REWIND_HISTORY": "1",
+     "DH_VAD_OWNER_THREAD": "1",
+     "DH_OWNED_RELEASE_PRESENTED": "1",
+-    "DH_NATURAL_TAIL_DRAIN": "1"
++    "DH_NATURAL_TAIL_DRAIN": "1",
++    "DH_ORDINARY_PCM_DEFER": "1"
+   }
+ }
+diff --git a/a/spec_open.py b/b/spec_open.py
+index dd50331..0be579b 100644
+--- a/a/spec_open.py
++++ b/b/spec_open.py
+@@ -106,6 +106,71 @@ def _trace(message: str, **fields: Any) -> None:
+                  " ".join(f"{key}={value}" for key, value in fields.items()))
+ 
+ 
++class _FypOrdinaryDeferred(DeferredAvatarLive):
++    """Reuse the original PCM buffer and reserve gate, binding ordinary waits."""
++
++    def __init__(self, live, session, *, min_pcm_seconds, before_open):
++        self._fyp_session = session
++        self._fyp_before = before_open
++        self._fyp_context = None
++        super().__init__(live, min_pcm_seconds=min_pcm_seconds,
++                         before_open=self._fyp_guarded_wait)
++
++    def _clear_pending(self):
++        self._fyp_context = None
++        super()._clear_pending()
++
++    def _fyp_bound(self, c):
++        ws, video, pacer, run, generation, scene = c
++        return (not self._fyp_session._closed and self.live.alive
++                and self._fyp_session.ws is ws and ws.video is video
++                and ws.idle_pacer is pacer and pacer.video is video
++                and getattr(self.live, "_dh_idle_pacer", None) is pacer
++                and getattr(video, "_dh_listen_owner", None) is self.live
++                and self.live.run_id == run == video._source_run_id
++                and video._source_generation == generation
++                and video._scene_busy is scene
++                and (scene is None or not scene())
++                and video._playback_pacing_available)
++
++    async def begin_turn(self, play_q):
++        if self.pending is not None:
++            return await super().begin_turn(play_q)  # Original duplicate guard.
++        ws = getattr(self._fyp_session, "ws", None)
++        video = getattr(ws, "video", None)
++        if video is not None and not getattr(video, "_continuous_handoff", False):
++            pacer = getattr(ws, "idle_pacer", None)
++            if video is None or pacer is None:
++                raise RuntimeError("ordinary PCM deferral requires paced transport")
++            c = (ws, video, pacer, self.live.run_id,
++                 video._source_generation, video._scene_busy)
++            if not self._fyp_bound(c):
++                raise RuntimeError("ordinary PCM deferral binding is unavailable")
++            self._fyp_context = c
++            av_trace.event("fyp_ordinary_pcm_wait", run=c[3], generation=c[4],
++                           min_pcm_bytes=self.min_pcm_bytes)
++        return await super().begin_turn(play_q)
++
++    async def _fyp_guarded_wait(self, valid):
++        c = self._fyp_context
++        if c is None:
++            return await self._fyp_before(valid)  # Existing continuous path.
++        if not valid():
++            return
++        if not self._fyp_bound(c):
++            await c[0].websocket.close(code=1011, reason="ordinary PCM binding changed")
++            raise RuntimeError("ordinary PCM binding changed")
++        await self._fyp_before(lambda: valid() and self._fyp_bound(c))
++        if not valid():
++            return
++        if not self._fyp_bound(c):
++            await c[0].websocket.close(code=1011, reason="ordinary PCM binding changed")
++            raise RuntimeError("ordinary PCM binding changed")
++        av_trace.event("fyp_ordinary_pcm_admit", run=c[3], generation=c[4],
++                       buffered_pcm_bytes=len(self.pending.pcm))
++        self._fyp_context = None
++
++
+ class SpecOpenAvatarLive:
+     """Wrap the parked avatar: open its turn early and feed the cached PCM once."""
+ 
+@@ -129,8 +194,13 @@ class SpecOpenAvatarLive:
+         # 20 ms watcher cannot repeat that line for the same utterance.
+         self._refused_turn: Any = None
+         self._start_playback = live._start_playback
+-        self._deferred = DeferredAvatarLive(
+-            live, min_pcm_seconds=opening_real_min_sec(live), before_open=self._wait_idle_budget,
++        self._deferred = (
++            _FypOrdinaryDeferred(live, session,
++                                min_pcm_seconds=opening_real_min_sec(live),
++                                before_open=self._wait_idle_budget)
++            if _flag("DH_ORDINARY_PCM_DEFER") else
++            DeferredAvatarLive(live, min_pcm_seconds=opening_real_min_sec(live),
++                               before_open=self._wait_idle_budget)
+         ) if idle_pacing_enabled() else None
+ 
+         async def start_playback(turn):
+@@ -572,12 +642,21 @@ class SpecOpenAvatarLive:
+                 log.warning("[%s] spec_open rollback failed: %s", self.session.sid, exc)
+ 
+     # --------------------------------------------------- wrapped interface
++    def _fyp_defer_unpromoted(self) -> bool:
++        if self._defer_opening():
++            return True
++        if not _flag("DH_ORDINARY_PCM_DEFER"):
++            return False
++        if self._deferred is None:
++            raise RuntimeError("ordinary PCM deferral requires original pacing")
++        return True
++
+     async def begin_turn(self, play_q: asyncio.Queue):
+         """Promote the early turn, or open normally when the hit did not happen."""
+         async with self._lock:
+             early = self._early
+             if early is None:
+-                return await (self._deferred if self._defer_opening() else self.live).begin_turn(play_q)
++                return await (self._deferred if self._fyp_defer_unpromoted() else self.live).begin_turn(play_q)
+             turn, queue = early
+             hit = bool(getattr(self.session.metrics, "speculative_hit", False))
+             if not hit:
+@@ -591,7 +670,7 @@ class SpecOpenAvatarLive:
+                 except Exception as exc:  # noqa: BLE001
+                     log.warning("[%s] spec_open miss rollback failed: %s",
+                                 self.session.sid, exc)
+-                return await (self._deferred if self._defer_opening() else self.live).begin_turn(play_q)
++                return await (self._deferred if self._fyp_defer_unpromoted() else self.live).begin_turn(play_q)
+             self._early = None
+             if self._pump is None or self._pump.done():
+                 self._pump = asyncio.create_task(self._forward(play_q, queue))

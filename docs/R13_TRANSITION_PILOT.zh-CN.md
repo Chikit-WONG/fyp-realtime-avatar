@@ -579,3 +579,15 @@ AT早插话一例32+8帧严格complete：command1793988572821130060、generation
 [AS-AT-full.mp4](../assets/demos/r13-natural-tail-AS-AT-full.mp4) · [AS-AT-right.mp4](../assets/demos/r13-natural-tail-AS-AT-right.mp4) · [AS-pair-1-full.mp4](../assets/demos/r13-natural-tail-AS-pair-1-full.mp4) · [AS-stress-early-full.mp4](../assets/demos/r13-natural-tail-AS-stress-early-full.mp4) · [AT-warmup-full.mp4](../assets/demos/r13-natural-tail-AT-warmup-full.mp4) · [AT-pair-1-full.mp4](../assets/demos/r13-natural-tail-AT-pair-1-full.mp4) · [AT-pair-3-full.mp4](../assets/demos/r13-natural-tail-AT-pair-3-full.mp4) · [AT-stress-early-full.mp4](../assets/demos/r13-natural-tail-AT-stress-early-full.mp4)
 
 805924 比较片标题纠正：AS 是严格已呈现释放门限基线，AT 增加自然尾部逐帧发送。此前沿用的 VAD/已播门限名称错误。15 章节、3375 帧、源锚点、时长及双声轨 PCM 字节均不变，精确拼接偏移仍为 0ms。原片保留于提交 69950562 和本地 label-original-AS-AT 目录。
+
+## ATAU普通PCM候选806698
+
+唯一修复作业806698当前PENDING（Priority），冻结payload `41fc3796e32d05ef3a7f569f0644a571ef9bb8e5f1f1cbbc52c61fbc4eb49b47`。基线保留805924 AT原11文件，AU原10源码不变；显式加入此前shared spec_open.py，基线SHA与实际运行源相同，AU仅修改该overlay和feature开关DH_ORDINARY_PCM_DEFER=1。32原方法AST保留，默认旧路径、已提升推测、连续／headless路径保留。新增显式绑定使基线digest变化，未改旧生产字节。
+
+AU复用原DeferredAvatarLive字节缓冲、真实PCM阈值、短回答flush及reserve等待，在PCM到来前继续原聆听。绑定run／源代际／owner／video／pacer／scene，取消、close及失归属作废，原5秒无进展／10秒硬失败不变。VAD、模型、worker、动作长度、80ms旧声尾、KV／scale及全部原内存上限不变；严格native-presented释放和自然尾部保留不变。600ms历史阶段前跳及其他等待仍独立未解决。
+
+实际HPC3 CPU两版各406worker通过、19GPU跳过；AT105gateway通过＋27AU跳过，AU132通过。新增28普通PCM负例，旧35自然尾部／31已呈现／33VAD保留；真实Silero560帧／12reset／1120状态数组精确一致，CUDA未初始化。四通20FPS合成WebRTC实际调用AU SpecOpen／Deferred、原reserve、HTTP、原media recv；不足阈值无native开口，注入180ms等待期间实际画面前进[4, 4, 4, 4]帧，各38400PCM字节精确一次送达。旧原生反馈门限和120～125自然尾部顺序继续通过。VAD帧[131, 805, 896, 877]，线程实际退出、队列0。此为机制／协议验证，非原GPU故障精确重现、完整ASR／数字人或物理实测。
+
+r1 headless负例、r2日志字段夹具遗漏、r3合成接口遗漏生产已有pacing开关的失败均保留；r4只补测试env及命名空间，24生产文件与r3／r2逐字节一致。独立最终CPU-end／ps／账号队列／95模型source_check／新旧冻结SHA及预算均通过。入口8、控制器13、端口8、Chromium20、GPU准入14、TTS15、allocator和旧A/V/W双Conda HTTP通过。CPU samplingSHA `ff9d4a288d7fff537d12d5189090a253f93d04c26cb59a927de9f11d0f75de04`，GPU仍须核对真实路径／SHA／启动。
+
+已预排AT formal、AU formal、STOP各一次，普通3H100最多120分钟14.40元，7140软／7200硬限；每版1预热3正式早晚各1，双方声音和全部等待保留，自主退出、不续租。实际GPU ordinary wait/admit/begin／PCM字节／归属／原reserve及等待期间发帧必须结合整通RTP／显示检查，短尾flush和未触发分支单列，不能仅凭CPU分支称改善。
