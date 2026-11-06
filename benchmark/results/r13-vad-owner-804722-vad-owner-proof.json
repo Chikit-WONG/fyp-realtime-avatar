@@ -1,0 +1,309 @@
+{
+  "AQ": {
+    "sessions": {},
+    "parse_errors": [],
+    "log_sha256": "1f293fc185bffabb09e554d3b7f04c2e4a8b9571a9b531863bc5aabc53667ac7",
+    "line_convention": "Original bytes separated only by LF",
+    "expected_native_owner": false,
+    "frozen_overlay_sha256": {
+      "speaker_filter.py": "8a38f288cb796ff743de66a953f6bca01f3cf4fd9b2e375e98519b5655a75c3b",
+      "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07"
+    },
+    "actual_branch_seen": false,
+    "all_observed_owners_closed": false,
+    "zero_native_owners_expected": true,
+    "scope": "Starts and actual closes are grouped by gateway session, not reused thread IDs. Counts establish bounded ownership/lifecycle, not per-frame GPU-time probability equivalence. A missing branch or close is unverified. Frozen hashes identify the strictly bound source; these are not a new in-process source hash receipt."
+  },
+  "AR": {
+    "sessions": {
+      "b7d419a4": {
+        "starts": [
+          {
+            "line": 72,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140106741647040,
+              "submitted": 0,
+              "completed": 0,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 0,
+              "busy": false,
+              "max_infer_ms": 0.0,
+              "closing": false,
+              "thread_alive": true,
+              "failed": null
+            }
+          }
+        ],
+        "closes": [
+          {
+            "line": 1541,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140106741647040,
+              "submitted": 124,
+              "completed": 124,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 1,
+              "busy": false,
+              "max_infer_ms": 2.7447231113910675,
+              "closing": true,
+              "thread_alive": false,
+              "failed": null
+            },
+            "stale_results": 0,
+            "stale_inputs": 0,
+            "input_peak": 1,
+            "input_cap": 8
+          }
+        ],
+        "problems": [],
+        "lifecycle_observed": true
+      },
+      "bde67ce2": {
+        "starts": [
+          {
+            "line": 1545,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140101925250752,
+              "submitted": 0,
+              "completed": 0,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 0,
+              "busy": false,
+              "max_infer_ms": 0.0,
+              "closing": false,
+              "thread_alive": true,
+              "failed": null
+            }
+          }
+        ],
+        "closes": [
+          {
+            "line": 12057,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140101925250752,
+              "submitted": 962,
+              "completed": 962,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 1,
+              "busy": false,
+              "max_infer_ms": 7.742730900645256,
+              "closing": true,
+              "thread_alive": false,
+              "failed": null
+            },
+            "stale_results": 0,
+            "stale_inputs": 0,
+            "input_peak": 1,
+            "input_cap": 8
+          }
+        ],
+        "problems": [],
+        "lifecycle_observed": true
+      },
+      "4791f3b3": {
+        "starts": [
+          {
+            "line": 12064,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140100725880512,
+              "submitted": 0,
+              "completed": 0,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 0,
+              "busy": false,
+              "max_infer_ms": 0.0,
+              "closing": false,
+              "thread_alive": true,
+              "failed": null
+            }
+          }
+        ],
+        "closes": [
+          {
+            "line": 21756,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140100725880512,
+              "submitted": 887,
+              "completed": 887,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 1,
+              "busy": false,
+              "max_infer_ms": 4.292432218790054,
+              "closing": true,
+              "thread_alive": false,
+              "failed": null
+            },
+            "stale_results": 0,
+            "stale_inputs": 0,
+            "input_peak": 1,
+            "input_cap": 8
+          }
+        ],
+        "problems": [],
+        "lifecycle_observed": true
+      },
+      "fa960cf5": {
+        "starts": [
+          {
+            "line": 21762,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140098117027520,
+              "submitted": 0,
+              "completed": 0,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 0,
+              "busy": false,
+              "max_infer_ms": 0.0,
+              "closing": false,
+              "thread_alive": true,
+              "failed": null
+            }
+          }
+        ],
+        "closes": [
+          {
+            "line": 31477,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140098117027520,
+              "submitted": 882,
+              "completed": 882,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 1,
+              "busy": false,
+              "max_infer_ms": 2.7293208986520767,
+              "closing": true,
+              "thread_alive": false,
+              "failed": null
+            },
+            "stale_results": 0,
+            "stale_inputs": 0,
+            "input_peak": 1,
+            "input_cap": 8
+          }
+        ],
+        "problems": [],
+        "lifecycle_observed": true
+      },
+      "c819de69": {
+        "starts": [
+          {
+            "line": 31481,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140102336493248,
+              "submitted": 0,
+              "completed": 0,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 0,
+              "busy": false,
+              "max_infer_ms": 0.0,
+              "closing": false,
+              "thread_alive": true,
+              "failed": null
+            }
+          }
+        ],
+        "closes": [
+          {
+            "line": 41958,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140102336493248,
+              "submitted": 957,
+              "completed": 957,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 1,
+              "busy": false,
+              "max_infer_ms": 11.850103735923767,
+              "closing": true,
+              "thread_alive": false,
+              "failed": null
+            },
+            "stale_results": 0,
+            "stale_inputs": 0,
+            "input_peak": 1,
+            "input_cap": 8
+          }
+        ],
+        "problems": [],
+        "lifecycle_observed": true
+      },
+      "0808276b": {
+        "starts": [
+          {
+            "line": 41964,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140098117027520,
+              "submitted": 0,
+              "completed": 0,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 0,
+              "busy": false,
+              "max_infer_ms": 0.0,
+              "closing": false,
+              "thread_alive": true,
+              "failed": null
+            }
+          }
+        ],
+        "closes": [
+          {
+            "line": 52796,
+            "snapshot": {
+              "caller_thread": 140127112021824,
+              "owner_thread": 140098117027520,
+              "submitted": 994,
+              "completed": 994,
+              "resets_requested": 0,
+              "resets_applied": 0,
+              "max_inflight": 1,
+              "busy": false,
+              "max_infer_ms": 474.4739830493927,
+              "closing": true,
+              "thread_alive": false,
+              "failed": null
+            },
+            "stale_results": 0,
+            "stale_inputs": 0,
+            "input_peak": 1,
+            "input_cap": 8
+          }
+        ],
+        "problems": [],
+        "lifecycle_observed": true
+      }
+    },
+    "parse_errors": [],
+    "log_sha256": "91e5c1dd939beda1339192a83b81a2a6008373a567ce60d24eba68b2c0659f19",
+    "line_convention": "Original bytes separated only by LF",
+    "expected_native_owner": true,
+    "frozen_overlay_sha256": {
+      "speaker_filter.py": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+      "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07"
+    },
+    "actual_branch_seen": true,
+    "all_observed_owners_closed": true,
+    "zero_native_owners_expected": false,
+    "scope": "Starts and actual closes are grouped by gateway session, not reused thread IDs. Counts establish bounded ownership/lifecycle, not per-frame GPU-time probability equivalence. A missing branch or close is unverified. Frozen hashes identify the strictly bound source; these are not a new in-process source hash receipt."
+  }
+}

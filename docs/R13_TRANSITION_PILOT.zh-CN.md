@@ -496,6 +496,18 @@ AP／AQ实际GPU检查334／374项通过；内存状态发布188／181条，各3
 
 r1 只容许一个调用时拒绝了麦克风与注入并发，已保留失败并在独立 r2 改成有界 FIFO。r3／r4 的测试辅助程序缺依赖、输出目录和旧标签错误也保留；r5 没有改动 r3／r4 的 22 个生产 revision 文件。补丁实际应用后逐字节相符，旧冻结包和 Conda 未改。[失败记录](../benchmark/results/r13-vad-owner-cpu-harness-failures.json)
 
-**唯一 AQ／AR 作业804722已正常排队（Priority），尚未分配GPU。**11月6日SSH恢复，最终独立审计确认CPU子进程已回收、实验进程为空、冻结源码不变且预算守卫通过。首次sbatch遇到账户查询超时；核对远端绑定、队列、最近账单与Slurm日志均无新作业后，只做一次有界补交，复用同一份14.40元预留，没有重复CPU检查或预留。AQ formal、AR formal和STOP均与实际Slurm入口逐项相符，已经释放到普通队列，不再暂挂或依赖预计开始时间。[审计、失败及恢复绑定回执](../benchmark/results/r13-vad-owner-804722-binding.json)
+**804722在ACD1-64于11月6日北京时间18:29:42至19:23:11完成，3209秒、6.418元只结算一次。** GPU已释放，本线队列空，六子进程回收；99文件及压缩包SHA通过。累计350.190675元，加其他独立预留39.60元后最坏389.790675元。之前的SSH中断、监控恢复回执完整保留。[终态审计](../benchmark/results/r13-vad-owner-804722-terminal.json)。
+
+12通输入全部完整：三对正式、四通早晚插话和两通预热。正式插话画面停AQ0.6665～1.3333秒／AR0.7167～0.8333秒；普通首声中位数2.734／2.5595秒、恢复3.722／3.263秒，取消可归因样本1／3。固定组序和不同生成回答不证明稳定总体改善。AQ预热停1.3833秒；AR早插话停1.5333秒，晚插话停1.1166／0.6166秒且5帧身份未知，AQ预热另1帧未知。本轮未见已知≥500ms源前跳或≥250ms终止前无回调，不代表历史故障消失。[结果](../benchmark/results/r13-vad-owner-804722-verdict.json) · [整通审计](../benchmark/results/r13-vad-owner-804722-full-call-audit.json)。
+
+AR六个会话实际处理4806帧VAD，native峰值1、输入峰值1／上限8，所有提交均完成，线程实际退出。本轮没有触发reset或取消分支，不能把CPU负例当GPU已触发。两版374项GPU检查通过，实际allocator true／8、分段2和记录的原内存上限通过。AQ10／AR13接受ACK前均有双owner恢复完成。各五次prime样本算术精确，首窗口等待AQ35.781～50.381ms／AR42.638～46.449ms，包含既有特征处理。内存发布175／197条、terminal31／34条对应run、owner、sequence、command和源边界，无prompt-plan409；GET metadata未落盘，不称直接响应观测。七次准入查询原始输出均空，TTS普通库和sampling SHA一致，79次真实语音HTTP200；仅为ACD1-64证据。
+
+**纠正此前“已播终态”的表述：** 冻结网关adopt_owned_release实际检查live.video_frames生成游标。两版早插话worker确实生成32+8帧，terminal边界6145／5849，但gateway complete时最新浏览器反馈仅6123／5827，最后已发送帧6125／5829；首次收到到达或越过终态的反馈在1004.634／1063.892ms之后。此为反馈收取时间，不是物理显示延迟。旧代码和旧报告全部保留，不能把complete单独当作已播证明。下一独立候选优先加强这一门限。[精确边界证据](../benchmark/results/r13-vad-owner-804722-owned-completion-boundary.json)。
+
+剩余事件循环采样涉及图像解码、WebSocket压缩／发送及fanout，不用单栈归因整段停顿。最大分配2120.441／2084.516ms主要在早期，不解释后续所有停顿；model／existing-sync包含排队，copy入队不是DMA完成。已只读核对实际共享源码及冻结绑定media-T逐SHA相同；尚无新候选实现、CPU资格或GPU作业。
+
+原速对照15段，共3268帧／25FPS=130.72秒，精确PCM拼接偏移0ms；六通完整反例保留双方声音及全部等待，全部解码通过。有声片段源至导出偏移18／21／21.333ms；AQ预热一段近静音区间偏移估计有歧义，证据明确保留。实际审看18张匿名和6张密集抽帧图，不是独立人工完整原速声画或物理麦克风／扬声器验收。既有播放器保留全部旧数据，现31组435章节，仅逻辑检查。[AQ对照声音](../assets/demos/r13-vad-owner-AQ-AR-full.mp4) · [AR对照声音](../assets/demos/r13-vad-owner-AQ-AR-right.mp4) · [AR早插话全片](../assets/demos/r13-vad-owner-AR-stress-early-full.mp4) · [AR晚插话全片](../assets/demos/r13-vad-owner-AR-stress-late-full.mp4) · [AR第三正式全片](../assets/demos/r13-vad-owner-AR-pair-3-full.mp4) · [AQ第一正式全片](../assets/demos/r13-vad-owner-AQ-pair-1-full.mp4) · [AQ早插话全片](../assets/demos/r13-vad-owner-AQ-stress-early-full.mp4) · [AQ预热全片](../assets/demos/r13-vad-owner-AQ-warmup-full.mp4)。
+
+提交历史：11月6日SSH恢复，最终独立审计确认CPU子进程已回收、实验进程为空、冻结源码不变且预算守卫通过。首次sbatch遇到账户查询超时；核对远端绑定、队列、最近账单与Slurm日志均无新作业后，只做一次有界补交，复用同一份14.40元预留，没有重复CPU检查或预留。AQ formal、AR formal和STOP均与实际Slurm入口逐项相符，已经释放到普通队列，不再暂挂或依赖预计开始时间。[审计、失败及恢复绑定回执](../benchmark/results/r13-vad-owner-804722-binding.json)
 
 每版获卡后自主执行1预热、3正式、早晚各1，录下双方声音及全部等待；普通3H100、7140秒软限和7200秒硬限。隐藏OS锁监控器只在终态且队列空后结算、导出与核对SHA，不续租。累计343.772675元，全部预留54元，最坏397.772675元，低于500元硬上限；两项无关暂挂作业未触碰。CPU通过不代表原1708ms故障已重现或修复，AR尚无GPU效果结论。[当前接续状态](../benchmark/r13-vad-owner.json)

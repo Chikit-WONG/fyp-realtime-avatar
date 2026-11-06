@@ -1,0 +1,80 @@
+{
+  "epoch": 1793966130.0053902,
+  "reviewer": "agent actual view_image review",
+  "identity_blinded": false,
+  "scope": "Six dense sampled contact sheets actually inspected after blind review and metrics. Not full-speed audiovisual review, physical microphone/speaker validation, or frame identity recovery.",
+  "observations": [
+    {
+      "file": "counterexample-1.jpg",
+      "sha256": "dec37c9bebb458646e74f0eb40b2a5ee866f3d0fab5e46b7caac0f80a5904602",
+      "arm": "AQ",
+      "phase": "warmup",
+      "range_sec": [
+        9.0,
+        10.9
+      ],
+      "sample_interval_sec": 0.1,
+      "observation": "9.2-10.6s repeated neutral head/face pose, movement visible again around10.7-10.8s; same scene."
+    },
+    {
+      "file": "counterexample-2.jpg",
+      "sha256": "8b95675d4df2b823e13cea932656e82ab4bfcc8869f31893ff06be24822a9bbc",
+      "arm": "AQ",
+      "phase": "pair-1",
+      "range_sec": [
+        39.7,
+        41.6
+      ],
+      "sample_interval_sec": 0.1,
+      "observation": "40.0-41.3s repeated neutral/head pose after mouth closes, movement again around41.4s; no sampled scene switch."
+    },
+    {
+      "file": "counterexample-3.jpg",
+      "sha256": "a55ac1a9768fe7d94b44516fd7f86488b56b840c7f5d54b78d4dfe2f5159112f",
+      "arm": "AR",
+      "phase": "stress-early",
+      "range_sec": [
+        37.1,
+        39.1
+      ],
+      "sample_interval_sec": 0.1,
+      "observation": "37.3-38.7s repeated hand-at-cheek pose, followed by hand/head change around38.8-39.0s; sampled transition only."
+    },
+    {
+      "file": "counterexample-4.jpg",
+      "sha256": "8dd61ebc598c6f764f8a3c073e2ab7a0f65bd23752764a3e67d3b46b6bcc1849",
+      "arm": "AR",
+      "phase": "stress-late",
+      "range_sec": [
+        72.6,
+        74.3
+      ],
+      "sample_interval_sec": 0.1,
+      "observation": "72.9-74.0s near-identical neutral pose, slight change afterward. This picture cannot identify unknown source frames."
+    },
+    {
+      "file": "counterexample-5.jpg",
+      "sha256": "a15f898f4072f9b368479cc54a544bd6f4a88ed027e4f971c4eaaf1340632c52",
+      "arm": "AR",
+      "phase": "stress-late",
+      "range_sec": [
+        75.8,
+        77.1
+      ],
+      "sample_interval_sec": 0.1,
+      "observation": "76.0-76.6s repeated speaking/open-mouth pose, change from76.7s onward. No forced source identity."
+    },
+    {
+      "file": "counterexample-6.jpg",
+      "sha256": "4cfe0b9a32c79190e5e16ff887d2fa321de31818d3e82fa1f3d5e3b8c6e5344f",
+      "arm": "AR",
+      "phase": "pair-3",
+      "range_sec": [
+        65.2,
+        66.3
+      ],
+      "sample_interval_sec": 0.1,
+      "observation": "65.5-65.9s repeated lowered-eye pose, visible mouth/head change around66.0-66.3s."
+    }
+  ]
+}

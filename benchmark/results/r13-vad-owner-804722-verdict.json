@@ -1,0 +1,593 @@
+{
+  "job": "804722",
+  "state": "COMPLETED",
+  "accepted": false,
+  "epoch": 1793966601.8345206,
+  "node": "ACD1-64",
+  "start_beijing": "2026-11-06T18:29:42+08:00",
+  "end_beijing": "2026-11-06T19:23:11+08:00",
+  "elapsed_seconds": 3209,
+  "cost_cny": "6.418000",
+  "settled_once": true,
+  "GPU_released": true,
+  "repair_queue_empty": true,
+  "six_children_reaped": true,
+  "files_verified": 99,
+  "archive_sha256": "56d2a8bd304044637dfc7a2ac748c1464792558487a45c8056a053d3babf8f51",
+  "budget": {
+    "settled_cny": "350.190675",
+    "reserved_other_cny": "39.600000",
+    "active_repair_reservation_cny": "0",
+    "worst_cny": "389.790675",
+    "hard_cap_cny": "500.00"
+  },
+  "input_complete": 12,
+  "formal_complete": 6,
+  "holdout_complete": 4,
+  "warmup_complete": 2,
+  "matched_formal_pairs": [
+    "pair-1",
+    "pair-2",
+    "pair-3"
+  ],
+  "scoped_statistics": {
+    "AQ": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.734,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.7655000000000003,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.326,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.438,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.549,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.553,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.722,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.842,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+      },
+      "formal_complete_descriptive": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.734,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.7655000000000003,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.326,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.438,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.549,
+          "n": 1
+        },
+        "old_picture_replaced": {
+          "median_s": 0.553,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.722,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.842,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Individual complete formal calls; not paired-equivalent across arms."
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.9895,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 3.1145,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.5145,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.62,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.55,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.522,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.759,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.903,
+          "n": 2
+        },
+        "call_names": [
+          "stress-early",
+          "stress-late"
+        ]
+      },
+      "warmup": {
+        "calls": 1,
+        "complete": 1,
+        "ordinary_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "ordinary_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "stop_old_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "old_picture_replaced": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_picture": {
+          "median_s": null,
+          "n": 0
+        }
+      },
+      "failed_or_incomplete": [],
+      "formal_captured": 3
+    },
+    "AR": {
+      "formal": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.5595,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.6885,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.254,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.34,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.549,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.537,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.263,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.443,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+      },
+      "formal_complete_descriptive": {
+        "calls": 3,
+        "complete": 3,
+        "ordinary_voice": {
+          "median_s": 2.5595,
+          "n": 6
+        },
+        "ordinary_picture": {
+          "median_s": 2.6885,
+          "n": 6
+        },
+        "long_voice": {
+          "median_s": 2.254,
+          "n": 3
+        },
+        "long_picture": {
+          "median_s": 2.34,
+          "n": 3
+        },
+        "stop_old_voice": {
+          "median_s": 0.549,
+          "n": 3
+        },
+        "old_picture_replaced": {
+          "median_s": 0.537,
+          "n": 3
+        },
+        "recovery_voice": {
+          "median_s": 3.263,
+          "n": 3
+        },
+        "recovery_picture": {
+          "median_s": 3.443,
+          "n": 3
+        },
+        "call_names": [
+          "pair-1",
+          "pair-2",
+          "pair-3"
+        ],
+        "scope": "Individual complete formal calls; not paired-equivalent across arms."
+      },
+      "holdout": {
+        "calls": 2,
+        "complete": 2,
+        "ordinary_voice": {
+          "median_s": 2.7569999999999997,
+          "n": 4
+        },
+        "ordinary_picture": {
+          "median_s": 2.8985000000000003,
+          "n": 4
+        },
+        "long_voice": {
+          "median_s": 2.2615,
+          "n": 2
+        },
+        "long_picture": {
+          "median_s": 2.3635,
+          "n": 2
+        },
+        "stop_old_voice": {
+          "median_s": 0.5595,
+          "n": 2
+        },
+        "old_picture_replaced": {
+          "median_s": 0.5565,
+          "n": 2
+        },
+        "recovery_voice": {
+          "median_s": 2.6189999999999998,
+          "n": 2
+        },
+        "recovery_picture": {
+          "median_s": 2.7705,
+          "n": 2
+        },
+        "call_names": [
+          "stress-early",
+          "stress-late"
+        ]
+      },
+      "warmup": {
+        "calls": 1,
+        "complete": 1,
+        "ordinary_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "ordinary_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "long_picture": {
+          "median_s": null,
+          "n": 0
+        },
+        "stop_old_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "old_picture_replaced": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_voice": {
+          "median_s": null,
+          "n": 0
+        },
+        "recovery_picture": {
+          "median_s": null,
+          "n": 0
+        }
+      },
+      "failed_or_incomplete": [],
+      "formal_captured": 3
+    }
+  },
+  "formal_interrupt_display_hold_ms": {
+    "AQ": [
+      1333.3,
+      666.5,
+      716.7
+    ],
+    "AR": [
+      716.7,
+      716.7,
+      833.3
+    ]
+  },
+  "whole_call_audit": "full-call-audit.json",
+  "unknown_frames": {
+    "AQ_warmup": 1,
+    "AR_stress_late": 5
+  },
+  "known_source_advances_at_least_500ms": 0,
+  "terminal_callback_gaps_at_least_250ms": 0,
+  "critical_counterexamples": [
+    {
+      "arm": "AQ",
+      "phase": "warmup",
+      "range_ms": [
+        9205.7,
+        10589.0
+      ],
+      "display_ms": 1383.3,
+      "source": [
+        568,
+        569
+      ],
+      "service_ms": 1330.918
+    },
+    {
+      "arm": "AQ",
+      "phase": "pair-1",
+      "range_ms": [
+        39976.8,
+        41310.1
+      ],
+      "display_ms": 1333.3,
+      "source": [
+        1461,
+        1465
+      ],
+      "service_ms": 1321.054
+    },
+    {
+      "arm": "AR",
+      "phase": "stress-early",
+      "range_ms": [
+        37320.6,
+        38853.9
+      ],
+      "display_ms": 1533.3,
+      "source": [
+        5800,
+        5809
+      ],
+      "service_ms": 1541.904
+    },
+    {
+      "arm": "AR",
+      "phase": "stress-late",
+      "range_ms": [
+        72892.3,
+        74008.9
+      ],
+      "display_ms": 1116.6,
+      "source": [
+        8074,
+        null
+      ],
+      "RTP_sample_flat_ms": 999.9
+    },
+    {
+      "arm": "AR",
+      "phase": "stress-late",
+      "range_ms": [
+        76025.5,
+        76642.1
+      ],
+      "display_ms": 616.6,
+      "source": [
+        8131,
+        null
+      ]
+    },
+    {
+      "arm": "AR",
+      "phase": "pair-3",
+      "range_ms": [
+        65502.0,
+        66035.3
+      ],
+      "display_ms": 533.3,
+      "source": [
+        4896,
+        4897
+      ],
+      "service_ms": 525.746
+    }
+  ],
+  "GPU_tests": {
+    "AQ": 374,
+    "AR": 374
+  },
+  "VAD_actual": {
+    "sessions": 6,
+    "frames": 4806,
+    "all_threads_exited": true,
+    "native_peak": 1,
+    "admission_peak": 1,
+    "capacity": 8,
+    "resets": 0,
+    "cancellation_branch_GPU_verified": false,
+    "concurrency_above_one_GPU_verified": false,
+    "max_native_infer_ms": 474.474
+  },
+  "accepted_ACKs": {
+    "AQ": 10,
+    "AR": 13
+  },
+  "all_ACKs_two_owner_restore_done": true,
+  "prompt_publications": {
+    "AQ": 175,
+    "AR": 197
+  },
+  "prompt_terminal_publications": {
+    "AQ": 31,
+    "AR": 34
+  },
+  "prompt_plan_409": {
+    "AQ": 0,
+    "AR": 0
+  },
+  "GET_metadata_directly_recorded": false,
+  "prime_appended_samples": {
+    "sample_rate": 24000,
+    "AQ": [
+      19200,
+      9600,
+      9600,
+      19200,
+      19200
+    ],
+    "AR": [
+      9600,
+      19200,
+      19200,
+      9600,
+      9600
+    ]
+  },
+  "first_window_not_ready_to_ready_ms": {
+    "AQ": [
+      50.381136,
+      35.78104,
+      43.064608,
+      46.792545,
+      45.631124
+    ],
+    "AR": [
+      43.34836,
+      45.622998,
+      46.449165,
+      45.292522,
+      42.637729
+    ]
+  },
+  "allocator": {
+    "pinned_use_cuda_host_register": true,
+    "pinned_num_register_threads": 8,
+    "host_segment_latents": 2,
+    "max_allocate_ms": {
+      "AQ": 2120.441,
+      "AR": 2084.516
+    },
+    "limits_unchanged": true
+  },
+  "owned_early": {
+    "worker_actual_frames": [
+      32,
+      8
+    ],
+    "AQ_terminal_exclusive": 6145,
+    "AR_terminal_exclusive": 5849,
+    "complete_is_generation_not_playback": true,
+    "boundary_proof": "owned-completion-boundary.json",
+    "correction": "Prior prose calling this guard an already-played terminal check was incorrect. No frozen code is changed by this audit. Both workers generate 32+8 frames and terminal presentation occurs later; gateway complete alone does not prove it was already played."
+  },
+  "startup": {
+    "raw_GPU_queries_empty": 7,
+    "TTS_speech_HTTP200": 79,
+    "sampling_sha256": "5d9e2afe404bd77037e663724cbf9670b4d37062dbd54edfdba6fe62f69a84c2",
+    "node_scope": "ACD1-64 only"
+  },
+  "review": {
+    "anonymous_cards_actually_viewed": 18,
+    "dense_cards_actually_viewed": 6,
+    "scope": "Contact-sheet frame sampling, not independent full-speed audiovisual or physical microphone/speaker acceptance.",
+    "paired_chapters": 15,
+    "paired_frames": 3268,
+    "fps": 25,
+    "paired_seconds": 130.72,
+    "PCM_join_max_offset_ms": 0,
+    "full_videos": 6,
+    "all_full_decodes_passed": true,
+    "full_audio_scope": "Four sampled temporal quarters per file. Voiced sample correlations >=0.999810; typical source-to-export offsets 18,21,21.333ms. AQ warmup near-silent quarter RMS4.398e-6 yields an ambiguous7.167ms estimate; preserved in audio-offset-detail.json, not treated as drift proof."
+  },
+  "next": {
+    "state": "independent_candidate_investigation",
+    "candidate_implemented": false,
+    "GPU_job": null,
+    "priority": "Strengthen owned-release completion to verified presentation boundary; current complete only waits generation. Preserve exact32+8 action and strict owner/run/release guards. Keep image-decode/deflate lag leads separate.",
+    "evidence": [
+      "owned-completion-boundary.json",
+      "event-loop-evidence.json",
+      "runtime-correlation.json"
+    ]
+  },
+  "limitations": [
+    "Fixed group order and different answers do not establish stable population improvement.",
+    "Unknown frame identities remain unknown; source advances include normal50ms steps.",
+    "One loop stack is a sampled instant, not attribution of an entire delay.",
+    "model_and_existing_sync_ms includes queued work; copy enqueue is not DMA completion.",
+    "No known >=500ms source jump in this run does not prove historical failures fixed.",
+    "Original complete guard was misdescribed as already played; explicit correction preserved."
+  ]
+}

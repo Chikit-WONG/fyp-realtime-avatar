@@ -1,0 +1,161 @@
+{
+  "job": "804722",
+  "epoch": 1793966413.9329789,
+  "proof": {
+    "AQ": [
+      {
+        "complete": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 9855315802412524,
+          "run": "v-20261106-185526-1fc534e7",
+          "command_id": "1793962961096314631",
+          "end_index": 6145
+        },
+        "end_exclusive": 6145,
+        "prior": {
+          "source": {
+            "stage": "source",
+            "mono_ns": 9855315802321074,
+            "run": "v-20261106-185526-1fc534e7",
+            "index": 6144,
+            "generation": 7,
+            "pts_ms": 307200,
+            "buffered": 20
+          },
+          "emitted": {
+            "stage": "emitted",
+            "mono_ns": 9855315797572656,
+            "turn": null,
+            "generation": 7,
+            "run": "v-20261106-185526-1fc534e7",
+            "index": 6125,
+            "source_pts_ms": 306250.0,
+            "rtp_pts": 3762000,
+            "buffered": 12,
+            "mode": "listen"
+          },
+          "video_presented": {
+            "stage": "video_presented",
+            "mono_ns": 9855315757872213,
+            "run": "v-20261106-185526-1fc534e7",
+            "index": 6123,
+            "pts_ms": 306150,
+            "rtp_timestamp": 2201699346
+          }
+        },
+        "first_terminal_or_later_after_complete": {
+          "source": {
+            "stage": "source",
+            "mono_ns": 9855316098709692,
+            "run": "v-20261106-185526-1fc534e7",
+            "index": 6145,
+            "generation": 7,
+            "pts_ms": 307250,
+            "buffered": 15
+          },
+          "emitted": {
+            "stage": "emitted",
+            "mono_ns": 9855316748040519,
+            "turn": null,
+            "generation": 7,
+            "run": "v-20261106-185526-1fc534e7",
+            "index": 6144,
+            "source_pts_ms": 307200.0,
+            "rtp_pts": 3846600,
+            "buffered": 25,
+            "mode": "listen"
+          },
+          "video_presented": {
+            "stage": "video_presented",
+            "mono_ns": 9855316807046223,
+            "run": "v-20261106-185526-1fc534e7",
+            "index": 6144,
+            "pts_ms": 307200,
+            "rtp_timestamp": 2201792946
+          }
+        },
+        "presented_end_delay_ms": 1004.633699,
+        "complete_is_generated_not_played": true
+      }
+    ],
+    "AR": [
+      {
+        "complete": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 9856409681495809,
+          "run": "v-20261106-191413-6878d595",
+          "command_id": "1793964054214034734",
+          "end_index": 5849
+        },
+        "end_exclusive": 5849,
+        "prior": {
+          "source": {
+            "stage": "source",
+            "mono_ns": 9856409590157624,
+            "run": "v-20261106-191413-6878d595",
+            "index": 5848,
+            "generation": 9,
+            "pts_ms": 292400,
+            "buffered": 22
+          },
+          "emitted": {
+            "stage": "emitted",
+            "mono_ns": 9856409653888394,
+            "turn": null,
+            "generation": 9,
+            "run": "v-20261106-191413-6878d595",
+            "index": 5829,
+            "source_pts_ms": 291450.0,
+            "rtp_pts": 3538800,
+            "buffered": 20,
+            "mode": "listen"
+          },
+          "video_presented": {
+            "stage": "video_presented",
+            "mono_ns": 9856409611627395,
+            "run": "v-20261106-191413-6878d595",
+            "index": 5827,
+            "pts_ms": 291350,
+            "rtp_timestamp": 1836110507
+          }
+        },
+        "first_terminal_or_later_after_complete": {
+          "source": {
+            "stage": "source",
+            "mono_ns": 9856409982312838,
+            "run": "v-20261106-191413-6878d595",
+            "index": 5849,
+            "generation": 9,
+            "pts_ms": 292450,
+            "buffered": 15
+          },
+          "emitted": {
+            "stage": "emitted",
+            "mono_ns": 9856410603511019,
+            "turn": null,
+            "generation": 9,
+            "run": "v-20261106-191413-6878d595",
+            "index": 5848,
+            "source_pts_ms": 292400.0,
+            "rtp_pts": 3623400,
+            "buffered": 25,
+            "mode": "listen"
+          },
+          "video_presented": {
+            "stage": "video_presented",
+            "mono_ns": 9856410745387636,
+            "run": "v-20261106-191413-6878d595",
+            "index": 5850,
+            "pts_ms": 292500,
+            "rtp_timestamp": 1836213107
+          }
+        },
+        "presented_end_delay_ms": 1063.891827,
+        "complete_is_generated_not_played": true
+      }
+    ]
+  },
+  "code_path": "gateway-rewind-V.py:258 checks live.video_frames (generation cursor), while shared avatar_actions.py:813 explicitly documents this distinction.",
+  "correction": "Prior prose calling this guard an already-played terminal check was incorrect. No frozen code is changed by this audit. Both workers generate 32+8 frames and terminal presentation occurs later; gateway complete alone does not prove it was already played.",
+  "scope": "video_presented is actual gateway reception of browser RTP feedback, not physical display measurement. Source stamps remain independently matched; unknown frames remain unknown."
+}
