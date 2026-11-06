@@ -1,0 +1,140 @@
+{
+  "binding": {
+    "job": "804722",
+    "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+    "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3"
+  },
+  "state": "PENDING",
+  "reason": "Priority",
+  "allocated_GPU": false,
+  "elapsed_seconds": 0,
+  "settled_cny": "343.772675",
+  "reserved_cny": "54.000000",
+  "worst_case_cny": "397.772675",
+  "hard_cap_cny": "500.00",
+  "cpu_process_check": {
+    "cpu_end_receipts": [
+      {
+        "path": "state/qualification-1793945466202891754/A/cpu-end.json",
+        "gpu_used": false,
+        "all_reaped": true
+      }
+    ],
+    "experiment_processes": [],
+    "account_queue": "773549|fyp-public-3model-r1|PENDING|(JobHeldUser)|gres/gpu:3\n765656|fyp-dh-sr-ab-r14|PENDING|(JobHeldUser)|gres/gpu:3",
+    "epoch": 1793951053.983207
+  },
+  "queued_command_proof": {
+    "binding": {
+      "job": "804722",
+      "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+      "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3"
+    },
+    "commands": [
+      {
+        "binding": {
+          "job": "804722",
+          "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+          "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3"
+        },
+        "id": "20261106155251964-fc247917",
+        "op": "test",
+        "revision": "AQ",
+        "digest": "4683e7ff67ae1140e15e1ffb562268c4f49c5422f316afdb15419f3f73e96b3b",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "804722",
+          "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+          "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3"
+        },
+        "id": "20261106155256023-210a2ced",
+        "op": "test",
+        "revision": "AR",
+        "digest": "b4e94fd2f71f5fc62b736a758bed73ed3ec2824ea7294df046b93f67a93bad72",
+        "suite": "formal"
+      },
+      {
+        "binding": {
+          "job": "804722",
+          "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+          "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3"
+        },
+        "id": "20261106155300319-e35ce7b9",
+        "op": "stop"
+      }
+    ],
+    "actual_sbatch_entry": {
+      "root": "/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5",
+      "entry": "/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5/payload/window_controller.py",
+      "gpu_count": 3,
+      "soft_seconds": 7140,
+      "hard_seconds": 7200,
+      "submitted_script_sha256": "c07ca7ee5e78e7505452413967d184526efa62475635448ee531948729c2b0d5",
+      "excluded_failed_node": "ACD1-56"
+    },
+    "verified": true,
+    "epoch": 1793951584.2796178
+  },
+  "initial_account_timeout": {
+    "failure": "sbatch default account lookup timeout; returned Access/permission denied before binding receipt",
+    "reservation": {
+      "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+      "preflight": {
+        "passed": true,
+        "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3",
+        "required_model_files": 95,
+        "both_arm_cpu_checks": true,
+        "gpu_used": false
+      }
+    },
+    "read_only_reconciliation": {
+      "remote_binding": null,
+      "queue": "773549|fyp-public-3model-r1|PENDING|(JobHeldUser)|r-6b7dd96f160d466985ad190968d5e894:2d4881e80d8f70497642f22209d3ef2c99f2b302745bf305b9f138551587754c|/data/user/ckwong627/workdir/fyp-public-avatar-20261028-r1\n765656|fyp-dh-sr-ab-r14|PENDING|(JobHeldUser)|r-d44c0b418f6c44858ed8d594df186061:8e5e1c3a4b98dda8a876e7d9692c9cfc494cb1e02aa9350b6a0ea399b28b74e0|/data/user/ckwong627/workdir/fyp-dh-engine-sr2-ab-20261026-r1",
+      "recent_accounting": "",
+      "reservation_matches": [],
+      "slurm_files": []
+    },
+    "settled_cny": "343.772675",
+    "reserved_cny": "54.000000",
+    "epoch": 1793951234.4701939
+  },
+  "recovery": {
+    "epoch": 1793951507.598267,
+    "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+    "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3",
+    "queue_before": "773549|fyp-public-3model-r1|PENDING|(JobHeldUser)|r-6b7dd96f160d466985ad190968d5e894:2d4881e80d8f70497642f22209d3ef2c99f2b302745bf305b9f138551587754c|/data/user/ckwong627/workdir/fyp-public-avatar-20261028-r1\n765656|fyp-dh-sr-ab-r14|PENDING|(JobHeldUser)|r-d44c0b418f6c44858ed8d594df186061:8e5e1c3a4b98dda8a876e7d9692c9cfc494cb1e02aa9350b6a0ea399b28b74e0|/data/user/ckwong627/workdir/fyp-dh-engine-sr2-ab-20261026-r1",
+    "recent_accounting": "",
+    "args": [
+      "sbatch",
+      "--account=ckwong627",
+      "--partition=acd_u",
+      "--parsable",
+      "--hold",
+      "--chdir=/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5",
+      "--comment=r-f03d1634b88d428aa4830d2d50a1f05a:15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3",
+      "--export=ALL,DH_RESERVATION=r-f03d1634b88d428aa4830d2d50a1f05a,DH_PAYLOAD_SHA256=15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3",
+      "--output=/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5/logs/slurm-%j.out",
+      "--error=/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5/logs/slurm-%j.err",
+      "/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5/payload/interactive.sbatch"
+    ],
+    "reused_existing_reservation": true,
+    "exit": 0,
+    "stdout": "804722\n",
+    "stderr": "",
+    "binding": {
+      "job": "804722",
+      "reservation": "r-f03d1634b88d428aa4830d2d50a1f05a",
+      "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3"
+    }
+  },
+  "monitor": {
+    "OS_lock": true,
+    "hidden": true,
+    "settle_export_after_terminal_empty_queue": true,
+    "no_renewal": true
+  },
+  "GPU_effect_or_acceptance": false,
+  "epoch": 1793951798.2674708
+}

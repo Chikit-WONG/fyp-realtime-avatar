@@ -1,7 +1,7 @@
 {
-  "state": "CPU_TESTS_COMPLETE_FINAL_REMOTE_AUDIT_PENDING",
-  "qualifies_for_GPU": false,
-  "GPU_submitted": false,
+  "state": "CPU_QUALIFIED_GPU_COMPARISON_QUEUED",
+  "qualifies_for_GPU": true,
+  "GPU_submitted": true,
   "GPU_result": false,
   "payload_sha256": "15530f6f62dfdc98f11c438c4b34c799cfeccba52c6d4c45c3e34572586390d3",
   "manifest_rows": 103,
@@ -353,6 +353,17 @@
   "AQ_original9_unchanged": true,
   "AR_original8_unchanged": true,
   "final_audit": {
+    "completed": true,
+    "cpu_processes_empty": true,
+    "all_cpu_children_reaped": true,
+    "source_check_passed": true,
+    "budget_passed": true,
+    "proof": "r13-vad-owner-semantic-qualification.json",
+    "epoch": 1793951798.2674708
+  },
+  "limits": "CPU synthetic WebRTC uses real VAD/Session framing but no full ASR/avatar; real numerical parity does not reproduce the original 1708ms lag or prove GPU continuity. Model weights, thresholds, chunking, worker precision, actions and memory limits unchanged.",
+  "epoch": 1793946026.4317374,
+  "previous_final_audit_transport_failures": {
     "attempts": 3,
     "error": "Connection closed by 10.120.81.30 port 22",
     "before_any_reservation": true,
@@ -364,6 +375,5 @@
     ],
     "reason_unknown": true
   },
-  "limits": "CPU synthetic WebRTC uses real VAD/Session framing but no full ASR/avatar; real numerical parity does not reproduce the original 1708ms lag or prove GPU continuity. Model weights, thresholds, chunking, worker precision, actions and memory limits unchanged.",
-  "epoch": 1793946026.4317374
+  "gpu_job": "804722"
 }
