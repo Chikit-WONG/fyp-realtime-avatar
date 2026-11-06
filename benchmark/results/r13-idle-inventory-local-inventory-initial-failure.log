@@ -1,0 +1,96 @@
+test_default_retains_recorded_legacy_hold (test_idle_inventory_endpoint.DefaultPath.test_default_retains_recorded_legacy_hold) ... ok
+test_actual_original_reserve_gate_still_waits (test_idle_inventory_endpoint.Inventory.test_actual_original_reserve_gate_still_waits) ... ERROR
+test_adaptive_switch_off_retains_legacy (test_idle_inventory_endpoint.Inventory.test_adaptive_switch_off_retains_legacy) ... ok
+test_cancelled_opening_uses_legacy_policy (test_idle_inventory_endpoint.Inventory.test_cancelled_opening_uses_legacy_policy) ... ok
+test_continuous_path_unchanged (test_idle_inventory_endpoint.Inventory.test_continuous_path_unchanged) ... ok
+test_dead_live_no_feed (test_idle_inventory_endpoint.Inventory.test_dead_live_no_feed) ... ok
+test_foreign_frame_generation_rejected (test_idle_inventory_endpoint.Inventory.test_foreign_frame_generation_rejected) ... ok
+test_foreign_frame_run_rejected (test_idle_inventory_endpoint.Inventory.test_foreign_frame_run_rejected) ... ok
+test_full_reserve_does_not_feed_extra (test_idle_inventory_endpoint.Inventory.test_full_reserve_does_not_feed_extra) ... ok
+test_handoff_and_scene_guards (test_idle_inventory_endpoint.Inventory.test_handoff_and_scene_guards) ... ok
+test_invalid_fps_rejected (test_idle_inventory_endpoint.Inventory.test_invalid_fps_rejected) ... ok
+test_invalid_or_oversized_measure_rejected (test_idle_inventory_endpoint.Inventory.test_invalid_or_oversized_measure_rejected) ... ok
+test_invalid_span_rejected (test_idle_inventory_endpoint.Inventory.test_invalid_span_rejected) ... ok
+test_inventory_never_increases_shorter_cursor_span (test_idle_inventory_endpoint.Inventory.test_inventory_never_increases_shorter_cursor_span) ... ok
+test_lag_cannot_inflate_inventory (test_idle_inventory_endpoint.Inventory.test_lag_cannot_inflate_inventory) ... ok
+test_no_announced_window_no_new_feeding (test_idle_inventory_endpoint.Inventory.test_no_announced_window_no_new_feeding) ... ok
+test_no_drawn_identity_rejected (test_idle_inventory_endpoint.Inventory.test_no_drawn_identity_rejected) ... ok
+test_original_decoder_hold_precedes_inventory (test_idle_inventory_endpoint.Inventory.test_original_decoder_hold_precedes_inventory) ... ok
+test_original_idle_classification_excludes_speech (test_idle_inventory_endpoint.Inventory.test_original_idle_classification_excludes_speech) ... FAIL
+test_paused_live_no_feed (test_idle_inventory_endpoint.Inventory.test_paused_live_no_feed) ... ok
+test_ready_window_not_refed (test_idle_inventory_endpoint.Inventory.test_ready_window_not_refed) ... ok
+test_recorded_decision_real_feed_and_exact_one_window (test_idle_inventory_endpoint.Inventory.test_recorded_decision_real_feed_and_exact_one_window) ... ok
+test_seen_sent_frame_cannot_be_ready_inventory (test_idle_inventory_endpoint.Inventory.test_seen_sent_frame_cannot_be_ready_inventory) ... ok
+test_single_sample_exact_completion_preserved (test_idle_inventory_endpoint.Inventory.test_single_sample_exact_completion_preserved) ... ok
+test_source_hole_rejected (test_idle_inventory_endpoint.Inventory.test_source_hole_rejected) ... ok
+test_source_pts_jump_rejected (test_idle_inventory_endpoint.Inventory.test_source_pts_jump_rejected) ... ok
+test_speaking_live_no_feed (test_idle_inventory_endpoint.Inventory.test_speaking_live_no_feed) ... ok
+test_unbounded_or_invalid_capacity_rejected (test_idle_inventory_endpoint.Inventory.test_unbounded_or_invalid_capacity_rejected) ... ok
+test_unnegotiated_or_stale_worker_budget_rejected (test_idle_inventory_endpoint.Inventory.test_unnegotiated_or_stale_worker_budget_rejected) ... ok
+test_wrong_owner_pacer_run_or_generation_rejected (test_idle_inventory_endpoint.Inventory.test_wrong_owner_pacer_run_or_generation_rejected) ... 
+  test_wrong_owner_pacer_run_or_generation_rejected (test_idle_inventory_endpoint.Inventory.test_wrong_owner_pacer_run_or_generation_rejected) (key='_drawn_run_id') ... ERROR
+
+======================================================================
+ERROR: test_actual_original_reserve_gate_still_waits (test_idle_inventory_endpoint.Inventory.test_actual_original_reserve_gate_still_waits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\unittest\async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\unittest\async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-20261107-r1\payload\test_idle_inventory_endpoint.py", line 124, in test_actual_original_reserve_gate_still_waits
+    obj=spec_open.SpecOpenAvatarLive(self.live,session)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-20261107-r1\revisions\AV\spec_open.py", line 196, in __init__
+    self._start_playback = live._start_playback
+                           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Live' object has no attribute '_start_playback'
+
+======================================================================
+ERROR: test_wrong_owner_pacer_run_or_generation_rejected (test_idle_inventory_endpoint.Inventory.test_wrong_owner_pacer_run_or_generation_rejected) (key='_drawn_run_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-20261107-r1\payload\test_idle_inventory_endpoint.py", line 72, in test_wrong_owner_pacer_run_or_generation_rejected
+    with self.subTest(key=key):self.make();setattr(getattr(self,obj),key,val);self.assertIsNone(self.inventory())
+                                                                                                ^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-20261107-r1\payload\test_idle_inventory_endpoint.py", line 36, in inventory
+    def inventory(self):return pacing._fyp_ready_idle_inventory(self.p,self.live,pacing.queued_unplayed_sec(self.v,self.p.cursor(self.live),self.live.run_id))
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-20261107-r1\revisions\AV\idle_pacing.py", line 44, in queued_unplayed_sec
+    end = max(end, pts)
+          ^^^^^^^^^^^^^
+TypeError: '>' not supported between instances of 'float' and 'NoneType'
+
+======================================================================
+FAIL: test_original_idle_classification_excludes_speech (test_idle_inventory_endpoint.Inventory.test_original_idle_classification_excludes_speech)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\unittest\async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\unittest\async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\AnacondaData\anaconda3\envs\PDSH\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-20261107-r1\payload\test_idle_inventory_endpoint.py", line 107, in test_original_idle_classification_excludes_speech
+    self.make();self.v._lip_until=140.2;self.assertAlmostEqual(self.inventory(),21/20)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1.0 != 1.05 within 7 places (0.050000000000000044 difference)
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.889s
+
+FAILED (failures=1, errors=2)

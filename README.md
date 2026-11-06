@@ -7,10 +7,15 @@ Real-time conversational avatars: speech, generated video, interruption and reco
 **The engineering mainline is dh-engine r13.** Keep r13 frozen and improve pose continuity, interruption recovery and voice naturalness in independently versioned candidates. LiveAct r6b and MuseTalk R8c remain historical comparisons. The public-source LiveAct / FlashHead Lite / MuseTalk track supports reproducibility and transfer tests.
 
 
+
+<!-- r13-idle-inventory-candidate -->
+**Independent AU/AV job 806963 is PENDING (Priority).** AV changes when an announced PCM window is fed during an ordinary opening wait. In the recorded counterexample, 23 unused idle pictures provide 1.15 seconds, but the old cursor span counts 1.20 seconds and delays that feed. The original reserve threshold, native presentation cursor and failure deadlines remain. Actual HPC3 CPU qualification passed; AV has no GPU result yet. [Candidate](benchmark/r13-idle-inventory.json) · [Exact counterexample](benchmark/results/r13-idle-inventory-recorded-counterexample.json). Settled CNY 368.652675 plus all reservations of CNY 54 gives a maximum of CNY 422.652675, below the CNY 500 limit. All old versions and media remain.
+<!-- /r13-idle-inventory-candidate -->
+
 <!-- r13-ordinary-pcm-result -->
 **AT/AU job 806698 completed; continuity still fails.** AU exercised14 ordinary real-PCM waits and13 original deferred admissions. Its second formal call failed the unchanged reserve gate: last exact source2874, then at least47.802s without a new display callback.12 captures,11 complete input sequences, only formal pairs1/3 matched; pair2 remains a failed full recording. [Verdict](benchmark/results/r13-ordinary-pcm-806698-verdict.json) · [Original-speed comparison](assets/demos/r13-ordinary-pcm-AT-AU-full.mp4) · [Failed AU call in full](assets/demos/r13-ordinary-pcm-AU-pair-2-full.mp4).
 
-Matched ordinary voice medians AT2.488/AU4.3615s(n4 each), recovery3.583/4.071s(n2 each); no overall improvement claim. AT early still advances5920→5937 by850ms, AU late holds2.517s after the fourth ordinary input,4 callback identities remain unknown. GPUs released, six children reaped,99 hashes verified;2909s costCNY5.818 once. Settled368.652675 plus unrelated reserved39.60=408.252675 under500; no repair GPU job/reservation active. [Detailed limits](docs/R13_TRANSITION_PILOT.md#atau-ordinary-pcm-result-806698).
+Matched ordinary voice medians AT2.488/AU4.3615s(n4 each), recovery3.583/4.071s(n2 each); no overall improvement claim. AT early still advances5920→5937 by850ms, AU late holds2.517s after the fourth ordinary input,4 callback identities remain unknown. GPUs released, six children reaped,99 hashes verified;2909s costCNY5.818 once. Settled368.652675 plus unrelated reserved39.60=408.252675 under500; no repair GPU job/reservation was active at that completed-run snapshot; current AU/AV binding is above. [Detailed limits](docs/R13_TRANSITION_PILOT.md#atau-ordinary-pcm-result-806698).
 <!-- /r13-ordinary-pcm-result -->
 
 <!-- r13-natural-tail-result -->

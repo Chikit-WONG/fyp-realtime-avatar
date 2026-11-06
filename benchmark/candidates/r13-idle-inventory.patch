@@ -1,0 +1,90 @@
+--- a/idle_pacing.py
++++ b/idle_pacing.py
+@@ -43,6 +43,65 @@
+         if frame_run == run and (frame_run, index) not in seen:
+             end = max(end, pts)
+     return end - cursor
++
++
++def _fyp_ready_idle_inventory(pacer, live, cursor_span):
++    """Admission inventory only; never replace native presentation or a gate."""
++    if os.getenv("DH_IDLE_READY_INVENTORY", "0") != "1" or not pacer.opening_wait:
++        return None
++    video = pacer.video
++    if (getattr(video, "_continuous_handoff", True)
++            or not getattr(video, "_playback_pacing_available", False)
++            or getattr(live, "_dh_idle_pacer", None) is not pacer
++            or getattr(video, "_dh_listen_owner", None) is not live
++            or getattr(video, "_display", None) != "listen"
++            or getattr(video, "_awaiting_epoch", True)
++            or getattr(video, "_retiring_pending", True)
++            or getattr(video, "_retiring_range", None) is not None
++            or getattr(video, "_fyp_natural_tail", None) is not None
++            or getattr(video, "_drawn", None) is None
++            or getattr(video, "_drawn_run_id", None) != live.run_id
++            or getattr(video, "_source_run_id", None) != live.run_id
++            or getattr(video, "_drawn_generation", None) != getattr(video, "_source_generation", None)
++            or getattr(video, "_source_generation", None) is None):
++        return None
++    scene = getattr(video, "_scene_busy", None)
++    if scene is not None and (not callable(scene) or scene()):
++        return None
++    budget = pacer.listen_budget
++    if (not budget.active or not budget.supported or budget.run != live.run_id
++            or budget.generation != getattr(live, "_rewind_generation", None)):
++        return None
++    # Reuse the original actual-JPEG inventory, including its seen/retiring
++    # exclusions. A late browser feedback cursor cannot add a sent frame back.
++    measure = getattr(video, "idle_budget_sec", None)
++    frames, cap, fps = (getattr(video, "_frames", None),
++                        getattr(video, "_listen_capacity", 0), getattr(video, "fps", 0))
++    if (not callable(measure) or frames is None or not isinstance(cap, int) or cap <= 0
++            or not isinstance(fps, (int, float)) or not math.isfinite(fps) or fps <= 0
++            or fps != live.fps or len(frames) > cap + 1
++            or not isinstance(cursor_span, (int, float))
++            or not math.isfinite(cursor_span) or cursor_span < 0):
++        return None
++    generation = video._source_generation
++    identities = getattr(video, "_generation_by_identity", {})
++    seen = getattr(video, "_seen_frames", ())
++    previous, previous_pts = video._drawn, getattr(video, "_drawn_pts", None)
++    if not isinstance(previous_pts, (int, float)) or not math.isfinite(previous_pts):
++        return None
++    for index, pts, _, run in frames:
++        if (run, index) in seen:
++            continue
++        if (run != live.run_id or identities.get((run, index)) != generation
++                or index != previous + 1 or not isinstance(pts, (int, float))
++                or not math.isfinite(pts) or abs(pts - previous_pts - 1/fps) > 1e-9):
++            return None
++        previous, previous_pts = index, pts
++    actual = measure()
++    if (not isinstance(actual, (int, float)) or not math.isfinite(actual)
++            or not 0 <= actual <= cap / fps):
++        return None
++    return min(cursor_span, actual)
+ 
+ 
+ class IdlePacer:
+@@ -363,7 +422,21 @@
+                         and self.listen_budget.hold_opening_window(live,self.video,reserve)):
+                     exact = live.fed_sec
+                 else:
++                    original_span = queued
++                    inventory = _fyp_ready_idle_inventory(self, live, queued)
++                    if inventory is not None:
++                        queued = inventory
+                     exact = self.listen_budget.target(live, cursor, queued, reserve_floor=reserve)
++                    if (inventory is not None and inventory + 1e-9 < original_span
++                            and exact is not None and exact > live.fed_sec + 1e-9):
++                        av_trace.event("fyp_idle_ready_inventory", run=live.run_id,
++                                       generation=self.listen_budget.generation,
++                                       source_generation=self.video._source_generation,
++                                       drawn=self.video._drawn, cursor_ms=cursor*1000,
++                                       cursor_span_ms=original_span*1000,
++                                       ready_inventory_ms=inventory*1000,
++                                       reserve_ms=reserve*1000, fed_ms=live.fed_sec*1000,
++                                       target_ms=exact*1000)
+                 if exact is not None:
+                     target = exact
+             need = target - live.fed_sec

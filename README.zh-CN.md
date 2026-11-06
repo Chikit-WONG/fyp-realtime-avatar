@@ -7,10 +7,15 @@
 **当前以 dh-engine r13 为工程改进主线。** 保留 r13 原版，在独立新版中改进姿态连续性、打断恢复和声音自然度。LiveAct r6b、MuseTalk R8c 保留作历史对照；公开来源的 LiveAct／FlashHead Lite／MuseTalk 分支用于可复现比较和方法迁移。
 
 
+
+<!-- r13-idle-inventory-candidate -->
+**独立 AU／AV 作业 806963 当前 PENDING（Priority）。** AV修正一处库存供帧决策：23个未发聆听帧为1.15秒，旧游标跨度却算作1.20秒并延迟下一已声明PCM窗口。原reserve门限、原生已播游标和失败时限不变。实际HPC3 CPU资格通过，尚无AV GPU结论。[候选](benchmark/r13-idle-inventory.json) · [精确反例](benchmark/results/r13-idle-inventory-recorded-counterexample.json)。结算368.652675元加全部预留54.000000元，最坏422.652675元，低于500元；全部旧版和媒体保留。
+<!-- /r13-idle-inventory-candidate -->
+
 <!-- r13-ordinary-pcm-result -->
 **AT／AU作业806698已完成，连续性仍未通过。** AU实际14次普通PCM等待、13次原deferred准入；第二正式通话在原reserve门限超时，最后精确source2874后至少47.802秒无新显示回调。12通捕获、11通输入完整，仅第一／第三正式两对配对；第二正式保留失败全片。[结论](benchmark/results/r13-ordinary-pcm-806698-verdict.json) · [原速配对](assets/demos/r13-ordinary-pcm-AT-AU-full.mp4) · [AU失败全片](assets/demos/r13-ordinary-pcm-AU-pair-2-full.mp4)。
 
-有效配对普通首声中位数AT2.488／AU4.3615秒（各4），恢复3.583／4.071秒（各2），不证明总体改善。AT早插话5920→5937源前进850ms，AU晚第四普通输入后停2.517秒，4帧身份仍未知。GPU释放、六子进程回收、99文件SHA通过，2909秒只结算5.818元。累计368.652675元加其他预留39.60元，最坏408.252675元，低于500元；本线无活动GPU作业或预留。[测量边界](docs/R13_TRANSITION_PILOT.zh-CN.md#atau普通pcm实测806698)。
+有效配对普通首声中位数AT2.488／AU4.3615秒（各4），恢复3.583／4.071秒（各2），不证明总体改善。AT早插话5920→5937源前进850ms，AU晚第四普通输入后停2.517秒，4帧身份仍未知。GPU释放、六子进程回收、99文件SHA通过，2909秒只结算5.818元。累计368.652675元加其他预留39.60元，最坏408.252675元，低于500元；该完成时点本线无活动GPU作业或预留，当前AU/AV绑定见上文。[测量边界](docs/R13_TRANSITION_PILOT.zh-CN.md#atau普通pcm实测806698)。
 <!-- /r13-ordinary-pcm-result -->
 
 <!-- r13-natural-tail-result -->

@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "raw_engine_sha256": "c227becdbe1ceb14c07d4b7b9b6f295e2910291b31fe4587312d0f5a8dfca629",
+  "raw_LF_state": 17466,
+  "selected": [
+    17456,
+    {
+      "stage": "selected",
+      "mono_ns": 9891391034485730,
+      "run": "v-20261107-045947-ae7126ba",
+      "index": 2801,
+      "generation": 0,
+      "pts_ms": 140050,
+      "buffered": 24,
+      "mode": "listen",
+      "width": 352,
+      "height": 608
+    }
+  ],
+  "native": [
+    17459,
+    {
+      "stage": "video_presented",
+      "mono_ns": 9891391037720747,
+      "run": "v-20261107-045947-ae7126ba",
+      "index": 2800,
+      "pts_ms": 140000,
+      "rtp_timestamp": 1630318082
+    }
+  ],
+  "window": [
+    17458,
+    {
+      "stage": "listen_window",
+      "mono_ns": 9891391037259275,
+      "run": "v-20261107-045947-ae7126ba",
+      "generation": 5,
+      "index": 344,
+      "first": 2825,
+      "end": 2833,
+      "required": 142.05,
+      "ready": false,
+      "idle_proof": 1,
+      "producer_ready": true,
+      "decoder_idle": true,
+      "decoder_pending": false
+    }
+  ],
+  "source_lines": [
+    17253,
+    17254,
+    17255,
+    17256,
+    17257,
+    17258,
+    17259,
+    17260,
+    17295,
+    17296,
+    17297,
+    17298,
+    17299,
+    17300,
+    17301,
+    17302,
+    17338,
+    17339,
+    17340,
+    17341,
+    17342,
+    17343,
+    17344,
+    17345
+  ],
+  "retained_queue_count": 24,
+  "seen_current": 2801,
+  "unseen_idle_count": 23,
+  "original_cursor_span_seconds": 1.1999999999999886,
+  "actual_original_idle_budget_seconds": 1.15,
+  "unchanged_reserve_seconds": 1.2,
+  "original_feed_target": 141.65,
+  "inventory_feed_target": 142.05,
+  "additional_PCM_samples": 9600,
+  "scope": "Exact recorded decision-state reconstruction using verified original functions; proves delayed window admission at this boundary. Not full timeout reproduction or proof that this explains all failure/lag. Native presentation cursor remains unchanged; no gate or memory bound relaxed."
+}

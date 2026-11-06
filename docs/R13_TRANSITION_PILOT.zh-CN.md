@@ -616,3 +616,15 @@ AU实际14次等待、13次准入及原deferred begin，并有前置原reserve�
 下一步按真实会话和源边界独立调查reserve饥饿，原5秒无进展／10秒硬失败、reserve门限、双owner／精确KV-scale／动作长度／已播前缀及内存限制不放宽。本次发布尚无新候选资格或新预留。
 
 [AT-AU-full.mp4](../assets/demos/r13-ordinary-pcm-AT-AU-full.mp4) · [AT-AU-right.mp4](../assets/demos/r13-ordinary-pcm-AT-AU-right.mp4) · [AT-warmup-full.mp4](../assets/demos/r13-ordinary-pcm-AT-warmup-full.mp4) · [AT-pair-1-full.mp4](../assets/demos/r13-ordinary-pcm-AT-pair-1-full.mp4) · [AT-stress-early-full.mp4](../assets/demos/r13-ordinary-pcm-AT-stress-early-full.mp4) · [AU-pair-1-full.mp4](../assets/demos/r13-ordinary-pcm-AU-pair-1-full.mp4) · [AU-pair-2-full.mp4](../assets/demos/r13-ordinary-pcm-AU-pair-2-full.mp4) · [AU-stress-early-full.mp4](../assets/demos/r13-ordinary-pcm-AU-stress-early-full.mp4) · [AU-stress-late-full.mp4](../assets/demos/r13-ordinary-pcm-AU-stress-late-full.mp4)
+
+## AUAV真实库存供帧候选806963
+
+唯一修复作业806963当前PENDING（Priority），冻结payload `8132ef19ae4594d13859281faf4c190913c5dfbfa7878ed1e2a671dfac284997`。AU原12文件逐字节保留806698 AU，另显式绑定shared idle_pacing.py，SHA`656f6c65addb926721de6fc7dd7d63637e14089be1eda3f0959c69d36d05519c`。AV只改该overlay和DH_IDLE_READY_INVENTORY=1，另外11源码不变；补丁独立应用字节一致，去除helper/feed分支后原整个AST一致。
+
+原engine LF17466保留24帧含已发2801，未发2802～2824共23帧=1.15秒；native140.00到末PTS141.20旧算1.20秒。原ListenBudget重建显示旧target141.65、实际库存target142.05，即24kHz下9600样本。只证明该次供帧决策，不能解释整个47.8秒无回调区间或全部事件循环延迟。
+
+AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正确的源代际和worker代际、scene空闲、原容量内index/PTS连续时使用原idle_budget_sec。无新JPEG缓存/线程；native已播游标、原已声明窗口/原reserve门限/5秒无进展和10秒硬失败保持。失归属/协议/场景/序列不满足沿旧路径；原PCM/短尾flush、owned已播、自然尾部、VAD FIFO8/native1、动作/80ms旧音、双卡精确KV/scale及全部内存上限不变。
+
+实际CPU每版406worker通过/19GPU跳过，AU133gateway通过+29AV跳过，AV162通过；30新库存、28普通/35自然/31已呈现/33VAD保留。真实Silero560帧/12reset/1120状态精确一致，CUDA未初始化。四通完整20FPS合成WebRTC实际IdlePacer/feed/原media库存与recv/原SpecOpen reserve，每通9600样本/19200字节静音HTTP精确一次；保留真实native快照模拟短延迟，原门等实际JPEG。180ms合成源等待期间画面前进[3, 3, 3, 3]帧；旧38400PCM/原生已播/120～125尾部通过，VAD[135, 876, 805, 896]帧、线程退出/队列0。仅机制验证，非原GPU时序复现、完整ASR/数字人/物理实测。
+
+首次本地夹具错误保留，仅修辅助。独立CPU-end/ps/队列/95模型source_check/新旧六冻结包SHA/预算通过；入口8/控制器13/端口8/Chromium20/准入14/TTS15/allocator/旧A-V-W双Conda HTTP通过。CPU samplingSHA`f511cd91e089d892f76775ec988b9689082e274d034555e1055d2b958c6adb0e`仍须GPU核对实际库/路径/SHA/启动与七次空进程查询。AU formal/AV formal/STOP各一次，普通3H100最多120分钟14.40元、7140软/7200硬；每版1预热3正式早晚各1、双声/全部等待自主录制退出，不续租。GPU marker按会话/原LF/独立源及worker代际对应listen_window/idle_admission/ordinary/原reserve；未触发未验证，整通间隔/前跳/未知帧/终止前无回调和严格完整fixture先查，不称总体改善或全部fatal已修。
