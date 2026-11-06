@@ -1,0 +1,276 @@
+{
+  "AQ": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1793962958524001880",
+            "historical_command": "1793962958524001880",
+            "release_id": "1793962961096314631",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 5146,
+              "command_id": "1793962961096314631",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 746,
+              "first_index": 6105,
+              "end_index": 6113,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5157,
+              "command_id": "1793962961096314631",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 747,
+              "first_index": 6113,
+              "end_index": 6129,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5170,
+              "command_id": "1793962961096314631",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 748,
+              "first_index": 6129,
+              "end_index": 6137,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5182,
+              "command_id": "1793962961096314631",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 749,
+              "first_index": 6137,
+              "end_index": 6145,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9855313885846259,
+          "run": "v-20261106-185526-1fc534e7",
+          "version": 1,
+          "command_id": "1793962958524001880",
+          "release_id": "1793962961096314631"
+        }
+      ],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  },
+  "AR": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1793964051809146206",
+            "historical_command": "1793964051809146206",
+            "release_id": "1793964054214034734",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 5078,
+              "command_id": "1793964054214034734",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 710,
+              "first_index": 5809,
+              "end_index": 5817,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5089,
+              "command_id": "1793964054214034734",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 711,
+              "first_index": 5817,
+              "end_index": 5833,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5103,
+              "command_id": "1793964054214034734",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 712,
+              "first_index": 5833,
+              "end_index": 5841,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5114,
+              "command_id": "1793964054214034734",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 713,
+              "first_index": 5841,
+              "end_index": 5849,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9856407003561875,
+          "run": "v-20261106-191413-6878d595",
+          "version": 1,
+          "command_id": "1793964051809146206",
+          "release_id": "1793964054214034734"
+        }
+      ],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  }
+}

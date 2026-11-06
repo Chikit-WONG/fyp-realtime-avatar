@@ -1,0 +1,745 @@
+{
+  "job": "804722",
+  "node": "ACD1-64",
+  "epoch": 1793964861.182899,
+  "admission_queries": [
+    {
+      "epoch": 1793961007.4551356,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "window\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793961007.5826406,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "window\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793961007.7218344,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-af7dd210-840b-cf9c-127f-7fe3fb417c0b",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-af7dd210-840b-cf9c-127f-7fe3fb417c0b",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "window\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793961795.6577477,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-001-AQ\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793961795.7065935,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-001-AQ\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793963096.311357,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-002-AR\\gpu-admission.jsonl"
+    },
+    {
+      "epoch": 1793963096.3795083,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "renderer",
+      "event": "compute_process_query",
+      "gpu_uuid": "GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+      "command": [
+        "nvidia-smi",
+        "--id=GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+        "--query-compute-apps=pid",
+        "--format=csv,noheader,nounits"
+      ],
+      "query_succeeded": true,
+      "returncode": 0,
+      "stdout": "",
+      "accepted": true,
+      "evidence_file": "step-002-AR\\gpu-admission.jsonl"
+    }
+  ],
+  "device_enumeration": [
+    {
+      "epoch": 1793961007.3253949,
+      "hostname": "ACD1-64",
+      "job": "804722",
+      "cuda_visible_devices": "0,1,2",
+      "slurm_job_gpus": "1,4,5",
+      "slurm_step_gpus": null,
+      "phase": "bootstrap",
+      "event": "cuda_identity_enumerated",
+      "devices": [
+        {
+          "ordinal": 0,
+          "uuid": "GPU-23ea8a45-70d2-634a-ff89-ce0626b532e4",
+          "name": "NVIDIA H100 80GB HBM3",
+          "pci": "0000:2A:00.0",
+          "total_bytes": 85009367040,
+          "compute_capability": [
+            9,
+            0
+          ]
+        },
+        {
+          "ordinal": 1,
+          "uuid": "GPU-3e7c0ace-a691-23fc-a7d6-cd744df9faa7",
+          "name": "NVIDIA H100 80GB HBM3",
+          "pci": "0000:9A:00.0",
+          "total_bytes": 85009367040,
+          "compute_capability": [
+            9,
+            0
+          ]
+        },
+        {
+          "ordinal": 2,
+          "uuid": "GPU-af7dd210-840b-cf9c-127f-7fe3fb417c0b",
+          "name": "NVIDIA H100 80GB HBM3",
+          "pci": "0000:AB:00.0",
+          "total_bytes": 85009367040,
+          "compute_capability": [
+            9,
+            0
+          ]
+        }
+      ],
+      "evidence_file": "window\\gpu-admission.jsonl"
+    }
+  ],
+  "all_seven_queries_empty": true,
+  "tts": {
+    "passed": true,
+    "gpu_used": false,
+    "cuda_initialized": false,
+    "libraries": {
+      "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+    },
+    "regular_project_inputs": true,
+    "paths": {
+      "legacy": [
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+        }
+      ],
+      "project": [
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+        }
+      ],
+      "epoch": 1793961013.5444639
+    },
+    "artifact": "/data/user/ckwong627/workdir/fyp-r13-vad-owner-20261106-r5/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+    "artifact_sha256": "5d9e2afe404bd77037e663724cbf9670b4d37062dbd54edfdba6fe62f69a84c2",
+    "negative_control_failed": true,
+    "positive_link_passed": true,
+    "torch_version": "2.13.0+cu132",
+    "epoch": 1793961057.8870566
+  },
+  "tts_paths": {
+    "legacy": [
+      {
+        "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": true,
+        "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+      },
+      {
+        "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": true,
+        "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+      },
+      {
+        "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+      }
+    ],
+    "project": [
+      {
+        "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+      },
+      {
+        "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+      },
+      {
+        "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+        "exists": true,
+        "is_file": true,
+        "is_symlink": false,
+        "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+      }
+    ],
+    "epoch": 1793961013.5444639
+  },
+  "tts_CPU_exact_match": true,
+  "by_arm": {
+    "AQ": {
+      "GPU_passed": 374,
+      "GPU_log_sha256": "3d2f6f7041de32fae17fcf9634308d76bad257ecb4a44e2a4e4862647014d308",
+      "allocator": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1793961921.5507767
+      },
+      "service_ready": {
+        "job": "804722",
+        "revision": "AQ",
+        "revision_digest": "4683e7ff67ae1140e15e1ffb562268c4f49c5422f316afdb15419f3f73e96b3b",
+        "ports": {
+          "engine": 28017,
+          "liveact": 54485,
+          "llm": 37151,
+          "voxcpm-tts": 7349,
+          "voxcpm-omni": 37939,
+          "turn": 26731
+        },
+        "output_resolution": [
+          352,
+          608
+        ],
+        "ready_epoch": 1793962661.2334912,
+        "deadline_epoch": 1793968122.0,
+        "backend_pids": {
+          "llm": 947217,
+          "voxcpm-omni": 1008354,
+          "voxcpm-tts": 1079525,
+          "turn": 947215
+        },
+        "health": {
+          "ok": true,
+          "active": false
+        }
+      },
+      "prompt_plan_409_count": 0
+    },
+    "AR": {
+      "GPU_passed": 374,
+      "GPU_log_sha256": "cb1905636d39a8419c38d2afea2da109c40a67615554632e3cba870ef1e70037",
+      "allocator": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1793963167.2783604
+      },
+      "service_ready": {
+        "job": "804722",
+        "revision": "AR",
+        "revision_digest": "b4e94fd2f71f5fc62b736a758bed73ed3ec2824ea7294df046b93f67a93bad72",
+        "ports": {
+          "engine": 28017,
+          "liveact": 54485,
+          "llm": 37151,
+          "voxcpm-tts": 7349,
+          "voxcpm-omni": 37939,
+          "turn": 26731
+        },
+        "output_resolution": [
+          352,
+          608
+        ],
+        "ready_epoch": 1793963767.6372023,
+        "deadline_epoch": 1793968122.0,
+        "backend_pids": {
+          "llm": 947217,
+          "voxcpm-omni": 1008354,
+          "voxcpm-tts": 1079525,
+          "turn": 947215
+        },
+        "health": {
+          "ok": true,
+          "active": false
+        }
+      },
+      "prompt_plan_409_count": 0
+    }
+  },
+  "llm_JIT_warnings": [
+    "(EngineCore pid=977995) INFO 11-06 18:36:19 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.",
+    "(EngineCore pid=977995) WARNING 11-06 18:58:02 [jit_monitor.py:141] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.",
+    "(EngineCore pid=977995) WARNING 11-06 18:58:18 [jit_monitor.py:141] Triton kernel JIT compilation during inference: apply_token_bitmask_inplace_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+  ],
+  "scope": "Actual startup evidence for ACD1-64 only; no all-node claim. TTS linker runs pre-model and CUDA-uninitialized; real service-ready health and per-step logs separately inspected. JIT warnings are not fixed or full-stall causal proof.",
+  "TTS_HTTP_service_evidence": {
+    "file": "window/private-startup/voxcpm-omni.log",
+    "sha256": "557aff2cc8000c7b5a2e699553f2da1cdc599ba3bb2a9dfae7e59755af7d9e21",
+    "path": "/v1/audio/speech",
+    "HTTP_200_count": 79,
+    "rows": [
+      {
+        "line": 268,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:2322 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 274,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9126 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 323,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9304 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 372,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9304 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 421,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9712 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 470,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9712 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 519,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9802 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 568,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:9802 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 617,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:10168 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 666,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:10388 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 715,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:10694 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 764,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:10694 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 813,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:10694 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 863,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:11380 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 912,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:11704 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 961,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:11704 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1010,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:11852 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1059,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:11852 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1108,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12174 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1157,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12360 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1206,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12360 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1255,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1304,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1353,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1402,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1451,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1500,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1549,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:12778 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1598,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13334 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1647,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13334 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1696,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13592 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1745,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13592 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1794,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13978 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1843,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13978 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1892,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:13978 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1941,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:14120 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 1990,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:14120 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2039,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:14502 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2088,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:14502 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2140,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19184 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2191,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19388 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2240,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19388 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2289,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19700 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2338,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19700 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2387,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19700 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2436,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19700 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2485,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19700 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2534,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:19700 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2583,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20064 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2632,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20278 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2681,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20556 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2730,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20556 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2779,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20556 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2828,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20556 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2877,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20556 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2926,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:20936 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 2975,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21116 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3024,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21400 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3073,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21400 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3122,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21400 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3171,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21400 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3220,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21400 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3269,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21804 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3318,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:21974 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3367,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3416,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3465,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3514,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3563,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3612,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3661,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22300 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3710,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22734 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3759,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:22948 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3808,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:23266 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3857,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:23266 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3906,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:23386 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 3955,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:23386 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 4004,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:23386 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      },
+      {
+        "line": 4053,
+        "text": "\u001b[0;36m(APIServer pid=1008489)\u001b[0;0m INFO:     127.0.0.1:23656 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+      }
+    ],
+    "scope": "Shared actual speech service responses for entire allocation including startup; not assigned to arms without timestamp/session evidence."
+  }
+}

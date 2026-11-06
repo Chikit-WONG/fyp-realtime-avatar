@@ -1,0 +1,106 @@
+{
+  "job": "804722",
+  "observed_epoch": 1793964715.0645552,
+  "reviewer": "assistant direct visual inspection of tool-displayed anonymous contact sheets",
+  "identity_keys_read_before_observation": false,
+  "scope": "18 anonymous contact sheets directly inspected: full interruption-to-recovery at0.25s, both answer tails over entire15s at0.5s, and3 event overviews. Frame sampling only; not continuous real-time playback, independent human full-speed audiovisual acceptance, audio listening or physical microphone/speaker validation. Sub-sample holds/jumps and sound timing require telemetry/decoded audio analysis.",
+  "full_interval_sampling_seconds": 0.25,
+  "tail_sampling_seconds": 0.5,
+  "files": [
+    {
+      "file": "masked-full-pair-1-P.jpg",
+      "sha256": "00e8781f0beb330cb8b3697a062c5566bf6bbbe31c3fcf137d7f6ebec2bb23b8"
+    },
+    {
+      "file": "masked-full-pair-1-Q.jpg",
+      "sha256": "84a5002939181b013fa59b0453984fa66f45dd2beced5aa19395a40c3dda239a"
+    },
+    {
+      "file": "masked-full-pair-2-P.jpg",
+      "sha256": "40bbd252f575b365afa7653b725f5c0e2e94edfb9db20167e668c6feb4fe852b"
+    },
+    {
+      "file": "masked-full-pair-2-Q.jpg",
+      "sha256": "a7afa64354d75ecb69a2871945e4b726f3e391ced9f250e53937fb12dbe4c15f"
+    },
+    {
+      "file": "masked-full-pair-3-P.jpg",
+      "sha256": "11cfed9dc4f0ab6699463a751af7a389c6394413f6719c3452092cfb80780b12"
+    },
+    {
+      "file": "masked-full-pair-3-Q.jpg",
+      "sha256": "4ffb82d2ce9eec6077931f86040b62a1022823d8833728e8ee428b10ae42ed95"
+    },
+    {
+      "file": "masked-full-stress-early-P.jpg",
+      "sha256": "528882d0f861d1a769be2e33d376dcfa2663782d127e3d8326ce1e5a14b000c3"
+    },
+    {
+      "file": "masked-full-stress-early-Q.jpg",
+      "sha256": "f24dd0e5c46544aea403c3e89dbcdfec8c7f9ed1ec255ee482dbbf5702c3819c"
+    },
+    {
+      "file": "masked-full-stress-late-P.jpg",
+      "sha256": "25645092d48a428588aaf25fcd9a9febae5cfba3b001d82935ba3c162fbdef3d"
+    },
+    {
+      "file": "masked-full-stress-late-Q.jpg",
+      "sha256": "f5766294e4dda186c636ed22bb8135b812e65d08bca1240512867db412256985"
+    },
+    {
+      "file": "masked-full-tail-pair-1.jpg",
+      "sha256": "70f5e8573c63f78ad81757a77d40445db11c3a7c8d23fba191a51183e418a155"
+    },
+    {
+      "file": "masked-full-tail-pair-2.jpg",
+      "sha256": "e36c3b8040487bdd24b00b0edf2e97d1cc8208f5b950e6d189b903e2c3040e60"
+    },
+    {
+      "file": "masked-full-tail-pair-3.jpg",
+      "sha256": "c713aeaef7c07fa6b617e9f0c9fa98e4437c3f6a01216f8f1620e775db33b418"
+    },
+    {
+      "file": "masked-full-tail-stress-early.jpg",
+      "sha256": "22bc64bc620919f93f7c9c372b28c84a3bd946f8bdd3757a6649f2c08834660e"
+    },
+    {
+      "file": "masked-full-tail-stress-late.jpg",
+      "sha256": "19cc9d331b4361b1fc2d22ba08e5eb37117532e6f996c3ff7b8c244af6e18b87"
+    },
+    {
+      "file": "masked-normal_answer_end.jpg",
+      "sha256": "fc630e75c84af9141d302443db7feab762eb0c529c98b03f083702886167b437"
+    },
+    {
+      "file": "masked-spoken_interruption.jpg",
+      "sha256": "6b5588a8d224d554de9f3b49a105d15e98276e93f6e688f7540f04fd6fb840ce"
+    },
+    {
+      "file": "masked-replacement_reply.jpg",
+      "sha256": "4058e844f65a39a11e8c0e579613bb5f6ba72611a5fe9befc0cb9bbe2beed879"
+    }
+  ],
+  "observations": {
+    "pair-1": {
+      "interval": "P has chin-hand pose through about+1.25s, then hand lowers by+1.75s. Q has no comparable raised hand at interruption. Both include several nearly unchanged poses before renewed mouth activity near the end; quarter-second samples do not establish exact stall durations.",
+      "tails": "P after replacement raises hand/chin around+3 to+4s. Q normal tail raises hand toward ear around+2 to+3.5s; replacement tail has chin-hand action around+4 to+5s and another hand rise near+15s."
+    },
+    "pair-2": {
+      "interval": "P mouth/head appears similar through+0.25 to+1.25s then changes to closed-mouth pose near+1.5s. Q likewise repeats tilted poses around+0.5 to+1.5s. Both later return to mouth activity.",
+      "tails": "P normal tail has a brief hand at chest near+3s and hand toward ear near+15s; P replacement tail also raises hand near+15s. Q normal tail shows hand/hair movement around+4.5 to+5s; Q replacement tail has hand to cheek near+3 to+3.5s."
+    },
+    "pair-3": {
+      "interval": "P has chin-hand pose before lowering near+1.5s. Q has a larger ear/hand gesture during the first second, then drops hand around+1.25 to+1.75s. Q later tilts downward before renewed speaking near+6.25s. No black frame or scene change visible in sampled frames.",
+      "tails": "P normal tail has cheek-hand gesture near+4.5 to+5.5s; replacement tail supports chin near+3 to+3.5s and touches cheek near+15s. Q normal tail has chin support near+8 to+9s; Q replacement tail is largely small head/eye changes."
+    },
+    "stress-early": {
+      "interval": "P raises palm to cheek near+0.25 to+0.5s, repeats this pose through+1.25s, then lowers near+1.5s. Q lifts hand to chin near+0.5s and keeps it longer, lowering near+2.75 to+3.25s. Both show renewed mouth activity near the end of the sampled recovery interval.",
+      "tails": "P normal tail supports chin near+2.5 to+3s; P replacement tail has a neck/chest hand movement near+3s. Q normal tail has substantial hair/hand movement near+4 to+6s. These gestures mean the tails are not wholly motionless."
+    },
+    "stress-late": {
+      "interval": "P has chin-hand pose initially and blurred lowering hand near+0.5 to+1s, then resting pose. Q has hand at cheek initially, blurred lowering near+0.5 to+1.25s, then resting pose. Repeated samples are visible; neither side can be declared continuous from this grid.",
+      "tails": "P and Q normal tails both show hair/ear hand movements around+2.5 to+4s. P replacement tail shows a low hand/neck gesture near+3 to+4s; Q replacement tail touches cheek near+3 to+4s."
+    }
+  },
+  "overall": "Visible repeated poses and several large tail hand/ear/cheek actions on both anonymous sides. No whole-run winner or continuity acceptance from these samples. No sampled blackout or scene replacement seen; this does not exclude unsampled faults."
+}
