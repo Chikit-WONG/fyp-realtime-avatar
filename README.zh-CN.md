@@ -10,11 +10,15 @@
 
 关闭主动待机手势后，等待画面更安静，回答收尾仍会出现突然的手部动作。[三轮并排视频和延迟结果](docs/R13_IDLE_GESTURES.zh-CN.md)
 
-最新 **AP／AQ作业801523已完成，连续性仍未通过。**12通输入全部完整、6通正式完整。AQ第三正式仍停2.1166秒和1.750秒，并保留3帧身份未知；5次首窗口补齐及两版早插话32＋8帧接管实际完成。[原速双声轨配对](assets/demos/r13-ready-prime-AP-AQ-full.mp4) · [AQ完整反例](assets/demos/r13-ready-prime-AQ-pair3-full.mp4) · [完整证据](docs/R13_TRANSITION_PILOT.zh-CN.md#apaq首窗口补齐实测仍未通过)
+此前 **AP／AQ作业801523已完成，连续性仍未通过。**12通输入全部完整、6通正式完整。AQ第三正式仍停2.1166秒和1.750秒，并保留3帧身份未知；5次首窗口补齐及两版早插话32＋8帧接管实际完成。[原速双声轨配对](assets/demos/r13-ready-prime-AP-AQ-full.mp4) · [AQ完整反例](assets/demos/r13-ready-prime-AQ-pair3-full.mp4) · [完整证据](docs/R13_TRANSITION_PILOT.zh-CN.md#apaq首窗口补齐实测仍未通过)
 
-GPU已释放、六子进程回收，99文件SHA通过。本次6.704元，累计343.772675元，含本次14.40元及其他39.60元预留后最坏397.772675元，硬上限500元。网关1708ms事件循环延迟和同步VAD推理采样栈提供下一步CPU调查线索，尚未证实全部停顿的根因。抽帧审看不等于完整原速声画或物理实测验收。[当前状态](benchmark/r13-ready-prime.json)。
+历史作业801523已结算6.704元；其中1708ms事件循环延迟及同步VAD采样栈促成了已保留的AR候选，但不能说明全部停顿的根因。[历史状态](benchmark/r13-ready-prime.json)。
 
 **AQ／AR作业804722已完成，连续性仍未通过。** 12通输入完整；AR早插话停1.533秒，晚插话停1.117／0.617秒并有5帧身份未知。六个实际VAD线程均已退出。另已纠正旧表述：接管 `complete` 检查的是已生成帧，而非浏览器已播终态。本次6.418元、累计350.190675元，GPU已释放，本线无活动作业。[结果与证据](benchmark/results/r13-vad-owner-804722-verdict.json)。
+
+**独立 AR／AS 作业805268已进入普通队列（本次核对为Priority，尚无GPU分配）。** AS只加强接管动作的完成门限：显式terminal及生成完成之外，还必须有原生RTP映射的近期浏览器呈现反馈，到达终态半开边界的最后一帧，并核对同run、owner及代际。AR完整保留804722的11文件；AS只改网关观察器和独立开关，其余9个源码、动作时长、VAD、模型、KV／scale及全部上限不变。它不代表所有解码、日志或分配停顿已解决。[当前状态](benchmark/r13-presented-release.json)。
+
+HPC3 CPU资格已通过：两版worker各406项（各跳过19项GPU专用），AR网关原38项、AS69项（新增31项），真实双Conda HTTP及四通完整20FPS合成WebRTC。实际AS观察器和NativePlaybackFeedback均已触发，浏览器反馈到达终态source79或以后才完成；这不是物理显示或GPU数字人验收。最终独立进程／队列／95模型源码及预算审计通过。累计350.190675元、全部预留54元，最坏404.190675元，低于500元。AR formal、AS formal和STOP已逐项核实实际Slurm入口。尚无新GPU结果或录像。
 
 这个私有团队仓库已在 **[demos/](demos/README.zh-CN.md) 收录可编辑的历史 Demo 源码**，同时保留公开对照接口、评测工具和展示录像。组员可以克隆后修改 r13 的网关、生成端、网页、HPC3 适配，以及其他历史对照应用。Conda 安装、权重、私人参考人声和正在运行的作业状态不放入 Git。请结合[源码说明](demos/README.zh-CN.md)和[运行指南](docs/RUN_DEMOS.zh-CN.md)使用；有源码后仍需准备依赖并验证新的 GPU 作业。
 

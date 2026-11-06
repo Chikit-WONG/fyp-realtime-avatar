@@ -511,3 +511,10 @@ AR六个会话实际处理4806帧VAD，native峰值1、输入峰值1／上限8�
 提交历史：11月6日SSH恢复，最终独立审计确认CPU子进程已回收、实验进程为空、冻结源码不变且预算守卫通过。首次sbatch遇到账户查询超时；核对远端绑定、队列、最近账单与Slurm日志均无新作业后，只做一次有界补交，复用同一份14.40元预留，没有重复CPU检查或预留。AQ formal、AR formal和STOP均与实际Slurm入口逐项相符，已经释放到普通队列，不再暂挂或依赖预计开始时间。[审计、失败及恢复绑定回执](../benchmark/results/r13-vad-owner-804722-binding.json)
 
 每版获卡后自主执行1预热、3正式、早晚各1，录下双方声音及全部等待；普通3H100、7140秒软限和7200秒硬限。隐藏OS锁监控器只在终态且队列空后结算、导出与核对SHA，不续租。累计343.772675元，全部预留54元，最坏397.772675元，低于500元硬上限；两项无关暂挂作业未触碰。CPU通过不代表原1708ms故障已重现或修复，AR尚无GPU效果结论。[当前接续状态](../benchmark/r13-vad-owner.json)
+
+
+**独立 AR／AS 作业805268已进入普通队列（本次核对为Priority，尚无GPU分配）。** AS只加强接管动作的完成门限：显式terminal及生成完成之外，还必须有原生RTP映射的近期浏览器呈现反馈，到达终态半开边界的最后一帧，并核对同run、owner及代际。AR完整保留804722的11文件；AS只改网关观察器和独立开关，其余9个源码、动作时长、VAD、模型、KV／scale及全部上限不变。它不代表所有解码、日志或分配停顿已解决。[当前状态](../benchmark/r13-presented-release.json)。
+
+HPC3 CPU资格已通过：两版worker各406项（各跳过19项GPU专用），AR网关原38项、AS69项（新增31项），真实双Conda HTTP及四通完整20FPS合成WebRTC。实际AS观察器和NativePlaybackFeedback均已触发，浏览器反馈到达终态source79或以后才完成；这不是物理显示或GPU数字人验收。最终独立进程／队列／95模型源码及预算审计通过。累计350.190675元、全部预留54元，最坏404.190675元，低于500元。AR formal、AS formal和STOP已逐项核实实际Slurm入口。尚无新GPU结果或录像。
+
+[Exact patch](../benchmark/candidates/r13-presented-release.patch) · [CPU qualification](../benchmark/results/r13-presented-release-semantic-qualification.json) · [Byte preservation](../benchmark/results/r13-presented-release-presented-patch-proof.json)

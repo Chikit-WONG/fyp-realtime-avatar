@@ -1,0 +1,248 @@
+--- a/gateway-rewind-V.py
++++ b/gateway-rewind-V.py
+@@ -235,6 +235,87 @@
+         and not avatar_scene.busy(live) and not avatar_scene.cue_busy(live))
+ 
+ 
++def owned_presented_enabled():
++    value = os.getenv('DH_OWNED_RELEASE_PRESENTED', '0')
++    if value not in ('0', '1'):
++        raise ValueError('invalid owned release presentation mode')
++    return value == '1'
++
++
++def owned_presented_context(live):
++    pacer = getattr(live, '_dh_idle_pacer', None)
++    video = getattr(pacer, 'video', None)
++    generation = getattr(live, '_rewind_generation', None)
++    if (video is None or type(generation) is not int or generation < 1
++            or getattr(video, '_drawn_run_id', None) != live.run_id
++            or type(getattr(video, '_drawn', None)) is not int):
++        raise RuntimeError('owned release presentation context unavailable')
++    return dict(pacer=pacer, video=video, generation=generation,
++                identity=(live.sid, live.run_id), after=time.monotonic(),
++                floor=video._drawn, terminal_end=None)
++
++
++def owned_presented_owner(live, state, context):
++    from . import avatar_scene
++    if (context['identity'] != (live.sid, live.run_id)
++            or getattr(live, '_dh_gesture', None) is not state
++            or getattr(live, '_dh_gesture_dispatched', None) is not state
++            or getattr(live, '_dh_release_owner', None) is not state
++            or not getattr(live, '_dh_release_hold', False)
++            or getattr(live, '_pending_action', '')
++            or not live.alive or live._closed
++            or getattr(live, '_dh_idle_pacer', None) is not context['pacer']
++            or getattr(context['pacer'], 'video', None) is not context['video']
++            or getattr(live, '_rewind_generation', None) != context['generation']
++            or avatar_scene.busy(live) or avatar_scene.cue_busy(live)):
++        raise RuntimeError('owned release presentation owner changed')
++
++
++def owned_presented_endpoint(live, state, context, status):
++    owned_presented_owner(live, state, context)
++    if status.get('terminal') is not True:
++        return None
++    end = status.get('end_index')
++    if type(end) is not int or end <= context['floor'] + 1:
++        raise ValueError('invalid owned release terminal endpoint')
++    if context['terminal_end'] not in (None, end):
++        raise RuntimeError('owned release terminal endpoint changed')
++    context['terminal_end'] = end
++    if type(live.video_frames) is not int or live.video_frames < end:
++        return None
++    video = context['video']
++    if (getattr(video, '_drawn_run_id', None) != context['identity'][1]
++            or getattr(video, '_source_run_id', None) != context['identity'][1]
++            or getattr(video, '_drawn_generation', None) != context['generation']
++            or getattr(video, '_source_generation', None) != context['generation']):
++        return None
++    shown = getattr(context['pacer'], 'presented', None)
++    if not isinstance(shown, tuple) or len(shown) != 3:
++        return None
++    run, pts, observed = shown
++    numeric = lambda x: type(x) in (int, float) and math.isfinite(x)
++    now = time.monotonic()
++    if (run != context['identity'][1] or not numeric(pts) or pts < 0
++            or not numeric(observed) or not context['after'] <= observed <= now
++            or now - observed >= 1.0):
++        return None
++    fps = getattr(video, 'fps', None)
++    if not numeric(fps) or fps <= 0:
++        raise ValueError('invalid owned release presentation frame rate')
++    exact = pts * fps
++    index = round(exact)
++    drawn = getattr(video, '_drawn', None)
++    source_pts = getattr(video, '_source_pts_by_identity', {}).get((run, index))
++    if (abs(exact - index) > 1e-6 or type(drawn) is not int
++            or not end - 1 <= index <= drawn < live.video_frames
++            or not numeric(source_pts) or abs(source_pts - pts) > 1e-9):
++        return None
++    return dict(presented_index=index, presented_pts=pts,
++                presented_observed_mono=observed, generation=context['generation'],
++                drawn_index=drawn, generated_frames=live.video_frames,
++                terminal_last_frame=end - 1, gate='native-presented-v1')
++
++
+ async def adopt_owned_release(live, old, descriptor):
+     from . import avatar_actions, av_trace
+     if not owned_action_still(live,old): raise RuntimeError('gesture owner lost after commit')
+@@ -249,14 +330,29 @@
+     avatar_actions._hold_release(live,state)
+     live._dh_action_release_requested=None
+     command=descriptor['release_id']
++    presentation = owned_presented_context(live) if owned_presented_enabled() else None
++    if presentation is not None:
++        av_trace.event('fyp_owned_presented_gate_start',run=live.run_id,command_id=command,
++                       generation=presentation['generation'],after_mono=presentation['after'],floor=presentation['floor'])
+     async def observe():
+         try:
+             while getattr(live,'_dh_gesture',None) is state:
+                 if state[0]!=(live.sid,live.run_id) or not live.alive or live._closed:return
+                 status=await asyncio.wait_for(avatar_actions.read_plan(live.client,live.run_id),3.)
+                 actual=str(status.get('command_id') or '')
+-                if actual==command and status.get('terminal') and live.video_frames>=int(status['end_index']):
+-                    av_trace.event('fyp_owned_release_complete',run=live.run_id,command_id=command,end_index=status['end_index'])
++                presented = None
++                if presentation is not None:
++                    owned_presented_owner(live, state, presentation)
++                    if actual.isdecimal() and int(actual) > int(command):
++                        raise RuntimeError('owned release command superseded before presentation')
++                    presented = (owned_presented_endpoint(live, state, presentation, status)
++                                 if actual == command else None)
++                    complete = presented is not None
++                else:
++                    complete = actual==command and status.get('terminal') and live.video_frames>=int(status['end_index'])
++                if complete:
++                    av_trace.event('fyp_owned_release_complete',run=live.run_id,command_id=command,end_index=status['end_index'],
++                                   **(presented or {}))
+                     return
+                 if actual.isdecimal() and int(actual)>int(command):return
+                 if time.monotonic()>state[2]:
+--- a/feature.json
++++ b/feature.json
+@@ -1,61 +1,62 @@
+-{
+-  "worker": {
+-    "PYTORCH_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+-    "PYTORCH_CUDA_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+-    "LIVEACT_SR_SCALE": "1",
+-    "LIVEACT_SR_COMPILE": "0",
+-    "TORCH_SYMBOLIZE_MODE": "dladdr",
+-    "TORCH_WARM_POOL": "0",
+-    "TORCHINDUCTOR_COMPILE_THREADS": "1",
+-    "LIVEACT_HOPPER_FP8_STEP0": "1",
+-    "LIVEACT_STREAM_STEP0": "1",
+-    "LIVEACT_STREAM_STEP0_GRAPH": "0",
+-    "LIVEACT_EXTRA_REFERENCE_LATENTS": "2",
+-    "LIVEACT_DIT_WARM_ALL_PHASES": "1",
+-    "LIVEACT_PROMPT_CACHE": "1",
+-    "LIVEACT_STREAM_AUDIO_INCREMENTAL": "1",
+-    "LIVEACT_STREAM_AUDIO_ENCODE_AHEAD_SEC": "0.8",
+-    "LIVEACT_STREAM_SILENCE_CACHE": "1",
+-    "LIVEACT_PLAYBACK_REWIND": "1",
+-    "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "0",
+-    "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768",
+-    "LIVEACT_LISTEN_BUDGET": "1",
+-    "LIVEACT_INTERRUPT_RESTART": "1",
+-    "LIVEACT_IDLE_INTERRUPT_REWIND": "1",
+-    "LIVEACT_ALLOW_SHARED_VAE": "1",
+-    "LIVEACT_NVFP4_M256": "0",
+-    "LIVEACT_FP4_ATTN_EPILOGUE": "0",
+-    "LIVEACT_FP4_CROSS_KV_WIDE": "0",
+-    "LIVEACT_SAGE_V_FUSED": "0",
+-    "LIVEACT_FUSED_KV_INPUTS": "0",
+-    "LIVEACT_FAST_ROPE": "0",
+-    "LIVEACT_CONVKV_NHD": "0",
+-    "LIVEACT_ATTENTION_BACKEND": "sdpa",
+-    "LIVEACT_GESTURE_REWIND_HISTORY": "1"
+-  },
+-  "gateway": {
+-    "LIVEACT_RESOLUTION": "352x608",
+-    "LIVEACT_CHUNK_SCHEDULE": "1,2,4",
+-    "DH_PLAYBACK_REWIND": "1",
+-    "DH_PLAYBACK_OPENING_REWIND": "1",
+-    "DH_ADAPTIVE_LISTEN": "1",
+-    "DH_LISTEN_MIN_RESERVE_SEC": "1.2",
+-    "DH_IDLE_INTERRUPT_REWIND": "1",
+-    "DH_INTERRUPT_IDLE_RESTART": "1",
+-    "DH_HEAD_AUDIO_REPLACE": "0",
+-    "DH_OPENING_DECODER_DEADLINE": "0",
+-    "DH_AV_STARTUP_WARM_TIMEOUT_SECONDS": "900",
+-    "DH_AV_TRACE": "1",
+-    "DH_LISTEN_CUE_MIN_SEC": "6",
+-    "DH_LISTEN_CUE_MAX_SEC": "6",
+-    "DH_LISTEN_HOST_ACTION_MIN_SEC": "12.5",
+-    "DH_LISTEN_HOST_ACTION_MAX_SEC": "12.5",
+-    "DH_LIVEACT_PLAYBACK_PACING": "1",
+-    "DH_LISTEN_HOST_ACTIONS": "1",
+-    "FYP_R13_ARM": "AN",
+-    "FYP_THINK_RELEASE": "0",
+-    "FYP_SHORT_INTERRUPT_TAIL": "1",
+-    "DH_GESTURE_REWIND_HISTORY": "1",
+-    "DH_VAD_OWNER_THREAD": "1"
+-  }
+-}
++{
++  "worker": {
++    "PYTORCH_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
++    "PYTORCH_CUDA_ALLOC_CONF": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
++    "LIVEACT_SR_SCALE": "1",
++    "LIVEACT_SR_COMPILE": "0",
++    "TORCH_SYMBOLIZE_MODE": "dladdr",
++    "TORCH_WARM_POOL": "0",
++    "TORCHINDUCTOR_COMPILE_THREADS": "1",
++    "LIVEACT_HOPPER_FP8_STEP0": "1",
++    "LIVEACT_STREAM_STEP0": "1",
++    "LIVEACT_STREAM_STEP0_GRAPH": "0",
++    "LIVEACT_EXTRA_REFERENCE_LATENTS": "2",
++    "LIVEACT_DIT_WARM_ALL_PHASES": "1",
++    "LIVEACT_PROMPT_CACHE": "1",
++    "LIVEACT_STREAM_AUDIO_INCREMENTAL": "1",
++    "LIVEACT_STREAM_AUDIO_ENCODE_AHEAD_SEC": "0.8",
++    "LIVEACT_STREAM_SILENCE_CACHE": "1",
++    "LIVEACT_PLAYBACK_REWIND": "1",
++    "LIVEACT_PLAYBACK_REWIND_JOURNAL_HOST": "0",
++    "LIVEACT_PLAYBACK_REWIND_JOURNAL_MB": "32768",
++    "LIVEACT_LISTEN_BUDGET": "1",
++    "LIVEACT_INTERRUPT_RESTART": "1",
++    "LIVEACT_IDLE_INTERRUPT_REWIND": "1",
++    "LIVEACT_ALLOW_SHARED_VAE": "1",
++    "LIVEACT_NVFP4_M256": "0",
++    "LIVEACT_FP4_ATTN_EPILOGUE": "0",
++    "LIVEACT_FP4_CROSS_KV_WIDE": "0",
++    "LIVEACT_SAGE_V_FUSED": "0",
++    "LIVEACT_FUSED_KV_INPUTS": "0",
++    "LIVEACT_FAST_ROPE": "0",
++    "LIVEACT_CONVKV_NHD": "0",
++    "LIVEACT_ATTENTION_BACKEND": "sdpa",
++    "LIVEACT_GESTURE_REWIND_HISTORY": "1"
++  },
++  "gateway": {
++    "LIVEACT_RESOLUTION": "352x608",
++    "LIVEACT_CHUNK_SCHEDULE": "1,2,4",
++    "DH_PLAYBACK_REWIND": "1",
++    "DH_PLAYBACK_OPENING_REWIND": "1",
++    "DH_ADAPTIVE_LISTEN": "1",
++    "DH_LISTEN_MIN_RESERVE_SEC": "1.2",
++    "DH_IDLE_INTERRUPT_REWIND": "1",
++    "DH_INTERRUPT_IDLE_RESTART": "1",
++    "DH_HEAD_AUDIO_REPLACE": "0",
++    "DH_OPENING_DECODER_DEADLINE": "0",
++    "DH_AV_STARTUP_WARM_TIMEOUT_SECONDS": "900",
++    "DH_AV_TRACE": "1",
++    "DH_LISTEN_CUE_MIN_SEC": "6",
++    "DH_LISTEN_CUE_MAX_SEC": "6",
++    "DH_LISTEN_HOST_ACTION_MIN_SEC": "12.5",
++    "DH_LISTEN_HOST_ACTION_MAX_SEC": "12.5",
++    "DH_LIVEACT_PLAYBACK_PACING": "1",
++    "DH_LISTEN_HOST_ACTIONS": "1",
++    "FYP_R13_ARM": "AN",
++    "FYP_THINK_RELEASE": "0",
++    "FYP_SHORT_INTERRUPT_TAIL": "1",
++    "DH_GESTURE_REWIND_HISTORY": "1",
++    "DH_VAD_OWNER_THREAD": "1",
++    "DH_OWNED_RELEASE_PRESENTED": "1"
++  }
++}
