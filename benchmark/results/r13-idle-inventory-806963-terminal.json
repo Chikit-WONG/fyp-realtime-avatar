@@ -1,0 +1,59 @@
+{
+  "job": "806963",
+  "utc": "2026-11-09T01:17:47.691198+00:00",
+  "binding": {
+    "job": "806963",
+    "reservation": "r-659b2e1bc64543fba2357c9524c8ae27",
+    "payload_sha256": "8132ef19ae4594d13859281faf4c190913c5dfbfa7878ed1e2a671dfac284997"
+  },
+  "accounting": [
+    "806963",
+    "COMPLETED",
+    "3055",
+    "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+    "2026-11-08T03:16:26",
+    "2026-11-08T04:07:21",
+    "ACD1-24"
+  ],
+  "gpu_released": true,
+  "own_queue_empty": true,
+  "all_reaped": true,
+  "settlement_count": 1,
+  "settlement": {
+    "reservation_id": "r-659b2e1bc64543fba2357c9524c8ae27",
+    "label": "r13-idle-inventory-20261107-r1",
+    "external": false,
+    "gpus": 3,
+    "max_seconds": 7200,
+    "reserved_cost": "14.400000",
+    "partition": "acd_u",
+    "rate_per_gpu_hour": "2.400000",
+    "state": "settled",
+    "job_id": "806963",
+    "created_at": "2026-11-06T22:55:01+00:00",
+    "bound_at": "2026-11-06T22:55:05+00:00",
+    "elapsed_seconds": 3055,
+    "slurm_status": "COMPLETED",
+    "accounting_source": "sacct",
+    "actual_cost": "6.110000",
+    "settled_at": "2026-11-09T01:15:46+00:00",
+    "exceeded_reserved_walltime": false
+  },
+  "budget": {
+    "settled_cny": "374.762675",
+    "other_reserved_cny": "39.600000",
+    "current_job_reserved_cny": "0.000000",
+    "all_reserved_cny": "39.600000",
+    "worst_case_cny": "414.362675",
+    "cap_cny": "500"
+  },
+  "export_files": 99,
+  "archive_sha256": "2f2c9afd060bf951c2f57006d509d07949dfc6b28d5965e6eb137f3faef1dc8e",
+  "all_exported_file_sha_verified": true,
+  "monitor_stage": "export_ready_for_review",
+  "recovery_receipt": "deployment/r13-idle-inventory-20261107-r1/heartbeat-monitor-recovery-20261109-011539.json",
+  "interruption_exit_cause": "unknown",
+  "source_payload_changed": false,
+  "review_complete": false,
+  "accepted": false
+}

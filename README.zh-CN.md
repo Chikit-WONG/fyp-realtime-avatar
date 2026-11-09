@@ -8,9 +8,11 @@
 
 
 
-<!-- r13-idle-inventory-candidate -->
-**独立 AU／AV 作业 806963 当前 PENDING（Priority）。** AV修正一处库存供帧决策：23个未发聆听帧为1.15秒，旧游标跨度却算作1.20秒并延迟下一已声明PCM窗口。原reserve门限、原生已播游标和失败时限不变。实际HPC3 CPU资格通过，尚无AV GPU结论。[候选](benchmark/r13-idle-inventory.json) · [精确反例](benchmark/results/r13-idle-inventory-recorded-counterexample.json)。结算368.652675元加全部预留54.000000元，最坏422.652675元，低于500元；全部旧版和媒体保留。
-<!-- /r13-idle-inventory-candidate -->
+<!-- r13-idle-inventory-result -->
+**AU／AV作业806963已完成，连续性仍未通过。** 12通输入完整，三对正式全部保留。AV实际11次已声明窗口库存补帧，两版各16次普通PCM经原reserve准入；但AV第一正式仍停2.667秒及2.017秒，3个回调身份未知。解码声音降至既定阈值以下后，嘴部仍有动作。[结论](benchmark/results/r13-idle-inventory-806963-verdict.json) · [原速对照](assets/demos/r13-idle-inventory-AU-AV-full.mp4) · [AV完整反例](assets/demos/r13-idle-inventory-AV-pair-1-full.mp4)。
+
+配对正式普通首声中位数AU2.9875／AV3.234秒（各6），恢复首声2.942／3.861秒、首画面3.077／4.046秒（各3）。固定组序及不同回答不证明总体改善。GPU释放，3055秒只结算6.11元；累计374.762675元+其他预留39.60元=414.362675元，低于500元。下一步独立资格的解码／输出阶段观察，本次发布尚无新GPU预留。[详细边界](docs/R13_IDLE_INVENTORY_806963.zh-CN.md)。
+<!-- /r13-idle-inventory-result -->
 
 <!-- r13-ordinary-pcm-result -->
 **AT／AU作业806698已完成，连续性仍未通过。** AU实际14次普通PCM等待、13次原deferred准入；第二正式通话在原reserve门限超时，最后精确source2874后至少47.802秒无新显示回调。12通捕获、11通输入完整，仅第一／第三正式两对配对；第二正式保留失败全片。[结论](benchmark/results/r13-ordinary-pcm-806698-verdict.json) · [原速配对](assets/demos/r13-ordinary-pcm-AT-AU-full.mp4) · [AU失败全片](assets/demos/r13-ordinary-pcm-AU-pair-2-full.mp4)。

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-idle-inventory-review-20261107-r1\publish_806963.py", line 12, in <module>
+    paths={p for b in plan['batches'] for p in b};changed={x[3:] for x in git('status','--porcelain=v1','-z','-uall').decode().split('\0') if x};assert changed==paths,(changed-paths,paths-changed)
+                                                                                                                                                        ^^^^^^^^^^^^^^
+AssertionError: (set(), {'assets/demos/r13-idle-inventory-AU-AV-right.mp4', 'assets/demos/r13-idle-inventory-AU-stress-early-full.mp4', 'assets/demos/r13-idle-inventory-AV-stress-early-full.mp4', 'assets/demos/r13-idle-inventory-AU-pair-1-full.mp4', 'assets/demos/r13-idle-inventory-AV-pair-1-full.mp4', 'assets/demos/r13-idle-inventory-AU-AV-full.mp4'})

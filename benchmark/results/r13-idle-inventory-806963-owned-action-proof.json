@@ -1,0 +1,345 @@
+{
+  "AU": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9894662354428693,
+          "run": "v-20261108-034302-e8c68984",
+          "version": 1,
+          "command_id": "1794080835047915908",
+          "release_id": "1794080839101279304"
+        }
+      ],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 9894662354558024,
+          "run": "v-20261108-034302-e8c68984",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": true,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1794081022531872819",
+            "historical_command": "1794081022531872819",
+            "release_id": "1794081024885468390",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 5268,
+              "command_id": "1794081024885468390",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 757,
+              "first_index": 6201,
+              "end_index": 6209,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5279,
+              "command_id": "1794081024885468390",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 758,
+              "first_index": 6209,
+              "end_index": 6225,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5292,
+              "command_id": "1794081024885468390",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 759,
+              "first_index": 6225,
+              "end_index": 6233,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5303,
+              "command_id": "1794081024885468390",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 760,
+              "first_index": 6233,
+              "end_index": 6241,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9894848138618166,
+          "run": "v-20261108-034302-e8c68984",
+          "version": 1,
+          "command_id": "1794081022531872819",
+          "release_id": "1794081024885468390"
+        }
+      ],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 9894880178631644,
+          "run": "v-20261108-034302-e8c68984",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  },
+  "AV": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 9895680535728416,
+          "run": "v-20261108-035811-7f112ad4",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1794081902015652312",
+            "historical_command": "1794081902015652312",
+            "release_id": "1794081904621470067",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 5157,
+              "command_id": "1794081904621470067",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 731,
+              "first_index": 6001,
+              "end_index": 6009,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5168,
+              "command_id": "1794081904621470067",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 732,
+              "first_index": 6009,
+              "end_index": 6025,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5181,
+              "command_id": "1794081904621470067",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 733,
+              "first_index": 6025,
+              "end_index": 6033,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 5192,
+              "command_id": "1794081904621470067",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 734,
+              "first_index": 6033,
+              "end_index": 6041,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9895696489098517,
+          "run": "v-20261108-035811-7f112ad4",
+          "version": 1,
+          "command_id": "1794081868941384367",
+          "release_id": "1794081873235947977"
+        },
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 9895727874622842,
+          "run": "v-20261108-035811-7f112ad4",
+          "version": 1,
+          "command_id": "1794081902015652312",
+          "release_id": "1794081904621470067"
+        }
+      ],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 9895696489232517,
+          "run": "v-20261108-035811-7f112ad4",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": true,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  }
+}

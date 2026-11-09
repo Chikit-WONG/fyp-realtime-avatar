@@ -1,0 +1,372 @@
+{
+  "AU": {
+    "worker_sha256": "860ccb85d8e0757413b338f1bcd41e02dc21cba003bf0e2cf82c61fbf053ed53",
+    "worker_phases": [
+      {
+        "raw_LF": 5268,
+        "run": "v-20261108-034302-e8c68984",
+        "event": {
+          "command_id": "1794081024885468390",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 757,
+          "first_index": 6201,
+          "end_index": 6209,
+          "prefetched": false,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5279,
+        "run": "v-20261108-034302-e8c68984",
+        "event": {
+          "command_id": "1794081024885468390",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 758,
+          "first_index": 6209,
+          "end_index": 6225,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5292,
+        "run": "v-20261108-034302-e8c68984",
+        "event": {
+          "command_id": "1794081024885468390",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 759,
+          "first_index": 6225,
+          "end_index": 6233,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5303,
+        "run": "v-20261108-034302-e8c68984",
+        "event": {
+          "command_id": "1794081024885468390",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 760,
+          "first_index": 6233,
+          "end_index": 6241,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": ""
+        }
+      }
+    ],
+    "native_gate": {
+      "adopt": [
+        {
+          "raw_LF": 38180,
+          "event": {
+            "stage": "fyp_owned_release_adopted",
+            "mono_ns": 9894848400993287,
+            "run": "v-20261108-034302-e8c68984",
+            "version": 1,
+            "command_id": "1794081022531872819",
+            "release_id": "1794081024885468390"
+          },
+          "order": 37127,
+          "session": 5
+        }
+      ],
+      "gate": {
+        "raw_LF": 38179,
+        "event": {
+          "stage": "fyp_owned_presented_gate_start",
+          "mono_ns": 9894848400901252,
+          "run": "v-20261108-034302-e8c68984",
+          "command_id": "1794081024885468390",
+          "generation": 11,
+          "after_mono": 9894848.40089489,
+          "floor": 6199
+        },
+        "order": 37126,
+        "session": 5
+      },
+      "complete": {
+        "raw_LF": 38552,
+        "event": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 9894851028204699,
+          "run": "v-20261108-034302-e8c68984",
+          "command_id": "1794081024885468390",
+          "end_index": 6241,
+          "presented_index": 6240,
+          "presented_pts": 312.0,
+          "presented_observed_mono": 9894851.00515938,
+          "generation": 11,
+          "drawn_index": 6242,
+          "generated_frames": 6265,
+          "terminal_last_frame": 6240,
+          "gate": "native-presented-v1"
+        },
+        "order": 37465,
+        "session": 5
+      },
+      "exact_required_native": [
+        {
+          "raw_LF": 38549,
+          "event": {
+            "stage": "video_presented",
+            "mono_ns": 9894851005164950,
+            "run": "v-20261108-034302-e8c68984",
+            "index": 6240,
+            "pts_ms": 312000,
+            "rtp_timestamp": 3679236232
+          },
+          "order": 37463,
+          "session": 5
+        }
+      ],
+      "exact_required_same_generation_emitted": [
+        {
+          "raw_LF": 38538,
+          "event": {
+            "stage": "emitted",
+            "mono_ns": 9894850897190766,
+            "turn": null,
+            "generation": 11,
+            "run": "v-20261108-034302-e8c68984",
+            "index": 6240,
+            "source_pts_ms": 312000.0,
+            "rtp_pts": 3592800,
+            "buffered": 25,
+            "mode": "listen"
+          },
+          "order": 37452,
+          "session": 5
+        }
+      ],
+      "reported_strictly_observed": true,
+      "phase": "stress-early"
+    },
+    "scope": "Actual run/release command/phase/source boundaries, same-session adoption and native required end-1 before complete. Both arms preserve32+8 frames. No inference from generation alone."
+  },
+  "AV": {
+    "worker_sha256": "0f86c279c31b3539289f68602e8a5856c65ce0a22bd62d071b09afd665044a57",
+    "worker_phases": [
+      {
+        "raw_LF": 5157,
+        "run": "v-20261108-035811-7f112ad4",
+        "event": {
+          "command_id": "1794081904621470067",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 731,
+          "first_index": 6001,
+          "end_index": 6009,
+          "prefetched": false,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5168,
+        "run": "v-20261108-035811-7f112ad4",
+        "event": {
+          "command_id": "1794081904621470067",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 732,
+          "first_index": 6009,
+          "end_index": 6025,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5181,
+        "run": "v-20261108-035811-7f112ad4",
+        "event": {
+          "command_id": "1794081904621470067",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 733,
+          "first_index": 6025,
+          "end_index": 6033,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5192,
+        "run": "v-20261108-035811-7f112ad4",
+        "event": {
+          "command_id": "1794081904621470067",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 734,
+          "first_index": 6033,
+          "end_index": 6041,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": ""
+        }
+      }
+    ],
+    "native_gate": {
+      "adopt": [
+        {
+          "raw_LF": 38883,
+          "event": {
+            "stage": "fyp_owned_release_adopted",
+            "mono_ns": 9895728088601579,
+            "run": "v-20261108-035811-7f112ad4",
+            "version": 1,
+            "command_id": "1794081902015652312",
+            "release_id": "1794081904621470067"
+          },
+          "order": 37825,
+          "session": 5
+        }
+      ],
+      "gate": {
+        "raw_LF": 38882,
+        "event": {
+          "stage": "fyp_owned_presented_gate_start",
+          "mono_ns": 9895728088505991,
+          "run": "v-20261108-035811-7f112ad4",
+          "command_id": "1794081904621470067",
+          "generation": 12,
+          "after_mono": 9895728.088498633,
+          "floor": 5999
+        },
+        "order": 37824,
+        "session": 5
+      },
+      "complete": {
+        "raw_LF": 39257,
+        "event": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 9895730721549350,
+          "run": "v-20261108-035811-7f112ad4",
+          "command_id": "1794081904621470067",
+          "end_index": 6041,
+          "presented_index": 6040,
+          "presented_pts": 302.0,
+          "presented_observed_mono": 9895730.622480571,
+          "generation": 12,
+          "drawn_index": 6042,
+          "generated_frames": 6065,
+          "terminal_last_frame": 6040,
+          "gate": "native-presented-v1"
+        },
+        "order": 38162,
+        "session": 5
+      },
+      "exact_required_native": [
+        {
+          "raw_LF": 39234,
+          "event": {
+            "stage": "video_presented",
+            "mono_ns": 9895730622487871,
+            "run": "v-20261108-035811-7f112ad4",
+            "index": 6040,
+            "pts_ms": 302000,
+            "rtp_timestamp": 2172769508
+          },
+          "order": 38141,
+          "session": 5
+        }
+      ],
+      "exact_required_same_generation_emitted": [
+        {
+          "raw_LF": 39230,
+          "event": {
+            "stage": "emitted",
+            "mono_ns": 9895730591644226,
+            "turn": null,
+            "generation": 12,
+            "run": "v-20261108-035811-7f112ad4",
+            "index": 6040,
+            "source_pts_ms": 302000.0,
+            "rtp_pts": 3610800,
+            "buffered": 17,
+            "mode": "listen"
+          },
+          "order": 38138,
+          "session": 5
+        }
+      ],
+      "reported_strictly_observed": true,
+      "phase": "stress-early"
+    },
+    "scope": "Actual run/release command/phase/source boundaries, same-session adoption and native required end-1 before complete. Both arms preserve32+8 frames. No inference from generation alone."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "arms": {
+    "AU": {
+      "gpu_tests": 374,
+      "ACKs": 15,
+      "two_owners_before_ACK": true,
+      "prime_count": 5,
+      "prime_appended_samples": [
+        19200,
+        19200,
+        9600,
+        19200,
+        9600
+      ],
+      "prime_first_window_wait_ms": [
+        42.901312,
+        53.518389,
+        49.701496,
+        46.986822,
+        46.385357
+      ],
+      "VAD_sessions": 6,
+      "VAD_frames": 4961,
+      "max_native": 1,
+      "max_input": 1,
+      "input_cap": 8,
+      "max_native_ms": 5.924714729189873,
+      "threads_exited": true,
+      "resets": 0,
+      "publication_count": 178,
+      "terminals": 32,
+      "memory_errors": [],
+      "HTTP409": [],
+      "segments": {
+        "capture_rows": 154,
+        "segmented_rows": 154,
+        "owners": [
+          "cuda:0",
+          "cuda:1"
+        ],
+        "violations": [],
+        "observed_candidate_active": true,
+        "max_allocate_ms": 1304.3098952621222,
+        "max_copy_enqueue_ms": 81.64051361382008,
+        "max_capture_ms": 1395.436042919755,
+        "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+      },
+      "allocator": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1794079966.2619355
+      }
+    },
+    "AV": {
+      "gpu_tests": 374,
+      "ACKs": 14,
+      "two_owners_before_ACK": true,
+      "prime_count": 5,
+      "prime_appended_samples": [
+        9600,
+        19200,
+        19200,
+        9600,
+        19200
+      ],
+      "prime_first_window_wait_ms": [
+        47.486374,
+        48.228637,
+        48.950007,
+        56.784546,
+        43.011854
+      ],
+      "VAD_sessions": 6,
+      "VAD_frames": 5021,
+      "max_native": 1,
+      "max_input": 1,
+      "input_cap": 8,
+      "max_native_ms": 986.9283922016621,
+      "threads_exited": true,
+      "resets": 0,
+      "publication_count": 202,
+      "terminals": 35,
+      "memory_errors": [],
+      "HTTP409": [],
+      "segments": {
+        "capture_rows": 154,
+        "segmented_rows": 154,
+        "owners": [
+          "cuda:0",
+          "cuda:1"
+        ],
+        "violations": [],
+        "observed_candidate_active": true,
+        "max_allocate_ms": 1962.1574338525534,
+        "max_copy_enqueue_ms": 164.18134793639183,
+        "max_capture_ms": 2146.321030333638,
+        "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+      },
+      "allocator": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1794081186.5511396
+      }
+    }
+  },
+  "limits": {
+    "idle_pool_GiB": 8,
+    "combined_GiB": 32,
+    "history_per_GPU_GiB": 16,
+    "driver_free_GiB": 10,
+    "source_frames": 128,
+    "entries": 32,
+    "host_segment_latents": 2
+  },
+  "scope": "Exact KV/scale GPU suites, history, frame and memory proofs are distinct. Segment count is not per-token endpoint proof. Host timings include queues; copy enqueue is not DMA completion. Reset/cancel/concurrency above one were not triggered on GPU. GET metadata response not directly persisted."
+}

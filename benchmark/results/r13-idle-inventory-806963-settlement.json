@@ -1,0 +1,288 @@
+{
+  "job": "806963",
+  "gpu_released": true,
+  "status": {
+    "job": "806963",
+    "scheduler": null,
+    "queue": "",
+    "accounting": [
+      "806963",
+      "COMPLETED",
+      "3055",
+      "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+      "2026-11-08T03:16:26",
+      "2026-11-08T04:07:21",
+      "ACD1-24"
+    ],
+    "active_arm": "window",
+    "arms": {
+      "window": {
+        "gpu-identity.json": {
+          "passed": true,
+          "job_id": "806963",
+          "original_mask": "0,1,2",
+          "devices": [
+            {
+              "ordinal": 0,
+              "uuid": "GPU-ccb8caa5-dc9d-15e6-1556-e305bbfe9675",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:5D:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "0",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            },
+            {
+              "ordinal": 1,
+              "uuid": "GPU-81c24694-1cba-e28e-f468-2205775506ae",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:AB:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "1",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            },
+            {
+              "ordinal": 2,
+              "uuid": "GPU-cbb6a366-f3e9-0021-42d7-8c6262110229",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:DB:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "2",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            }
+          ],
+          "ordered_indices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "renderer_mask_verified": true,
+          "backend_mask_verified": true
+        },
+        "network-plan.json": {
+          "ports": {
+            "engine": 32901,
+            "liveact": 62037,
+            "llm": 1249,
+            "voxcpm-tts": 50491,
+            "voxcpm-omni": 34849,
+            "turn": 14697
+          },
+          "relay_min": 59168,
+          "relay_max": 59187,
+          "local_browser_ports": {
+            "engine": 18580,
+            "turn": 18578
+          },
+          "socket_reservations_held_until_child_launch": true,
+          "job": "806963"
+        },
+        "service-ready.json": null,
+        "processes-reaped.json": {
+          "all_reaped": true,
+          "children": {
+            "engine": {
+              "pid": 1089558,
+              "exit": -15
+            },
+            "liveact": {
+              "pid": 1043883,
+              "exit": -15
+            },
+            "voxcpm-tts": {
+              "pid": 681680,
+              "exit": -15
+            },
+            "voxcpm-omni": {
+              "pid": 608678,
+              "exit": -9
+            },
+            "llm": {
+              "pid": 549034,
+              "exit": 0
+            },
+            "turn": {
+              "pid": 549033,
+              "exit": -15
+            }
+          },
+          "epoch": 1794082040.3925395
+        },
+        "controller-end-reason.json": {
+          "type": "Completed",
+          "epoch": 1794082040.3997152
+        }
+      }
+    },
+    "evidence": {
+      "gpu-identity.json": {
+        "passed": true,
+        "job_id": "806963",
+        "original_mask": "0,1,2",
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-ccb8caa5-dc9d-15e6-1556-e305bbfe9675",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:5D:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "0",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          },
+          {
+            "ordinal": 1,
+            "uuid": "GPU-81c24694-1cba-e28e-f468-2205775506ae",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:AB:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "1",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          },
+          {
+            "ordinal": 2,
+            "uuid": "GPU-cbb6a366-f3e9-0021-42d7-8c6262110229",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:DB:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "2",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          }
+        ],
+        "ordered_indices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "renderer_mask_verified": true,
+        "backend_mask_verified": true
+      },
+      "network-plan.json": {
+        "ports": {
+          "engine": 32901,
+          "liveact": 62037,
+          "llm": 1249,
+          "voxcpm-tts": 50491,
+          "voxcpm-omni": 34849,
+          "turn": 14697
+        },
+        "relay_min": 59168,
+        "relay_max": 59187,
+        "local_browser_ports": {
+          "engine": 18580,
+          "turn": 18578
+        },
+        "socket_reservations_held_until_child_launch": true,
+        "job": "806963"
+      },
+      "service-ready.json": null,
+      "processes-reaped.json": {
+        "all_reaped": true,
+        "children": {
+          "engine": {
+            "pid": 1089558,
+            "exit": -15
+          },
+          "liveact": {
+            "pid": 1043883,
+            "exit": -15
+          },
+          "voxcpm-tts": {
+            "pid": 681680,
+            "exit": -15
+          },
+          "voxcpm-omni": {
+            "pid": 608678,
+            "exit": -9
+          },
+          "llm": {
+            "pid": 549034,
+            "exit": 0
+          },
+          "turn": {
+            "pid": 549033,
+            "exit": -15
+          }
+        },
+        "epoch": 1794082040.3925395
+      },
+      "controller-end-reason.json": {
+        "type": "Completed",
+        "epoch": 1794082040.3997152
+      }
+    },
+    "log_tails": {
+      "slurm-806963.err": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\n",
+      "llm.log": "/v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO 11-08 04:05:41 [loggers.py:310] Engine 000: Avg prompt throughput: 43.7 tokens/s, Avg generation throughput: 6.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.5%\n(APIServer pid=549301) INFO:     127.0.0.1:41248 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO 11-08 04:05:51 [loggers.py:310] Engine 000: Avg prompt throughput: 1.7 tokens/s, Avg generation throughput: 1.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.5%\n(APIServer pid=549301) INFO:     127.0.0.1:41264 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41266 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO 11-08 04:06:01 [loggers.py:310] Engine 000: Avg prompt throughput: 3.8 tokens/s, Avg generation throughput: 4.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.7%\n(APIServer pid=549301) INFO 11-08 04:06:11 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.7%\n(APIServer pid=549301) INFO:     127.0.0.1:41496 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41510 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41524 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41544 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41554 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO 11-08 04:06:21 [loggers.py:310] Engine 000: Avg prompt throughput: 29.1 tokens/s, Avg generation throughput: 14.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=549301) INFO:     127.0.0.1:41690 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41692 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41706 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41720 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41736 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41738 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO 11-08 04:06:31 [loggers.py:310] Engine 000: Avg prompt throughput: 133.0 tokens/s, Avg generation throughput: 12.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=549301) INFO 11-08 04:06:41 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=549301) INFO:     127.0.0.1:41948 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41964 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO:     127.0.0.1:41966 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=549301) INFO 11-08 04:07:01 [loggers.py:310] Engine 000: Avg prompt throughput: 41.2 tokens/s, Avg generation throughput: 5.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.9%\n(EngineCore pid=579880) INFO 11-08 04:07:08 [core.py:1329] [shutdown] EngineCore: trigger received signal=SIGTERM\n(APIServer pid=549301) INFO 11-08 04:07:08 [launcher.py:114] [shutdown] API server: shutdown triggered\n(APIServer pid=549301) INFO 11-08 04:07:08 [launcher.py:130] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(EngineCore pid=579880) INFO 11-08 04:07:08 [core.py:1465] [shutdown] EngineCore: start mode=abort timeout=0s\n(APIServer pid=549301) (EngineCore pid=579880) INFO 11-08 04:07:08 [core.py:1496] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=579880) INFO 11-08 04:07:08 [core.py:1342] [shutdown] EngineCore: exiting busy loop\nINFO 11-08 04:07:08 [core_client.py:689] [shutdown] MPClient: start timeout=0s\n(APIServer pid=549301) INFO 11-08 04:07:08 [core_client.py:691] [shutdown] MPClient: stopping engine manager\n(APIServer pid=549301) INFO 11-08 04:07:08 [utils.py:615] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=549301) WARNING 11-08 04:07:08 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=549301) WARNING 11-08 04:07:08 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 579880\n(APIServer pid=549301) INFO 11-08 04:07:08 [core_client.py:693] [shutdown] MPClient: engine manager stopped\n(APIServer pid=549301) INFO 11-08 04:07:08 [core_client.py:694] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=549301) INFO 11-08 04:07:08 [core_client.py:696] [shutdown] MPClient: complete\n(APIServer pid=549301) INFO 11-08 04:07:08 [launcher.py:139] [shutdown] API server: engine client stopped\n(APIServer pid=549301) INFO 11-08 04:07:08 [launcher.py:142] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=549301) INFO 11-08 04:07:08 [launcher.py:163] [shutdown] API server: shutting down FastAPI HTTP server\n(APIServer pid=549301) INFO:     Shutting down\n(APIServer pid=549301) INFO:     Waiting for application shutdown.\n(APIServer pid=549301) INFO:     Application shutdown complete.\n/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+      "voxcpm-omni.log": "r pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:925] | Field            |   Value |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:925] +------------------+---------+\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:925] | e2e_total_ms     | 225.130 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:925] | e2e_total_tokens |      57 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:925] +------------------+---------+\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:966] [OmniTiming] req=speech-983530825e05b7eb-97da49db total=0.23s preprocess=0.00s engine=0.22s stages=[0:0.22s]\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] \r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] [StageRequestStats [request_id=speech-983530825e05b7eb-97da49db]]\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | Field                           |             0 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | audio_duration_s                |         2.720 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | audio_generated_frames          |       130,560 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | audio_sample_rate               |        48,000 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | batch_id                        |            81 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | batch_size                      |             1 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | inter_output_latencies_ms       | 11.100 (n=16) |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | inter_output_latency_ms         |        11.100 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | num_tokens_in                   |            40 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | num_tokens_out                  |            17 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | output_unit_count               |        15,360 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | output_unit_type                |         audio |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | serving_time_to_first_output_ms |        51.092 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | stage_gen_time_ms               |       222.220 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | vllm_itl_ms                     |        11.094 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | vllm_itls_ms                    | 11.094 (n=16) |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | vllm_tpot_ms                    |        11.094 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] | vllm_ttft_ms                    |        50.999 |\r\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [stats.py:1009] +---------------------------------+---------------+\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:06:32 [serving_speech.py:1751] [SpeechE2E] request_id=speech-983530825e05b7eb stream=true status=ok total_ms=230.77 first_chunk_ms=75.59\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [launcher.py:129] [shutdown] API server: shutdown triggered\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [omni_base.py:771] [AsyncOmni] Shutting down\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [orchestrator.py:524] [Orchestrator] Received shutdown signal\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [core_client.py:744] [shutdown] MPClient: start timeout=default\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [core_client.py:746] [shutdown] MPClient: stopping engine manager\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [utils.py:632] [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [core_client.py:748] [shutdown] MPClient: engine manager stopped\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [core_client.py:749] [shutdown] MPClient: cleaning up background resources\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [core_client.py:751] [shutdown] MPClient: complete\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [launcher.py:154] [shutdown] API server: engine client stopped\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO:     Shutting down\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO:     Waiting for application shutdown.\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO:     Application shutdown complete.\n\u001b[0;36m(APIServer pid=608848)\u001b[0;0m INFO 11-08 04:07:08 [omni_base.py:771] [AsyncOmni] Shutting down\n",
+      "voxcpm-tts.log": "ech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36362 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:02,347 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u522b\u5230\u65f6\u5019\u8c01\u90fd\u89c9\u5f97\u662f\u522b\u4eba\u7684\u4e8b\u3002': first_pcm=69ms total=247ms\n2026-11-08 04:05:02,350 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:02,354 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36362 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:02,676 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u5176\u6b21\u5c31\u662f\u6c9f\u901a\uff0c\u6709\u95ee\u9898\u76f4\u63a5\u8bf4\uff0c\u522b\u618b\u7740\u3002': first_pcm=68ms total=322ms\n2026-11-08 04:05:02,680 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:02,685 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36362 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:02,987 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u6700\u540e\u5c31\u662f\u6309\u65f6\u4ea4\uff0c\u522b\u6700\u540e\u5173\u5934\u624d\u5f00\u59cb\u8d76\u8fdb\u5ea6\u3002': first_pcm=71ms total=302ms\n2026-11-08 04:05:05,555 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:05,560 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36362 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:05,574 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 aborted: CancelledError\n2026-11-08 04:05:07,230 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:07,234 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36544 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:07,508 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u597d\uff0c\u6211\u653e\u4e0b\u6765\u4e86\u3002': first_pcm=77ms total=273ms\n2026-11-08 04:05:11,226 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:11,231 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36544 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:11,504 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u54b8\u53e3\u5403\u8d77\u6765\u7279\u522b\u8212\u670d\u3002': first_pcm=80ms total=273ms\n2026-11-08 04:05:37,533 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:37,540 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36774 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:37,876 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u5c31\u662f\u8ba9\u673a\u5668\u80fd\u50cf\u4eba\u4e00\u6837\u53bb\u5b66\u4e60\u548c\u601d\u8003\u3002': first_pcm=107ms total=336ms\n2026-11-08 04:05:51,863 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:05:51,869 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:36950 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:05:52,169 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u5c31\u662f\u8ba9\u673a\u5668\u5b66\u7740\u50cf\u4eba\u4e00\u6837\u53bb\u601d\u8003\u548c\u5e72\u6d3b\u3002': first_pcm=80ms total=300ms\n2026-11-08 04:06:20,842 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:06:20,849 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:37240 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:06:21,270 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u9996\u5148\u5f97\u628a\u4efb\u52a1\u5206\u6e05\u695a\uff0c\u522b\u6700\u540e\u90fd\u5806\u5230\u4e00\u4e2a\u4eba\u8eab\u4e0a\u3002': first_pcm=107ms total=421ms\n2026-11-08 04:06:21,274 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:06:21,278 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:37240 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:06:21,710 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u7136\u540e\u5927\u5bb6\u5f97\u4fdd\u6301\u6c9f\u901a\uff0c\u6709\u95ee\u9898\u65e9\u70b9\u8bf4\uff0c\u522b\u618b\u5230\u6700\u540e\u624d\u53d1\u73b0\u4e0d\u5bf9\u52b2\u3002': first_pcm=80ms total=432ms\n2026-11-08 04:06:21,713 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:06:21,718 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:37240 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:06:22,029 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u6700\u540e\u5c31\u662f\u6309\u65f6\u4ea4\u5dee\uff0c\u522b\u62d6\u5230\u6700\u540e\u4e00\u79d2\u624d\u5f00\u59cb\u8d76\u3002': first_pcm=70ms total=311ms\n2026-11-08 04:06:27,783 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:06:27,788 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:37380 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:06:28,083 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u597d\uff0c\u6211\u653e\u4e0b\u4e86\u3002': first_pcm=82ms total=294ms\n2026-11-08 04:06:31,241 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:06:31,246 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:37380 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:06:31,487 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u8981\u4e0d\u8bd5\u8bd5\u70ed\u817e\u817e\u7684\u5305\u5b50\u52a0\u8c46\u6d46\uff0c': first_pcm=77ms total=241ms\n2026-11-08 04:06:31,851 INFO httpx: HTTP Request: GET http://127.0.0.1:34849/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-08 04:06:31,856 INFO httpx: HTTP Request: POST http://127.0.0.1:34849/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:37380 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-08 04:06:32,084 INFO voxcpm_omni_proxy: tts spk=spk_2cf9aa49a9c54009 '\u5403\u5b8c\u80c3\u91cc\u6696\u548c\uff0c\u4e00\u4e0a\u5348\u90fd\u6709\u52b2\u3002': first_pcm=73ms total=228ms\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [681935]\n",
+      "warmup.log": "models ok: llm (51.9G under /data/models)\nmodels ok: tts (4.6G under /data/models)\nmodels ok: engine (5.0G under /data/models)\nmodels ok: hindi (2.1G under /data/models)\nmodels ok: liveact (55.0G under /data/models)\nvLLM warmup done in 0.3s\n"
+    }
+  },
+  "settlement": {
+    "reservation_id": "r-659b2e1bc64543fba2357c9524c8ae27",
+    "label": "r13-idle-inventory-20261107-r1",
+    "external": false,
+    "gpus": 3,
+    "max_seconds": 7200,
+    "reserved_cost": "14.400000",
+    "partition": "acd_u",
+    "rate_per_gpu_hour": "2.400000",
+    "state": "settled",
+    "job_id": "806963",
+    "created_at": "2026-11-06T22:55:01+00:00",
+    "bound_at": "2026-11-06T22:55:05+00:00",
+    "elapsed_seconds": 3055,
+    "slurm_status": "COMPLETED",
+    "accounting_source": "sacct",
+    "actual_cost": "6.110000",
+    "settled_at": "2026-11-09T01:15:46+00:00",
+    "exceeded_reserved_walltime": false
+  }
+}

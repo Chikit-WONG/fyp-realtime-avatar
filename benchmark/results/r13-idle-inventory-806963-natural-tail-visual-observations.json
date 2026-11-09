@@ -1,0 +1,269 @@
+{
+  "actually_viewed": true,
+  "images": [
+    {
+      "file": "natural-tail-card-1.jpg",
+      "sha256": "558cf4159a166528111d3b742a2d65b5c7f5ae2543803e0e41bb2466b375eadd",
+      "arm": "AU",
+      "phase": "warmup",
+      "lo_s": 12.26790000038147,
+      "hi_s": 13.46790000038147,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "natural-tail-card-2.jpg",
+      "sha256": "ac6fa34225e7560cfaec7183314a74ac77b8a8e74240f8669c417c12ddf4ba1a",
+      "arm": "AU",
+      "phase": "pair-1",
+      "lo_s": 12.668099999618532,
+      "hi_s": 14.001499999618531,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "natural-tail-card-3.jpg",
+      "sha256": "43cd50638cf7de3b74656681b8a7f839016bcad8e4341fd1278460712b8d5fea",
+      "arm": "AV",
+      "phase": "pair-2",
+      "lo_s": 14.10170000076294,
+      "hi_s": 15.36830000076294,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "natural-tail-card-4.jpg",
+      "sha256": "3968ca1338d513ea50a7a926b325580091f2aac216bf1651b456458557a151da",
+      "arm": "AV",
+      "phase": "pair-3",
+      "lo_s": 13.26219999961853,
+      "hi_s": 14.51219999961853,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "natural-tail-card-5.jpg",
+      "sha256": "165aebb74aa155e1f8c1e470ddd9f9f5747c44bb9a88cf103e987d1cfd9ab9ec",
+      "arm": "AV",
+      "phase": "stress-late",
+      "lo_s": 10.57359999923706,
+      "hi_s": 11.87359999923706,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "natural-tail-card-6.jpg",
+      "sha256": "38bf616dd2d5c38a59bf79bcf76dc34466766e1c2f63a9fc75bfb5b6722c1456",
+      "arm": "AV",
+      "phase": "stress-late",
+      "lo_s": 77.50419999923706,
+      "hi_s": 78.70419999923705,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "quiet-detail-after_normal.jpg",
+      "sha256": "6e4750959ba6fa30f335e494f5c9313a3acee469380b88fd2f6aef948e5c8e37",
+      "arm": "AV",
+      "phase": "pair-1",
+      "lo_s": 20.1243,
+      "hi_s": 25.1243,
+      "sampling_s": 0.1
+    },
+    {
+      "file": "quiet-detail-after_replacement.jpg",
+      "sha256": "426a82053db6d8fd3e0b6e17fd9dbf4de987c3a26ef3f2f617e438ea312cc834",
+      "arm": "AV",
+      "phase": "pair-1",
+      "lo_s": 55.0202,
+      "hi_s": 60.0202,
+      "sampling_s": 0.1
+    }
+  ],
+  "observations": [
+    "AU warmup704: lips nearly closed at12.868s; blink/head changes around the endpoint. AU pair1 1070-1073: lips near closed at13.268-13.401s; mouth opens again in later13.8-14.0s samples outside the exact retained tail.",
+    "AV2333-2334,3923-3924,7060-7062,8390: sampled lips near closed at exact retained endpoints, with ordinary blinks/pose changes around them. Four AV endpoints have exact native feedback; two AU endpoints do not, later705/1074 are separate.",
+    "AV pair1 after normal speech threshold anchor20.1243s: mouth changes/opening20.3-20.5s and22.9s, other head/cheek motion follows. After replacement anchor55.0202s: mouth changes55.0-56.5s, open smile persists during the56.5345-58.5512s display stall, then closes around59.1s. Neither interval has a natural-tail start; do not attribute these movements to retained natural-tail frames."
+  ],
+  "decoded_audio_evidence": {
+    "AU": {
+      "pair-1": {
+        "after_normal": {
+          "lo_s": 13.0601,
+          "hi_s": 28.0601,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.0005710212497281792,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 47.9017,
+          "hi_s": 62.9017,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.007117731968011015,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "pair-2": {
+        "after_normal": {
+          "lo_s": 11.8812,
+          "hi_s": 26.8812,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.004649116249936425,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 45.3601,
+          "hi_s": 60.3601,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.003781537801985187,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "pair-3": {
+        "after_normal": {
+          "lo_s": 12.0615,
+          "hi_s": 27.0615,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.000862628960417478,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 45.7002,
+          "hi_s": 60.7002,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.0005811122046778074,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "stress-early": {
+        "after_normal": {
+          "lo_s": 11.3202,
+          "hi_s": 26.3202,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.000981552602139794,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 48.7002,
+          "hi_s": 63.7002,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.007273228190434479,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "stress-late": {
+        "after_normal": {
+          "lo_s": 10.9001,
+          "hi_s": 25.9001,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.0008230234243049836,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 51.1402,
+          "hi_s": 66.1402,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.0015822199066387566,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      }
+    },
+    "AV": {
+      "pair-1": {
+        "after_normal": {
+          "lo_s": 20.1243,
+          "hi_s": 35.1243,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.004582040289981425,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 55.0202,
+          "hi_s": 70.0202,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.004379947417545151,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "pair-2": {
+        "after_normal": {
+          "lo_s": 14.2805,
+          "hi_s": 29.2805,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.00021257867199805036,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 49.2202,
+          "hi_s": 64.2202,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.0008582479029428295,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "pair-3": {
+        "after_normal": {
+          "lo_s": 13.5002,
+          "hi_s": 28.5002,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.0019443848931868038,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 48.3002,
+          "hi_s": 63.3002,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.0006261490758048716,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "stress-early": {
+        "after_normal": {
+          "lo_s": 11.1202,
+          "hi_s": 26.1202,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.0023318505640159224,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 50.4619,
+          "hi_s": 65.4619,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.0030088107509133777,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      },
+      "stress-late": {
+        "after_normal": {
+          "lo_s": 10.7401,
+          "hi_s": 25.7401,
+          "samples": 749,
+          "above_008": 0,
+          "max_rms": 0.00015374317838817784,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        },
+        "after_replacement": {
+          "lo_s": 52.1202,
+          "hi_s": 67.1202,
+          "samples": 750,
+          "above_008": 0,
+          "max_rms": 0.0007494265183776907,
+          "measurement": "Incoming-avatar-only decoded audio meter; not physical audio nor mathematical silence."
+        }
+      }
+    }
+  },
+  "scope": "Six exact-tail cards plus two5s quiet cards actually viewed, after the prior20 anonymous images. In20 full15s quiet windows incoming decoded RMS after the rounded anchor never exceeds0.008; low-level signal remains and this is not physical silence. Remaining visible mouth motion is an unresolved quality observation, not a verified absence or a causal natural-tail regression. No all-frame mouth classifier or independent human full-speed audio audition."
+}

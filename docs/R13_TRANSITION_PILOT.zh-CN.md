@@ -628,3 +628,8 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 实际CPU每版406worker通过/19GPU跳过，AU133gateway通过+29AV跳过，AV162通过；30新库存、28普通/35自然/31已呈现/33VAD保留。真实Silero560帧/12reset/1120状态精确一致，CUDA未初始化。四通完整20FPS合成WebRTC实际IdlePacer/feed/原media库存与recv/原SpecOpen reserve，每通9600样本/19200字节静音HTTP精确一次；保留真实native快照模拟短延迟，原门等实际JPEG。180ms合成源等待期间画面前进[3, 3, 3, 3]帧；旧38400PCM/原生已播/120～125尾部通过，VAD[135, 876, 805, 896]帧、线程退出/队列0。仅机制验证，非原GPU时序复现、完整ASR/数字人/物理实测。
 
 首次本地夹具错误保留，仅修辅助。独立CPU-end/ps/队列/95模型source_check/新旧六冻结包SHA/预算通过；入口8/控制器13/端口8/Chromium20/准入14/TTS15/allocator/旧A-V-W双Conda HTTP通过。CPU samplingSHA`f511cd91e089d892f76775ec988b9689082e274d034555e1055d2b958c6adb0e`仍须GPU核对实际库/路径/SHA/启动与七次空进程查询。AU formal/AV formal/STOP各一次，普通3H100最多120分钟14.40元、7140软/7200硬；每版1预热3正式早晚各1、双声/全部等待自主录制退出，不续租。GPU marker按会话/原LF/独立源及worker代际对应listen_window/idle_admission/ordinary/原reserve；未触发未验证，整通间隔/前跳/未知帧/终止前无回调和严格完整fixture先查，不称总体改善或全部fatal已修。
+
+
+## 806963
+
+[AU／AV806963：库存机制生效，连续性仍未通过](R13_IDLE_INVENTORY_806963.zh-CN.md)

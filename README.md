@@ -8,9 +8,11 @@ Real-time conversational avatars: speech, generated video, interruption and reco
 
 
 
-<!-- r13-idle-inventory-candidate -->
-**Independent AU/AV job 806963 is PENDING (Priority).** AV changes when an announced PCM window is fed during an ordinary opening wait. In the recorded counterexample, 23 unused idle pictures provide 1.15 seconds, but the old cursor span counts 1.20 seconds and delays that feed. The original reserve threshold, native presentation cursor and failure deadlines remain. Actual HPC3 CPU qualification passed; AV has no GPU result yet. [Candidate](benchmark/r13-idle-inventory.json) · [Exact counterexample](benchmark/results/r13-idle-inventory-recorded-counterexample.json). Settled CNY 368.652675 plus all reservations of CNY 54 gives a maximum of CNY 422.652675, below the CNY 500 limit. All old versions and media remain.
-<!-- /r13-idle-inventory-candidate -->
+<!-- r13-idle-inventory-result -->
+**AU/AV job 806963 completed; continuity is still unaccepted.** All12 input sequences are complete and all3 formal pairs are retained. AV exercised11 exact announced-window inventory feeds; both arms completed16 ordinary PCM admissions through the original reserve gate. AV first formal still has2.667s and2.017s display holds and3 unknown callback identities. Mouth motion also remains after decoded speech falls below the benchmark threshold. [Verdict](benchmark/results/r13-idle-inventory-806963-verdict.json) · [Original-speed comparison](assets/demos/r13-idle-inventory-AU-AV-full.mp4) · [AV complete counterexample](assets/demos/r13-idle-inventory-AV-pair-1-full.mp4).
+
+Matched formal ordinary first-voice medians AU2.9875/AV3.234s(n6), replacement3.077/4.046s for picture and2.942/3.861s for voice(n3). Fixed group order and different replies do not prove overall improvement. GPUs released;3055s costCNY6.11 once. Settled374.762675+other reservations39.60=414.362675 under500. Next is separately qualified decoder/output boundary observation; no new GPU reservation at this publication snapshot. [Detailed scope](docs/R13_IDLE_INVENTORY_806963.md).
+<!-- /r13-idle-inventory-result -->
 
 <!-- r13-ordinary-pcm-result -->
 **AT/AU job 806698 completed; continuity still fails.** AU exercised14 ordinary real-PCM waits and13 original deferred admissions. Its second formal call failed the unchanged reserve gate: last exact source2874, then at least47.802s without a new display callback.12 captures,11 complete input sequences, only formal pairs1/3 matched; pair2 remains a failed full recording. [Verdict](benchmark/results/r13-ordinary-pcm-806698-verdict.json) · [Original-speed comparison](assets/demos/r13-ordinary-pcm-AT-AU-full.mp4) · [Failed AU call in full](assets/demos/r13-ordinary-pcm-AU-pair-2-full.mp4).
