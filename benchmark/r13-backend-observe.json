@@ -1,0 +1,432 @@
+{
+  "state": "PENDING",
+  "job": {
+    "job": "816064",
+    "reservation": "r-c495063e92054bed80c25b57621f77eb",
+    "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7"
+  },
+  "baseline": "AW",
+  "candidate": "AX",
+  "CPU_qualified": true,
+  "GPU_diagnostic_results": 0,
+  "optimization_implemented": false,
+  "accepted": false,
+  "worst_case_cny": "436.916675",
+  "previous_result_job": "814404",
+  "previous_result_commit": "5e9de2a3c59f0b706219face336f6208a19ca9aa",
+  "source_bytes": [
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/listen_style.py",
+      "sha256": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/media-T.py",
+      "sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/gateway-rewind-V.py",
+      "sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/worker-rewind-V.py",
+      "sha256": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/worker-api-V.py",
+      "sha256": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/worker-demo-V.py",
+      "sha256": "da2e77fcac0c7e1f7e71fb2507171a7c202ba78939b4bd04e24a87a1c1d506fd"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/model_memory.py",
+      "sha256": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/worker-step0-profile.py",
+      "sha256": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/feature.json",
+      "sha256": "0b8304064c6280b89da8ef34501aa54a8c51a23d5b7723e06581a62094d4d1d3"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/speaker_filter.py",
+      "sha256": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/vad_owner.py",
+      "sha256": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/spec_open.py",
+      "sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/idle_pacing.py",
+      "sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/pipeline_vae_worker.py",
+      "sha256": "c7832d0270290e7918292ab3cb605202d0f6eaa3c4713bba836f6955c3c2f983"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/boundary_trace.py",
+      "sha256": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/manifest.json",
+      "sha256": "b6838b39727b30f2df86869bf399b6c09d8b9484f87c29387f6cdfb517d2cb69"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AW/qualified.json",
+      "sha256": "0569f684265ce1d9184436159dcdc386d78a8df267796a130a9594732563de50"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/listen_style.py",
+      "sha256": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/media-T.py",
+      "sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/gateway-rewind-V.py",
+      "sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/worker-rewind-V.py",
+      "sha256": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/worker-api-V.py",
+      "sha256": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/worker-demo-V.py",
+      "sha256": "596c66c4485c4962f611ec7d70346a85dcf00882dd8c85e8afbbea192d68345f"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/model_memory.py",
+      "sha256": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/worker-step0-profile.py",
+      "sha256": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/feature.json",
+      "sha256": "2db96fc6ed3b59c84a63acaa2bdb3a701bbc6f65f284681b294400291501bf6c"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/speaker_filter.py",
+      "sha256": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/vad_owner.py",
+      "sha256": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/spec_open.py",
+      "sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/idle_pacing.py",
+      "sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/pipeline_vae_worker.py",
+      "sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/boundary_trace.py",
+      "sha256": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/manifest.json",
+      "sha256": "fe331117138b15a7721fc2c5065e507250c2f1778e8e5f06a0fcbcc575b8f5f1"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/AX/qualified.json",
+      "sha256": "eef8e5621a16790fd720c2542966cf1f892a06417939765b049e24a1615ac7e8"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/construction-proof.json",
+      "sha256": "23dcf3d71dd63cd59f7417f7b97bad47f77f0f35433c484ff355535c048b2843"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/boundary-probe-binding.json",
+      "sha256": "1888944cd0f6489f3bce9f74e1b4d83270812a6f0de35e37feb4451d9c60f58c"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/independent-final-audit.json",
+      "sha256": "a1bcc4f59a1bf7d68cd2a4bea2eecc7613499ef8d44efcb28d925a9d4f392dde"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/semantic-qualification.json",
+      "sha256": "c3cd7e2095a745d0d58c8e69938896708a43d85ee83b964718696df8a0d24ad8"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/cpu-validation-complete.json",
+      "sha256": "27211e6cc4b1e649a39ea5a702327880233c35ab5ffb53d5f3dc091456ded92e"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/submission-preflight.json",
+      "sha256": "5813d81c802bda58362cf68e76f0f2207a72186b99fa86ad3774076dfed16c75"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/cpu-process-check.json",
+      "sha256": "ce5f2c6f82a25ed556e5e227c56c46754aad3168abc18ec6047cc9feea685286"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/job.json",
+      "sha256": "f081fc0626876a09be6ca194185e6985b30178892269d1adbc4ad5b5b073f4db"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/reservation.json",
+      "sha256": "1b6ff1c38934ffbdb738df0d3c890a777ae8fbf942b7257ba276e540a1544219"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/budget-authorization.json",
+      "sha256": "107e7e3f56a55f63cffa6ca5842dbe5d86a98699239441aaa9b67ce673914588"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/queued-command-proof.json",
+      "sha256": "2e172ba4a364320f4be6558a307d40c5b38e7643d6cbc7c7b14d88a475415138"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/post-release-status.json",
+      "sha256": "14cb9bcdaac5bbb95ec75c192b5eff77c12a60ba38dbc1e320e983adfd5dd852"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/post-release-budget.json",
+      "sha256": "a0409d29d80916c91d6d6803781e5c7594f7d9d1842f4f4d48fafb436a67a79a"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-tts-link.json",
+      "sha256": "e99de9e5dbcae6c4deadbc9e557d5d3dede91c0aa0d9cc1d3a82b558ee1bb029"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-vad.json",
+      "sha256": "235c6c864780bd2f996a230ba74ee98af11693b9d085e4d4ee347bccc768eb9e"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-entry.json",
+      "sha256": "46fec51d1b9de8a9e8e07b219a4dcb4747952c1b3169b295b9cbb038ffee9aee"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-window.json",
+      "sha256": "b3b935191f7d2b06362c811a81a6f98cdf767144a11c347914686230b807f37c"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-ports.json",
+      "sha256": "2df25149c925b592deeecbe0a09ee76ca6c2fcf8e7e43993e200061db13a6582"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-allocator.json",
+      "sha256": "f0bb7586cc8571892958298b4740614a8294333d5e0464c5d73dc6a05a894c84"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/preflight-browser.json",
+      "sha256": "98abfe2f17dcbdf78eb18871d53b33280fe3ee4a1671755f88aff306dcc2f204"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/proofs/export-observer-collection-proof.json",
+      "sha256": "24e9cd9dc50f3aa99bb60068ce1164db4a8f67d0b0371f415c30a1853576d87d"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/build_backend_deployment.py",
+      "sha256": "4f10aa9aae4c2b3c637b4af1ef9a3b0d0bc58a6e80f886190cfb49e2291273bb"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/operator.py",
+      "sha256": "86aaaad8b4eb1e6d7b928187682175f6e09893d095222878c37e40da29edfd74"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/revision_operator.py",
+      "sha256": "eba62a4dd039da6fa050cd57106a3917324339004693e43a6c65b51115034678"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/run_cpu_qualification.py",
+      "sha256": "7edf40f75a3b9a9fc4223c11863c14b4f3592012d1388ab551a980edc7f51209"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/finalize_cpu_qualification.py",
+      "sha256": "c05abbb600ff05f64629e706edbec8c1b93cacd5fdeed3e03c6fad9dfbe89c8b"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/independent_final_audit.py",
+      "sha256": "8485bbb427d3a6410caa65b4639bd6301034335f819f11c9cac7ce9931068d67"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/stage.py",
+      "sha256": "327a069aae4bc48796828fcfcc486f4b4c404aed38249b29018894a7f826fed9"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/export.py",
+      "sha256": "7c0f8feea1277eb70cfc18a9b2bea05b0ca12bb2b3d98a7ad8bfb40034b375aa"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/freeze.py",
+      "sha256": "dbe4cd58a214f62c30528daffd022c3ab3918131b4c3aab508d58bfac068e2dd"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/monitor.py",
+      "sha256": "8e926fa518ac9983d471302bc61d322eb514621de69cc734e2ed254935d016ee"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/observe.py",
+      "sha256": "cb556c04efa4cb4f5068846cc7da236c4766dc9c9819772a05330cb516dc2146"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/tools/verify_queued.py",
+      "sha256": "b5d450eb2f783615433c74baa087bd731f16381174707eaaf76d7ef1c1512e88"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/payload-manifest.json",
+      "sha256": "606a7c8bba43c7dbaaa874451ef766608b9716866929014867b3264a16ab0bc1"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/interactive.sbatch",
+      "sha256": "0d909ef3e72cd5ff5febf6acd13cff7ed8aec093de1ee951c44f424085adaa0c"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/runtime_base.py",
+      "sha256": "f4aada400f705e43381c92c962192bc2c39e6233bbeb752b1c7e22c1f137f13a"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/qualify_revision.py",
+      "sha256": "76253ed195d555c31c09a4209bafce74064246dee87465d5b7a530675f47b3cc"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/cpu_check.py",
+      "sha256": "b9f26f63ef9a0d1d012b09c6d970c3a63b8d2dbb00bcdf0644d751a343501ae8"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/window_controller.py",
+      "sha256": "5120640dfea0f4f295b4c1ba81593070c6cfcaef847721706c3b7cd7eea503ab"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/window_protocol.py",
+      "sha256": "0002ddf2eb10c09547124284dc79f1eb931fc949cfda7491378c4befc223ab2e"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/test_window_protocol.py",
+      "sha256": "1870c5869b087e244c9b7fe0acb08045af691852195d137d8a353be9fb8f5e92"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/test_decode_diagnostics.py",
+      "sha256": "c4fa18aec1923f542236fd9821c971a887b1295ff4fd1d5d211510f2b346ed86"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/test_boundary_probe.py",
+      "sha256": "53663d421d519248f66399ff03dc7429948d01d29895deadaacaa7e74fa8eceb"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/test_boundary_analysis.py",
+      "sha256": "5ef436d583ee2231a0d5132046a7150e0bb40efaf1879fc3d2bf0e6d017cf9d0"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/test_boundary_binding.py",
+      "sha256": "e1cf72e07522590b450cf4570db3d28773ee2c14258d36ec22285c9ee57918e2"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/phase_trace.py",
+      "sha256": "1ba22d19a412e73ed348fa5cc76f0f29a74ed71b4469a0e922afd1053fd3beb3"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/boundary_analysis.py",
+      "sha256": "b754f7a3c46bed1cca1dba555ceb59a3107b0e4a00b0f88a7bcab2ff55e1ad88"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/payload/vad_runtime_check.py",
+      "sha256": "2eb48f1b4ccea7034a4553d8aecb6f9aa10f79c305be4d2147df2154686c05ca"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/execution-plan.json",
+      "sha256": "dc34534c5dcc2a8f2fa176784d700649634076954cc8d4b8f2a7fb69aacc39b9"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/raw-reserve-diagnosis.json",
+      "sha256": "cb237a5ac998849bd34eef7504ec4826c93c1d646954c560b10d4c14ade85074"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/source-read.json",
+      "sha256": "f08a02752a7726d844946921ddb89020679945a6851996fcadfe3c923435eab2"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/build_boundary_probe.py",
+      "sha256": "d306b29da3223abf7827d8abc4c3e68fb9a59c3893f16cd6ae3e067fdd7176e5"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/build_boundary_probe-r2.py",
+      "sha256": "90eb65fe206ed30a0af801c450193dd15bbc5699ded988be819da7043b133335"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/probe-build-failure-r1.json",
+      "sha256": "19007f8ef90bd96bcf3c8ba0b9eca7e7709498b434c684616ddc1f35151174bb"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/probe-build-r2.json",
+      "sha256": "8c3eeae9f040b1f38133891a8418dbb34d192e62f2e55dd4fa3a64a9b589cbc3"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/patches-r2.json",
+      "sha256": "c3eeadcc716c73a6eb76762969f585da90585efd084d7e2d0497aaa82789ea75"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/boundary-cpu-tests-r1.json",
+      "sha256": "651ec9b79743ad6a05cd6749721d70ba86e783c410ba6924069bfb526c8dc146"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/future-boundary-tests-r1.json",
+      "sha256": "7a0705d3bc88076ebec85319a2f92fc8dc199d21fa20611f4741470b6f05eaeb"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/boundary-analysis-tests-r1.json",
+      "sha256": "cd8ef9fb23e845e928655f29b773ea03edbb61e289f2c4627092dea08ef40669"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/test_boundary_probe.py",
+      "sha256": "d67af8db2000a923a08cac7bd630a8b195c4bdd128d2f485f2658e97db89532c"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/test_future_boundary.py",
+      "sha256": "f0a4d645e1a506b834cb88914c1bb4105f3ce3ad0420faa0c8c26fc9340dbfb2"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/test_boundary_analysis.py",
+      "sha256": "c898695ec0281148d9e433fda965f75fe7b66850f8805e69880ce342da21d313"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/boundary_analysis.py",
+      "sha256": "b754f7a3c46bed1cca1dba555ceb59a3107b0e4a00b0f88a7bcab2ff55e1ad88"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/study/boundary_trace.py",
+      "sha256": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/review/decode_phase_proof.py",
+      "sha256": "2720c48f1172f10800e131b140ff264831ac576dd35325dbd76d0fcc1eea8570"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/review/analyze_phases.py",
+      "sha256": "0d4e669639a2c93b62ecdf18a1664ad164ef59d76526e77bb30ea3c467721ae3"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/review/backend_phase_proof.py",
+      "sha256": "c9f17ff81d39806b9d9e4b9347ce9fa4b095e48fd975e8458dcf669b3a89ca5c"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/review/boundary_analysis.py",
+      "sha256": "b754f7a3c46bed1cca1dba555ceb59a3107b0e4a00b0f88a7bcab2ff55e1ad88"
+    },
+    {
+      "path": "benchmark/candidates/r13-backend-observe/review/preparation-proof.json",
+      "sha256": "e5094e08b9d2fa3f59ed3bdfe9e8f4a33613aa0380057597e859f79bd9c3ee78"
+    }
+  ],
+  "epoch": 1794227187.9540043
+}

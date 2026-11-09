@@ -1,0 +1,51 @@
+{
+  "base_job": "814404",
+  "baseline": "AW",
+  "candidate": "AX-observer-draft",
+  "changes": [
+    {
+      "file": "worker-demo-V.py",
+      "base_sha256": "da2e77fcac0c7e1f7e71fb2507171a7c202ba78939b4bd04e24a87a1c1d506fd",
+      "probe_sha256": "596c66c4485c4962f611ec7d70346a85dcf00882dd8c85e8afbbea192d68345f",
+      "edits": 3,
+      "exact_source_restored_after_removing_instrumentation": true,
+      "original_entire_AST_restored": true
+    },
+    {
+      "file": "pipeline_vae_worker.py",
+      "base_sha256": "c7832d0270290e7918292ab3cb605202d0f6eaa3c4713bba836f6955c3c2f983",
+      "probe_sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "edits": 25,
+      "exact_source_restored_after_removing_instrumentation": true,
+      "original_entire_AST_restored": true
+    },
+    {
+      "file": "spec_open.py",
+      "base_sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+      "probe_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+      "edits": 2,
+      "exact_source_restored_after_removing_instrumentation": true,
+      "original_entire_AST_restored": true
+    }
+  ],
+  "helper_sha256": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f",
+  "default_enabled": false,
+  "no_new_CUDA_calls": true,
+  "no_new_threads": true,
+  "gate_set_clear_callbacks_unchanged": true,
+  "original_pixel_expression_unchanged": true,
+  "original_sync_calls_unchanged": true,
+  "measurement_only": true,
+  "GPU_qualified": false,
+  "GPU_submitted": false,
+  "new_reservations": 0,
+  "epoch": 1794225281.9634306,
+  "probe_directory": "probe-r2",
+  "study": "deployment\\r13-reserve-exchange-study-20261109-r1",
+  "local_tests": {
+    "boundary-cpu-tests-r1.json": "651ec9b79743ad6a05cd6749721d70ba86e783c410ba6924069bfb526c8dc146",
+    "future-boundary-tests-r1.json": "7a0705d3bc88076ebec85319a2f92fc8dc199d21fa20611f4741470b6f05eaeb",
+    "boundary-analysis-tests-r1.json": "cd8ef9fb23e845e928655f29b773ea03edbb61e289f2c4627092dea08ef40669"
+  },
+  "counterexample": "output\\r13-decode-observe-20261109-r1\\job-814404\\review\\verdict.json"
+}

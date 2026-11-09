@@ -159,3 +159,6 @@ Read [contributing](CONTRIBUTING.md), [validation](docs/VALIDATION.md), [initial
 
 
 814404 AV/AW phase diagnosis completed; **continuity remains unaccepted**. AV formal 1/2 failed at the unchanged reserve gate; only formal 3 is a complete matched pair. AW has a 3.900 s display hold and 4 unknown callbacks; AV early interruption advances 850 ms of source time across generations. The corresponding AW host decoder exchange lasts 4.782 s, not a proven DiT/VAE kernel time. [Detailed review](docs/R13_DECODE_OBSERVE.md) · [Original-speed comparison](assets/demos/r13-decode-observe-AV-AW-full.mp4) · [Complete failed call](assets/demos/r13-decode-observe-AV-pair-1-full.mp4). GPUs released; 8.154 CNY settled once, 101 export SHA checks passed; cumulative settled plus all remaining reservations 422.516675 CNY. No new pixel-layout/PreSTP reservation. Historical 806963 failure remains unchanged.
+
+
+Next independent observation: [816064 AW/AX backend phases and reserve progress](docs/R13_BACKEND_OBSERVE.md). New CPU admission passed; GPU results are pending. 814404 remains unaccepted.

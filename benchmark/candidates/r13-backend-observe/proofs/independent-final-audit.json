@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "audit_kind": "Independent source reversal, CPU receipts, bindings, raw LF parser, queue and budget audit; no repeated CPU experiment",
+  "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7",
+  "manifest_rows": 121,
+  "revision_digests": {
+    "AW": "b045be32bc9d8ef66d59ed36221982ce6a6ebc566c3be3f553d149532015a372",
+    "AX": "176e05a70b18aec87459db674142171fed585f74480a0a56e578a2eb62f5eb65"
+  },
+  "source_reversal": [
+    {
+      "file": "worker-demo-V.py",
+      "original_sha256": "da2e77fcac0c7e1f7e71fb2507171a7c202ba78939b4bd04e24a87a1c1d506fd",
+      "candidate_sha256": "596c66c4485c4962f611ec7d70346a85dcf00882dd8c85e8afbbea192d68345f",
+      "exact_reverse": true,
+      "original_CUDA_calls_unchanged": true
+    },
+    {
+      "file": "pipeline_vae_worker.py",
+      "original_sha256": "c7832d0270290e7918292ab3cb605202d0f6eaa3c4713bba836f6955c3c2f983",
+      "candidate_sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "exact_reverse": true,
+      "original_CUDA_calls_unchanged": true
+    },
+    {
+      "file": "spec_open.py",
+      "original_sha256": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+      "candidate_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+      "exact_reverse": true,
+      "original_CUDA_calls_unchanged": true
+    }
+  ],
+  "maximum_marks": 48,
+  "new_GPU_reservations": 0,
+  "models": 95,
+  "old_frozen_packages": 8,
+  "raw_LF_adversarial_parser": true,
+  "full_CPU_gate": true,
+  "cpu_processes_all_reaped": true,
+  "settled_cny": "382.916675",
+  "other_reserved_cny": "39.600000",
+  "new_max_reservation_cny": "14.40",
+  "worst_case_cny": "436.916675",
+  "evidence_sha256": {
+    "semantic-qualification.json": "c3cd7e2095a745d0d58c8e69938896708a43d85ee83b964718696df8a0d24ad8",
+    "cpu-validation-complete.json": "27211e6cc4b1e649a39ea5a702327880233c35ab5ffb53d5f3dc091456ded92e",
+    "cpu-process-check.json": "ce5f2c6f82a25ed556e5e227c56c46754aad3168abc18ec6047cc9feea685286",
+    "submission-preflight.json": "5813d81c802bda58362cf68e76f0f2207a72186b99fa86ad3774076dfed16c75",
+    "budget-authorization.json": "107e7e3f56a55f63cffa6ca5842dbe5d86a98699239441aaa9b67ce673914588",
+    "boundary-probe-binding.json": "1888944cd0f6489f3bce9f74e1b4d83270812a6f0de35e37feb4451d9c60f58c",
+    "operator.py": "86aaaad8b4eb1e6d7b928187682175f6e09893d095222878c37e40da29edfd74",
+    "export.py": "7c0f8feea1277eb70cfc18a9b2bea05b0ca12bb2b3d98a7ad8bfb40034b375aa"
+  },
+  "limitations": [
+    "CPU source/body evidence does not prove actual H100 correctness or overhead.",
+    "Host timestamps include transfer, scheduling and original synchronization, not pure kernel time.",
+    "Original reserve, gate, actions and output are unchanged. PreSTP and pixel optimization are not qualified."
+  ],
+  "epoch": 1794226854.583328
+}

@@ -1,0 +1,43 @@
+{
+  "state": "INDEPENDENT_LOCAL_DIAGNOSTIC_PREPARATION",
+  "dependency_job": "814404",
+  "dependency_verdict": "output\\r13-decode-observe-20261109-r1\\job-814404\\review\\verdict.json",
+  "dependency_publication": {
+    "state": "complete",
+    "job": "814404",
+    "commit": "5e9de2a3c59f0b706219face336f6208a19ca9aa",
+    "remote_head": "5e9de2a3c59f0b706219face336f6208a19ca9aa",
+    "remote_HEAD_verified": true,
+    "working_tree_clean": true,
+    "push_exit": 0,
+    "batches": 4,
+    "new_media_files": 7,
+    "old_media_unchanged": true,
+    "byte_proof": "publication-byte-proof.json",
+    "epoch": 1794224389.8928218
+  },
+  "objectives": [
+    "Reconstruct AV formal1/2 reserve wait, usable inventory, actual requested/admitted windows and producer/service chronology without lowering the original reserve or extending its timeout.",
+    "Observe the 4.782s host decoder exchange with opt-in bounded request/response transport and backend phase stamps. Retain original computations, synchronization, clear point and output."
+  ],
+  "counterexamples": [
+    "AV engine raw LF4664/6432 reserve timeout; available inventory maximum850/500ms while observed reserve1200ms.",
+    "AW engine source4096→4097 stall3899.8ms, worker raw LF4405 trace519 exchange4781.615ms; source generation0 versus worker generation7."
+  ],
+  "proposed_changes": [
+    "Independent observer only, default off. Add required/actual reserve and elapsed/no-progress fields to existing reserve traces without additional calls or gate changes.",
+    "Carry bounded non-secret trace identity into VAE requests and correlate backend receive, original host transfer, original decode/sync, original colour/SR/sync, RGB host copy and original pickle/socket send; unknown phases remain unknown.",
+    "No performance optimization, no pixel-layout reordering, no pruning, no new thread/cache/synchronization."
+  ],
+  "required_before_GPU": [
+    "Independent actual CPU extracted-body/transport and negative tests",
+    "Full new CPU/HTTP/WebRTC/entry/source/model/allocator/TTS qualification and both rank receipts",
+    "New freeze/digest, independent audit, budget guard and exact one job submission"
+  ],
+  "GPU_qualified": false,
+  "GPU_submitted": false,
+  "new_reservations": 0,
+  "remaining_budget_worst_case_cny": "422.516675",
+  "scope": "Local preparation is not GPU throughput, correctness, full audiovisual or physical acceptance. Old 806963/814404 candidates, packages, results and failures remain immutable.",
+  "epoch": 1794224668.1068094
+}

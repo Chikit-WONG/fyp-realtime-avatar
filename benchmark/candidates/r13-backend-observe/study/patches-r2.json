@@ -1,0 +1,128 @@
+{
+  "worker": [
+    [
+      "import socket\n",
+      "import socket\nimport boundary_trace as _fyp_boundary\n"
+    ],
+    [
+      "    def _pipeline_vae_exchange(self, request_value, on_prefix):\n        \"\"\"Send one request. A prefix frame packet is delivered before the rest.\"\"\"\n        payload = pickle.dumps(request_value, protocol=pickle.HIGHEST_PROTOCOL)\n        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:\n            connection.connect(self.pipeline_vae_socket)\n            connection.sendall(struct.pack('!Q', len(payload)))\n            connection.sendall(payload)\n            response = self._socket_recv_object(connection)\n            if response.get('error'):\n                raise RuntimeError(response['error'])\n            if response.get('partial'):\n                if on_prefix is not None:\n                    on_prefix(response)\n                response = self._socket_recv_object(connection)\n                if response.get('error'):\n                    raise RuntimeError(response['error'])\n        return response\n\n",
+      "    def _pipeline_vae_exchange(self, request_value, on_prefix):\n        \"\"\"Original exchange with opt-in, bounded host transport observation.\"\"\"\n        _bt = _fyp_boundary.begin(request_value.get('_fyp_boundary'), 'client')\n        _error = None\n        try:\n            _fyp_boundary.mark(_bt, 'request_pickle_start')\n            payload = pickle.dumps(request_value, protocol=pickle.HIGHEST_PROTOCOL)\n            _fyp_boundary.mark(_bt, 'request_pickle_done')\n            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:\n                _fyp_boundary.mark(_bt, 'connect_start')\n                connection.connect(self.pipeline_vae_socket)\n                _fyp_boundary.mark(_bt, 'connect_done')\n                connection.sendall(struct.pack('!Q', len(payload)))\n                connection.sendall(payload)\n                _fyp_boundary.mark(_bt, 'request_send_done')\n                response = self._socket_recv_object(connection)\n                _fyp_boundary.mark(_bt, 'first_response_received')\n                if response.get('error'):\n                    raise RuntimeError(response['error'])\n                if response.get('partial'):\n                    _fyp_boundary.mark(_bt, 'prefix_callback_start')\n                    if on_prefix is not None:\n                        on_prefix(response)\n                    _fyp_boundary.mark(_bt, 'prefix_callback_done')\n                    response = self._socket_recv_object(connection)\n                    _fyp_boundary.mark(_bt, 'final_response_received')\n                    if response.get('error'):\n                        raise RuntimeError(response['error'])\n                else:\n                    _fyp_boundary.mark(_bt, 'final_response_received')\n            _fyp_boundary.mark(_bt, 'socket_closed')\n            return response\n        except BaseException as _exc:\n            _error = type(_exc).__name__\n            raise\n        finally:\n            _fyp_boundary.finish(_bt, _error)\n\n"
+    ],
+    [
+      "                    response = self._pipeline_vae_exchange({\n                        'op': 'decode',",
+      "                    response = self._pipeline_vae_exchange({\n                        **_fyp_boundary.request_fields(_fyp_trace),\n                        'op': 'decode',"
+    ]
+  ],
+  "backend": [
+    [
+      "import time\n",
+      "import time\nimport sys\nimport boundary_trace as _fyp_boundary\n"
+    ],
+    [
+      "def send_object(conn, value):\n    payload = pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL)\n    conn.sendall(struct.pack('!Q', len(payload)))\n    conn.sendall(payload)",
+      "def send_object(conn, value, _fyp_trace=None, _fyp_part=\"final\"):\n    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_pickle_start\")\n    payload = pickle.dumps(value, protocol=pickle.HIGHEST_PROTOCOL)\n    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_pickle_done\")\n    conn.sendall(struct.pack('!Q', len(payload)))\n    conn.sendall(payload)\n    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_send_done\")"
+    ],
+    [
+      "def _finish_videos(videos, upscaler, bg_lock, sr_blend):",
+      "def _finish_videos(videos, upscaler, bg_lock, sr_blend, _fyp_trace=None, _fyp_part=\"final\"):"
+    ],
+    [
+      "\n    sr_ms = 0.0\n",
+      "\n    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_finish_start\")\n    sr_ms = 0.0\n"
+    ],
+    [
+      "        if bg_lock is not None:\n            frames = bg_lock(frames)",
+      "        if bg_lock is not None:\n            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_start\")\n            frames = bg_lock(frames)\n            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_end\")"
+    ],
+    [
+      "        if upscaler is not None:\n            sharp = upscaler(frames, signed=False)",
+      "        if upscaler is not None:\n            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_sr_start\")\n            sharp = upscaler(frames, signed=False)"
+    ],
+    [
+      "        videos = (frames * 2.0 - 1.0).permute(1, 0, 2, 3).unsqueeze(0)",
+      "        if upscaler is not None:\n            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_sr_end\")\n        videos = (frames * 2.0 - 1.0).permute(1, 0, 2, 3).unsqueeze(0)"
+    ],
+    [
+      "        torch.cuda.synchronize(videos.device)",
+      "        _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_sr_original_sync_start\")\n        torch.cuda.synchronize(videos.device)\n        _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_sr_original_sync_end\")"
+    ],
+    [
+      "    rgb = (\n",
+      "    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_pixel_pack_host_copy_start\")\n    rgb = (\n"
+    ],
+    [
+      "    return rgb, sr_ms",
+      "    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_pixel_pack_host_copy_end\")\n    return rgb, sr_ms"
+    ],
+    [
+      "            conn, _ = listener.accept()\n            try:",
+      "            conn, _ = listener.accept()\n            _fyp_accepted = _fyp_boundary.now()\n            _fyp_trace = None\n            _fyp_error = None\n            try:"
+    ],
+    [
+      "                    request = recv_object(conn)\n                    if request is None:",
+      "                    request = recv_object(conn)\n                    _fyp_received = _fyp_boundary.now()\n                    if request is None:"
+    ],
+    [
+      "                    try:\n                        bg_lock, background_reference_id",
+      "                    _fyp_trace = _fyp_boundary.begin(request.get('_fyp_boundary'), 'backend')\n                    _fyp_boundary.mark(_fyp_trace, 'accepted', _fyp_accepted)\n                    _fyp_boundary.mark(_fyp_trace, 'request_received', _fyp_received)\n                    try:\n                        bg_lock, background_reference_id"
+    ],
+    [
+      "                    except ValueError as exc:\n                        send_object",
+      "                    except ValueError as exc:\n                        _fyp_error = type(exc).__name__\n                        send_object"
+    ],
+    [
+      "                    bits = request['latent_bits']",
+      "                    _fyp_boundary.mark(_fyp_trace, 'latent_transfer_start')\n                    bits = request['latent_bits']"
+    ],
+    [
+      "                    transfer_ms = (time.perf_counter() - started) * 1000",
+      "                    transfer_ms = (time.perf_counter() - started) * 1000\n                    _fyp_boundary.mark(_fyp_trace, \"latent_transfer_host_return\")"
+    ],
+    [
+      "                    decode_started = time.perf_counter()",
+      "                    decode_started = time.perf_counter()\n                    _fyp_boundary.mark(_fyp_trace, \"decode_body_start\")"
+    ],
+    [
+      "                                    torch.cuda.synchronize(device)",
+      "                                    _fyp_boundary.mark(_fyp_trace, \"prefix_original_sync_start\")\n                                    torch.cuda.synchronize(device)\n                                    _fyp_boundary.mark(_fyp_trace, \"prefix_original_sync_end\")"
+    ],
+    [
+      "                                        upscaler, bg_lock, sr_blend,",
+      "                                        upscaler, bg_lock, sr_blend, _fyp_trace, \"prefix\","
+    ],
+    [
+      "                                        'sr_ms': prefix_sr_ms,\n                                    })",
+      "                                        'sr_ms': prefix_sr_ms,\n                                    }, _fyp_trace, 'prefix')"
+    ],
+    [
+      "                    torch.cuda.synchronize(device)\n                    decode_ms",
+      "                    _fyp_boundary.mark(_fyp_trace, \"decode_original_sync_start\")\n                    torch.cuda.synchronize(device)\n                    _fyp_boundary.mark(_fyp_trace, \"decode_original_sync_end\")\n                    decode_ms"
+    ],
+    [
+      "                            videos, upscaler, bg_lock, sr_blend,",
+      "                            videos, upscaler, bg_lock, sr_blend, _fyp_trace, \"final\","
+    ],
+    [
+      "                        'sr_ms': sr_ms,\n                    })",
+      "                        'sr_ms': sr_ms,\n                    }, _fyp_trace, 'final')"
+    ],
+    [
+      "            except (ConnectionError, OSError) as exc:\n                cache_tail",
+      "            except (ConnectionError, OSError) as exc:\n                _fyp_error = type(exc).__name__\n                cache_tail"
+    ],
+    [
+      "                continue\n    finally:\n        listener.close()",
+      "                continue\n            finally:\n                _fyp_boundary.mark(_fyp_trace, \"connection_scope_end\")\n                _fyp_boundary.finish(_fyp_trace, _fyp_error or (sys.exc_info()[0].__name__ if sys.exc_info()[0] else None))\n    finally:\n        listener.close()"
+    ]
+  ],
+  "gateway": [
+    [
+      "                deficit = max(0.0, pacer.opening_budget_sec() - video.idle_budget_sec())",
+      "                _fyp_required = pacer.opening_budget_sec()\n                _fyp_actual = video.idle_budget_sec()\n                deficit = max(0.0, _fyp_required - _fyp_actual)"
+    ],
+    [
+      "                                   same_pacer=getattr(self.live, \"_dh_idle_pacer\", None) is pacer)",
+      "                                   same_pacer=getattr(self.live, \"_dh_idle_pacer\", None) is pacer,\n                                   **(dict(required_budget_ms=_fyp_required*1000, actual_deficit_ms=deficit*1000,\n                                           elapsed_ms=elapsed*1000, no_progress_ms=(now-progress_at)*1000,\n                                           best_deficit_ms=best_deficit*1000)\n                                      if _flag(\"DH_RESERVE_PHASE_TRACE\") else {}))"
+    ]
+  ]
+}

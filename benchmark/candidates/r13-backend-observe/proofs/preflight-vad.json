@@ -1,0 +1,233 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7",
+  "prototype_unit_tests": 33,
+  "real_vad_frames": 560,
+  "runtime_http_passed": true,
+  "runtime_HTTP": [
+    {
+      "passed": true,
+      "gpu_used": false,
+      "frames": 18,
+      "outputs": 18,
+      "pcm_bytes": 46080,
+      "input_sha256": "f784cbfce30be514eeb5d8aa6f9d024e9124c12da174de45d3f7b782ffdcf2ff",
+      "owner": {
+        "caller_thread": 140618774333248,
+        "owner_thread": 140615488816832,
+        "submitted": 18,
+        "completed": 18,
+        "resets_requested": 1,
+        "resets_applied": 1,
+        "max_inflight": 1,
+        "busy": false,
+        "max_infer_ms": 44.258523965254426,
+        "closing": true,
+        "thread_alive": false,
+        "failed": null
+      },
+      "input_peak": 2,
+      "input_admitted": 0,
+      "stale_results": 0,
+      "stale_inputs": 0,
+      "cuda_initialized": false,
+      "scope": "CPU integration facade using original Session.on_audio, real BalancedInput and Silero ONNX; no ASR/avatar or physical device result",
+      "label": "AW",
+      "actual_overlay_sha256": {
+        "speaker_filter.py": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+        "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07"
+      },
+      "HTTP_passed": true,
+      "concurrent_input_FIFO": true,
+      "actual_gateway_feed_user_audio": true,
+      "actual_Session_on_audio": true,
+      "reset_and_close_checked": true,
+      "invalid_input_rejected": true,
+      "baseline_default_sync": false
+    },
+    {
+      "passed": true,
+      "gpu_used": false,
+      "frames": 18,
+      "outputs": 18,
+      "pcm_bytes": 46080,
+      "input_sha256": "f784cbfce30be514eeb5d8aa6f9d024e9124c12da174de45d3f7b782ffdcf2ff",
+      "owner": {
+        "caller_thread": 139652542494528,
+        "owner_thread": 139649257588416,
+        "submitted": 18,
+        "completed": 18,
+        "resets_requested": 1,
+        "resets_applied": 1,
+        "max_inflight": 1,
+        "busy": false,
+        "max_infer_ms": 1.7132379580289125,
+        "closing": true,
+        "thread_alive": false,
+        "failed": null
+      },
+      "input_peak": 2,
+      "input_admitted": 0,
+      "stale_results": 0,
+      "stale_inputs": 0,
+      "cuda_initialized": false,
+      "scope": "CPU integration facade using original Session.on_audio, real BalancedInput and Silero ONNX; no ASR/avatar or physical device result",
+      "label": "AX",
+      "actual_overlay_sha256": {
+        "speaker_filter.py": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+        "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07"
+      },
+      "HTTP_passed": true,
+      "concurrent_input_FIFO": true,
+      "actual_gateway_feed_user_audio": true,
+      "actual_Session_on_audio": true,
+      "reset_and_close_checked": true,
+      "invalid_input_rejected": true,
+      "baseline_default_sync": false
+    }
+  ],
+  "real_vad": {
+    "passed": true,
+    "GPU_used": false,
+    "cuda_initialized": false,
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "frames": 560,
+    "synthetic_frames": 192,
+    "fixture_frames": 368,
+    "fixtures": [
+      {
+        "name": "p01.wav",
+        "sha256": "9c0c09d713261a06cb6156e807bb1f87eeb497bc9611a4143426526976bdde5c",
+        "samples": 56745,
+        "complete_frames": 44,
+        "unsubmitted_tail_samples": 425,
+        "max_probability": 0.9999982714653015
+      },
+      {
+        "name": "p02.wav",
+        "sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99",
+        "samples": 65959,
+        "complete_frames": 51,
+        "unsubmitted_tail_samples": 679,
+        "max_probability": 0.9999980926513672
+      },
+      {
+        "name": "p03.wav",
+        "sha256": "bf12706e0b6fcbe836cc0e83149af85b6115bd48ab74ae7d0aca51ae1f4205e8",
+        "samples": 53732,
+        "complete_frames": 41,
+        "unsubmitted_tail_samples": 1252,
+        "max_probability": 0.9999904632568359
+      },
+      {
+        "name": "p10.wav",
+        "sha256": "5a5b382ab6e0ddbcab4a94c2e890271b67ab56ffc49ca3775fc32cbade4618a9",
+        "samples": 71295,
+        "complete_frames": 55,
+        "unsubmitted_tail_samples": 895,
+        "max_probability": 0.9999989867210388
+      },
+      {
+        "name": "p11.wav",
+        "sha256": "638b7bb120d03dbc43f45fb58703335a988b78fae40265b0788326040a56694f",
+        "samples": 120783,
+        "complete_frames": 94,
+        "unsubmitted_tail_samples": 463,
+        "max_probability": 0.9999994039535522
+      },
+      {
+        "name": "p12.wav",
+        "sha256": "ff59d1e40c04f312a5614987b4715e78c98bc7da1f2a9b5219fac7063bcc7d3b",
+        "samples": 107371,
+        "complete_frames": 83,
+        "unsubmitted_tail_samples": 1131,
+        "max_probability": 0.9999983310699463
+      }
+    ],
+    "resets": 12,
+    "probabilities_exact": true,
+    "buffer_exact": true,
+    "hidden_state_array_checks": 1120,
+    "probabilities_sha256": "2b1178f85397cdecb2d9ef9db4c62d91f636c6c270f5e6165a805f761f32f3e6",
+    "owner": {
+      "caller_thread": 140571843983168,
+      "owner_thread": 140568710891200,
+      "submitted": 560,
+      "completed": 560,
+      "resets_requested": 12,
+      "resets_applied": 12,
+      "max_inflight": 1,
+      "busy": false,
+      "max_infer_ms": 0.965893967077136,
+      "closing": true,
+      "thread_alive": false,
+      "failed": null
+    },
+    "torch_version": "2.13.0+cu130",
+    "weights": [
+      {
+        "name": "silero_vad.onnx",
+        "sha256": "1a153a22f4509e292a94e67d6f9b85e8deb25b4988682b7e174c65279d8788e3"
+      },
+      {
+        "name": "silero_vad_16k_op15.onnx",
+        "sha256": "7ed98ddbad84ccac4cd0aeb3099049280713df825c610a8ed34543318f1b2c49"
+      },
+      {
+        "name": "silero_vad_half.onnx",
+        "sha256": "1e0b195ad4806595ef4466f419d16fca7e4afcfc6669b8c0b5f76ea87547c769"
+      },
+      {
+        "name": "silero_vad_op18_ifless.onnx",
+        "sha256": "7671cd04b004e9076da0d4a7b1a5aec36adf161c39230c1cb94a4fd5db6bbd28"
+      }
+    ],
+    "limits": "Real installed Silero ONNX model on synthetic PCM and six exact existing speech fixtures. This proves ordered numerical/reset parity, not reproduction or repair of the observed GPU-session lag."
+  },
+  "processes": [
+    {
+      "label": "AW",
+      "test": "vad_runtime_check.py",
+      "pid": 1330027,
+      "reaped": true,
+      "exit": 0,
+      "seconds": 12.359469175338745
+    },
+    {
+      "label": "AX",
+      "test": "vad_runtime_check.py",
+      "pid": 1335316,
+      "reaped": true,
+      "exit": 0,
+      "seconds": 4.662282466888428
+    },
+    {
+      "label": "AX",
+      "test": "test_vad_owner.py",
+      "pid": 1336605,
+      "reaped": true,
+      "exit": 0,
+      "seconds": 1.0608441829681396
+    },
+    {
+      "label": "AX",
+      "test": "test_concurrent_sources.py",
+      "pid": 1336885,
+      "reaped": true,
+      "exit": 0,
+      "seconds": 0.9709711074829102
+    },
+    {
+      "label": "AX",
+      "test": "real_vad_parity.py",
+      "pid": 1337218,
+      "reaped": true,
+      "exit": 0,
+      "seconds": 4.687606573104858
+    }
+  ],
+  "scope": "Real CPU VAD and gateway input/framing/reset/close; full ASR/LLM/avatar model continuity still untested"
+}

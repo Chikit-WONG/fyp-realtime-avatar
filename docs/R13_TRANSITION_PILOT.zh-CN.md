@@ -641,3 +641,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 ## 814404
 
 [814404：主机阶段可见，reserve失败和整通停顿仍存在](R13_DECODE_OBSERVE.zh-CN.md)
+
+
+下一项独立观测：[816064 AW/AX 后端阶段与reserve进展](R13_BACKEND_OBSERVE.zh-CN.md)。新CPU资格通过，GPU结果待取得；814404未验收结论保留。
