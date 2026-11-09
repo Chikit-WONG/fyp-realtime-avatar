@@ -1,0 +1,11 @@
+{
+  "phase_diagnostic_complete": true,
+  "measurement_only": true,
+  "DiT_material_bottleneck_proven": false,
+  "preSTP_gate_satisfied": false,
+  "PreSTP_GPU_capture_authorized_by_results": false,
+  "pixel_GPU_experiment_justified_now": false,
+  "pixel_reason": "Largest exact4s source stall is inside4.782s host decoder exchange; post-final-response16.145ms there. Median post-response14.990ms and maximum305.655ms do not isolate pixel layout. Existing CPU equality is not H100 byte equality or speed/memory proof.",
+  "next": "Finish publication, then investigate the exact reserve-timeout counterexamples and bound decoder-backend exchange observability on a new independent source. No new GPU reservation or optimization until a real counterexample, full qualification, freeze and budget guard.",
+  "no_new_reservation": true
+}

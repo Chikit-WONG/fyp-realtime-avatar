@@ -1,0 +1,188 @@
+{
+  "AV": {
+    "gate_starts": [
+      {
+        "stage": "fyp_owned_presented_gate_start",
+        "mono_ns": 202403514688855,
+        "run": "v-20261109-175948-d3ccc7cb",
+        "command_id": "1794218857515092455",
+        "generation": 3,
+        "after_mono": 202403.514683301,
+        "floor": 6376
+      }
+    ],
+    "completion_records": [
+      {
+        "complete": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 202406274566455,
+          "run": "v-20261109-175948-d3ccc7cb",
+          "command_id": "1794218857515092455",
+          "end_index": 6433,
+          "presented_index": 6433,
+          "presented_pts": 321.65,
+          "presented_observed_mono": 202406.257419479,
+          "generation": 3,
+          "drawn_index": 6434,
+          "generated_frames": 6457,
+          "terminal_last_frame": 6432,
+          "gate": "native-presented-v1"
+        },
+        "gate_starts": [
+          {
+            "stage": "fyp_owned_presented_gate_start",
+            "mono_ns": 202403514688855,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "command_id": "1794218857515092455",
+            "generation": 3,
+            "after_mono": 202403.514683301,
+            "floor": 6376
+          }
+        ],
+        "last_feedback_before_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 202406257427978,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "index": 6433,
+            "pts_ms": 321650,
+            "rtp_timestamp": 835149794
+          }
+        ],
+        "first_terminal_feedback_after_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 202406387640948,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "index": 6436,
+            "pts_ms": 321800,
+            "rtp_timestamp": 835162394
+          }
+        ],
+        "strict_feedback_matches": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 202406257427978,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "index": 6433,
+            "pts_ms": 321650,
+            "rtp_timestamp": 835149794
+          }
+        ],
+        "emission_matches": [
+          {
+            "stage": "emitted",
+            "mono_ns": 202406197603730,
+            "turn": null,
+            "generation": 3,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "index": 6433,
+            "source_pts_ms": 321650.0,
+            "rtp_pts": 3609000,
+            "buffered": 24,
+            "mode": "listen"
+          }
+        ],
+        "problems": [],
+        "strictly_observed": true
+      }
+    ],
+    "branch_triggered": true,
+    "all_strict_completions_observed": true,
+    "uncompleted_gates": [],
+    "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AV and AW retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+  },
+  "AW": {
+    "gate_starts": [
+      {
+        "stage": "fyp_owned_presented_gate_start",
+        "mono_ns": 203667550674417,
+        "run": "v-20261109-182128-e6139680",
+        "command_id": "1794220121547134240",
+        "generation": 13,
+        "after_mono": 203667.55066842,
+        "floor": 5935
+      }
+    ],
+    "completion_records": [
+      {
+        "complete": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 203670299358159,
+          "run": "v-20261109-182128-e6139680",
+          "command_id": "1794220121547134240",
+          "end_index": 5977,
+          "presented_index": 5977,
+          "presented_pts": 298.85,
+          "presented_observed_mono": 203670.255566175,
+          "generation": 13,
+          "drawn_index": 5978,
+          "generated_frames": 6001,
+          "terminal_last_frame": 5976,
+          "gate": "native-presented-v1"
+        },
+        "gate_starts": [
+          {
+            "stage": "fyp_owned_presented_gate_start",
+            "mono_ns": 203667550674417,
+            "run": "v-20261109-182128-e6139680",
+            "command_id": "1794220121547134240",
+            "generation": 13,
+            "after_mono": 203667.55066842,
+            "floor": 5935
+          }
+        ],
+        "last_feedback_before_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 203670255576763,
+            "run": "v-20261109-182128-e6139680",
+            "index": 5977,
+            "pts_ms": 298850,
+            "rtp_timestamp": 1794775040
+          }
+        ],
+        "first_terminal_feedback_after_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 203670373610839,
+            "run": "v-20261109-182128-e6139680",
+            "index": 5979,
+            "pts_ms": 298950,
+            "rtp_timestamp": 1794784040
+          }
+        ],
+        "strict_feedback_matches": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 203670255576763,
+            "run": "v-20261109-182128-e6139680",
+            "index": 5977,
+            "pts_ms": 298850,
+            "rtp_timestamp": 1794775040
+          }
+        ],
+        "emission_matches": [
+          {
+            "stage": "emitted",
+            "mono_ns": 203670213920729,
+            "turn": null,
+            "generation": 13,
+            "run": "v-20261109-182128-e6139680",
+            "index": 5977,
+            "source_pts_ms": 298850.0,
+            "rtp_pts": 3600000,
+            "buffered": 16,
+            "mode": "listen"
+          }
+        ],
+        "problems": [],
+        "strictly_observed": true
+      }
+    ],
+    "branch_triggered": true,
+    "all_strict_completions_observed": true,
+    "uncompleted_gates": [],
+    "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AV and AW retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+  }
+}

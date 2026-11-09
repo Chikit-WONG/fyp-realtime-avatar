@@ -1,0 +1,2599 @@
+{
+  "AV": {
+    "summary": {
+      "trace_count": 0,
+      "valid_scoped_traces": 0,
+      "noncomplete_or_invalid": 0,
+      "producer_records": 1163,
+      "source_generation_unknown": 0,
+      "archive_enabled": 0,
+      "archive_disabled": 0,
+      "producer_wait_statuses": {
+        "unverified": 1163
+      }
+    },
+    "actual_switch": "0",
+    "launch": {
+      "pid": 3604236,
+      "job": "814404",
+      "revision": "AV",
+      "worker_features": {
+        "LIVEACT_DECODE_PHASE_TRACE": null,
+        "LIVEACT_STREAM_ARCHIVE": "0",
+        "LIVEACT_E2E_EXPORT_RGB_CHUNKS": null
+      },
+      "source_sha256": {
+        "worker-demo-V.py": "6e7075c654e3dbec33c48f4a7fef159e2c20235bfe9a271c8b45469a7538be6f",
+        "worker-step0-profile.py": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6"
+      },
+      "scope": "Effective child launch environment, not a later process environment dump; each AW trace records actual stream_archive.",
+      "epoch": 1794217520.7068174
+    },
+    "source_manifest": {
+      "label": "AV",
+      "files": {
+        "listen_style.py": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+        "media-T.py": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "gateway-rewind-V.py": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "worker-rewind-V.py": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d",
+        "worker-api-V.py": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753",
+        "worker-demo-V.py": "6e7075c654e3dbec33c48f4a7fef159e2c20235bfe9a271c8b45469a7538be6f",
+        "model_memory.py": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+        "worker-step0-profile.py": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6",
+        "feature.json": "42b6d52c7aaa0d3684e703a6c4271efad5803239ac6f026099356efcf33e58ca",
+        "speaker_filter.py": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+        "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07",
+        "spec_open.py": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+        "idle_pacing.py": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4"
+      }
+    },
+    "largest_post_response": [],
+    "violations": [],
+    "observation_available": false
+  },
+  "AW": {
+    "summary": {
+      "trace_count": 1079,
+      "valid_scoped_traces": 1079,
+      "noncomplete_or_invalid": 0,
+      "producer_records": 1131,
+      "source_generation_unknown": 1079,
+      "archive_enabled": 0,
+      "archive_disabled": 1079,
+      "producer_wait_statuses": {
+        "ambiguous_overlapping_traces": 3,
+        "no_host_interval_match": 1026,
+        "one_host_interval_match": 102
+      }
+    },
+    "actual_switch": "1",
+    "launch": {
+      "pid": 4151100,
+      "job": "814404",
+      "revision": "AW",
+      "worker_features": {
+        "LIVEACT_DECODE_PHASE_TRACE": "1",
+        "LIVEACT_STREAM_ARCHIVE": "0",
+        "LIVEACT_E2E_EXPORT_RGB_CHUNKS": null
+      },
+      "source_sha256": {
+        "worker-demo-V.py": "da2e77fcac0c7e1f7e71fb2507171a7c202ba78939b4bd04e24a87a1c1d506fd",
+        "worker-step0-profile.py": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0"
+      },
+      "scope": "Effective child launch environment, not a later process environment dump; each AW trace records actual stream_archive.",
+      "epoch": 1794219091.1956918
+    },
+    "source_manifest": {
+      "label": "AW",
+      "files": {
+        "listen_style.py": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+        "media-T.py": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "gateway-rewind-V.py": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "worker-rewind-V.py": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d",
+        "worker-api-V.py": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753",
+        "worker-demo-V.py": "da2e77fcac0c7e1f7e71fb2507171a7c202ba78939b4bd04e24a87a1c1d506fd",
+        "model_memory.py": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+        "worker-step0-profile.py": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+        "feature.json": "0b8304064c6280b89da8ef34501aa54a8c51a23d5b7723e06581a62094d4d1d3",
+        "speaker_filter.py": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+        "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07",
+        "spec_open.py": "ff0c7e7faf21c43be284d18c13979db006a41bd1e16ea426ab7eea0ea5bfbcc0",
+        "idle_pacing.py": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4"
+      }
+    },
+    "largest_post_response": [
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3929,
+          "byte_offset": 1287670,
+          "marker_occurrence": 453
+        },
+        "record": {
+          "trace_id": "4151246:453",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 6,
+          "source_generation": null,
+          "stage": 435,
+          "first_frame": 3569,
+          "last_frame": 3576,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203541.746363359,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203541.746724717,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203541.748373455,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203541.748378605,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203541.843673344,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203541.843771085,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203541.84378091,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203541.8437914,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203541.84389451,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203541.843897513,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203541.843898772,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203542.149328034,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203542.149413349,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.3613579901866615,
+          "latent_host_copy": 1.6487379907630384,
+          "exchange_host_elapsed": 95.29473900329322,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 305.6546899897512,
+          "body_to_after_clear_callback": 0.08531499770469964,
+          "entire_observed_guard_window": 403.04998998180963,
+          "publish_enqueue": 0.10311001096852124,
+          "hls_write_or_disabled": 0.003002991434186697,
+          "archive_write_or_disabled": 0.0012590026017278433
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203541.746363359,
+          "task_started": 203541.746724717,
+          "latent_host_copy_done": 203541.748373455,
+          "exchange_start": 203541.748378605,
+          "final_response_received": 203541.843673344,
+          "response_and_first_frame_processing_done": 203541.843771085,
+          "rgb_dump_done_or_disabled": 203541.84378091,
+          "remainder_publish_start": 203541.8437914,
+          "remainder_publish_returned": 203541.84389451,
+          "hls_write_done_or_disabled": 203541.843897513,
+          "archive_write_done_or_disabled": 203541.843898772,
+          "task_body_end": 203542.149328034,
+          "future_callback_after_original_gate_clear": 203542.149413349
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3949,
+          "byte_offset": 1294918,
+          "marker_occurrence": 456
+        },
+        "record": {
+          "trace_id": "4151246:456",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 6,
+          "source_generation": null,
+          "stage": 438,
+          "first_frame": 3593,
+          "last_frame": 3600,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203544.513557613,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203544.513831035,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203544.516081149,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203544.516085018,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203544.605048106,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203544.605131525,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203544.605143111,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203544.605151978,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203544.605245165,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203544.605247838,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203544.605248977,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203544.865034731,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203544.865106482,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2734219888225198,
+          "latent_host_copy": 2.2501139901578426,
+          "exchange_host_elapsed": 88.96308799739927,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 259.98662499478087,
+          "body_to_after_clear_callback": 0.07175101200118661,
+          "entire_observed_guard_window": 351.54886898817495,
+          "publish_enqueue": 0.09318700176663697,
+          "hls_write_or_disabled": 0.0026729831006377935,
+          "archive_write_or_disabled": 0.0011390075087547302
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203544.513557613,
+          "task_started": 203544.513831035,
+          "latent_host_copy_done": 203544.516081149,
+          "exchange_start": 203544.516085018,
+          "final_response_received": 203544.605048106,
+          "response_and_first_frame_processing_done": 203544.605131525,
+          "rgb_dump_done_or_disabled": 203544.605143111,
+          "remainder_publish_start": 203544.605151978,
+          "remainder_publish_returned": 203544.605245165,
+          "hls_write_done_or_disabled": 203544.605247838,
+          "archive_write_done_or_disabled": 203544.605248977,
+          "task_body_end": 203544.865034731,
+          "future_callback_after_original_gate_clear": 203544.865106482
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3911,
+          "byte_offset": 1280925,
+          "marker_occurrence": 451
+        },
+        "record": {
+          "trace_id": "4151246:451",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 6,
+          "source_generation": null,
+          "stage": 433,
+          "first_frame": 3553,
+          "last_frame": 3560,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203540.480532962,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203540.480948748,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203540.48275719,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203540.482768199,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203540.601220675,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203540.601376555,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203540.601394245,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203540.601411506,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203540.601525712,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203540.601528519,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203540.601529795,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203540.778235782,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203540.778323475,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.4157859948463738,
+          "latent_host_copy": 1.8084420007653534,
+          "exchange_host_elapsed": 118.4524759883061,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 177.01510700862855,
+          "body_to_after_clear_callback": 0.08769301348365843,
+          "entire_observed_guard_window": 297.7905129955616,
+          "publish_enqueue": 0.11420599184930325,
+          "hls_write_or_disabled": 0.0028070062398910522,
+          "archive_write_or_disabled": 0.0012759992387145758
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203540.480532962,
+          "task_started": 203540.480948748,
+          "latent_host_copy_done": 203540.48275719,
+          "exchange_start": 203540.482768199,
+          "final_response_received": 203540.601220675,
+          "response_and_first_frame_processing_done": 203540.601376555,
+          "rgb_dump_done_or_disabled": 203540.601394245,
+          "remainder_publish_start": 203540.601411506,
+          "remainder_publish_returned": 203540.601525712,
+          "hls_write_done_or_disabled": 203540.601528519,
+          "archive_write_done_or_disabled": 203540.601529795,
+          "task_body_end": 203540.778235782,
+          "future_callback_after_original_gate_clear": 203540.778323475
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 2618,
+          "byte_offset": 765125,
+          "marker_occurrence": 255
+        },
+        "record": {
+          "trace_id": "4151246:255",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 1,
+          "source_generation": null,
+          "stage": 247,
+          "first_frame": 2017,
+          "last_frame": 2024,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203462.437799288,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203462.438071297,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203462.438350733,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203462.438356471,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203462.480870597,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203462.480972169,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203462.480989989,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203462.48100944,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203462.481121727,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203462.481124498,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203462.481126125,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203462.633955993,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203462.634035977,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.27200899785384536,
+          "latent_host_copy": 0.27943600434809923,
+          "exchange_host_elapsed": 42.51412602025084,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 153.0853959848173,
+          "body_to_after_clear_callback": 0.07998401997610927,
+          "entire_observed_guard_window": 196.23668902204372,
+          "publish_enqueue": 0.11228700168430805,
+          "hls_write_or_disabled": 0.0027710048016160727,
+          "archive_write_or_disabled": 0.0016269914340227842
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203462.437799288,
+          "task_started": 203462.438071297,
+          "latent_host_copy_done": 203462.438350733,
+          "exchange_start": 203462.438356471,
+          "final_response_received": 203462.480870597,
+          "response_and_first_frame_processing_done": 203462.480972169,
+          "rgb_dump_done_or_disabled": 203462.480989989,
+          "remainder_publish_start": 203462.48100944,
+          "remainder_publish_returned": 203462.481121727,
+          "hls_write_done_or_disabled": 203462.481124498,
+          "archive_write_done_or_disabled": 203462.481126125,
+          "task_body_end": 203462.633955993,
+          "future_callback_after_original_gate_clear": 203462.634035977
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 7189,
+          "byte_offset": 2574214,
+          "marker_occurrence": 942
+        },
+        "record": {
+          "trace_id": "4151246:942",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 14,
+          "source_generation": null,
+          "stage": 902,
+          "first_frame": 7401,
+          "last_frame": 7408,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203739.280325366,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203739.280577594,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203739.280752229,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203739.280755076,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203739.336955849,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203739.337190163,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203739.337198895,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203739.337207043,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203739.337290398,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203739.337293181,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203739.33729437,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203739.482945744,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203739.483020308,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.25222799740731716,
+          "latent_host_copy": 0.17463500262238085,
+          "exchange_host_elapsed": 56.20077298954129,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 145.9898950124625,
+          "body_to_after_clear_callback": 0.07456398452632129,
+          "entire_observed_guard_window": 202.69494198146276,
+          "publish_enqueue": 0.0833550002425909,
+          "hls_write_or_disabled": 0.002782995579764247,
+          "archive_write_or_disabled": 0.0011890078894793987
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203739.280325366,
+          "task_started": 203739.280577594,
+          "latent_host_copy_done": 203739.280752229,
+          "exchange_start": 203739.280755076,
+          "final_response_received": 203739.336955849,
+          "response_and_first_frame_processing_done": 203739.337190163,
+          "rgb_dump_done_or_disabled": 203739.337198895,
+          "remainder_publish_start": 203739.337207043,
+          "remainder_publish_returned": 203739.337290398,
+          "hls_write_done_or_disabled": 203739.337293181,
+          "archive_write_done_or_disabled": 203739.33729437,
+          "task_body_end": 203739.482945744,
+          "future_callback_after_original_gate_clear": 203739.483020308
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3918,
+          "byte_offset": 1283305,
+          "marker_occurrence": 452
+        },
+        "record": {
+          "trace_id": "4151246:452",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 6,
+          "source_generation": null,
+          "stage": 434,
+          "first_frame": 3561,
+          "last_frame": 3568,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203541.203747441,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203541.204022061,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203541.205514404,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203541.205517607,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203541.284650147,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203541.284728719,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203541.284740309,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203541.284750957,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203541.284842773,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203541.284845329,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203541.284846913,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203541.425384668,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203541.425472062,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2746199897956103,
+          "latent_host_copy": 1.4923429989721626,
+          "exchange_host_elapsed": 79.13253997685388,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 140.73452100274153,
+          "body_to_after_clear_callback": 0.08739400072954595,
+          "entire_observed_guard_window": 221.72462099115364,
+          "publish_enqueue": 0.09181597852148116,
+          "hls_write_or_disabled": 0.002556014806032181,
+          "archive_write_or_disabled": 0.0015840050764381886
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203541.203747441,
+          "task_started": 203541.204022061,
+          "latent_host_copy_done": 203541.205514404,
+          "exchange_start": 203541.205517607,
+          "final_response_received": 203541.284650147,
+          "response_and_first_frame_processing_done": 203541.284728719,
+          "rgb_dump_done_or_disabled": 203541.284740309,
+          "remainder_publish_start": 203541.284750957,
+          "remainder_publish_returned": 203541.284842773,
+          "hls_write_done_or_disabled": 203541.284845329,
+          "archive_write_done_or_disabled": 203541.284846913,
+          "task_body_end": 203541.425384668,
+          "future_callback_after_original_gate_clear": 203541.425472062
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 6092,
+          "byte_offset": 2129651,
+          "marker_occurrence": 768
+        },
+        "record": {
+          "trace_id": "4151246:768",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 13,
+          "source_generation": null,
+          "stage": 729,
+          "first_frame": 5993,
+          "last_frame": 6000,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203670.171094646,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203670.171331897,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203670.171508152,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203670.17151097,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203670.218851168,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203670.218913082,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203670.218923135,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203670.21893109,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203670.219020346,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203670.219022391,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203670.219023709,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203670.343636992,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203670.343696789,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.23725099163129926,
+          "latent_host_copy": 0.17625500913709402,
+          "exchange_host_elapsed": 47.34019801253453,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 124.78582400945015,
+          "body_to_after_clear_callback": 0.05979699199087918,
+          "entire_observed_guard_window": 172.60214299312793,
+          "publish_enqueue": 0.08925600559450686,
+          "hls_write_or_disabled": 0.0020449806470423937,
+          "archive_write_or_disabled": 0.0013180251698940992
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203670.171094646,
+          "task_started": 203670.171331897,
+          "latent_host_copy_done": 203670.171508152,
+          "exchange_start": 203670.17151097,
+          "final_response_received": 203670.218851168,
+          "response_and_first_frame_processing_done": 203670.218913082,
+          "rgb_dump_done_or_disabled": 203670.218923135,
+          "remainder_publish_start": 203670.21893109,
+          "remainder_publish_returned": 203670.219020346,
+          "hls_write_done_or_disabled": 203670.219022391,
+          "archive_write_done_or_disabled": 203670.219023709,
+          "task_body_end": 203670.343636992,
+          "future_callback_after_original_gate_clear": 203670.343696789
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3942,
+          "byte_offset": 1292355,
+          "marker_occurrence": 455
+        },
+        "record": {
+          "trace_id": "4151246:455",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 6,
+          "source_generation": null,
+          "stage": 437,
+          "first_frame": 3585,
+          "last_frame": 3592,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203543.931490366,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203543.931760239,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203543.931975072,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203543.931977668,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203544.044590582,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203544.044705202,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203544.044720979,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203544.044731514,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203544.044851329,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203544.044854168,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203544.044855852,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203544.14720087,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203544.147263009,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.26987300952896476,
+          "latent_host_copy": 0.2148329804185778,
+          "exchange_host_elapsed": 112.61291400296614,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 102.61028801323846,
+          "body_to_after_clear_callback": 0.062139006331562996,
+          "entire_observed_guard_window": 215.77264301595278,
+          "publish_enqueue": 0.11981499847024679,
+          "hls_write_or_disabled": 0.0028389913495630026,
+          "archive_write_or_disabled": 0.0016840058378875256
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203543.931490366,
+          "task_started": 203543.931760239,
+          "latent_host_copy_done": 203543.931975072,
+          "exchange_start": 203543.931977668,
+          "final_response_received": 203544.044590582,
+          "response_and_first_frame_processing_done": 203544.044705202,
+          "rgb_dump_done_or_disabled": 203544.044720979,
+          "remainder_publish_start": 203544.044731514,
+          "remainder_publish_returned": 203544.044851329,
+          "hls_write_done_or_disabled": 203544.044854168,
+          "archive_write_done_or_disabled": 203544.044855852,
+          "task_body_end": 203544.14720087,
+          "future_callback_after_original_gate_clear": 203544.147263009
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 7942,
+          "byte_offset": 2869676,
+          "marker_occurrence": 1055
+        },
+        "record": {
+          "trace_id": "4151246:1055",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 15,
+          "source_generation": null,
+          "stage": 1007,
+          "first_frame": 8265,
+          "last_frame": 8272,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203783.381202985,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203783.381455437,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203783.38162769,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203783.381629977,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203783.424711083,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203783.424769949,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203783.424779817,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203783.424787204,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203783.424867272,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203783.424869866,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203783.424870973,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203783.514385921,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203783.514478691,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2524519804865122,
+          "latent_host_copy": 0.17225299961864948,
+          "exchange_host_elapsed": 43.08110600686632,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 89.67483800370246,
+          "body_to_after_clear_callback": 0.09277000208385289,
+          "entire_observed_guard_window": 133.27570600085892,
+          "publish_enqueue": 0.08006798452697694,
+          "hls_write_or_disabled": 0.0025939953047782183,
+          "archive_write_or_disabled": 0.0011069932952523232
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203783.381202985,
+          "task_started": 203783.381455437,
+          "latent_host_copy_done": 203783.38162769,
+          "exchange_start": 203783.381629977,
+          "final_response_received": 203783.424711083,
+          "response_and_first_frame_processing_done": 203783.424769949,
+          "rgb_dump_done_or_disabled": 203783.424779817,
+          "remainder_publish_start": 203783.424787204,
+          "remainder_publish_returned": 203783.424867272,
+          "hls_write_done_or_disabled": 203783.424869866,
+          "archive_write_done_or_disabled": 203783.424870973,
+          "task_body_end": 203783.514385921,
+          "future_callback_after_original_gate_clear": 203783.514478691
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 6860,
+          "byte_offset": 2440587,
+          "marker_occurrence": 889
+        },
+        "record": {
+          "trace_id": "4151246:889",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 14,
+          "source_generation": null,
+          "stage": 849,
+          "first_frame": 6969,
+          "last_frame": 6984,
+          "frames": 16,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203716.986424105,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203716.986655147,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203716.986924256,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203716.986926619,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203717.05016938,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203717.050223826,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203717.050232035,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203717.050240269,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203717.050319404,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203717.050321659,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203717.050322838,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203717.139693481,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203717.139752947,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2310419804416597,
+          "latent_host_copy": 0.26910900487564504,
+          "exchange_host_elapsed": 63.242761010769755,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 89.52410100027919,
+          "body_to_after_clear_callback": 0.059465994127094746,
+          "entire_observed_guard_window": 153.32884198869579,
+          "publish_enqueue": 0.07913500303402543,
+          "hls_write_or_disabled": 0.002254993887618184,
+          "archive_write_or_disabled": 0.001179025275632739
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203716.986424105,
+          "task_started": 203716.986655147,
+          "latent_host_copy_done": 203716.986924256,
+          "exchange_start": 203716.986926619,
+          "final_response_received": 203717.05016938,
+          "response_and_first_frame_processing_done": 203717.050223826,
+          "rgb_dump_done_or_disabled": 203717.050232035,
+          "remainder_publish_start": 203717.050240269,
+          "remainder_publish_returned": 203717.050319404,
+          "hls_write_done_or_disabled": 203717.050321659,
+          "archive_write_done_or_disabled": 203717.050322838,
+          "task_body_end": 203717.139693481,
+          "future_callback_after_original_gate_clear": 203717.139752947
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 2187,
+          "byte_offset": 588837,
+          "marker_occurrence": 184
+        },
+        "record": {
+          "trace_id": "4151246:184",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 1,
+          "source_generation": null,
+          "stage": 176,
+          "first_frame": 1441,
+          "last_frame": 1448,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203432.666648298,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203432.666915689,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203432.667189021,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203432.667194598,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203432.710201755,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203432.710278854,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203432.71029172,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203432.710301634,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203432.710408017,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203432.710410838,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203432.710412679,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203432.797018242,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203432.797079179,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.26739100576378405,
+          "latent_host_copy": 0.27333199977874756,
+          "exchange_host_elapsed": 43.00715698627755,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 86.81648701895028,
+          "body_to_after_clear_callback": 0.06093698902986944,
+          "entire_observed_guard_window": 130.43088099220768,
+          "publish_enqueue": 0.10638299863785505,
+          "hls_write_or_disabled": 0.0028209760785102844,
+          "archive_write_or_disabled": 0.0018410210032016039
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203432.666648298,
+          "task_started": 203432.666915689,
+          "latent_host_copy_done": 203432.667189021,
+          "exchange_start": 203432.667194598,
+          "final_response_received": 203432.710201755,
+          "response_and_first_frame_processing_done": 203432.710278854,
+          "rgb_dump_done_or_disabled": 203432.71029172,
+          "remainder_publish_start": 203432.710301634,
+          "remainder_publish_returned": 203432.710408017,
+          "hls_write_done_or_disabled": 203432.710410838,
+          "archive_write_done_or_disabled": 203432.710412679,
+          "task_body_end": 203432.797018242,
+          "future_callback_after_original_gate_clear": 203432.797079179
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3730,
+          "byte_offset": 1211297,
+          "marker_occurrence": 423
+        },
+        "record": {
+          "trace_id": "4151246:423",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 6,
+          "source_generation": null,
+          "stage": 405,
+          "first_frame": 3329,
+          "last_frame": 3336,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203530.228937481,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203530.229237489,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203530.229503611,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203530.229507754,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203530.715870674,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203530.715982478,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203530.715998301,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203530.71601376,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203530.716132512,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203530.716136047,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203530.716137599,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203530.796766266,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203530.796823183,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.30000798869878054,
+          "latent_host_copy": 0.2661219914443791,
+          "exchange_host_elapsed": 486.36291999719106,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 80.89559199288487,
+          "body_to_after_clear_callback": 0.05691699334420264,
+          "entire_observed_guard_window": 567.8857019811403,
+          "publish_enqueue": 0.11875201016664505,
+          "hls_write_or_disabled": 0.003535009454935789,
+          "archive_write_or_disabled": 0.0015519908629357815
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203530.228937481,
+          "task_started": 203530.229237489,
+          "latent_host_copy_done": 203530.229503611,
+          "exchange_start": 203530.229507754,
+          "final_response_received": 203530.715870674,
+          "response_and_first_frame_processing_done": 203530.715982478,
+          "rgb_dump_done_or_disabled": 203530.715998301,
+          "remainder_publish_start": 203530.71601376,
+          "remainder_publish_returned": 203530.716132512,
+          "hls_write_done_or_disabled": 203530.716136047,
+          "archive_write_done_or_disabled": 203530.716137599,
+          "task_body_end": 203530.796766266,
+          "future_callback_after_original_gate_clear": 203530.796823183
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 2191,
+          "byte_offset": 590864,
+          "marker_occurrence": 185
+        },
+        "record": {
+          "trace_id": "4151246:185",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 1,
+          "source_generation": null,
+          "stage": 177,
+          "first_frame": 1449,
+          "last_frame": 1456,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203432.902856513,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203432.903139195,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203432.903375845,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203432.903379181,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203432.991148836,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203432.991233432,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203432.991246499,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203432.991254962,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203432.991360197,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203432.991363208,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203432.991364685,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203433.067442654,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203433.067514863,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2826819836627692,
+          "latent_host_copy": 0.2366499975323677,
+          "exchange_host_elapsed": 87.76965501601808,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 76.29381798324175,
+          "body_to_after_clear_callback": 0.07220901898108423,
+          "entire_observed_guard_window": 164.65834999689832,
+          "publish_enqueue": 0.10523499804548919,
+          "hls_write_or_disabled": 0.0030110240913927555,
+          "archive_write_or_disabled": 0.0014769902918487787
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203432.902856513,
+          "task_started": 203432.903139195,
+          "latent_host_copy_done": 203432.903375845,
+          "exchange_start": 203432.903379181,
+          "final_response_received": 203432.991148836,
+          "response_and_first_frame_processing_done": 203432.991233432,
+          "rgb_dump_done_or_disabled": 203432.991246499,
+          "remainder_publish_start": 203432.991254962,
+          "remainder_publish_returned": 203432.991360197,
+          "hls_write_done_or_disabled": 203432.991363208,
+          "archive_write_done_or_disabled": 203432.991364685,
+          "task_body_end": 203433.067442654,
+          "future_callback_after_original_gate_clear": 203433.067514863
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 7950,
+          "byte_offset": 2873747,
+          "marker_occurrence": 1056
+        },
+        "record": {
+          "trace_id": "4151246:1056",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 15,
+          "source_generation": null,
+          "stage": 1008,
+          "first_frame": 8273,
+          "last_frame": 8280,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203783.620024361,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203783.620288054,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203783.620449662,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203783.620452276,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203783.707755858,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203783.707831235,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203783.70784063,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203783.707849008,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203783.707936633,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203783.707938576,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203783.707939497,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203783.778286349,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203783.778330861,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2636929857544601,
+          "latent_host_copy": 0.16160801169462502,
+          "exchange_host_elapsed": 87.30358199682087,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 70.53049100795761,
+          "body_to_after_clear_callback": 0.04451200948096812,
+          "entire_observed_guard_window": 158.30650000134483,
+          "publish_enqueue": 0.08762499783188105,
+          "hls_write_or_disabled": 0.0019430008251219988,
+          "archive_write_or_disabled": 0.000920990714803338
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203783.620024361,
+          "task_started": 203783.620288054,
+          "latent_host_copy_done": 203783.620449662,
+          "exchange_start": 203783.620452276,
+          "final_response_received": 203783.707755858,
+          "response_and_first_frame_processing_done": 203783.707831235,
+          "rgb_dump_done_or_disabled": 203783.70784063,
+          "remainder_publish_start": 203783.707849008,
+          "remainder_publish_returned": 203783.707936633,
+          "hls_write_done_or_disabled": 203783.707938576,
+          "archive_write_done_or_disabled": 203783.707939497,
+          "task_body_end": 203783.778286349,
+          "future_callback_after_original_gate_clear": 203783.778330861
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 4593,
+          "byte_offset": 1547945,
+          "marker_occurrence": 553
+        },
+        "record": {
+          "trace_id": "4151246:553",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 7,
+          "source_generation": null,
+          "stage": 533,
+          "first_frame": 4369,
+          "last_frame": 4376,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203585.290154088,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203585.290481743,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203585.291011831,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203585.291015355,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203585.365535859,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203585.365599107,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203585.365608595,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203585.36561687,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203585.36570077,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203585.365703508,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203585.365704782,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203585.432911079,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203585.432972735,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.327654997818172,
+          "latent_host_copy": 0.5300880002323538,
+          "exchange_host_elapsed": 74.52050398569554,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 67.37522000912577,
+          "body_to_after_clear_callback": 0.06165599916130304,
+          "entire_observed_guard_window": 142.81864700024016,
+          "publish_enqueue": 0.0838999985717237,
+          "hls_write_or_disabled": 0.0027380010578781366,
+          "archive_write_or_disabled": 0.0012739910744130611
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203585.290154088,
+          "task_started": 203585.290481743,
+          "latent_host_copy_done": 203585.291011831,
+          "exchange_start": 203585.291015355,
+          "final_response_received": 203585.365535859,
+          "response_and_first_frame_processing_done": 203585.365599107,
+          "rgb_dump_done_or_disabled": 203585.365608595,
+          "remainder_publish_start": 203585.36561687,
+          "remainder_publish_returned": 203585.36570077,
+          "hls_write_done_or_disabled": 203585.365703508,
+          "archive_write_done_or_disabled": 203585.365704782,
+          "task_body_end": 203585.432911079,
+          "future_callback_after_original_gate_clear": 203585.432972735
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 7527,
+          "byte_offset": 2700431,
+          "marker_occurrence": 987
+        },
+        "record": {
+          "trace_id": "4151246:987",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 15,
+          "source_generation": null,
+          "stage": 939,
+          "first_frame": 7713,
+          "last_frame": 7720,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203755.708417853,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203755.708714665,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203755.708870277,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203755.708873009,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203755.751236646,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203755.751323545,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203755.751336587,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203755.751346381,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203755.751453832,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203755.751456083,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203755.751457378,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203755.815674806,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203755.81574331,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.29681200976483524,
+          "latent_host_copy": 0.15561201144009829,
+          "exchange_host_elapsed": 42.36363701056689,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 64.43816001410596,
+          "body_to_after_clear_callback": 0.0685039849486202,
+          "entire_observed_guard_window": 107.32545700739138,
+          "publish_enqueue": 0.10745099280029535,
+          "hls_write_or_disabled": 0.0022510066628456116,
+          "archive_write_or_disabled": 0.0012950040400028229
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203755.708417853,
+          "task_started": 203755.708714665,
+          "latent_host_copy_done": 203755.708870277,
+          "exchange_start": 203755.708873009,
+          "final_response_received": 203755.751236646,
+          "response_and_first_frame_processing_done": 203755.751323545,
+          "rgb_dump_done_or_disabled": 203755.751336587,
+          "remainder_publish_start": 203755.751346381,
+          "remainder_publish_returned": 203755.751453832,
+          "hls_write_done_or_disabled": 203755.751456083,
+          "archive_write_done_or_disabled": 203755.751457378,
+          "task_body_end": 203755.815674806,
+          "future_callback_after_original_gate_clear": 203755.81574331
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 3179,
+          "byte_offset": 993404,
+          "marker_occurrence": 341
+        },
+        "record": {
+          "trace_id": "4151246:341",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 2,
+          "source_generation": null,
+          "stage": 332,
+          "first_frame": 2713,
+          "last_frame": 2720,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203495.806386321,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203495.806628342,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203495.806803962,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203495.806807055,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203495.848328483,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203495.848401529,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203495.848412254,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203495.848421601,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203495.848518227,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203495.848520768,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203495.848522679,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203495.911514446,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203495.91157265,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.24202099302783608,
+          "latent_host_copy": 0.175620021764189,
+          "exchange_host_elapsed": 41.52142800739966,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 63.18596299388446,
+          "body_to_after_clear_callback": 0.05820399383082986,
+          "entire_observed_guard_window": 105.18632899038494,
+          "publish_enqueue": 0.09662599768489599,
+          "hls_write_or_disabled": 0.002540997229516506,
+          "archive_write_or_disabled": 0.0019110157154500484
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203495.806386321,
+          "task_started": 203495.806628342,
+          "latent_host_copy_done": 203495.806803962,
+          "exchange_start": 203495.806807055,
+          "final_response_received": 203495.848328483,
+          "response_and_first_frame_processing_done": 203495.848401529,
+          "rgb_dump_done_or_disabled": 203495.848412254,
+          "remainder_publish_start": 203495.848421601,
+          "remainder_publish_returned": 203495.848518227,
+          "hls_write_done_or_disabled": 203495.848520768,
+          "archive_write_done_or_disabled": 203495.848522679,
+          "task_body_end": 203495.911514446,
+          "future_callback_after_original_gate_clear": 203495.91157265
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 4429,
+          "byte_offset": 1477669,
+          "marker_occurrence": 523
+        },
+        "record": {
+          "trace_id": "4151246:523",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 7,
+          "source_generation": null,
+          "stage": 503,
+          "first_frame": 4129,
+          "last_frame": 4136,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203576.623826737,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203576.624067744,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203576.624241025,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203576.624243547,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203576.668908968,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203576.6689798,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203576.668992581,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203576.66900714,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203576.669097349,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203576.669099809,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203576.669101398,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203576.72476686,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203576.724825617,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.24100701557472348,
+          "latent_host_copy": 0.17328100511804223,
+          "exchange_host_elapsed": 44.66542098089121,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 55.857892002677545,
+          "body_to_after_clear_callback": 0.05875702481716871,
+          "entire_observed_guard_window": 100.99888002150692,
+          "publish_enqueue": 0.09020898141898215,
+          "hls_write_or_disabled": 0.0024600012693554163,
+          "archive_write_or_disabled": 0.0015890109352767467
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203576.623826737,
+          "task_started": 203576.624067744,
+          "latent_host_copy_done": 203576.624241025,
+          "exchange_start": 203576.624243547,
+          "final_response_received": 203576.668908968,
+          "response_and_first_frame_processing_done": 203576.6689798,
+          "rgb_dump_done_or_disabled": 203576.668992581,
+          "remainder_publish_start": 203576.66900714,
+          "remainder_publish_returned": 203576.669097349,
+          "hls_write_done_or_disabled": 203576.669099809,
+          "archive_write_done_or_disabled": 203576.669101398,
+          "task_body_end": 203576.72476686,
+          "future_callback_after_original_gate_clear": 203576.724825617
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 4773,
+          "byte_offset": 1616908,
+          "marker_occurrence": 576
+        },
+        "record": {
+          "trace_id": "4151246:576",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 10,
+          "source_generation": null,
+          "stage": 544,
+          "first_frame": 4473,
+          "last_frame": 4488,
+          "frames": 16,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203594.863723608,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203594.864002623,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203594.864314,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203594.864318992,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203594.927396081,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203594.927491501,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203594.927508599,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203594.927519425,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203594.927635829,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203594.927638421,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203594.927639929,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203594.979357759,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203594.979434601,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.2790150174405426,
+          "latent_host_copy": 0.31137699261307716,
+          "exchange_host_elapsed": 63.07708899839781,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 51.96167799294926,
+          "body_to_after_clear_callback": 0.07684199954383075,
+          "entire_observed_guard_window": 115.71099300635979,
+          "publish_enqueue": 0.11640400043688715,
+          "hls_write_or_disabled": 0.0025920162443071604,
+          "archive_write_or_disabled": 0.0015079858712852001
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203594.863723608,
+          "task_started": 203594.864002623,
+          "latent_host_copy_done": 203594.864314,
+          "exchange_start": 203594.864318992,
+          "final_response_received": 203594.927396081,
+          "response_and_first_frame_processing_done": 203594.927491501,
+          "rgb_dump_done_or_disabled": 203594.927508599,
+          "remainder_publish_start": 203594.927519425,
+          "remainder_publish_returned": 203594.927635829,
+          "hls_write_done_or_disabled": 203594.927638421,
+          "archive_write_done_or_disabled": 203594.927639929,
+          "task_body_end": 203594.979357759,
+          "future_callback_after_original_gate_clear": 203594.979434601
+        },
+        "prefix_callback_intervals": []
+      },
+      {
+        "ref": {
+          "file": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\step-002-AW\\private-diagnostics\\liveact.log",
+          "file_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+          "lf": 5837,
+          "byte_offset": 2048730,
+          "marker_occurrence": 743
+        },
+        "record": {
+          "trace_id": "4151246:743",
+          "pid": 4151246,
+          "run": "v-20261109-182128-e6139680",
+          "worker_generation": 12,
+          "source_generation": null,
+          "stage": 709,
+          "first_frame": 5825,
+          "last_frame": 5832,
+          "frames": 8,
+          "producer_id": 139659094085248,
+          "archive": false,
+          "marks": [
+            {
+              "name": "submitted_before_original_gate_set",
+              "perf": 203660.82848605,
+              "thread": 139658430248640
+            },
+            {
+              "name": "task_started",
+              "perf": 203660.828722156,
+              "thread": 139658804590272
+            },
+            {
+              "name": "latent_host_copy_done",
+              "perf": 203660.828930803,
+              "thread": 139658804590272
+            },
+            {
+              "name": "exchange_start",
+              "perf": 203660.828933933,
+              "thread": 139658804590272
+            },
+            {
+              "name": "final_response_received",
+              "perf": 203660.871073498,
+              "thread": 139658804590272
+            },
+            {
+              "name": "response_and_first_frame_processing_done",
+              "perf": 203660.871172926,
+              "thread": 139658804590272
+            },
+            {
+              "name": "rgb_dump_done_or_disabled",
+              "perf": 203660.871189052,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_start",
+              "perf": 203660.8712009,
+              "thread": 139658804590272
+            },
+            {
+              "name": "remainder_publish_returned",
+              "perf": 203660.871315632,
+              "thread": 139658804590272
+            },
+            {
+              "name": "hls_write_done_or_disabled",
+              "perf": 203660.871318211,
+              "thread": 139658804590272
+            },
+            {
+              "name": "archive_write_done_or_disabled",
+              "perf": 203660.871319655,
+              "thread": 139658804590272
+            },
+            {
+              "name": "task_body_end",
+              "perf": 203660.923013361,
+              "thread": 139658804590272
+            },
+            {
+              "name": "future_callback_after_original_gate_clear",
+              "perf": 203660.923077298,
+              "thread": 139658804590272
+            }
+          ],
+          "dropped_marks": 0,
+          "outcome": "complete",
+          "error": null
+        },
+        "valid": true,
+        "errors": [],
+        "scope_verified": true,
+        "source_generation_verified": false,
+        "durations_ms": {
+          "queue_and_submit_to_task": 0.23610598873347044,
+          "latent_host_copy": 0.2086469903588295,
+          "exchange_host_elapsed": 42.13956501916982,
+          "prefix_callback_host_elapsed": 0,
+          "final_response_to_body_end": 51.939862983999774,
+          "body_to_after_clear_callback": 0.06393701187334955,
+          "entire_observed_guard_window": 94.59124799468555,
+          "publish_enqueue": 0.1147319853771478,
+          "hls_write_or_disabled": 0.0025790068320930004,
+          "archive_write_or_disabled": 0.0014440156519412994
+        },
+        "stamps": {
+          "submitted_before_original_gate_set": 203660.82848605,
+          "task_started": 203660.828722156,
+          "latent_host_copy_done": 203660.828930803,
+          "exchange_start": 203660.828933933,
+          "final_response_received": 203660.871073498,
+          "response_and_first_frame_processing_done": 203660.871172926,
+          "rgb_dump_done_or_disabled": 203660.871189052,
+          "remainder_publish_start": 203660.8712009,
+          "remainder_publish_returned": 203660.871315632,
+          "hls_write_done_or_disabled": 203660.871318211,
+          "archive_write_done_or_disabled": 203660.871319655,
+          "task_body_end": 203660.923013361,
+          "future_callback_after_original_gate_clear": 203660.923077298
+        },
+        "prefix_callback_intervals": []
+      }
+    ],
+    "violations": [],
+    "observation_available": true
+  },
+  "limits": [
+    "Host phases preserve original synchronization and gate clear points; no speed change was implemented.",
+    "Host exchange includes backend work and communication; it is not a VAE CUDA event or pure kernel duration.",
+    "Producer model_and_existing_sync includes queuing and original synchronization; it cannot alone qualify PreSTP.",
+    "Publish return is enqueue. Native/browser/physical presentation must be established independently.",
+    "Source generation remains explicitly unknown in these phase records. Raw engine/session boundaries and exact source indices must be checked separately.",
+    "Invalid, failed, cancelled, missing and ambiguous observations are retained; no silent successful-only replacement.",
+    "Full calls use different generated answers and fixed arm order; they do not measure isolated instrumentation overhead or establish performance improvement."
+  ],
+  "PreSTP_gate_satisfied": false
+}

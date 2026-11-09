@@ -636,3 +636,8 @@ Initial local fixture errors and logs remain; only the test harness changed. Ind
 
 
 Next independent diagnostic: [814404 AV/AW decode phases](R13_DECODE_OBSERVE.md). CPU admission passed; GPU results are pending. 806963 remains unaccepted.
+
+
+## 814404
+
+[814404: host phases observed; reserve failures and whole-call stalls remain](R13_DECODE_OBSERVE.md)

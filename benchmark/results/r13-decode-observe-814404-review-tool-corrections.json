@@ -1,0 +1,63 @@
+{
+  "job": "814404",
+  "corrections": [
+    {
+      "issue": "Local review helper initial unmatched parenthesis",
+      "failure": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-review-20261109-r1\\critical_814404-before-syntax-fix.py",
+        "sha256": "e5a5a44785f7decee436c909d15b74f4944ccc584eda880dc90239ac7f6bdab0"
+      },
+      "fixed": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-review-20261109-r1\\critical_814404.py",
+        "sha256": "e8b46cbe5ed8a3ebe040f8f072c1f159eb26cf481c5e3e9756336557f4e353a1"
+      },
+      "change": "Corrected local review helper syntax before analysis. The initial SyntaxError was returned in the tool output; no separate original stderr file was saved."
+    },
+    {
+      "issue": "Interleaved worker raw JSON extra data",
+      "failure": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-review-20261109-r1\\critical_814404-before-interleaved-json.py",
+        "sha256": "58b04db3813a483be9cd59ea7d10789681b9c165463a1b0598f7c1acc7e401a0"
+      },
+      "failure_log": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-20261109-r1\\review-critical-interleaved-failure.log",
+        "sha256": "73567e52e85b15e6d720a59118f1f0d36dceb9027bdb04210c484e7a3a0dd7a1"
+      },
+      "fixed": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-review-20261109-r1\\critical_814404.py",
+        "sha256": "e8b46cbe5ed8a3ebe040f8f072c1f159eb26cf481c5e3e9756336557f4e353a1"
+      },
+      "change": "JSONDecoder.raw_decode retains trailing_raw_text, original byte LF positions and raw line; no telemetry rewrite."
+    },
+    {
+      "issue": "Chapter test raced media loadedmetadata after variant change",
+      "failure": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-review-20261109-r1\\browser_player_814404-before-load-wait.cjs",
+        "sha256": "c27686866332018e0ad3ce722f5dd1843da443f5bba118982418643454eed4d7"
+      },
+      "failure_log": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\review\\player-browser-initial-failure.txt",
+        "sha256": "21491d7b825618654c0c99c9814ab1618b857ff59ccff999aeddc16b144647ed"
+      },
+      "fixed": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-decode-observe-review-20261109-r1\\browser_player_814404.cjs",
+        "sha256": "96189395e296d727dcfee8d24a35bb8d677c60d67b1d9000b4c4d6030bc7377d"
+      },
+      "change": "Wait for readyState >= 2 and not seeking after voice change before chapter seeks. Product player code was unchanged by this harness correction. Initial browser profile and failure evidence retained."
+    },
+    {
+      "issue": "Historical Canvas heading still described pending diagnosis",
+      "failure": {
+        "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-decode-observe-20261109-r1\\job-814404\\review\\canvas-before-pending-heading-fix.tsx",
+        "sha256": "9155f91bab0251e45c96247c455f70084ac7212b9a60097255760dcd4b982ae7"
+      },
+      "fixed": {
+        "path": "C:\\Users\\chikitwong\\.cursor\\projects\\d-Users-chikitwong-Desktop-Class-AIAA4490-Final-Year-Capstone-Project\\canvases\\r13-turn-transitions.canvas.tsx",
+        "sha256": "4aaa6cea8c7d4dcbf175d5a02a15018228c54ac89c05da61c01e6a8b60eb30c9"
+      },
+      "change": "Label the old submission section as qualification at submission time. Current result block records completion/failure. Actual Canvas rendering remains unverified."
+    }
+  ],
+  "scope": "Local review/publication tooling only; no frozen payload, runtime candidate, production, GPU control, repeated qualification or experiment changes.",
+  "epoch": 1794224249.1723282
+}

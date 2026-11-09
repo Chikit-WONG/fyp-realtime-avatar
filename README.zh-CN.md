@@ -158,4 +158,4 @@ FYP 贡献是自己的设计、实现、受控实验和分析。上游功能、�
 阅读[协作约定](CONTRIBUTING.zh-CN.md)、[验证记录](docs/VALIDATION.zh-CN.md)、[首次迁入](docs/FIRST_IMPORT.zh-CN.md)、[评测协议](benchmark/PROTOCOL.zh-CN.md)和[发布范围](provenance/RELEASE_BOUNDARY.zh-CN.md)。默认英文，主要文档可跳转中文。保留旧版、原始证据及负结果；下载放项目目录，测试或体验后及时释放 GPU。
 
 
-下一项独立诊断：[814404 AV/AW 阶段耗时观察](docs/R13_DECODE_OBSERVE.zh-CN.md)。CPU资格通过，GPU结果待取得；806963未验收结论保留。
+814404 AV／AW阶段诊断完成，**连续性仍未验收**。AV正式1／2在原reserve门失败，只有正式3完整配对。AW仍停3.900秒、4帧未知；AV早插话跨代际源前进850ms。对应AW主机解码交换4.782秒，不能称纯DiT／VAE内核耗时。[完整审查](docs/R13_DECODE_OBSERVE.zh-CN.md) · [原速对照](assets/demos/r13-decode-observe-AV-AW-full.mp4) · [完整失败通话](assets/demos/r13-decode-observe-AV-pair-1-full.mp4)。GPU已释放，仅结算8.154元，101导出文件SHA通过；累计已结算加全部剩余预留422.516675元。像素布局／PreSTP无新预留，806963旧失败结论保留。

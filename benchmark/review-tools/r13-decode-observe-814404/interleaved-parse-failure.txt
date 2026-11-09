@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-decode-observe-review-20261109-r1\critical_814404.py", line 55, in <module>
+    e=json.loads(t.split(marker,1)[1]);dest.append(dict(raw_LF=i,event=e))
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\environments\liveact-validation\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\environments\liveact-validation\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 1 column 65 (char 64)

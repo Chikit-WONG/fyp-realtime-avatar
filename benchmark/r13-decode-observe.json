@@ -1,5 +1,5 @@
 {
-  "state": "PENDING",
+  "state": "COMPLETED",
   "job": {
     "job": "814404",
     "reservation": "r-f5d0ed5ff8314f398fbcf92b05a1db59",
@@ -8,10 +8,10 @@
   "baseline": "AV",
   "candidate": "AW",
   "CPU_qualified": true,
-  "GPU_diagnostic_results": 0,
+  "GPU_diagnostic_results": 1,
   "optimization_implemented": false,
   "accepted": false,
-  "worst_case_cny": "428.762675",
+  "worst_case_cny": "422.516675",
   "full_history_job": "806963",
   "full_history_commit": "46edf9179de8fe198b299eb7cec9d43ed96fbad2",
   "source_bytes": [
@@ -252,5 +252,24 @@
       "sha256": "f0ab6cfe9c8fd6cadfecb2f860fbeecabb9d0b5bd0ab597780be989f4168668f"
     }
   ],
-  "epoch": 1794190634.310895
+  "epoch": 1794190634.310895,
+  "active_gpu_job": null,
+  "active_reservation": null,
+  "review_complete": true,
+  "GPU_effect_proven": false,
+  "settled_cny": "382.916675",
+  "all_reserved_cny": "39.600000",
+  "verdict": "results/r13-decode-observe-814404-verdict.json",
+  "next": {
+    "phase_diagnostic_complete": true,
+    "measurement_only": true,
+    "DiT_material_bottleneck_proven": false,
+    "preSTP_gate_satisfied": false,
+    "PreSTP_GPU_capture_authorized_by_results": false,
+    "pixel_GPU_experiment_justified_now": false,
+    "pixel_reason": "Largest exact4s source stall is inside4.782s host decoder exchange; post-final-response16.145ms there. Median post-response14.990ms and maximum305.655ms do not isolate pixel layout. Existing CPU equality is not H100 byte equality or speed/memory proof.",
+    "next": "Finish publication, then investigate the exact reserve-timeout counterexamples and bound decoder-backend exchange observability on a new independent source. No new GPU reservation or optimization until a real counterexample, full qualification, freeze and budget guard.",
+    "no_new_reservation": true
+  },
+  "updated_epoch": 1794224261.2786484
 }

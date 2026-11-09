@@ -1,0 +1,30 @@
+{
+  "step-001-AV": {
+    "capture_rows": 145,
+    "segmented_rows": 145,
+    "owners": [
+      "cuda:0",
+      "cuda:1"
+    ],
+    "violations": [],
+    "observed_candidate_active": true,
+    "max_allocate_ms": 1307.5373600586317,
+    "max_copy_enqueue_ms": 124.46664512390271,
+    "max_capture_ms": 1411.0599929990713,
+    "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+  },
+  "step-002-AW": {
+    "capture_rows": 154,
+    "segmented_rows": 154,
+    "owners": [
+      "cuda:0",
+      "cuda:1"
+    ],
+    "violations": [],
+    "observed_candidate_active": true,
+    "max_allocate_ms": 1992.7539964555763,
+    "max_copy_enqueue_ms": 128.11098410747945,
+    "max_capture_ms": 2147.1645209821872,
+    "scope": "Capture logs report range/part counts, not exact range endpoints. Exact KV/scale reconstruction must also pass both owner GPU tests and actual restore ACKs. Event presence and allocation time alone do not prove continuity or DMA completion. Compare full call callbacks, source advances, terminal gaps, action duration, capture/decoder/model phases with run, generation, source frame and log occurrence."
+  }
+}

@@ -636,3 +636,8 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 下一项独立诊断：[814404 AV/AW 阶段耗时观察](R13_DECODE_OBSERVE.zh-CN.md)。CPU资格通过，GPU结果待取得；806963未验收结论保留。
+
+
+## 814404
+
+[814404：主机阶段可见，reserve失败和整通停顿仍存在](R13_DECODE_OBSERVE.zh-CN.md)

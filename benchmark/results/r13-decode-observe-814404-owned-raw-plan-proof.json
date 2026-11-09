@@ -1,0 +1,616 @@
+{
+  "AV": {
+    "worker_sha256": "658ee6af5ba61f034f839b297a2e8439041d040227b393256c02edbbc9b4883a",
+    "worker_phases": [
+      {
+        "raw_LF": 5231,
+        "run": "v-20261109-175948-d3ccc7cb",
+        "event": {
+          "command_id": "1794218857515092455",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 791,
+          "first_index": 6393,
+          "end_index": 6401,
+          "prefetched": false,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5242,
+        "run": "v-20261109-175948-d3ccc7cb",
+        "event": {
+          "command_id": "1794218857515092455",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 792,
+          "first_index": 6401,
+          "end_index": 6417,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5256,
+        "run": "v-20261109-175948-d3ccc7cb",
+        "event": {
+          "command_id": "1794218857515092455",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 793,
+          "first_index": 6417,
+          "end_index": 6425,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 5268,
+        "run": "v-20261109-175948-d3ccc7cb",
+        "event": {
+          "command_id": "1794218857515092455",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 794,
+          "first_index": 6425,
+          "end_index": 6433,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": ""
+        }
+      }
+    ],
+    "offer_ACK": {
+      "ack": {
+        "command_id": "1794218854839728582",
+        "historical_command": "1794218854839728582",
+        "release_id": "1794218857515092455",
+        "release_stages": 2,
+        "version": 1
+      },
+      "generation_observed": true,
+      "worker_phases": [
+        {
+          "line": 5231,
+          "command_id": "1794218857515092455",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 791,
+          "first_index": 6393,
+          "end_index": 6401,
+          "prefetched": false,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          }
+        },
+        {
+          "line": 5242,
+          "command_id": "1794218857515092455",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 792,
+          "first_index": 6401,
+          "end_index": 6417,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          }
+        },
+        {
+          "line": 5256,
+          "command_id": "1794218857515092455",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 793,
+          "first_index": 6417,
+          "end_index": 6425,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          }
+        },
+        {
+          "line": 5268,
+          "command_id": "1794218857515092455",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 794,
+          "first_index": 6425,
+          "end_index": 6433,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": ""
+        }
+      ],
+      "worker_terminal_seen": true,
+      "adopted": true,
+      "completion_seen": true
+    },
+    "native_gate": {
+      "phase": "stress-early",
+      "adopt": [
+        {
+          "raw_LF": 21497,
+          "byte_offset": 4733338,
+          "order": 20766,
+          "session": 5,
+          "event": {
+            "stage": "fyp_owned_release_adopted",
+            "mono_ns": 202403514780326,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "version": 1,
+            "command_id": "1794218854839728582",
+            "release_id": "1794218857515092455"
+          }
+        }
+      ],
+      "gate": {
+        "raw_LF": 21496,
+        "byte_offset": 4733087,
+        "order": 20765,
+        "session": 5,
+        "event": {
+          "stage": "fyp_owned_presented_gate_start",
+          "mono_ns": 202403514688855,
+          "run": "v-20261109-175948-d3ccc7cb",
+          "command_id": "1794218857515092455",
+          "generation": 3,
+          "after_mono": 202403.514683301,
+          "floor": 6376
+        }
+      },
+      "complete": {
+        "raw_LF": 21882,
+        "byte_offset": 4812581,
+        "order": 21108,
+        "session": 5,
+        "event": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 202406274566455,
+          "run": "v-20261109-175948-d3ccc7cb",
+          "command_id": "1794218857515092455",
+          "end_index": 6433,
+          "presented_index": 6433,
+          "presented_pts": 321.65,
+          "presented_observed_mono": 202406.257419479,
+          "generation": 3,
+          "drawn_index": 6434,
+          "generated_frames": 6457,
+          "terminal_last_frame": 6432,
+          "gate": "native-presented-v1"
+        }
+      },
+      "exact_required_native": [],
+      "exact_required_same_generation_emitted": [
+        {
+          "raw_LF": 21861,
+          "byte_offset": 4808525,
+          "order": 21092,
+          "session": 5,
+          "event": {
+            "stage": "emitted",
+            "mono_ns": 202406147754137,
+            "turn": null,
+            "generation": 3,
+            "run": "v-20261109-175948-d3ccc7cb",
+            "index": 6432,
+            "source_pts_ms": 321600.0,
+            "rtp_pts": 3603600,
+            "buffered": 25,
+            "mode": "listen"
+          }
+        }
+      ],
+      "exact_end_minus_one_browser": [
+        {
+          "frame": {
+            "t_ms": 41117.5,
+            "expected_display_t_ms": 41134.2,
+            "presentation_t_ms": 41104,
+            "mediaTime": 39.988,
+            "rtpTimestamp": 835144394,
+            "presentedFrames": 784,
+            "source_run_code": 22702,
+            "source_index": 6432,
+            "width": 352,
+            "height": 608,
+            "mapped_at_callback": true
+          },
+          "event": {
+            "raw_LF": 21861,
+            "byte_offset": 4808525,
+            "order": 21092,
+            "session": 5,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 202406147754137,
+              "turn": null,
+              "generation": 3,
+              "run": "v-20261109-175948-d3ccc7cb",
+              "index": 6432,
+              "source_pts_ms": 321600.0,
+              "rtp_pts": 3603600,
+              "buffered": 25,
+              "mode": "listen"
+            }
+          }
+        }
+      ],
+      "reported_strict_at_or_above": true,
+      "exact_native_end_minus_one_verified": false
+    },
+    "exact_native_end_minus_one_verified": false,
+    "scope": "Exact end-1 is emitted and browser mapped. Native sampling reached end, not exact end-1; this missing native endpoint is unverified, not inherited from the previous job."
+  },
+  "AW": {
+    "worker_sha256": "479b612f2a98f0d2afb28d65c0b5c216a5208a5581fafc197882e8b30b37098e",
+    "worker_phases": [
+      {
+        "raw_LF": 6013,
+        "run": "v-20261109-182128-e6139680",
+        "event": {
+          "command_id": "1794220121547134240",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 723,
+          "first_index": 5937,
+          "end_index": 5945,
+          "prefetched": false,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 6024,
+        "run": "v-20261109-182128-e6139680",
+        "event": {
+          "command_id": "1794220121547134240",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 724,
+          "first_index": 5945,
+          "end_index": 5961,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 6039,
+        "run": "v-20261109-182128-e6139680",
+        "event": {
+          "command_id": "1794220121547134240",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 725,
+          "first_index": 5961,
+          "end_index": 5969,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          }
+        }
+      },
+      {
+        "raw_LF": 6053,
+        "run": "v-20261109-182128-e6139680",
+        "event": {
+          "command_id": "1794220121547134240",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 726,
+          "first_index": 5969,
+          "end_index": 5977,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": ""
+        }
+      }
+    ],
+    "offer_ACK": {
+      "ack": {
+        "command_id": "1794220119018550530",
+        "historical_command": "1794220119018550530",
+        "release_id": "1794220121547134240",
+        "release_stages": 2,
+        "version": 1
+      },
+      "generation_observed": true,
+      "worker_phases": [
+        {
+          "line": 6013,
+          "command_id": "1794220121547134240",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 723,
+          "first_index": 5937,
+          "end_index": 5945,
+          "prefetched": false,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 8,
+            "remaining": 24,
+            "overshoot": 0,
+            "unit": 16
+          }
+        },
+        {
+          "line": 6024,
+          "command_id": "1794220121547134240",
+          "phase": 0,
+          "latent_count": 4,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 724,
+          "first_index": 5945,
+          "end_index": 5961,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 24,
+            "remaining": 8,
+            "overshoot": 0,
+            "unit": 16
+          }
+        },
+        {
+          "line": 6039,
+          "command_id": "1794220121547134240",
+          "phase": 0,
+          "latent_count": 2,
+          "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+          "terminal": false,
+          "stage_index": 725,
+          "first_index": 5961,
+          "end_index": 5969,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": "",
+          "frame_budget": {
+            "kind": "phase",
+            "requested": 32,
+            "emitted": 32,
+            "remaining": 0,
+            "overshoot": 0,
+            "unit": 16
+          }
+        },
+        {
+          "line": 6053,
+          "command_id": "1794220121547134240",
+          "phase": 1,
+          "latent_count": 2,
+          "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+          "terminal": true,
+          "stage_index": 726,
+          "first_index": 5969,
+          "end_index": 5977,
+          "prefetched": true,
+          "relocation_version": 1,
+          "relocation_status": ""
+        }
+      ],
+      "worker_terminal_seen": true,
+      "adopted": true,
+      "completion_seen": true
+    },
+    "native_gate": {
+      "phase": "stress-early",
+      "adopt": [
+        {
+          "raw_LF": 37511,
+          "byte_offset": 8189743,
+          "order": 36485,
+          "session": 5,
+          "event": {
+            "stage": "fyp_owned_release_adopted",
+            "mono_ns": 203667550765660,
+            "run": "v-20261109-182128-e6139680",
+            "version": 1,
+            "command_id": "1794220119018550530",
+            "release_id": "1794220121547134240"
+          }
+        }
+      ],
+      "gate": {
+        "raw_LF": 37510,
+        "byte_offset": 8189492,
+        "order": 36484,
+        "session": 5,
+        "event": {
+          "stage": "fyp_owned_presented_gate_start",
+          "mono_ns": 203667550674417,
+          "run": "v-20261109-182128-e6139680",
+          "command_id": "1794220121547134240",
+          "generation": 13,
+          "after_mono": 203667.55066842,
+          "floor": 5935
+        }
+      },
+      "complete": {
+        "raw_LF": 37893,
+        "byte_offset": 8270296,
+        "order": 36835,
+        "session": 5,
+        "event": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 203670299358159,
+          "run": "v-20261109-182128-e6139680",
+          "command_id": "1794220121547134240",
+          "end_index": 5977,
+          "presented_index": 5977,
+          "presented_pts": 298.85,
+          "presented_observed_mono": 203670.255566175,
+          "generation": 13,
+          "drawn_index": 5978,
+          "generated_frames": 6001,
+          "terminal_last_frame": 5976,
+          "gate": "native-presented-v1"
+        }
+      },
+      "exact_required_native": [],
+      "exact_required_same_generation_emitted": [
+        {
+          "raw_LF": 37868,
+          "byte_offset": 8265023,
+          "order": 36811,
+          "session": 5,
+          "event": {
+            "stage": "emitted",
+            "mono_ns": 203670163984426,
+            "turn": null,
+            "generation": 13,
+            "run": "v-20261109-182128-e6139680",
+            "index": 5976,
+            "source_pts_ms": 298800.0,
+            "rtp_pts": 3596400,
+            "buffered": 17,
+            "mode": "listen"
+          }
+        }
+      ],
+      "exact_end_minus_one_browser": [
+        {
+          "frame": {
+            "t_ms": 40869.8,
+            "expected_display_t_ms": 40886.5,
+            "presentation_t_ms": 40855.2,
+            "mediaTime": 39.948,
+            "rtpTimestamp": 1794771440,
+            "presentedFrames": 782,
+            "source_run_code": 11781,
+            "source_index": 5976,
+            "width": 352,
+            "height": 608,
+            "mapped_at_callback": true
+          },
+          "event": {
+            "raw_LF": 37868,
+            "byte_offset": 8265023,
+            "order": 36811,
+            "session": 5,
+            "event": {
+              "stage": "emitted",
+              "mono_ns": 203670163984426,
+              "turn": null,
+              "generation": 13,
+              "run": "v-20261109-182128-e6139680",
+              "index": 5976,
+              "source_pts_ms": 298800.0,
+              "rtp_pts": 3596400,
+              "buffered": 17,
+              "mode": "listen"
+            }
+          }
+        }
+      ],
+      "reported_strict_at_or_above": true,
+      "exact_native_end_minus_one_verified": false
+    },
+    "exact_native_end_minus_one_verified": false,
+    "scope": "Exact end-1 is emitted and browser mapped. Native sampling reached end, not exact end-1; this missing native endpoint is unverified, not inherited from the previous job."
+  }
+}
