@@ -156,3 +156,6 @@ Independent design, implementation, controlled evaluation and analysis are the F
 - `docs/`: evidence, operation, voice work and the team plan.
 
 Read [contributing](CONTRIBUTING.md), [validation](docs/VALIDATION.md), [initial import](docs/FIRST_IMPORT.md), the [evaluation protocol](benchmark/PROTOCOL.md) and [release boundary](provenance/RELEASE_BOUNDARY.md). English is the default; main documents link to Chinese counterparts. Preserve old versions, raw evidence and negative results. Store downloads under project folders and release GPUs after testing or experience sessions.
+
+
+Next independent diagnostic: [814404 AV/AW decode phases](docs/R13_DECODE_OBSERVE.md). CPU admission passed; GPU results are pending. 806963 remains unaccepted.

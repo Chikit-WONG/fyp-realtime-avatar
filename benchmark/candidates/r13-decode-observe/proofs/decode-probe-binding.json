@@ -1,0 +1,36 @@
+{
+  "base_revision": "AV",
+  "base_job": "806963",
+  "purpose": "measurement only; original release unchanged",
+  "GPU_qualified": false,
+  "GPU_submitted": false,
+  "changes": [
+    {
+      "file": "worker-demo-V.py",
+      "base_sha256": "6e7075c654e3dbec33c48f4a7fef159e2c20235bfe9a271c8b45469a7538be6f",
+      "probe_sha256": "da2e77fcac0c7e1f7e71fb2507171a7c202ba78939b4bd04e24a87a1c1d506fd",
+      "exact_source_restored_after_removing_instrumentation": true,
+      "original_entire_AST_restored": true,
+      "edits": 15
+    },
+    {
+      "file": "worker-step0-profile.py",
+      "base_sha256": "8cfdaf640e727f1f5b01ba343b239476cf9fc27402365eadec727cc43a98aab6",
+      "probe_sha256": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+      "exact_source_restored_after_removing_instrumentation": true,
+      "original_entire_AST_restored": true,
+      "edits": 1
+    }
+  ],
+  "no_new_CUDA_calls": true,
+  "no_new_threads": true,
+  "no_frame_cache": true,
+  "gate_clear_callback_unchanged": true,
+  "measurement_not_optimization": true,
+  "study": "deployment/r13-decode-boundary-study-20261107-r1",
+  "inherited_local_CPU_receipts": {
+    "probe-cpu-tests.json": "7a0705d3bc88076ebec85319a2f92fc8dc199d21fa20611f4741470b6f05eaeb",
+    "phase-analysis-tests.json": "844209038212325c3b9991f87971c96e67c0c5bc55b13f2ba7aa7c3a53678c69"
+  },
+  "current_counterexample": "output/r13-idle-inventory-20261107-r1/job-806963/review/recorded-counterexamples.json"
+}

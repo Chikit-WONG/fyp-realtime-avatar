@@ -156,3 +156,6 @@ FYP 贡献是自己的设计、实现、受控实验和分析。上游功能、�
 - `docs/`：证据、运行、音色及团队计划。
 
 阅读[协作约定](CONTRIBUTING.zh-CN.md)、[验证记录](docs/VALIDATION.zh-CN.md)、[首次迁入](docs/FIRST_IMPORT.zh-CN.md)、[评测协议](benchmark/PROTOCOL.zh-CN.md)和[发布范围](provenance/RELEASE_BOUNDARY.zh-CN.md)。默认英文，主要文档可跳转中文。保留旧版、原始证据及负结果；下载放项目目录，测试或体验后及时释放 GPU。
+
+
+下一项独立诊断：[814404 AV/AW 阶段耗时观察](docs/R13_DECODE_OBSERVE.zh-CN.md)。CPU资格通过，GPU结果待取得；806963未验收结论保留。

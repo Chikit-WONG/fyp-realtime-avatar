@@ -633,3 +633,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 ## 806963
 
 [AU／AV806963：库存机制生效，连续性仍未通过](R13_IDLE_INVENTORY_806963.zh-CN.md)
+
+
+下一项独立诊断：[814404 AV/AW 阶段耗时观察](R13_DECODE_OBSERVE.zh-CN.md)。CPU资格通过，GPU结果待取得；806963未验收结论保留。

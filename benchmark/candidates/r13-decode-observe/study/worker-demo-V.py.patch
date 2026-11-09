@@ -1,0 +1,164 @@
+--- AV/worker-demo-V.py
++++ probe/worker-demo-V.py
+@@ -68,6 +68,52 @@
+ )
+ from liveact_experiments.provenance import collect_git_metadata
+ from liveact_experiments.source_timing import trace as trace_source_timing
++
++# BEGIN independent decode phase diagnostics
++"""Bounded host-only diagnostic trace. Never controls CUDA, ownership or release."""
++import itertools
++import json
++import os
++import threading
++import time
++
++_FYP_DECODE_IDS = itertools.count(1)
++
++def _fyp_decode_trace(run, generation, stage_index, stage, producer, archive):
++    if os.environ.get('LIVEACT_DECODE_PHASE_TRACE', '0') != '1':
++        return None
++    return dict(trace_id=f'{os.getpid()}:{next(_FYP_DECODE_IDS)}',
++                pid=os.getpid(), run=run, worker_generation=generation,
++                source_generation=None, stage=stage_index,
++                first_frame=int(stage.output_frames.start),
++                last_frame=int(stage.output_frames.end)-1,
++                frames=int(stage.frame_count),
++                producer_id=id(producer) if producer is not None else None,
++                archive=bool(archive), marks=[], dropped_marks=0)
++
++def _fyp_decode_mark(trace, name):
++    if trace is not None:
++        if len(trace['marks']) < 32:
++            trace['marks'].append(dict(name=name, perf=time.perf_counter(),
++                                      thread=threading.get_ident()))
++        else:
++            trace['dropped_marks'] += 1
++
++def _fyp_decode_finish(future, trace):
++    if trace is None:
++        return
++    # Registered after the original gate-clear callback. No wait or CUDA call.
++    try:
++        _fyp_decode_mark(trace, 'future_callback_after_original_gate_clear')
++        error=None if future.cancelled() else future.exception()
++        trace['outcome']='cancelled' if future.cancelled() else 'failed' if error else 'complete'
++        trace['error']=type(error).__name__ if error else None
++        print('[FypDecodePhase] '+json.dumps(trace,separators=(',',':')),flush=True)
++    except Exception:
++        # Diagnostics must not change original Future/error/cleanup behavior.
++        pass
++
++# END independent decode phase diagnostics
+ from liveact_experiments.runtime import (
+     DecodeHistory,
+     advance_denoise_step,
+@@ -2866,11 +2912,13 @@
+                 shot_cond_image,
+                 service_started=None,
+                 step0_ms=None,
++                _fyp_trace=None,
+             ):
+                 nonlocal first_frame_emitted, hls_announced
+                 nonlocal audio_segment_announced, usable_segment_announced
+                 nonlocal last_chunk_emit_at
+ 
++                _fyp_decode_mark(_fyp_trace, 'task_started')
+                 prefix_frames = 0
+                 if pipeline_decode:
+                     transfer_started = time.perf_counter()
+@@ -2882,7 +2930,10 @@
+                         time.perf_counter() - transfer_started
+                     ) * 1000
+ 
++                    _fyp_decode_mark(_fyp_trace, 'latent_host_copy_done')
++
+                     def _emit_prefix(packet):
++                        _fyp_decode_mark(_fyp_trace, 'prefix_callback_start')
+                         nonlocal prefix_frames
+                         prefix = packet.get('rgb')
+                         if prefix is None or len(prefix) == 0 or self.rank != 0:
+@@ -2915,7 +2966,9 @@
+                         metrics.add_timing(
+                             'early_vae_prefix', float(packet.get('decode_ms') or 0),
+                         )
+-
++                        _fyp_decode_mark(_fyp_trace, 'prefix_callback_end')
++
++                    _fyp_decode_mark(_fyp_trace, 'exchange_start')
+                     response = self._pipeline_vae_exchange({
+                         'op': 'decode',
+                         # New runs (including avatar uploads) own a fresh colour reference.
+@@ -2934,6 +2987,7 @@
+                             int(stage.latent_count) if drop_frames >= 9 else 0
+                         ),
+                     }, on_prefix=_emit_prefix)
++                    _fyp_decode_mark(_fyp_trace, 'final_response_received')
+                     metrics.metadata['background_color_lock'] = {
+                         'enabled': response.get('background_reference_id') is not None,
+                         'reference_id': response.get('background_reference_id'),
+@@ -3040,6 +3094,7 @@
+                         'device_to_host_chunk',
+                         (time.perf_counter() - d2h_started) * 1000,
+                     )
++                _fyp_decode_mark(_fyp_trace, 'response_and_first_frame_processing_done')
+                 if os.environ.get(
+                     'LIVEACT_E2E_EXPORT_RGB_CHUNKS', '0'
+                 ) == '1':
+@@ -3079,6 +3134,7 @@
+                             sort_keys=True,
+                         )
+                     os.replace(metadata_partial, metadata_path)
++                _fyp_decode_mark(_fyp_trace, 'rgb_dump_done_or_disabled')
+                 rest_origin = int(stage.output_frames.start) + prefix_frames
+                 if int(rgb.shape[0]) > 0:
+                     trace_source_timing(
+@@ -3087,12 +3143,16 @@
+                         last_index=rest_origin + int(rgb.shape[0]) - 1,
+                         fps=fps, frame_part='remainder' if prefix_frames else 'whole',
+                     )
++                    _fyp_decode_mark(_fyp_trace, 'remainder_publish_start')
+                     self._publish_frames(
+                         run_id, rgb, stage, fps, first_frame_index=rest_origin,
+                         stage_index=stage_index,
+                     )
++                    _fyp_decode_mark(_fyp_trace, 'remainder_publish_returned')
+                     write_video(hls_process, rgb)
++                    _fyp_decode_mark(_fyp_trace, 'hls_write_done_or_disabled')
+                     write_video(save_process, rgb)
++                    _fyp_decode_mark(_fyp_trace, 'archive_write_done_or_disabled')
+                 emitted_at = time.perf_counter()
+                 if int(rgb.shape[0]) > 0:
+                     remember_frame(shot_frames, stage_index, rgb[-1].clone())
+@@ -3231,6 +3291,8 @@
+                         muxed_hls=hls_with_audio,
+                     )
+                     hls_announced = True
++
++                _fyp_decode_mark(_fyp_trace, 'task_body_end')
+ 
+             stage_indices = range(stage_count) if not streaming_audio else range(4096)
+             if streaming_audio and flexible_plan:
+@@ -4347,6 +4409,8 @@
+                     decode_input, drop_frames = decode_history.decode_input(
+                         stage, latent_for_decode, torch.concat
+                     )
++                    _fyp_trace = _fyp_decode_trace(run_id, getattr(rewind_controller, 'generation', None), stage_index, stage, self.stream_step0, stream_archive)
++                    _fyp_decode_mark(_fyp_trace, 'submitted_before_original_gate_set')
+                     # Keep the step-0 producer off the decode device while the
+                     # decoder owns it.
+                     if self.stream_step0 is not None:
+@@ -4362,11 +4426,13 @@
+                         static['cond_image'],
+                         service_started,
+                         early_step0_ms if self.stream_step0 is not None else None,
++                        _fyp_trace=_fyp_trace,
+                     )
+                     if self.stream_step0 is not None:
+                         future.add_done_callback(
+                             lambda _future: self.stream_step0.decode_busy.clear()
+                         )
++                    future.add_done_callback(lambda _future, _trace=_fyp_trace: _fyp_decode_finish(_future, _trace))
+                     decode_futures.append(future)
+                     # Main-model scratch capture is serialized here between
+                     # forwards, while the independent decoder can emit this

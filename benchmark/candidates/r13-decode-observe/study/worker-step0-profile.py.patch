@@ -1,0 +1,11 @@
+--- AV/worker-step0-profile.py
++++ probe/worker-step0-profile.py
+@@ -412,7 +412,7 @@
+                     torch.cuda.synchronize(self.device)
+                     _fyp_model_done = time.perf_counter()
+                     elapsed = (_fyp_model_done - started) * 1000
+-                    print('[FypProducerPhase] ' + json.dumps(dict(index=index,frames=stage.frame_count,device=str(self.device),journal_capture_ms=(_fyp_capture_done-started)*1000,configure_enqueue_ms=(_fyp_config_done-_fyp_capture_done)*1000,decoder_gate_wait_ms=(_fyp_gate_done-_fyp_config_done)*1000,model_and_existing_sync_ms=(_fyp_model_done-_fyp_gate_done)*1000,total_ms=elapsed)),flush=True)
++                    print('[FypProducerPhase] ' + json.dumps(dict(index=index,frames=stage.frame_count,device=str(self.device),journal_capture_ms=(_fyp_capture_done-started)*1000,configure_enqueue_ms=(_fyp_config_done-_fyp_capture_done)*1000,decoder_gate_wait_ms=(_fyp_gate_done-_fyp_config_done)*1000,model_and_existing_sync_ms=(_fyp_model_done-_fyp_gate_done)*1000,total_ms=elapsed,**(dict(pid=os.getpid(),producer_id=id(self),producer_thread=threading.get_ident(),gate_start_perf=_fyp_config_done,gate_end_perf=_fyp_gate_done) if os.environ.get('LIVEACT_DECODE_PHASE_TRACE','0')=='1' else {}))),flush=True)
+                     prediction_cpu = prediction.detach().cpu()
+                     self.stages_done += 1
+                     self.compute_ms.append(elapsed)

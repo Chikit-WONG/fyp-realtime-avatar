@@ -1,0 +1,77 @@
+{
+  "purpose": "Diagnose decode/output gating before any scheduling optimization; qualify pixel layout separately.",
+  "source_reference": {
+    "repository": "https://github.com/Kumoris/SoulX-LiveAct_CuDNN",
+    "commit": "22732d0cd963ad7f8d986eba43712cbd877d80d5",
+    "applied_ideas": [
+      "Separate VAE work from output draining, preserving bounded in-flight ownership.",
+      "Move layout formation only; retain this deployed source's FP32 arithmetic.",
+      "Alternate paired fixed-PCM comparisons and verify effective switches."
+    ]
+  },
+  "state": "LOCAL_CPU_PREPARATION_COMPLETE_GPU_UNQUALIFIED_UNSUBMITTED",
+  "dependency": {
+    "job": "806963",
+    "must_finish": [
+      "Terminal state and actual GPU release",
+      "Monitor single settlement and export SHA verified",
+      "Complete 806963 anonymous visual-first and scoped evidence review"
+    ],
+    "pending_policy": "Keep the existing sole job/monitor. Never use Slurm estimated start as a wake or restart trigger."
+  },
+  "stages": [
+    {
+      "id": "diagnostic",
+      "change": "Only opt-in host phase traces; original gate set/clear, 5 ms polling, decoder executor and waits unchanged.",
+      "gate_to_schedule": "After dependency review, choose the documented baseline, bind source/runtime/environment hashes, complete a NEW isolated candidate's CPU/HTTP/WebRTC/entry/model-integrity qualification, then budget guard and freeze. Current study is not submission-qualified.",
+      "required_observations": [
+        "Actual archive flag and source SHA on node",
+        "Host queue, latent host copy, exchange, prefix callback, final response, publish enqueue, archive writes, task end and callback",
+        "Raw LF/byte offsets plus pid/producer identity and monotonic host interval",
+        "Trace run and worker generation retained; absent source generation remains unknown",
+        "Both owner completion, exact KV scales, rewind barriers, original errors and process reaping",
+        "Keep diagnostic runs separate from uninstrumented performance runs; quantify instrumentation effect before any speed claim"
+      ],
+      "decision": "A measured post-response interval can motivate a separate bounded ownership candidate. Host overlap does not prove avoidable GPU idle time or explain a browser stall."
+    },
+    {
+      "id": "pixel_layout",
+      "change": "Only permute(...).contiguous().float() in actual pipeline_vae_worker._finish_videos; original FP32 operation/rounding order retained.",
+      "cpu_result": "11 exact cases including all 65,280 finite BF16 values and 1/8/16 frames at 352x608. No consistent CPU speed improvement. Inline BF16 fallback checked separately and remains unmodified.",
+      "gpu_gate": "Require exact output bytes for actual VAE + colour lock + SR on allocated H100, effective path/SHA proof, and measured allocated/reserved/driver memory. No tolerance relaxation.",
+      "memory": "Extra explicit BF16 layout temporary is 20,545,536 bytes for 16 frames at 352x608; actual GPU peak remains unmeasured.",
+      "comparison": "Single factor only; fixed PCM hashes, prompt, seed, same model/KV/scale/config. Eight complete paired repetitions in a persistent worker, alternating AB/BA, balanced first order, separate per-arm warmup. Record every attempted pair and report failed/incomplete pairs separately; no selective replacement. Verify actual switch/path and outputs for each arm.",
+      "end_to_end": "Retain each version's warmup + 3 formal + early/late calls. Preserve full real-time waits and both voices, fourth ordinary answer and 15 s tail. These live calls are distinct from fixed-PCM backend pairs; strict fixture completion and exact browser/native mapping remain required.",
+      "decision": "CPU equality is not CUDA equality or a speed result. Reject on byte mismatch, memory-limit breach or unstable/regressed full-call outcome. If absent evidence, keep unverified."
+    }
+  ],
+  "invariants": [
+    "No early release on prefix receipt or host DiT return; no new gate-release implementation in this study.",
+    "Any future gate change must prove all in-flight decodes, device owner, shared buffers, queued tasks, rewind/stop cleanup and failures remain safe. Original limits and synchronization are binding.",
+    "Original native/presented/owner/run/scene checks, reserve/ordinary PCM/short flush/natural tail, action durations, VAD/model/thresholds unchanged.",
+    "FP8 KV exact scales; host-register true/8; 2-latent segments; 8 GiB pool,32 GiB combined,16 GiB per GPU history,10 GiB driver free,128 frames/32 entries unchanged.",
+    "GPU2/GPU4 read-only; all old versions, frozen packages, models and Conda retained.",
+    "Use new independent qualification and guarded operators for a future experiment; never mutate 806963's payload/control queue.",
+    "Full-call gaps >=250 ms, source advances >=500 ms, independent generations, unknown frames and terminal callback absence retained. No interpolation or emitted=presented claims."
+  ],
+  "budget": {
+    "currency": "CNY",
+    "ceiling": "500.000000",
+    "settled": "368.652675",
+    "all_existing_reserved": "54.000000",
+    "current_worst_case": "422.652675",
+    "study_new_reserved": "0.000000",
+    "study_new_GPU_spent": "0.000000",
+    "future_single_job_maximum": "14.400000",
+    "conservative_worst_case_if_one_extra_reservation_added": "437.052675",
+    "reservation_created": false,
+    "policy": "Re-read live ledger at submission. Sequential normal 3 H100, max 120 min, 7140 s soft / 7200 s hard, autonomous cleanup; no renewal. Never exceed cap."
+  },
+  "acceptance_claims": {
+    "GPU_qualified": false,
+    "GPU_submitted": false,
+    "GPU_performance_proven": false,
+    "r13_accepted": false,
+    "explanation_for_47_802_second_stall_proven": false
+  }
+}

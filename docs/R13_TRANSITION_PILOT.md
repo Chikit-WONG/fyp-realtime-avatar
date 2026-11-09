@@ -633,3 +633,6 @@ Initial local fixture errors and logs remain; only the test harness changed. Ind
 ## 806963
 
 [AU/AV806963: inventory mechanism observed, continuity still unaccepted](R13_IDLE_INVENTORY_806963.md)
+
+
+Next independent diagnostic: [814404 AV/AW decode phases](R13_DECODE_OBSERVE.md). CPU admission passed; GPU results are pending. 806963 remains unaccepted.
