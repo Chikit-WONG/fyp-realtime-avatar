@@ -668,3 +668,6 @@ Next independent observation: [818315 AY/AZ colour phases and strict scope](R13_
 
 
 Current voice request: [819398 originals and S1 feedback](R13_VOICE_REFERENCE_RESULTS.md). Settled at 0.472 CNY; the user prefers S1 for the hands-in-front female image, with announcer-like delivery and unsteady/buzzy opening still to improve. Registration and complete avatar validation remain pending.
+
+
+Current voice request: [S1 female delivery and opening-stability comparison, job 819892](R13_VOICE_REFINEMENT.md). Full independent CPU qualification passed, maximum 2.40 CNY; original S1 is retained and real voice improvement plus the requested female-avatar demo remain unverified.

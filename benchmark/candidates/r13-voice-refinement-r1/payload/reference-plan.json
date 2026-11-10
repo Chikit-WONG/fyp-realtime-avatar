@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "phase": "references",
+  "attempts": [
+    {
+      "id": "baseline-cold",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "baseline-repeat",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "chat-a-1001",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman speaking Mandarin to one friend nearby, an understated everyday speaking voice, light natural pauses and relaxed conversational intonation)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "chat-a-1002",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman speaking Mandarin to one friend nearby, an understated everyday speaking voice, light natural pauses and relaxed conversational intonation)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    },
+    {
+      "id": "chat-b-1001",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman having an informal Mandarin conversation, calm and casual delivery, gentle varied intonation and ordinary speaking volume)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "chat-b-1002",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman having an informal Mandarin conversation, calm and casual delivery, gentle varied intonation and ordinary speaking volume)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    }
+  ],
+  "old_S1_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+  "feedback_sha256": "bf8fef22fba5a4ebc77acffac525a9bdf9ac5c9b3724900a24b63aff36b9d755",
+  "comparison_plan_sha256": "33243b1ba52145f7d5666e5cd67667c487b61fe651596663f56e9fd89ba2e4e2",
+  "registration_allowed": false,
+  "avatar_allowed": false,
+  "no_automatic_retries": true,
+  "no_audio_transforms": true
+}

@@ -668,3 +668,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 当前声音需求：[819398六段原声与S1反馈](R13_VOICE_REFERENCE_RESULTS.zh-CN.md)。已结算0.472元；用户选S1为女声方向，播音腔及开头不稳/磁音感待改善，后续使用双手放身前的女性原图。尚未登记或完成完整数字人验收。
+
+
+当前声音需求：[S1女声自然语气与开头稳定性对照，作业819892](R13_VOICE_REFINEMENT.zh-CN.md)。独立完整CPU资格通过，最多2.40元；保留原S1，实际声音改善与完整双手身前女性demo待核。

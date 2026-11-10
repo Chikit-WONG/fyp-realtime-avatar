@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "state": "OFFLINE_SOURCE_BOUND_PREPARATION_ONLY",
+  "source_model_card": "https://huggingface.co/openbmb/VoxCPM2",
+  "bound_adapter": "design-source-read/12-voxcpm2.py",
+  "bound_talker": "design-source-read/09-voxcpm2_talker.py",
+  "reference_requests": [
+    {
+      "profile_intent": "female",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "profile_intent": "female",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    },
+    {
+      "profile_intent": "female",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1003
+      }
+    },
+    {
+      "profile_intent": "male",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult man, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "profile_intent": "male",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult man, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    },
+    {
+      "profile_intent": "male",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult man, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1003
+      }
+    }
+  ],
+  "audition_texts": [
+    "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+    "你想先喝杯水，还是先聊聊今天的安排？",
+    "明天下午三点半开会，预算是二百三十八元五角，记得提前十分钟到。",
+    "今天辛苦了。没做好也没关系，我们休息一下，再一起想办法。",
+    "做好小组项目，可以先确定目标，再把任务分给合适的人，最后定期一起检查进度，遇到问题及时沟通。"
+  ],
+  "new_reference_audio": 0,
+  "new_generated_auditions": 0,
+  "full_service_qualified": false,
+  "GPU_submitted": false,
+  "new_reservations": 0,
+  "actual_voice_gender_verified": false,
+  "scope": "Novel designed synthetic references, not imitation of a real identity. Only offline reference generation uses a description; registered-voice auditions and all live conversation keep plain text. Preserve all six attempts, do not count intended profile or seeds as heard speech. Do not run until new independent source/service/CPU qualification and real budget guard.",
+  "required_evidence": [
+    "strict live job/node/step and owned GPU admission",
+    "actual source/model/configuration/sampling and service-ready",
+    "all reference requests and original output SHA, failures retained",
+    "audible correct transcript without spoken description, clipping or truncated end",
+    "registration through unchanged authorized flow into independent cache and ready assets",
+    "five plain same-text auditions per selected candidate and current voice, same backend configuration",
+    "user listens before preferred voice is chosen",
+    "complete ongoing p11/p12 action interruption, old-task stop, new-task completion and recovery/tail"
+  ],
+  "production_or_frozen_changed": false,
+  "epoch": 1794305025.7786689
+}

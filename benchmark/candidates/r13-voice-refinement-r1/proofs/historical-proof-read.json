@@ -1,0 +1,2007 @@
+{
+  "historical_only": true,
+  "rows": [
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261107-125500-r1\\verification.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261109-decode-r1\\preparation.json",
+      "values": {
+        "job": {
+          "job": "814404",
+          "reservation": "r-f5d0ed5ff8314f398fbcf92b05a1db59",
+          "payload_sha256": "f18d20e711335eed0ac8aeb3a1463744bdae55c3d3bb2f02fd8cc31f7ad5d756"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\816064-verdict.json",
+      "values": {
+        "job": "816064",
+        "accepted": false,
+        "review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\after-metadata.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\publication-byte-proof.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\publication-complete.json",
+      "values": {
+        "state": "complete",
+        "job": "816064",
+        "commit": "8739591be1ffa1c4e321a1b1592e656936fb47ad",
+        "remote_head": "8739591be1ffa1c4e321a1b1592e656936fb47ad"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\study-continuation.json",
+      "values": {
+        "state": "LOCAL_SOURCE_AUDIT_COMPLETE_DESIGN_REQUIRED",
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\terminal.json",
+      "values": {
+        "status": {
+          "job": "816064",
+          "scheduler": null,
+          "queue": "",
+          "accounting": [
+            "816064",
+            "COMPLETED",
+            "3420",
+            "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+            "2026-11-10T06:26:16",
+            "2026-11-10T07:23:16",
+            "ACD1-25"
+          ],
+          "active_arm": "window",
+          "arms": {
+            "window": {
+              "gpu-identity.json": {
+                "passed": true,
+                "job_id": "816064",
+                "original_mask": "0,1,2",
+                "devices": [
+                  {
+                    "ordinal": 0,
+                    "uuid": "GPU-8c2665a5-301c-4892-6a14-a341afba2125",
+                    "name": "NVIDIA H100 80GB HBM3",
+                    "pci": "0000:2A:00.0",
+                    "total_bytes": 85009367040,
+                    "compute_capability": [
+                      9,
+                      0
+                    ],
+                    "nvml": {
+                      "index": "0",
+                      "driver": "610.43.02",
+                      "mig": "Disabled",
+                      "used_mib": "0"
+                    }
+                  },
+                  {
+                    "ordinal": 1,
+                    "uuid": "GPU-5fa7802a-5f1e-a664-727b-ee039f009b55",
+                    "name": "NVIDIA H100 80GB HBM3",
+                    "pci": "0000:3A:00.0",
+                    "total_bytes": 85009367040,
+                    "compute_capability": [
+                      9,
+                      0
+                    ],
+                    "nvml": {
+                      "index": "1",
+                      "driver": "610.43.02",
+                      "mig": "Disabled",
+                      "used_mib": "0"
+                    }
+                  },
+                  {
+                    "ordinal": 2,
+                    "uuid": "GPU-bcea0937-18ff-8600-5cf4-41c6cb2f8a57",
+                    "name": "NVIDIA H100 80GB HBM3",
+                    "pci": "0000:5D:00.0",
+                    "total_bytes": 85009367040,
+                    "compute_capability": [
+                      9,
+                      0
+                    ],
+                    "nvml": {
+                      "index": "2",
+                      "driver": "610.43.02",
+                      "mig": "Disabled",
+                      "used_mib": "0"
+                    }
+                  }
+                ],
+                "ordered_indices": [
+                  "0",
+                  "1",
+                  "2"
+                ],
+                "renderer_mask_verified": true,
+                "backend_mask_verified": true
+              },
+              "network-plan.json": {
+                "ports": {
+                  "engine": 28005,
+                  "liveact": 26157,
+                  "llm": 12865,
+                  "voxcpm-tts": 10575,
+                  "voxcpm-omni": 50119,
+                  "turn": 56389
+                },
+                "relay_min": 58816,
+                "relay_max": 58835,
+                "local_browser_ports": {
+                  "engine": 18580,
+                  "turn": 18578
+                },
+                "socket_reservations_held_until_child_launch": true,
+                "job": "816064"
+              },
+              "service-ready.json": null,
+              "processes-reaped.json": {
+                "all_reaped": true,
+                "children": {
+                  "engine": {
+                    "pid": 366572,
+                    "exit": -15
+                  },
+                  "liveact": {
+                    "pid": 3891198,
+                    "exit": -15
+                  },
+                  "voxcpm-tts": {
+                    "pid": 1320057,
+                    "exit": -15
+                  },
+                  "voxcpm-omni": {
+                    "pid": 1234173,
+                    "exit": -9
+                  },
+                  "llm": {
+                    "pid": 1075213,
+                    "exit": 0
+                  },
+                  "turn": {
+                    "pid": 1075212,
+                    "exit": -15
+                  }
+                },
+                "epoch": 1794266595.4048016
+              },
+              "controller-end-reason.json": {
+                "type": "Completed",
+                "epoch": 1794266595.4100978
+              }
+            }
+          },
+          "evidence": {
+            "gpu-identity.json": {
+              "passed": true,
+              "job_id": "816064",
+              "original_mask": "0,1,2",
+              "devices": [
+                {
+                  "ordinal": 0,
+                  "uuid": "GPU-8c2665a5-301c-4892-6a14-a341afba2125",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:2A:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "0",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0"
+                  }
+                },
+                {
+                  "ordinal": 1,
+                  "uuid": "GPU-5fa7802a-5f1e-a664-727b-ee039f009b55",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:3A:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "1",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0"
+                  }
+                },
+                {
+                  "ordinal": 2,
+                  "uuid": "GPU-bcea0937-18ff-8600-5cf4-41c6cb2f8a57",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:5D:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "2",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0"
+                  }
+                }
+              ],
+              "ordered_indices": [
+                "0",
+                "1",
+                "2"
+              ],
+              "renderer_mask_verified": true,
+              "backend_mask_verified": true
+            },
+            "network-plan.json": {
+              "ports": {
+                "engine": 28005,
+                "liveact": 26157,
+                "llm": 12865,
+                "voxcpm-tts": 10575,
+                "voxcpm-omni": 50119,
+                "turn": 56389
+              },
+              "relay_min": 58816,
+              "relay_max": 58835,
+              "local_browser_ports": {
+                "engine": 18580,
+                "turn": 18578
+              },
+              "socket_reservations_held_until_child_launch": true,
+              "job": "816064"
+            },
+            "service-ready.json": null,
+            "processes-reaped.json": {
+              "all_reaped": true,
+              "children": {
+                "engine": {
+                  "pid": 366572,
+                  "exit": -15
+                },
+                "liveact": {
+                  "pid": 3891198,
+                  "exit": -15
+                },
+                "voxcpm-tts": {
+                  "pid": 1320057,
+                  "exit": -15
+                },
+                "voxcpm-omni": {
+                  "pid": 1234173,
+                  "exit": -9
+                },
+                "llm": {
+                  "pid": 1075213,
+                  "exit": 0
+                },
+                "turn": {
+                  "pid": 1075212,
+                  "exit": -15
+                }
+              },
+              "epoch": 1794266595.4048016
+            },
+            "controller-end-reason.json": {
+              "type": "Completed",
+              "epoch": 1794266595.4100978
+            }
+          },
+          "log_tails": {
+            "slurm-816064.err": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\n",
+            "llm.log": "etions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6922 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6932 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6938 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:15 [loggers.py:310] Engine 000: Avg prompt throughput: 65.3 tokens/s, Avg generation throughput: 8.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.6%\n(APIServer pid=1075605) INFO:     127.0.0.1:6954 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6966 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7114 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7118 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7138 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:25 [loggers.py:310] Engine 000: Avg prompt throughput: 42.1 tokens/s, Avg generation throughput: 13.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO:     127.0.0.1:7158 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7162 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:35 [loggers.py:310] Engine 000: Avg prompt throughput: 52.0 tokens/s, Avg generation throughput: 4.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO 11-10 07:22:45 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO:     127.0.0.1:7348 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7362 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7368 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:55 [loggers.py:310] Engine 000: Avg prompt throughput: 40.0 tokens/s, Avg generation throughput: 6.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.9%\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1329] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1465] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1496] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1342] [shutdown] EngineCore: exiting busy loop\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:114] [shutdown] API server: shutdown triggered\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:130] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:689] [shutdown] MPClient: start timeout=0s\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:691] [shutdown] MPClient: stopping engine manager\n(APIServer pid=1075605) INFO 11-10 07:23:03 [utils.py:615] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=1075605) WARNING 11-10 07:23:03 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=1075605) WARNING 11-10 07:23:03 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 1156097\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:693] [shutdown] MPClient: engine manager stopped\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:694] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:696] [shutdown] MPClient: complete\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] AsyncLLM output_handler failed.\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] Traceback (most recent call last):\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/async_llm.py\", line 690, in output_handler\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]     outputs = await engine_core.get_output_async()\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/core_client.py\", line 1104, in get_output_async\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]     raise self._format_exception(outputs) from None\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:139] [shutdown] API server: engine client stopped\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:142] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:163] [shutdown] API server: shutting down FastAPI HTTP server\n(APIServer pid=1075605) INFO:     Shutting down\n(APIServer pid=1075605) INFO:     Waiting for application shutdown.\n(APIServer pid=1075605) INFO:     Application shutdown complete.\n/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+            "voxcpm-omni.log": "925] | Field            |   Value |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] +------------------+---------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] | e2e_total_ms     | 476.022 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] | e2e_total_tokens |      85 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] +------------------+---------+\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:966] [OmniTiming] req=speech-8dd2e71525e7d186-bfc89a1a total=0.48s preprocess=0.00s engine=0.48s stages=[0:0.47s]\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] \r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] [StageRequestStats [request_id=speech-8dd2e71525e7d186-bfc89a1a]]\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | Field                           |             0 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_duration_s                |         4.960 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_generated_frames          |       238,080 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_sample_rate               |        48,000 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | batch_id                        |            84 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | batch_size                      |             1 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | inter_output_latencies_ms       | 13.445 (n=30) |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | inter_output_latency_ms         |        13.445 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | num_tokens_in                   |            54 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | num_tokens_out                  |            31 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | output_unit_count               |         7,680 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | output_unit_type                |         audio |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | serving_time_to_first_output_ms |        81.548 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | stage_gen_time_ms               |       473.847 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_itl_ms                     |        13.420 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_itls_ms                    | 13.420 (n=30) |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_tpot_ms                    |        13.420 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_ttft_ms                    |        81.378 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [serving_speech.py:1751] [SpeechE2E] request_id=speech-8dd2e71525e7d186 stream=true status=ok total_ms=553.53 first_chunk_ms=124.23\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:129] [shutdown] API server: shutdown triggered\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_base.py:771] [AsyncOmni] Shutting down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [orchestrator.py:524] [Orchestrator] Received shutdown signal\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:744] [shutdown] MPClient: start timeout=default\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:746] [shutdown] MPClient: stopping engine manager\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [utils.py:632] [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:748] [shutdown] MPClient: engine manager stopped\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:749] [shutdown] MPClient: cleaning up background resources\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:751] [shutdown] MPClient: complete\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:154] [shutdown] API server: engine client stopped\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Shutting down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Waiting for application shutdown.\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Application shutdown complete.\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_base.py:771] [AsyncOmni] Shutting down\n",
+            "voxcpm-tts.log": ".0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:20:52,413 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '最后就是按时交进度，别临到最后才开始赶。': first_pcm=71ms total=316ms\n2026-11-10 07:20:56,898 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:20:56,902 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:20:57,119 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '好，这就放下来。': first_pcm=72ms total=216ms\n2026-11-10 07:21:00,274 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:00,279 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:00,429 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '要是赶时间的话，': first_pcm=82ms total=150ms\n2026-11-10 07:21:00,878 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:00,882 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:01,177 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '来个热乎的包子或者饭团挺方便的。': first_pcm=72ms total=295ms\n2026-11-10 07:21:27,765 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:27,774 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50688 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:28,117 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让电脑或者机器变得聪明点，': first_pcm=119ms total=343ms\n2026-11-10 07:21:28,404 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:28,409 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50688 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:28,770 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '能像人一样去处理事情。': first_pcm=86ms total=361ms\n2026-11-10 07:21:45,769 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:45,777 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50894 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:46,084 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让机器像人一样去思考和解决问题，': first_pcm=114ms total=307ms\n2026-11-10 07:21:46,365 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:46,370 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50894 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:46,639 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '不过它学得比人快多了。': first_pcm=75ms total=269ms\n2026-11-10 07:22:17,211 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:17,222 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:17,612 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '别最后全压在一个人身上。': first_pcm=115ms total=389ms\n2026-11-10 07:22:17,618 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:17,625 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:18,054 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '其次大家沟通得勤快点，有事直接说，别憋着。': first_pcm=70ms total=427ms\n2026-11-10 07:22:18,059 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:18,069 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:18,507 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '最后进度得盯着，别等到最后一天才发现还没做完。': first_pcm=70ms total=438ms\n2026-11-10 07:22:23,822 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:23,828 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51358 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:24,057 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '好，手放下来了。': first_pcm=73ms total=229ms\n2026-11-10 07:22:27,231 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:27,237 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51358 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:27,582 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '要是想省事的话，来个热腾腾的包子加豆浆就行。': first_pcm=76ms total=345ms\n2026-11-10 07:22:52,861 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:52,872 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51602 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:53,420 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让机器模拟人的思维，去处理那些本来得靠脑子干的活儿。': first_pcm=116ms total=547ms\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [1320181]\n",
+            "warmup.log": "models ok: llm (51.9G under /data/models)\nmodels ok: tts (4.6G under /data/models)\nmodels ok: engine (5.0G under /data/models)\nmodels ok: hindi (2.1G under /data/models)\nmodels ok: liveact (55.0G under /data/models)\nvLLM warmup done in 0.3s\n"
+          }
+        },
+        "binding": {
+          "job": "816064",
+          "reservation": "r-c495063e92054bed80c25b57621f77eb",
+          "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\update-receipt.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-results-r1\\update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-local-r1\\local-observer-complete.json",
+      "values": {
+        "state": "LOCAL_OBSERVER_R2_CHECKED_DEPLOYMENT_REQUIRED",
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-local-r1\\update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-submit-r1\\request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\deployment\\r13-host-step-observe-20261110-r1\\heartbeat-20261110-045848.json",
+      "values": {
+        "status": {
+          "job": "817515",
+          "state": "COMPLETED",
+          "reason": "None",
+          "start": "2026-11-10T12:01:48",
+          "queue": "",
+          "accounting": [
+            "817515",
+            "COMPLETED",
+            "3568",
+            "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+            "2026-11-10T12:01:48",
+            "2026-11-10T13:01:16",
+            "ACD1-22"
+          ],
+          "active_arm": "window",
+          "arms": {
+            "window": {
+              "processes-reaped.json": {
+                "all_reaped": true,
+                "children": {
+                  "engine": {
+                    "pid": 4084089,
+                    "exit": -15
+                  },
+                  "liveact": {
+                    "pid": 4000147,
+                    "exit": -15
+                  },
+                  "voxcpm-tts": {
+                    "pid": 3067113,
+                    "exit": -15
+                  },
+                  "voxcpm-omni": {
+                    "pid": 2666608,
+                    "exit": -9
+                  },
+                  "llm": {
+                    "pid": 2579001,
+                    "exit": 0
+                  },
+                  "turn": {
+                    "pid": 2578999,
+                    "exit": -15
+                  }
+                },
+                "epoch": 1794286875.2449307
+              },
+              "controller-end-reason.json": {
+                "type": "Completed",
+                "epoch": 1794286875.2508824
+              }
+            }
+          }
+        },
+        "review_complete": false
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\deployment\\r13-host-step-observe-20261110-r1\\monitor-current.json",
+      "values": {
+        "stage": "export_ready_for_review",
+        "binding": {
+          "job": "817515",
+          "reservation": "r-9a4204828678423793b46594f3a0df55",
+          "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\browser-process-exit-check.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\demo-browser-check.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\diagnostic-supplement.json",
+      "values": {
+        "job": "817515"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\latest-demo-selection.json",
+      "values": {
+        "job": "817515"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\player-browser-check.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\publication-byte-proof.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\publication-complete.json",
+      "values": {
+        "state": "complete",
+        "job": "817515",
+        "commit": "6a1f4479af92b33adb4e87e5e032ee8eab58fdab",
+        "remote_head": "6a1f4479af92b33adb4e87e5e032ee8eab58fdab"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\verdict.json",
+      "values": {
+        "job": "817515",
+        "accepted": false,
+        "review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\verified-export.json",
+      "values": {
+        "job": "817515"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\settlement.json",
+      "values": {
+        "status": {
+          "job": "817515",
+          "scheduler": {
+            "JobId": "817515",
+            "JobName": "fyp-r13-restart-latency",
+            "UserId": "ckwong627(13355)",
+            "GroupId": "formal(10034)",
+            "MCS_label": "N/A",
+            "Priority": "3877",
+            "Nice": "0",
+            "Account": "ckwong627",
+            "QOS": "formal-user",
+            "JobState": "COMPLETED",
+            "Reason": "None",
+            "Dependency": "(null)",
+            "Requeue": "0",
+            "Restarts": "0",
+            "BatchFlag": "1",
+            "Reboot": "0",
+            "ExitCode": "0:0",
+            "RunTime": "00:59:28",
+            "TimeLimit": "02:00:00",
+            "TimeMin": "N/A",
+            "SubmitTime": "2026-11-10T09:26:19",
+            "EligibleTime": "2026-11-10T09:27:27",
+            "AccrueTime": "2026-11-10T09:27:27",
+            "StartTime": "2026-11-10T12:01:48",
+            "EndTime": "2026-11-10T13:01:16",
+            "Deadline": "N/A",
+            "SuspendTime": "None",
+            "SecsPreSuspend": "0",
+            "LastSchedEval": "2026-11-10T12:01:48",
+            "Scheduler": "Backfill",
+            "Partition": "acd_u",
+            "Sid": "ACD-Login-1:529504",
+            "ReqNodeList": "(null)",
+            "ExcNodeList": "ACD1-[12-13,56,59]",
+            "NodeList": "ACD1-22",
+            "BatchHost": "ACD1-22",
+            "NumNodes": "1",
+            "NumCPUs": "24",
+            "NumTasks": "1",
+            "Task": "24",
+            "T": "0:0:*:*",
+            "ReqTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+            "AllocTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+            "Node": "*",
+            "C": "0:0:*:*",
+            "CoreSpec": "*",
+            "MinCPUsNode": "24",
+            "MinMemoryNode": "256G",
+            "MinTmpDiskNode": "0",
+            "Features": "(null)",
+            "DelayBoot": "00:00:00",
+            "OverSubscribe": "OK",
+            "Contiguous": "0",
+            "Licenses": "(null)",
+            "Network": "(null)",
+            "Command": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/interactive.sbatch",
+            "WorkDir": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1",
+            "Comment": "r-9a4204828678423793b46594f3a0df55:7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50",
+            "StdErr": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/logs/slurm-817515.err",
+            "StdIn": "/dev/null",
+            "StdOut": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/logs/slurm-817515.out",
+            "TresPerNode": "gres/gpu:3",
+            "TresPerTask": "cpu:24"
+          },
+          "queue": "",
+          "accounting": [
+            "817515",
+            "COMPLETED",
+            "3568",
+            "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+            "2026-11-10T12:01:48",
+            "2026-11-10T13:01:16",
+            "ACD1-22"
+          ],
+          "active_arm": "window",
+          "arms": {
+            "window": {
+              "gpu-identity.json": {
+                "passed": true,
+                "job_id": "817515",
+                "original_mask": "0,1,2",
+                "devices": [
+                  {
+                    "ordinal": 0,
+                    "uuid": "GPU-3d1b2d1f-aa6c-1d93-b4bf-5ce80fabf60b",
+                    "name": "NVIDIA H100 80GB HBM3",
+                    "pci": "0000:18:00.0",
+                    "total_bytes": 85009367040,
+                    "compute_capability": [
+                      9,
+                      0
+                    ],
+                    "nvml": {
+                      "index": "0",
+                      "driver": "610.43.02",
+                      "mig": "Disabled",
+                      "used_mib": "0"
+                    }
+                  },
+                  {
+                    "ordinal": 1,
+                    "uuid": "GPU-36ef692c-700d-32dc-6d64-146d3d53cb98",
+                    "name": "NVIDIA H100 80GB HBM3",
+                    "pci": "0000:2A:00.0",
+                    "total_bytes": 85009367040,
+                    "compute_capability": [
+                      9,
+                      0
+                    ],
+                    "nvml": {
+                      "index": "1",
+                      "driver": "610.43.02",
+                      "mig": "Disabled",
+                      "used_mib": "0"
+                    }
+                  },
+                  {
+                    "ordinal": 2,
+                    "uuid": "GPU-2cf1640a-d503-1d0c-6891-3ef1230863c9",
+                    "name": "NVIDIA H100 80GB HBM3",
+                    "pci": "0000:BA:00.0",
+                    "total_bytes": 85009367040,
+                    "compute_capability": [
+                      9,
+                      0
+                    ],
+                    "nvml": {
+                      "index": "2",
+                      "driver": "610.43.02",
+                      "mig": "Disabled",
+                      "used_mib": "0"
+                    }
+                  }
+                ],
+                "ordered_indices": [
+                  "0",
+                  "1",
+                  "2"
+                ],
+                "renderer_mask_verified": true,
+                "backend_mask_verified": true
+              },
+              "network-plan.json": {
+                "ports": {
+                  "engine": 22438,
+                  "liveact": 47203,
+                  "llm": 51347,
+                  "voxcpm-tts": 35623,
+                  "voxcpm-omni": 22187,
+                  "turn": 44707
+                },
+                "relay_min": 45792,
+                "relay_max": 45811,
+                "local_browser_ports": {
+                  "engine": 18580,
+                  "turn": 18578
+                },
+                "socket_reservations_held_until_child_launch": true,
+                "job": "817515"
+              },
+              "service-ready.json": null,
+              "processes-reaped.json": {
+                "all_reaped": true,
+                "children": {
+                  "engine": {
+                    "pid": 4084089,
+                    "exit": -15
+                  },
+                  "liveact": {
+                    "pid": 4000147,
+                    "exit": -15
+                  },
+                  "voxcpm-tts": {
+                    "pid": 3067113,
+                    "exit": -15
+                  },
+                  "voxcpm-omni": {
+                    "pid": 2666608,
+                    "exit": -9
+                  },
+                  "llm": {
+                    "pid": 2579001,
+                    "exit": 0
+                  },
+                  "turn": {
+                    "pid": 2578999,
+                    "exit": -15
+                  }
+                },
+                "epoch": 1794286875.2449307
+              },
+              "controller-end-reason.json": {
+                "type": "Completed",
+                "epoch": 1794286875.2508824
+              }
+            }
+          },
+          "evidence": {
+            "gpu-identity.json": {
+              "passed": true,
+              "job_id": "817515",
+              "original_mask": "0,1,2",
+              "devices": [
+                {
+                  "ordinal": 0,
+                  "uuid": "GPU-3d1b2d1f-aa6c-1d93-b4bf-5ce80fabf60b",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:18:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "0",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0"
+                  }
+                },
+                {
+                  "ordinal": 1,
+                  "uuid": "GPU-36ef692c-700d-32dc-6d64-146d3d53cb98",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:2A:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "1",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0"
+                  }
+                },
+                {
+                  "ordinal": 2,
+                  "uuid": "GPU-2cf1640a-d503-1d0c-6891-3ef1230863c9",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:BA:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "2",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0"
+                  }
+                }
+              ],
+              "ordered_indices": [
+                "0",
+                "1",
+                "2"
+              ],
+              "renderer_mask_verified": true,
+              "backend_mask_verified": true
+            },
+            "network-plan.json": {
+              "ports": {
+                "engine": 22438,
+                "liveact": 47203,
+                "llm": 51347,
+                "voxcpm-tts": 35623,
+                "voxcpm-omni": 22187,
+                "turn": 44707
+              },
+              "relay_min": 45792,
+              "relay_max": 45811,
+              "local_browser_ports": {
+                "engine": 18580,
+                "turn": 18578
+              },
+              "socket_reservations_held_until_child_launch": true,
+              "job": "817515"
+            },
+            "service-ready.json": null,
+            "processes-reaped.json": {
+              "all_reaped": true,
+              "children": {
+                "engine": {
+                  "pid": 4084089,
+                  "exit": -15
+                },
+                "liveact": {
+                  "pid": 4000147,
+                  "exit": -15
+                },
+                "voxcpm-tts": {
+                  "pid": 3067113,
+                  "exit": -15
+                },
+                "voxcpm-omni": {
+                  "pid": 2666608,
+                  "exit": -9
+                },
+                "llm": {
+                  "pid": 2579001,
+                  "exit": 0
+                },
+                "turn": {
+                  "pid": 2578999,
+                  "exit": -15
+                }
+              },
+              "epoch": 1794286875.2449307
+            },
+            "controller-end-reason.json": {
+              "type": "Completed",
+              "epoch": 1794286875.2508824
+            }
+          },
+          "log_tails": {
+            "slurm-817515.err": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\n",
+            "llm.log": "rate: 90.4%\n(APIServer pid=2579277) INFO:     127.0.0.1:44502 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44512 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO 11-10 13:00:04 [loggers.py:310] Engine 000: Avg prompt throughput: 11.3 tokens/s, Avg generation throughput: 3.4 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.4%\n(APIServer pid=2579277) INFO:     127.0.0.1:44532 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44546 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44562 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44698 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO 11-10 13:00:14 [loggers.py:310] Engine 000: Avg prompt throughput: 45.5 tokens/s, Avg generation throughput: 14.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.6%\n(APIServer pid=2579277) INFO:     127.0.0.1:44712 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44716 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44740 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44758 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44760 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO 11-10 13:00:24 [loggers.py:310] Engine 000: Avg prompt throughput: 55.7 tokens/s, Avg generation throughput: 9.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=2579277) INFO 11-10 13:00:34 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=2579277) INFO:     127.0.0.1:44962 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO:     127.0.0.1:44966 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=2579277) INFO 11-10 13:00:54 [loggers.py:310] Engine 000: Avg prompt throughput: 4.8 tokens/s, Avg generation throughput: 2.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.9%\n(EngineCore pid=2620734) INFO 11-10 13:01:02 [core.py:1329] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=2620734) INFO 11-10 13:01:02 [core.py:1465] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=2620734) INFO 11-10 13:01:02 [core.py:1496] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=2620734) INFO 11-10 13:01:02 [core.py:1342] [shutdown] EngineCore: exiting busy loop\n(APIServer pid=2579277) INFO 11-10 13:01:02 [launcher.py:114] [shutdown] API server: shutdown triggered\n(APIServer pid=2579277) INFO 11-10 13:01:02 [launcher.py:130] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=2579277) INFO 11-10 13:01:02 [core_client.py:689] [shutdown] MPClient: start timeout=0s\n(APIServer pid=2579277) INFO 11-10 13:01:02 [core_client.py:691] [shutdown] MPClient: stopping engine manager\n(APIServer pid=2579277) INFO 11-10 13:01:02 [utils.py:615] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=2579277) WARNING 11-10 13:01:02 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=2579277) WARNING 11-10 13:01:02 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 2620734\n(APIServer pid=2579277) INFO 11-10 13:01:02 [core_client.py:693] [shutdown] MPClient: engine manager stopped\n(APIServer pid=2579277) INFO 11-10 13:01:02 [core_client.py:694] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=2579277) INFO 11-10 13:01:02 [core_client.py:696] [shutdown] MPClient: complete\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744] AsyncLLM output_handler failed.\r\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744] Traceback (most recent call last):\r\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/async_llm.py\", line 690, in output_handler\r\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744]     outputs = await engine_core.get_output_async()\r\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/core_client.py\", line 1104, in get_output_async\r\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744]     raise self._format_exception(outputs) from None\r\n(APIServer pid=2579277) ERROR 11-10 13:01:02 [async_llm.py:744] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(APIServer pid=2579277) INFO 11-10 13:01:02 [launcher.py:139] [shutdown] API server: engine client stopped\n(APIServer pid=2579277) INFO 11-10 13:01:02 [launcher.py:142] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=2579277) INFO 11-10 13:01:02 [launcher.py:163] [shutdown] API server: shutting down FastAPI HTTP server\n(APIServer pid=2579277) INFO:     Shutting down\n(APIServer pid=2579277) INFO:     Waiting for application shutdown.\n(APIServer pid=2579277) INFO:     Application shutdown complete.\n/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+            "voxcpm-omni.log": "            |     Value |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:925] +------------------+-----------+\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:925] | e2e_total_ms     | 1,570.671 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:925] | e2e_total_tokens |        83 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:925] +------------------+-----------+\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:966] [OmniTiming] req=speech-a869764e089b8883-be91f134 total=1.57s preprocess=0.00s engine=1.57s stages=[0:1.57s]\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] \r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] [StageRequestStats [request_id=speech-a869764e089b8883-be91f134]]\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | Field                           |             0 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | audio_duration_s                |         5.120 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | audio_generated_frames          |       245,760 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | audio_sample_rate               |        48,000 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | batch_id                        |            86 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | batch_size                      |             1 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | inter_output_latencies_ms       | 11.059 (n=31) |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | inter_output_latency_ms         |        11.059 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | num_tokens_in                   |            51 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | num_tokens_out                  |            32 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | output_unit_count               |        15,360 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | output_unit_type                |         audio |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | serving_time_to_first_output_ms |     1,299.631 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | stage_gen_time_ms               |     1,569.560 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | vllm_itl_ms                     |        11.081 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | vllm_itls_ms                    | 11.081 (n=31) |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | vllm_tpot_ms                    |        11.081 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] | vllm_ttft_ms                    |     1,299.536 |\r\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [stats.py:1009] +---------------------------------+---------------+\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:00:50 [serving_speech.py:1751] [SpeechE2E] request_id=speech-a869764e089b8883 stream=true status=ok total_ms=1669.23 first_chunk_ms=1362.10\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [launcher.py:129] [shutdown] API server: shutdown triggered\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [omni_base.py:771] [AsyncOmni] Shutting down\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [orchestrator.py:524] [Orchestrator] Received shutdown signal\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [core_client.py:744] [shutdown] MPClient: start timeout=default\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [core_client.py:746] [shutdown] MPClient: stopping engine manager\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:02 [utils.py:632] [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [core_client.py:748] [shutdown] MPClient: engine manager stopped\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [core_client.py:749] [shutdown] MPClient: cleaning up background resources\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [core_client.py:751] [shutdown] MPClient: complete\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [launcher.py:154] [shutdown] API server: engine client stopped\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO:     Shutting down\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO:     Waiting for application shutdown.\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO:     Application shutdown complete.\n\u001b[0;36m(APIServer pid=2666803)\u001b[0;0m INFO 11-10 13:01:03 [omni_base.py:771] [AsyncOmni] Shutting down\n",
+            "voxcpm-tts.log": "-10 12:58:52,046 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:33468 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 12:58:52,303 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '吃完胃里暖和，还有劲儿干活。': first_pcm=70ms total=257ms\n2026-11-10 12:59:19,034 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 12:59:19,047 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:33760 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 12:59:19,340 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '就是让机器也变得像人一样，': first_pcm=71ms total=292ms\n2026-11-10 12:59:19,583 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 12:59:19,593 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:33760 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 12:59:19,962 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '能学东西、会思考，还能帮着解决问题。': first_pcm=68ms total=368ms\n2026-11-10 12:59:36,751 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 12:59:36,759 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:33966 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 12:59:37,085 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '就是让机器像人一样去思考和处理问题，': first_pcm=109ms total=325ms\n2026-11-10 12:59:37,391 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 12:59:37,395 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:33966 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 12:59:37,645 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '不过现在感觉它们学得比人还快。': first_pcm=70ms total=250ms\n2026-11-10 13:00:07,746 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:07,755 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34310 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:08,049 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '首先得把分工定死，': first_pcm=101ms total=293ms\n2026-11-10 13:00:08,053 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:08,057 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34310 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:08,302 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '别到时候谁都觉得是别人的事。': first_pcm=68ms total=245ms\n2026-11-10 13:00:08,308 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:08,312 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34310 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:08,750 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '然后大家沟通得勤快点，有问题赶紧说，别憋到最后才发现不对。': first_pcm=78ms total=437ms\n2026-11-10 13:00:08,753 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:08,758 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34310 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:09,076 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '最后就是按时交东西，别最后关头才开始赶进度。': first_pcm=67ms total=319ms\n2026-11-10 13:00:13,714 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:13,719 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34310 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:13,758 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 aborted: CancelledError\n2026-11-10 13:00:15,315 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:15,320 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34464 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:15,576 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '好，我放下来了。': first_pcm=71ms total=256ms\n2026-11-10 13:00:18,723 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:18,729 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34464 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:19,059 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '要是想省事，来份热腾腾的肠粉挺不错的。': first_pcm=73ms total=330ms\n2026-11-10 13:00:47,249 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:48,222 INFO httpx: HTTP Request: GET http://127.0.0.1:22187/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:48,222 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\n2026-11-10 13:00:48,234 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 aborted: CancelledError\n2026-11-10 13:00:48,428 INFO httpx: HTTP Request: POST http://127.0.0.1:22187/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:34732 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 13:00:50,026 INFO voxcpm_omni_proxy: tts spk=spk_19d5511080074c36 '其实就是让电脑模拟人的脑子，去学习和处理各种事儿。': first_pcm=1291ms total=1598ms\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [3067609]\n",
+            "warmup.log": "models ok: llm (51.9G under /data/models)\nmodels ok: tts (4.6G under /data/models)\nmodels ok: engine (5.0G under /data/models)\nmodels ok: hindi (2.1G under /data/models)\nmodels ok: liveact (55.0G under /data/models)\nvLLM warmup done in 0.3s\n"
+          }
+        },
+        "job": "817515"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-001-AX\\host-step-diagnostic-launch.json",
+      "values": {
+        "job": "817515"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-002-AY\\host-step-diagnostic-launch.json",
+      "values": {
+        "job": "817515"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\requested-settings.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\update-receipt.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-backend-observe-20261109-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "816064",
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-decode-observe-20261109-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "814404",
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-host-step-observe-20261110-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "817515",
+        "binding": {
+          "job": "817515",
+          "reservation": "r-9a4204828678423793b46594f3a0df55",
+          "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+        },
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-host-step-observe-20261110-r1\\latest-demo-request.json",
+      "values": {
+        "state": "reviewed_selected_ready_for_inline_final_response",
+        "job": "817515",
+        "review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-host-step-observe-20261110-r1\\results-complete-20261110-r1.json",
+      "values": {
+        "job": "817515",
+        "accepted": false,
+        "review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-idle-inventory-20261107-r1\\continuation.json",
+      "values": {
+        "binding": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-backend-study-20261110-r1\\continuation.json",
+      "values": {
+        "state": "LOCAL_PREPARATION_CONSUMED_BY_COMPLETED_817515",
+        "binding": {
+          "job": "817515",
+          "reservation": "r-9a4204828678423793b46594f3a0df55",
+          "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+        },
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-host-step-study-20261110-r1\\continuation.json",
+      "values": {
+        "state": "LOCAL_SOURCE_READ_RUNTIME_BINDING_REQUIRED",
+        "job": null,
+        "binding": null,
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-host-step-study-20261110-r1\\execution-plan.json",
+      "values": {
+        "job": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-reserve-exchange-study-20261109-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "816064",
+        "binding": {
+          "job": "816064",
+          "reservation": "r-c495063e92054bed80c25b57621f77eb",
+          "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7"
+        },
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\output\\r13-transition-20261031-r1\\continuation.json",
+      "values": {
+        "binding": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\output\\r13-transition-20261031-r1\\monitor-handoff.json",
+      "values": {
+        "binding": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\final-handoff-check.json",
+      "values": {
+        "state": "LOCAL_PROBES_CHECKED_INDEPENDENT_DEPLOYMENT_REQUIRED",
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\build-proof.json",
+      "values": {
+        "job": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\local-check-20261110-r2\\proof.json",
+      "values": {
+        "job": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\execution-plan.json",
+      "values": {
+        "state": "LOCAL_PROBES_CHECKED_INDEPENDENT_DEPLOYMENT_REQUIRED",
+        "job": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-observer-complete.json",
+      "values": {
+        "state": "LOCAL_PROBES_CHECKED_INDEPENDENT_DEPLOYMENT_REQUIRED",
+        "job": null,
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\receipt.json",
+      "values": {
+        "binding": {
+          "job": "817515",
+          "reservation": "r-9a4204828678423793b46594f3a0df55",
+          "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-submit-r1\\update-complete.json",
+      "values": {
+        "binding": {
+          "job": "818315",
+          "reservation": "r-499a0d07094348d9816416134bb68564",
+          "payload_sha256": "4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-submit-r1\\update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\host-step-event-correlation.json",
+      "values": {
+        "job": "818315"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\largest-stall-generation-proof.json",
+      "values": {
+        "job": "818315"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\player-browser-check.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\player-canvas-update-proof.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\publication-byte-proof.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\publication-complete.json",
+      "values": {
+        "state": "complete",
+        "job": "818315",
+        "commit": "1e49fa12bba3e1f16a1deaf6d610393ed3058a83",
+        "remote_head": "1e49fa12bba3e1f16a1deaf6d610393ed3058a83"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\result-publication-handoff.json",
+      "values": {
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\review-facts.json",
+      "values": {
+        "job": "818315",
+        "accepted": false
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\startup-failure-proof.json",
+      "values": {
+        "job": "818315"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\terminal-integrity.json",
+      "values": {
+        "status": {
+          "job": "818315",
+          "state": "FAILED",
+          "reason": "NonZeroExitCode",
+          "start": "2026-11-10T16:30:01",
+          "queue": "",
+          "accounting": [
+            "818315",
+            "FAILED",
+            "2483",
+            "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+            "2026-11-10T16:30:01",
+            "2026-11-10T17:11:24",
+            "ACD1-21"
+          ],
+          "active_arm": "window",
+          "arms": {
+            "window": {
+              "processes-reaped.json": {
+                "all_reaped": true,
+                "children": {
+                  "liveact": {
+                    "pid": 1994153,
+                    "exit": 1
+                  },
+                  "voxcpm-tts": {
+                    "pid": 1627303,
+                    "exit": -15
+                  },
+                  "voxcpm-omni": {
+                    "pid": 1558016,
+                    "exit": -9
+                  },
+                  "llm": {
+                    "pid": 1495905,
+                    "exit": 0
+                  },
+                  "turn": {
+                    "pid": 1495904,
+                    "exit": -15
+                  }
+                },
+                "epoch": 1794301883.5584626
+              },
+              "controller-end-reason.json": {
+                "type": "RuntimeError: ('liveact', 'exited', 1)",
+                "epoch": 1794301883.5641334
+              }
+            }
+          }
+        },
+        "binding": {
+          "job": "818315",
+          "reservation": "r-499a0d07094348d9816416134bb68564",
+          "payload_sha256": "4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\verdict.json",
+      "values": {
+        "state": "FAILED_REVIEWED_NOT_ACCEPTED",
+        "job": "818315",
+        "accepted": false,
+        "review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\voice-audition-probe-r1-checks.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\update-proof.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-runtime-r1\\automation-update-receipt.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-r2-submit-r1\\prepared-before-adapter-path-update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-r2-submit-r1\\update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-backend-observe-20261109-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "816064",
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-colour-observe-20261110-r1\\continuation.json",
+      "values": {
+        "state": "FAILED_REVIEWED_PRIVATELY_PUBLISHED",
+        "job": "818315",
+        "binding": {
+          "job": "818315",
+          "reservation": "r-499a0d07094348d9816416134bb68564",
+          "payload_sha256": "4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca"
+        },
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-decode-observe-20261109-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "814404",
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-host-step-observe-20261110-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "817515",
+        "binding": {
+          "job": "817515",
+          "reservation": "r-9a4204828678423793b46594f3a0df55",
+          "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+        },
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-idle-inventory-20261107-r1\\continuation.json",
+      "values": {
+        "binding": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-post-backend-study-20261110-r1\\continuation.json",
+      "values": {
+        "state": "LOCAL_PREPARATION_CONSUMED_BY_COMPLETED_817515",
+        "binding": {
+          "job": "817515",
+          "reservation": "r-9a4204828678423793b46594f3a0df55",
+          "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+        },
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-post-host-step-study-20261110-r1\\continuation.json",
+      "values": {
+        "state": "INDEPENDENT_DEPLOYMENT_SUBMITTED",
+        "job": "818315",
+        "binding": {
+          "job": "818315",
+          "reservation": "r-499a0d07094348d9816416134bb68564",
+          "payload_sha256": "4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca"
+        },
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-reserve-exchange-study-20261109-r1\\continuation.json",
+      "values": {
+        "state": "GPU_COMPLETE_REVIEW_PUBLISHED_NOT_ACCEPTED",
+        "job": "816064",
+        "binding": {
+          "job": "816064",
+          "reservation": "r-c495063e92054bed80c25b57621f77eb",
+          "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7"
+        },
+        "accepted": false,
+        "review_complete": true,
+        "new_reservations": 1
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-voice-audition-20261110-r1\\continuation.json",
+      "values": {
+        "state": "SBATCH_REJECTED_BEFORE_JOB_RESERVATION_ADOPTED_BY_R2",
+        "job": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-voice-audition-20261110-r2\\continuation.json",
+      "values": {
+        "state": "COMPLETED_TECHNICAL_REVIEWED_S1_REFINEMENT_PENDING",
+        "job": "819398",
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "review_complete": false,
+        "technical_review_complete": true,
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\deployment\\r13-voice-selection-study-20261110-r1\\continuation.json",
+      "values": {
+        "state": "FEMALE_S1_DIRECTION_REFINEMENT_PREPARED",
+        "job": null,
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\output\\r13-transition-20261031-r1\\continuation.json",
+      "values": {
+        "state": "NO_ACTIVE_GPU_FEMALE_REFERENCE_PREPARATION",
+        "binding": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\before-pending-clear\\output\\r13-transition-20261031-r1\\monitor-handoff.json",
+      "values": {
+        "state": "NO_ACTIVE_GPU_FEMALE_REFERENCE_PREPARATION",
+        "binding": null
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-host-step-observe-20261110-r1\\latest-demo-request.json",
+      "values": {
+        "state": "inline_delivered_previous_final_response",
+        "job": "817515",
+        "review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-audition-20261110-r2\\export-recovery-20261110-1316\\recovery-complete.json",
+      "values": {
+        "status": "existing_remote_archive_downloaded_and_all_members_sha_verified",
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-audition-20261110-r2\\export-recovery-20261110-1316\\remote-export-receipt-original.json",
+      "values": {
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\reference-image-request-20261110.json",
+      "values": {
+        "status": "REQUEST_RECORDED_ORIGINAL_BYTES_RESOLVED_NEXT_INDEPENDENT_AVATAR_CANDIDATE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\next-reference-comparison-plan.json",
+      "values": {
+        "state": "PREPARED_NOT_QUALIFIED_NOT_SUBMITTED"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\browser-check-r1\\proof.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\final-readonly-state.json",
+      "values": {
+        "status": {
+          "binding": {
+            "job": "819398",
+            "reservation": "r-376851b4cb3a452aa12be4151016a779",
+            "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+            "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+          },
+          "job": "819398",
+          "scheduler": null,
+          "scontrol": {
+            "exit": 1,
+            "stdout": "",
+            "stderr": "slurm_load_jobs error: Invalid job id specified\n"
+          },
+          "queue": "",
+          "queue_exit": 1,
+          "queue_stderr": "slurm_load_jobs error: Invalid job id specified\n",
+          "line_queue": "",
+          "accounting": [
+            "819398",
+            "COMPLETED",
+            "708",
+            "billing=12,cpu=12,gres/gpu=1,mem=240G,node=1",
+            "2026-11-10T20:42:49",
+            "2026-11-10T20:54:37",
+            "ACD1-23",
+            "fyp-r13-voice-reference",
+            "ckwong627"
+          ],
+          "accounting_raw": "819398|COMPLETED|708|billing=12,cpu=12,gres/gpu=1,mem=240G,node=1|2026-11-10T20:42:49|2026-11-10T20:54:37|ACD1-23|fyp-r13-voice-reference|ckwong627\n",
+          "evidence": {
+            "job-launch.json": {
+              "binding": {
+                "job": "819398",
+                "reservation": "r-376851b4cb3a452aa12be4151016a779",
+                "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+                "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+              },
+              "job_fields": {
+                "JobId": "819398",
+                "JobName": "fyp-r13-voice-reference",
+                "UserId": "ckwong627(13355)",
+                "GroupId": "formal(10034)",
+                "MCS_label": "N/A",
+                "Priority": "3863",
+                "Nice": "0",
+                "Account": "ckwong627",
+                "QOS": "formal-user",
+                "JobState": "RUNNING",
+                "Reason": "None",
+                "Dependency": "(null)",
+                "Requeue": "0",
+                "Restarts": "0",
+                "BatchFlag": "1",
+                "Reboot": "0",
+                "ExitCode": "0:0",
+                "RunTime": "00:00:13",
+                "TimeLimit": "01:00:00",
+                "TimeMin": "N/A",
+                "SubmitTime": "2026-11-10T20:34:58",
+                "EligibleTime": "2026-11-10T20:39:58",
+                "AccrueTime": "2026-11-10T20:39:58",
+                "StartTime": "2026-11-10T20:42:49",
+                "EndTime": "2026-11-10T21:42:49",
+                "Deadline": "N/A",
+                "SuspendTime": "None",
+                "SecsPreSuspend": "0",
+                "LastSchedEval": "2026-11-10T20:42:49",
+                "Scheduler": "Backfill",
+                "Partition": "acd_u",
+                "ReqNodeList": "(null)",
+                "ExcNodeList": "ACD1-[12-13,56,59]",
+                "NodeList": "ACD1-23",
+                "BatchHost": "ACD1-23",
+                "NumNodes": "1",
+                "NumCPUs": "12",
+                "NumTasks": "1",
+                "ReqTRES": "cpu=12,mem=240G,node=1,billing=12,gres/gpu=1",
+                "AllocTRES": "cpu=12,mem=240G,node=1,billing=12,gres/gpu=1",
+                "CoreSpec": "*",
+                "MinCPUsNode": "12",
+                "MinMemoryNode": "240G",
+                "MinTmpDiskNode": "0",
+                "Features": "(null)",
+                "DelayBoot": "00:00:00",
+                "OverSubscribe": "OK",
+                "Contiguous": "0",
+                "Licenses": "(null)",
+                "Network": "(null)",
+                "Command": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference.sbatch",
+                "WorkDir": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2",
+                "Comment": "r-376851b4cb3a452aa12be4151016a779:c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+                "StdErr": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.err",
+                "StdIn": "/dev/null",
+                "StdOut": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.out",
+                "Power": "",
+                "TresPerNode": "gres/gpu:1",
+                "TresPerTask": "cpu:12"
+              },
+              "job_query_raw": "JobId=819398 JobName=fyp-r13-voice-reference UserId=ckwong627(13355) GroupId=formal(10034) MCS_label=N/A Priority=3863 Nice=0 Account=ckwong627 QOS=formal-user JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:13 TimeLimit=01:00:00 TimeMin=N/A SubmitTime=2026-11-10T20:34:58 EligibleTime=2026-11-10T20:39:58 AccrueTime=2026-11-10T20:39:58 StartTime=2026-11-10T20:42:49 EndTime=2026-11-10T21:42:49 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-10T20:42:49 Scheduler=Backfill Partition=acd_u AllocNode:Sid=ACD-Login-1:865437 ReqNodeList=(null) ExcNodeList=ACD1-[12-13,56,59] NodeList=ACD1-23 BatchHost=ACD1-23 NumNodes=1 NumCPUs=12 NumTasks=1 CPUs/Task=12 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=12,mem=240G,node=1,billing=12,gres/gpu=1 AllocTRES=cpu=12,mem=240G,node=1,billing=12,gres/gpu=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=12 MinMemoryNode=240G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference.sbatch WorkDir=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2 Comment=r-376851b4cb3a452aa12be4151016a779:c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6  StdErr=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.err StdIn=/dev/null StdOut=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.out Power= TresPerNode=gres/gpu:1 TresPerTask=cpu:12 \n",
+              "scope": {
+                "job": "819398",
+                "node": "ACD1-23",
+                "slurm_step": "batch",
+                "scope_verified": true,
+                "source": "actual_scontrol_batch_step",
+                "query_exit": 0,
+                "reason": null,
+                "schema": "host-step-scope-v2",
+                "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+                "identity_field_counts": {
+                  "StepId": 1,
+                  "NodeList": 1,
+                  "Nodes": 1,
+                  "State": 1
+                },
+                "scheduler_fields": {
+                  "StepId": "819398.batch",
+                  "NodeList": "ACD1-23",
+                  "Nodes": "1",
+                  "State": "RUNNING"
+                }
+              },
+              "epoch": 1794314582.4063566
+            },
+            "gpu-identity.json": {
+              "passed": true,
+              "job": "819398",
+              "inherited_mask": "0",
+              "devices": [
+                {
+                  "ordinal": 0,
+                  "uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80",
+                  "name": "NVIDIA H100 80GB HBM3",
+                  "pci": "0000:AB:00.0",
+                  "total_bytes": 85009367040,
+                  "compute_capability": [
+                    9,
+                    0
+                  ],
+                  "nvml": {
+                    "index": "0",
+                    "driver": "610.43.02",
+                    "mig": "Disabled",
+                    "used_mib": "0",
+                    "total_mib": "81559"
+                  }
+                }
+              ],
+              "cuda_context_created": false
+            },
+            "service-ready.json": {
+              "binding": {
+                "job": "819398",
+                "reservation": "r-376851b4cb3a452aa12be4151016a779",
+                "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+                "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+              },
+              "health": {
+                "status": 200,
+                "body": {
+                  "object": "list",
+                  "data": [
+                    {
+                      "id": "voxcpm2",
+                      "object": "model",
+                      "created": 1794315243,
+                      "owned_by": "vllm",
+                      "root": "/data/models/VoxCPM2",
+                      "parent": null,
+                      "max_model_len": 4096,
+                      "permission": [
+                        {
+                          "id": "modelperm-a2c1b510827ea819",
+                          "object": "model_permission",
+                          "created": 1794315243,
+                          "allow_create_engine": false,
+                          "allow_sampling": true,
+                          "allow_logprobs": true,
+                          "allow_search_indices": false,
+                          "allow_view": true,
+                          "allow_fine_tuning": false,
+                          "organization": "*",
+                          "group": null,
+                          "is_blocking": false
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "epoch": 1794315243.6234252
+              },
+              "scope": {
+                "job": "819398",
+                "node": "ACD1-23",
+                "slurm_step": "batch",
+                "scope_verified": true,
+                "source": "actual_scontrol_batch_step",
+                "query_exit": 0,
+                "reason": null,
+                "schema": "host-step-scope-v2",
+                "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+                "identity_field_counts": {
+                  "StepId": 1,
+                  "NodeList": 1,
+                  "Nodes": 1,
+                  "State": 1
+                },
+                "scheduler_fields": {
+                  "StepId": "819398.batch",
+                  "NodeList": "ACD1-23",
+                  "Nodes": "1",
+                  "State": "RUNNING"
+                }
+              },
+              "pid": 730991,
+              "gpu_uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80"
+            },
+            "reference-ready.json": {
+              "binding": {
+                "job": "819398",
+                "reservation": "r-376851b4cb3a452aa12be4151016a779",
+                "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+                "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+              },
+              "phase": "references",
+              "scope": {
+                "job": "819398",
+                "node": "ACD1-23",
+                "slurm_step": "batch",
+                "scope_verified": true,
+                "source": "actual_scontrol_batch_step",
+                "query_exit": 0,
+                "reason": null,
+                "schema": "host-step-scope-v2",
+                "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+                "identity_field_counts": {
+                  "StepId": 1,
+                  "NodeList": 1,
+                  "Nodes": 1,
+                  "State": 1
+                },
+                "scheduler_fields": {
+                  "StepId": "819398.batch",
+                  "NodeList": "ACD1-23",
+                  "Nodes": "1",
+                  "State": "RUNNING"
+                }
+              },
+              "service_ready": true,
+              "owned_gpu_admission": true,
+              "gpu_uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80",
+              "omni_url": "http://127.0.0.1:18506",
+              "deadline_epoch": 1794318109.0,
+              "output": "state/819398/references",
+              "configuration": "state/819398/tts-configuration.json",
+              "configuration_sha256": "7eb1d5e90bedcd7022fc10ee277bef22d49a59a0e4003ed460ddf0f2c96c0c99"
+            },
+            "processes-reaped.json": {
+              "all_reaped": true,
+              "children": [
+                {
+                  "role": "voxcpm-omni",
+                  "pid": 730991,
+                  "exit": 0
+                },
+                {
+                  "role": "reference-client",
+                  "pid": 839934,
+                  "exit": 0
+                }
+              ],
+              "remaining_owned_processes": [],
+              "epoch": 1794315277.782489
+            },
+            "controller-end-reason.json": {
+              "reason": "reference_generation_complete_awaiting_listening",
+              "error": null,
+              "epoch": 1794315277.785709,
+              "binding": {
+                "job": "819398",
+                "reservation": "r-376851b4cb3a452aa12be4151016a779",
+                "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+                "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+              },
+              "naturalness_improved": null,
+              "registration_performed": false,
+              "public_voice_catalog_changed": false
+            },
+            "references/reference-results.json": [
+              {
+                "profile_intent": "female",
+                "seed": 1001,
+                "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+                "measurement": {
+                  "sample_rate": 48000,
+                  "frames": 276480,
+                  "seconds": 5.76,
+                  "pcm_sha256": "a6545424933fda6b47939c7ee771de1f6269f9010e3b7cc2430487a5d9249b21",
+                  "peak": 0.394439697265625,
+                  "rms": 0.06999233615155565,
+                  "full_scale_samples": 0
+                },
+                "generation_response_complete": true,
+                "listening_review_complete": false,
+                "actual_gender_verified": false,
+                "naturalness_improved": null,
+                "synthetic_fixture": false
+              },
+              {
+                "profile_intent": "female",
+                "seed": 1002,
+                "sha256": "1bad9fe354f854b722ca88dd7b2af955c74d0424ba43992242ecc8e39a80a2a3",
+                "measurement": {
+                  "sample_rate": 48000,
+                  "frames": 253440,
+                  "seconds": 5.28,
+                  "pcm_sha256": "ccbf8cb22c63829537618632b0058d27f13715a04ed681d65ed293d64c23a734",
+                  "peak": 0.678131103515625,
+                  "rms": 0.104150917992799,
+                  "full_scale_samples": 0
+                },
+                "generation_response_complete": true,
+                "listening_review_complete": false,
+                "actual_gender_verified": false,
+                "naturalness_improved": null,
+                "synthetic_fixture": false
+              },
+              {
+                "profile_intent": "female",
+                "seed": 1003,
+                "sha256": "08645134707b0537996222986aede44ce8f474fd484a110c859cc970179f6217",
+                "measurement": {
+                  "sample_rate": 48000,
+                  "frames": 307200,
+                  "seconds": 6.4,
+                  "pcm_sha256": "554a9a8dd372fac21dc6938c4c5466794501d4db56d2916c889d74c1315ddda1",
+                  "peak": 0.58184814453125,
+                  "rms": 0.05854877688509569,
+                  "full_scale_samples": 0
+                },
+                "generation_response_complete": true,
+                "listening_review_complete": false,
+                "actual_gender_verified": false,
+                "naturalness_improved": null,
+                "synthetic_fixture": false
+              },
+              {
+                "profile_intent": "male",
+                "seed": 1001,
+                "sha256": "caadb5a311411a2c3c140b876764a18a7d958e049e9f6b690f8b075b50d67b1d",
+                "measurement": {
+                  "sample_rate": 48000,
+                  "frames": 284160,
+                  "seconds": 5.92,
+                  "pcm_sha256": "1e9cc7b648056510c397fd01551eb226a484e03b6757864b418bdbef905ee682",
+                  "peak": 0.6744384765625,
+                  "rms": 0.07599119331539907,
+                  "full_scale_samples": 0
+                },
+                "generation_response_complete": true,
+                "listening_review_complete": false,
+                "actual_gender_verified": false,
+                "naturalness_improved": null,
+                "synthetic_fixture": false
+              },
+              {
+                "profile_intent": "male",
+                "seed": 1002,
+                "sha256": "9ed6f989eea4f3c7f26924561b220c85344c133e5e021f30339310d10dd2faae",
+                "measurement": {
+                  "sample_rate": 48000,
+                  "frames": 245760,
+                  "seconds": 5.12,
+                  "pcm_sha256": "0d4c85373ce930d2a9ae8b21fc8cf568d4e6795889d192fd6e48d689aaa056b9",
+                  "peak": 0.610443115234375,
+                  "rms": 0.08856800194466725,
+                  "full_scale_samples": 0
+                },
+                "generation_response_complete": true,
+                "listening_review_complete": false,
+                "actual_gender_verified": false,
+                "naturalness_improved": null,
+                "synthetic_fixture": false
+              },
+              {
+                "profile_intent": "male",
+                "seed": 1003,
+                "sha256": "2020e6846c655bcf42d4a77688f3514e08648602c1d4b4594fb63f6d65bf7ff8",
+                "measurement": {
+                  "sample_rate": 48000,
+                  "frames": 261120,
+                  "seconds": 5.44,
+                  "pcm_sha256": "9faf41eaa74e0d24179ebdad3b016dfbe46e71b2d9d1f328dcb0a3a8285ada04",
+                  "peak": 0.844970703125,
+                  "rms": 0.11101591951376831,
+                  "full_scale_samples": 0
+                },
+                "generation_response_complete": true,
+                "listening_review_complete": false,
+                "actual_gender_verified": false,
+                "naturalness_improved": null,
+                "synthetic_fixture": false
+              }
+            ]
+          },
+          "epoch": 1794317989.8788607
+        },
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\publication-byte-proof.json",
+      "values": {
+        "passed": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\publication-complete.json",
+      "values": {
+        "state": "complete",
+        "job": "819398",
+        "technical_review_complete": true,
+        "commit": "55335bca8051655aeac1c03342ffb4134e88d0a2",
+        "remote_head": "55335bca8051655aeac1c03342ffb4134e88d0a2"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\reference-image-request.json",
+      "values": {
+        "status": "REQUEST_RECORDED_ORIGINAL_BYTES_RESOLVED_NEXT_INDEPENDENT_AVATAR_CANDIDATE"
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\runtime-binding-proof.json",
+      "values": {
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\samples.json",
+      "values": {
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        }
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\verdict.json",
+      "values": {
+        "state": "TECHNICAL_REVIEW_COMPLETE_S1_USER_PREFERRED_WITH_UNRESOLVED_ISSUES",
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "accepted": false,
+        "review_complete": false,
+        "technical_review_complete": true
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\update-complete.json",
+      "values": {
+        "status": "ACTIVE",
+        "passed": true,
+        "new_reservations": 0
+      }
+    },
+    {
+      "file": "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\update-request.json",
+      "values": {
+        "status": "ACTIVE"
+      }
+    }
+  ],
+  "archive_SHA_verified": [
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\verdict.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\publication-complete.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\upload-batches.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\publication-byte-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\latest-demo-selection.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\demo-semantic-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\demo-browser-check.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\player-browser-check.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\browser-process-exit-check.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\verified-export.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\host-step-phase-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\diagnostic-supplement.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\event-loop-raw-lines.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\player-canvas-update-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\settlement.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\receipt-final.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\deployment\\r13-host-step-observe-20261110-r1\\heartbeat-20261110-045848.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\deployment\\r13-host-step-observe-20261110-r1\\monitor-current.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-001-AX\\host-step-diagnostic-launch.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-host-step-results-r1\\original-proof\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-002-AY\\host-step-diagnostic-launch.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\output\\r13-transition-20261031-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\output\\r13-transition-20261031-r1\\monitor-handoff.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-idle-inventory-20261107-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-decode-observe-20261109-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-reserve-exchange-study-20261109-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-backend-observe-20261109-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-backend-study-20261110-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-host-step-observe-20261110-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-host-step-study-20261110-r1\\continuation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-host-step-observe-20261110-r1\\latest-demo-request.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-host-step-study-20261110-r1\\execution-plan.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-post-host-step-study-20261110-r1\\source-read.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\before-state\\deployment\\r13-host-step-observe-20261110-r1\\results-complete-20261110-r1.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\host_step_launch.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\local-check.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\slurm-23.11.11-job_step_info.c",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\slurm-schema-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\source-binding-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\test_host_step_launch.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\tests.stderr.log",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\scope-probe-r1\\tests.stdout.log",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\boundary_trace.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\build-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\colour_analysis.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\colour_trace.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\fast_sr-original.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\fast_sr.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\integrity-check-r1\\result.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\integrity-check-r1\\stderr.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\integrity-check-r1\\stdout.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\local-check-20261110-r1\\proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\local-check-20261110-r1\\stderr.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\local-check-20261110-r1\\stdout.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\pipeline_vae_worker.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\test_colour_integrity.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\test_colour_probe.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r1\\worker-demo-V.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\boundary_trace.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\colour_analysis.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\colour_trace.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\fast_sr-original.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\fast_sr.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\local-check-20261110-r2\\proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\local-check-20261110-r2\\test_colour_integrity.py.stderr.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\local-check-20261110-r2\\test_colour_integrity.py.stdout.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\local-check-20261110-r2\\test_colour_probe.py.stderr.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\local-check-20261110-r2\\test_colour_probe.py.stdout.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\pipeline_vae_worker.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\r1-preservation-manifest.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\test_colour_integrity.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\test_colour_probe.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\test_colour_wire.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\test_colour_wire_fixed.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\wire-check-r2\\result.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\wire-check-r2\\stderr.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\wire-check-r2\\stdout.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\wire-check-r2-fixed\\result.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\wire-check-r2-fixed\\stderr.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\wire-check-r2-fixed\\stdout.txt",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\colour-probe-r2\\worker-demo-V.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\files\\data\\user\\ckwong627\\workdir\\fyp-dh-engine-live041-fp8-20261026-r1\\full-runtime\\app\\third_party\\liveact\\fast_sr.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\files\\data\\user\\ckwong627\\workdir\\fyp-r13-host-step-observe-20261110-r1\\payload\\host_step_launch.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\files\\data\\user\\ckwong627\\workdir\\fyp-r13-host-step-observe-20261110-r1\\payload\\runtime_base.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\files\\data\\user\\ckwong627\\workdir\\fyp-r13-host-step-observe-20261110-r1\\payload\\window_controller.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\files\\data\\user\\ckwong627\\workdir\\fyp-r13-host-step-observe-20261110-r1\\revisions\\AX\\pipeline_vae_worker.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\files\\data\\user\\ckwong627\\workdir\\fyp-r13-host-step-observe-20261110-r1\\revisions\\AY\\pipeline_vae_worker.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\runtime-source-read-20261110-055049-r1\\receipt.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\build_check_colour_r2.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\build_colour_probe_r1.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\check_post_host_scope_r1.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\finish_post_host_local_20261110.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\post_host_source_read.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\post_host_step_launch_r1.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-builders-20261110-r1\\run_colour_local_r1.py",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\local-observer-complete.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\execution-plan.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-post-host-step-study-20261110-r1\\heartbeat-20261110-055049.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-post-host-local-r1\\proofs\\deployment\\r13-host-step-observe-20261110-r1\\demo-chat-delivery-20261110.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\terminal-integrity.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\startup-failure-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\verdict.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\review-facts.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\largest-stall-generation-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\host-step-event-correlation.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\player-browser-check.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\player-canvas-update-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\demo-selection.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\publication-complete.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\upload-batches.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\publication-byte-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\result-publication-handoff.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\voice-design-source-read-receipt.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-colour-results-r1\\proofs\\voice-audition-probe-r1-checks.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\verdict.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\runtime-binding-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\runtime-log-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\samples.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\user-feedback.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\reference-image-request.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\final-readonly-state.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\publication-complete.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\publication-byte-proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\upload-batches.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\handoff-update.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-audition-20261110-r2\\export-recovery-20261110-1316\\archive-manifest.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-audition-20261110-r2\\export-recovery-20261110-1316\\recovery-complete.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-audition-20261110-r2\\export-recovery-20261110-1316\\remote-export-receipt-original.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\user-feedback.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\next-reference-comparison-plan.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\s1-signal-inspection.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\user-clarification-archive.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\output\\r13-voice-audition-20261110-r2\\job-819398\\review\\browser-check-r1\\proof.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-voice-selection-study-20261110-r1\\reference-image-request-20261110.json",
+    "output\\r13-transition-20261031-r1\\automation-history\\hpc3-r13-20261110-voice-reference-results-r1\\original-proof\\deployment\\r13-host-step-observe-20261110-r1\\latest-demo-request.json"
+  ]
+}

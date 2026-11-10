@@ -1,0 +1,543 @@
+{
+  "epoch": 1794319903.6048312,
+  "completed_819398_status": {
+    "binding": {
+      "job": "819398",
+      "reservation": "r-376851b4cb3a452aa12be4151016a779",
+      "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+      "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+    },
+    "job": "819398",
+    "scheduler": null,
+    "scontrol": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "slurm_load_jobs error: Invalid job id specified\n"
+    },
+    "queue": "",
+    "queue_exit": 1,
+    "queue_stderr": "slurm_load_jobs error: Invalid job id specified\n",
+    "line_queue": "",
+    "accounting": [
+      "819398",
+      "COMPLETED",
+      "708",
+      "billing=12,cpu=12,gres/gpu=1,mem=240G,node=1",
+      "2026-11-10T20:42:49",
+      "2026-11-10T20:54:37",
+      "ACD1-23",
+      "fyp-r13-voice-reference",
+      "ckwong627"
+    ],
+    "accounting_raw": "819398|COMPLETED|708|billing=12,cpu=12,gres/gpu=1,mem=240G,node=1|2026-11-10T20:42:49|2026-11-10T20:54:37|ACD1-23|fyp-r13-voice-reference|ckwong627\n",
+    "evidence": {
+      "job-launch.json": {
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "job_fields": {
+          "JobId": "819398",
+          "JobName": "fyp-r13-voice-reference",
+          "UserId": "ckwong627(13355)",
+          "GroupId": "formal(10034)",
+          "MCS_label": "N/A",
+          "Priority": "3863",
+          "Nice": "0",
+          "Account": "ckwong627",
+          "QOS": "formal-user",
+          "JobState": "RUNNING",
+          "Reason": "None",
+          "Dependency": "(null)",
+          "Requeue": "0",
+          "Restarts": "0",
+          "BatchFlag": "1",
+          "Reboot": "0",
+          "ExitCode": "0:0",
+          "RunTime": "00:00:13",
+          "TimeLimit": "01:00:00",
+          "TimeMin": "N/A",
+          "SubmitTime": "2026-11-10T20:34:58",
+          "EligibleTime": "2026-11-10T20:39:58",
+          "AccrueTime": "2026-11-10T20:39:58",
+          "StartTime": "2026-11-10T20:42:49",
+          "EndTime": "2026-11-10T21:42:49",
+          "Deadline": "N/A",
+          "SuspendTime": "None",
+          "SecsPreSuspend": "0",
+          "LastSchedEval": "2026-11-10T20:42:49",
+          "Scheduler": "Backfill",
+          "Partition": "acd_u",
+          "ReqNodeList": "(null)",
+          "ExcNodeList": "ACD1-[12-13,56,59]",
+          "NodeList": "ACD1-23",
+          "BatchHost": "ACD1-23",
+          "NumNodes": "1",
+          "NumCPUs": "12",
+          "NumTasks": "1",
+          "ReqTRES": "cpu=12,mem=240G,node=1,billing=12,gres/gpu=1",
+          "AllocTRES": "cpu=12,mem=240G,node=1,billing=12,gres/gpu=1",
+          "CoreSpec": "*",
+          "MinCPUsNode": "12",
+          "MinMemoryNode": "240G",
+          "MinTmpDiskNode": "0",
+          "Features": "(null)",
+          "DelayBoot": "00:00:00",
+          "OverSubscribe": "OK",
+          "Contiguous": "0",
+          "Licenses": "(null)",
+          "Network": "(null)",
+          "Command": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference.sbatch",
+          "WorkDir": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2",
+          "Comment": "r-376851b4cb3a452aa12be4151016a779:c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "StdErr": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.err",
+          "StdIn": "/dev/null",
+          "StdOut": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.out",
+          "Power": "",
+          "TresPerNode": "gres/gpu:1",
+          "TresPerTask": "cpu:12"
+        },
+        "job_query_raw": "JobId=819398 JobName=fyp-r13-voice-reference UserId=ckwong627(13355) GroupId=formal(10034) MCS_label=N/A Priority=3863 Nice=0 Account=ckwong627 QOS=formal-user JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:13 TimeLimit=01:00:00 TimeMin=N/A SubmitTime=2026-11-10T20:34:58 EligibleTime=2026-11-10T20:39:58 AccrueTime=2026-11-10T20:39:58 StartTime=2026-11-10T20:42:49 EndTime=2026-11-10T21:42:49 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-10T20:42:49 Scheduler=Backfill Partition=acd_u AllocNode:Sid=ACD-Login-1:865437 ReqNodeList=(null) ExcNodeList=ACD1-[12-13,56,59] NodeList=ACD1-23 BatchHost=ACD1-23 NumNodes=1 NumCPUs=12 NumTasks=1 CPUs/Task=12 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=12,mem=240G,node=1,billing=12,gres/gpu=1 AllocTRES=cpu=12,mem=240G,node=1,billing=12,gres/gpu=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=12 MinMemoryNode=240G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference.sbatch WorkDir=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2 Comment=r-376851b4cb3a452aa12be4151016a779:c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6  StdErr=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.err StdIn=/dev/null StdOut=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/logs/slurm-819398.out Power= TresPerNode=gres/gpu:1 TresPerTask=cpu:12 \n",
+        "scope": {
+          "job": "819398",
+          "node": "ACD1-23",
+          "slurm_step": "batch",
+          "scope_verified": true,
+          "source": "actual_scontrol_batch_step",
+          "query_exit": 0,
+          "reason": null,
+          "schema": "host-step-scope-v2",
+          "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+          "identity_field_counts": {
+            "StepId": 1,
+            "NodeList": 1,
+            "Nodes": 1,
+            "State": 1
+          },
+          "scheduler_fields": {
+            "StepId": "819398.batch",
+            "NodeList": "ACD1-23",
+            "Nodes": "1",
+            "State": "RUNNING"
+          }
+        },
+        "epoch": 1794314582.4063566
+      },
+      "gpu-identity.json": {
+        "passed": true,
+        "job": "819398",
+        "inherited_mask": "0",
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:AB:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "0",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0",
+              "total_mib": "81559"
+            }
+          }
+        ],
+        "cuda_context_created": false
+      },
+      "service-ready.json": {
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "health": {
+          "status": 200,
+          "body": {
+            "object": "list",
+            "data": [
+              {
+                "id": "voxcpm2",
+                "object": "model",
+                "created": 1794315243,
+                "owned_by": "vllm",
+                "root": "/data/models/VoxCPM2",
+                "parent": null,
+                "max_model_len": 4096,
+                "permission": [
+                  {
+                    "id": "modelperm-a2c1b510827ea819",
+                    "object": "model_permission",
+                    "created": 1794315243,
+                    "allow_create_engine": false,
+                    "allow_sampling": true,
+                    "allow_logprobs": true,
+                    "allow_search_indices": false,
+                    "allow_view": true,
+                    "allow_fine_tuning": false,
+                    "organization": "*",
+                    "group": null,
+                    "is_blocking": false
+                  }
+                ]
+              }
+            ]
+          },
+          "epoch": 1794315243.6234252
+        },
+        "scope": {
+          "job": "819398",
+          "node": "ACD1-23",
+          "slurm_step": "batch",
+          "scope_verified": true,
+          "source": "actual_scontrol_batch_step",
+          "query_exit": 0,
+          "reason": null,
+          "schema": "host-step-scope-v2",
+          "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+          "identity_field_counts": {
+            "StepId": 1,
+            "NodeList": 1,
+            "Nodes": 1,
+            "State": 1
+          },
+          "scheduler_fields": {
+            "StepId": "819398.batch",
+            "NodeList": "ACD1-23",
+            "Nodes": "1",
+            "State": "RUNNING"
+          }
+        },
+        "pid": 730991,
+        "gpu_uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80"
+      },
+      "reference-ready.json": {
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "phase": "references",
+        "scope": {
+          "job": "819398",
+          "node": "ACD1-23",
+          "slurm_step": "batch",
+          "scope_verified": true,
+          "source": "actual_scontrol_batch_step",
+          "query_exit": 0,
+          "reason": null,
+          "schema": "host-step-scope-v2",
+          "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+          "identity_field_counts": {
+            "StepId": 1,
+            "NodeList": 1,
+            "Nodes": 1,
+            "State": 1
+          },
+          "scheduler_fields": {
+            "StepId": "819398.batch",
+            "NodeList": "ACD1-23",
+            "Nodes": "1",
+            "State": "RUNNING"
+          }
+        },
+        "service_ready": true,
+        "owned_gpu_admission": true,
+        "gpu_uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80",
+        "omni_url": "http://127.0.0.1:18506",
+        "deadline_epoch": 1794318109.0,
+        "output": "state/819398/references",
+        "configuration": "state/819398/tts-configuration.json",
+        "configuration_sha256": "7eb1d5e90bedcd7022fc10ee277bef22d49a59a0e4003ed460ddf0f2c96c0c99"
+      },
+      "processes-reaped.json": {
+        "all_reaped": true,
+        "children": [
+          {
+            "role": "voxcpm-omni",
+            "pid": 730991,
+            "exit": 0
+          },
+          {
+            "role": "reference-client",
+            "pid": 839934,
+            "exit": 0
+          }
+        ],
+        "remaining_owned_processes": [],
+        "epoch": 1794315277.782489
+      },
+      "controller-end-reason.json": {
+        "reason": "reference_generation_complete_awaiting_listening",
+        "error": null,
+        "epoch": 1794315277.785709,
+        "binding": {
+          "job": "819398",
+          "reservation": "r-376851b4cb3a452aa12be4151016a779",
+          "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+          "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+        },
+        "naturalness_improved": null,
+        "registration_performed": false,
+        "public_voice_catalog_changed": false
+      },
+      "references/reference-results.json": [
+        {
+          "profile_intent": "female",
+          "seed": 1001,
+          "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+          "measurement": {
+            "sample_rate": 48000,
+            "frames": 276480,
+            "seconds": 5.76,
+            "pcm_sha256": "a6545424933fda6b47939c7ee771de1f6269f9010e3b7cc2430487a5d9249b21",
+            "peak": 0.394439697265625,
+            "rms": 0.06999233615155565,
+            "full_scale_samples": 0
+          },
+          "generation_response_complete": true,
+          "listening_review_complete": false,
+          "actual_gender_verified": false,
+          "naturalness_improved": null,
+          "synthetic_fixture": false
+        },
+        {
+          "profile_intent": "female",
+          "seed": 1002,
+          "sha256": "1bad9fe354f854b722ca88dd7b2af955c74d0424ba43992242ecc8e39a80a2a3",
+          "measurement": {
+            "sample_rate": 48000,
+            "frames": 253440,
+            "seconds": 5.28,
+            "pcm_sha256": "ccbf8cb22c63829537618632b0058d27f13715a04ed681d65ed293d64c23a734",
+            "peak": 0.678131103515625,
+            "rms": 0.104150917992799,
+            "full_scale_samples": 0
+          },
+          "generation_response_complete": true,
+          "listening_review_complete": false,
+          "actual_gender_verified": false,
+          "naturalness_improved": null,
+          "synthetic_fixture": false
+        },
+        {
+          "profile_intent": "female",
+          "seed": 1003,
+          "sha256": "08645134707b0537996222986aede44ce8f474fd484a110c859cc970179f6217",
+          "measurement": {
+            "sample_rate": 48000,
+            "frames": 307200,
+            "seconds": 6.4,
+            "pcm_sha256": "554a9a8dd372fac21dc6938c4c5466794501d4db56d2916c889d74c1315ddda1",
+            "peak": 0.58184814453125,
+            "rms": 0.05854877688509569,
+            "full_scale_samples": 0
+          },
+          "generation_response_complete": true,
+          "listening_review_complete": false,
+          "actual_gender_verified": false,
+          "naturalness_improved": null,
+          "synthetic_fixture": false
+        },
+        {
+          "profile_intent": "male",
+          "seed": 1001,
+          "sha256": "caadb5a311411a2c3c140b876764a18a7d958e049e9f6b690f8b075b50d67b1d",
+          "measurement": {
+            "sample_rate": 48000,
+            "frames": 284160,
+            "seconds": 5.92,
+            "pcm_sha256": "1e9cc7b648056510c397fd01551eb226a484e03b6757864b418bdbef905ee682",
+            "peak": 0.6744384765625,
+            "rms": 0.07599119331539907,
+            "full_scale_samples": 0
+          },
+          "generation_response_complete": true,
+          "listening_review_complete": false,
+          "actual_gender_verified": false,
+          "naturalness_improved": null,
+          "synthetic_fixture": false
+        },
+        {
+          "profile_intent": "male",
+          "seed": 1002,
+          "sha256": "9ed6f989eea4f3c7f26924561b220c85344c133e5e021f30339310d10dd2faae",
+          "measurement": {
+            "sample_rate": 48000,
+            "frames": 245760,
+            "seconds": 5.12,
+            "pcm_sha256": "0d4c85373ce930d2a9ae8b21fc8cf568d4e6795889d192fd6e48d689aaa056b9",
+            "peak": 0.610443115234375,
+            "rms": 0.08856800194466725,
+            "full_scale_samples": 0
+          },
+          "generation_response_complete": true,
+          "listening_review_complete": false,
+          "actual_gender_verified": false,
+          "naturalness_improved": null,
+          "synthetic_fixture": false
+        },
+        {
+          "profile_intent": "male",
+          "seed": 1003,
+          "sha256": "2020e6846c655bcf42d4a77688f3514e08648602c1d4b4594fb63f6d65bf7ff8",
+          "measurement": {
+            "sample_rate": 48000,
+            "frames": 261120,
+            "seconds": 5.44,
+            "pcm_sha256": "9faf41eaa74e0d24179ebdad3b016dfbe46e71b2d9d1f328dcb0a3a8285ada04",
+            "peak": 0.844970703125,
+            "rms": 0.11101591951376831,
+            "full_scale_samples": 0
+          },
+          "generation_response_complete": true,
+          "listening_review_complete": false,
+          "actual_gender_verified": false,
+          "naturalness_improved": null,
+          "synthetic_fixture": false
+        }
+      ]
+    },
+    "epoch": 1794319897.8422546
+  },
+  "budget": {
+    "settled_compute_cost": "402.330675",
+    "pending_reserved_cost": "39.600000",
+    "available_compute_budget": "8.069325",
+    "noncompute_buffer": "50.00",
+    "compute_limit": "450.00"
+  },
+  "actual_complete_commands": [
+    {
+      "ProcessId": 80728,
+      "ParentProcessId": 86896,
+      "ExecutablePath": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe",
+      "CommandLine": "\"D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe\" -X utf8 -I -B deployment/r13-voice-refinement-20261110-r1/run-cpu-qualification.py"
+    },
+    {
+      "ProcessId": 68512,
+      "ParentProcessId": 80728,
+      "ExecutablePath": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe",
+      "CommandLine": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe -X utf8 -I -B D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-voice-refinement-20261110-r1\\check_ports.py"
+    }
+  ],
+  "old_monitors": [
+    {
+      "deployment": "r13-voice-audition-20261110-r2",
+      "OS_lock_held": false,
+      "files": {
+        "monitor-current.json": {
+          "bytes": 408,
+          "sha256": "af4b27e62e1c09cc06cb41b4583e76554036faf9c8ba97f6d09d9ff6fdb73643",
+          "text": "{\r\n  \"stage\": \"stopped\",\r\n  \"binding\": {\r\n    \"job\": \"819398\",\r\n    \"reservation\": \"r-376851b4cb3a452aa12be4151016a779\",\r\n    \"payload_sha256\": \"c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6\",\r\n    \"qualification_sha256\": \"4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f\"\r\n  },\r\n  \"pid\": 60108,\r\n  \"checked_epoch\": 1794315312.5689907,\r\n  \"error\": \"CalledProcessError\"\r\n}\r\n"
+        },
+        "monitor.stdout.log": {
+          "bytes": 443,
+          "sha256": "c4b8e307b366303c971f4887835494c8aa1bf8cbe016b61643f731e5414d7679",
+          "text": "{\"job\": \"819398\", \"state\": \"PENDING\", \"reason\": \"Priority\", \"service_ready\": false, \"epoch\": 1794314458.6777663}\r\n{\"job\": \"819398\", \"state\": \"RUNNING\", \"reason\": \"None\", \"service_ready\": false, \"epoch\": 1794314668.662457}\r\n{\"job\": \"819398\", \"state\": \"RUNNING\", \"reason\": \"None\", \"service_ready\": true, \"epoch\": 1794315261.5528626}\r\n{\"job\": \"819398\", \"state\": \"COMPLETED\", \"reason\": \"None\", \"service_ready\": true, \"epoch\": 1794315297.8764489}\r\n"
+        },
+        "monitor.stderr.log": {
+          "bytes": 1110,
+          "sha256": "fe14664e92a3455b31fe7fa3c354d57d0649ba5465e4482073426838628b5756",
+          "text": "Traceback (most recent call last):\r\n  File \"D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-voice-audition-20261110-r2\\monitor-adapted.py\", line 46, in <module>\r\n    if __name__=='__main__':main()\r\n                            ^^^^^^\r\n  File \"D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-voice-audition-20261110-r2\\monitor-adapted.py\", line 43, in main\r\n    subprocess.run([sys.executable,'-X','utf8','-I','-B',str(H/'export-adapted.py')],check=True)\r\n  File \"D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\Lib\\subprocess.py\", line 571, in run\r\n    raise CalledProcessError(retcode, process.args,\r\nsubprocess.CalledProcessError: Command '['D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\environments\\\\liveact-validation\\\\python.exe', '-X', 'utf8', '-I', '-B', 'D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\deployment\\\\r13-voice-audition-20261110-r2\\\\export-adapted.py']' returned non-zero exit status 3221225786.\r\n"
+        }
+      }
+    },
+    {
+      "deployment": "r13-colour-observe-20261110-r1",
+      "OS_lock_held": false,
+      "files": {
+        "monitor-current.json": {
+          "bytes": 293,
+          "sha256": "73f579d5e9f31ea078303dac183d00f05c8e0aef4362b78f7a2cedd6d910f326",
+          "text": "{\r\n  \"binding\": {\r\n    \"job\": \"818315\",\r\n    \"reservation\": \"r-499a0d07094348d9816416134bb68564\",\r\n    \"payload_sha256\": \"4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca\"\r\n  },\r\n  \"pid\": 68816,\r\n  \"stage\": \"export_ready_for_review\",\r\n  \"checked_epoch\": 1794301944.5102577\r\n}\r\n"
+        },
+        "monitor.stdout.log": {
+          "bytes": 1590,
+          "sha256": "8eb6782d94ae8f02cf6178a23373dc777b6e968d2919916ea3d1c0599d06dabe",
+          "text": "{\"job\": \"818315\", \"state\": \"PENDING\", \"reason\": \"None\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794294415.3962278}\r\n{\"job\": \"818315\", \"state\": \"PENDING\", \"reason\": \"Priority\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794294519.791338}\r\n{\"job\": \"818315\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794299438.1558132}\r\n{\"job\": \"818315\", \"state\": \"FAILED\", \"reason\": \"NonZeroExitCode\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794301904.4671688}\r\n{\"job\": \"818315\", \"gpu_released\": true, \"settlement\": {\"reservation_id\": \"r-499a0d07094348d9816416134bb68564\", \"label\": \"r13-colour-observe-20261110-r1\", \"external\": false, \"gpus\": 3, \"max_seconds\": 7200, \"reserved_cost\": \"14.400000\", \"partition\": \"acd_u\", \"rate_per_gpu_hour\": \"2.400000\", \"state\": \"settled\", \"job_id\": \"818315\", \"created_at\": \"2026-11-10T07:04:45+00:00\", \"payload_sha256\": \"4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca\", \"buffer_authorization_sha256\": \"be67459cd99965afca7546d766b9f27c8f406ac731a4b0eba9aaa810d9b1450a\", \"authorized_buffer_transfer_cny\": \"0.892675\", \"bound_at\": \"2026-11-10T07:04:49+00:00\", \"elapsed_seconds\": 2483, \"slurm_status\": \"FAILED\", \"accounting_source\": \"sacct\", \"actual_cost\": \"4.966000\", \"settled_at\": \"2026-11-10T09:11:49+00:00\", \"exceeded_reserved_walltime\": false}}\r\n{\"path\": \"D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\output\\\\r13-colour-observe-20261110-r1\\\\job-818315\", \"files\": 76, \"sha256\": \"eadfe7a817fd189f4a13f77769eab54d31958213d929865185b6c17d95d0e1ab\", \"step\": null}\r\n"
+        },
+        "monitor.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        }
+      }
+    },
+    {
+      "deployment": "r13-host-step-observe-20261110-r1",
+      "OS_lock_held": false,
+      "files": {
+        "monitor-current.json": {
+          "bytes": 292,
+          "sha256": "5345bffa180562747d36dd343404d66ed1d849ae5369e444693fc56d32fe59db",
+          "text": "{\r\n  \"binding\": {\r\n    \"job\": \"817515\",\r\n    \"reservation\": \"r-9a4204828678423793b46594f3a0df55\",\r\n    \"payload_sha256\": \"7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50\"\r\n  },\r\n  \"pid\": 37036,\r\n  \"stage\": \"export_ready_for_review\",\r\n  \"checked_epoch\": 1794286959.988766\r\n}\r\n"
+        },
+        "monitor.stdout.log": {
+          "bytes": 1240,
+          "sha256": "42da30999e111ac55183022e6f58dfb8b45bfe22c1dce10c295e1315ed962faf",
+          "text": "{\"job\": \"817515\", \"state\": \"PENDING\", \"reason\": \"Priority\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794276568.3879552}\r\n{\"job\": \"817515\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794283413.9962163}\r\n{\"job\": \"817515\", \"state\": \"COMPLETED\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794286903.9407923}\r\n{\"job\": \"817515\", \"gpu_released\": true, \"settlement\": {\"reservation_id\": \"r-9a4204828678423793b46594f3a0df55\", \"label\": \"r13-host-step-observe-20261110-r1\", \"external\": false, \"gpus\": 3, \"max_seconds\": 7200, \"reserved_cost\": \"14.400000\", \"partition\": \"acd_u\", \"rate_per_gpu_hour\": \"2.400000\", \"state\": \"settled\", \"job_id\": \"817515\", \"created_at\": \"2026-11-10T01:26:16+00:00\", \"bound_at\": \"2026-11-10T01:26:20+00:00\", \"elapsed_seconds\": 3568, \"slurm_status\": \"COMPLETED\", \"accounting_source\": \"sacct\", \"actual_cost\": \"7.136000\", \"settled_at\": \"2026-11-10T05:01:47+00:00\", \"exceeded_reserved_walltime\": false}}\r\n{\"path\": \"D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\output\\\\r13-host-step-observe-20261110-r1\\\\job-817515\", \"files\": 105, \"sha256\": \"96d75f30a063bce612cf0627cd0a04f0402f66fb43ef5b28b1d3b9f0e037bbdb\", \"step\": null}\r\n"
+        },
+        "monitor.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        }
+      }
+    },
+    {
+      "deployment": "r13-backend-observe-20261109-r1",
+      "OS_lock_held": false,
+      "files": {
+        "monitor-current.json": {
+          "bytes": 293,
+          "sha256": "22b39f655edf00e82792dc16da814c84d3411f04a1a5b43b2ea93d2be655d5e9",
+          "text": "{\r\n  \"binding\": {\r\n    \"job\": \"816064\",\r\n    \"reservation\": \"r-c495063e92054bed80c25b57621f77eb\",\r\n    \"payload_sha256\": \"f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7\"\r\n  },\r\n  \"pid\": 66944,\r\n  \"stage\": \"export_ready_for_review\",\r\n  \"checked_epoch\": 1794266642.6574907\r\n}\r\n"
+        },
+        "monitor.stdout.log": {
+          "bytes": 1356,
+          "sha256": "1c42a0442dfad888d1b506c23207602536995695d87c8030a874de52183d6011",
+          "text": "{\"job\": \"816064\", \"state\": \"PENDING\", \"reason\": \"Priority\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794227159.48413}\r\n{\"job\": \"816064\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794263177.5997474}\r\n{\"job\": \"816064\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794263212.8309376}\r\n{\"job\": \"816064\", \"state\": \"COMPLETED\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794266607.0314763}\r\n{\"job\": \"816064\", \"gpu_released\": true, \"settlement\": {\"reservation_id\": \"r-c495063e92054bed80c25b57621f77eb\", \"label\": \"r13-backend-observe-20261109-r1\", \"external\": false, \"gpus\": 3, \"max_seconds\": 7200, \"reserved_cost\": \"14.400000\", \"partition\": \"acd_u\", \"rate_per_gpu_hour\": \"2.400000\", \"state\": \"settled\", \"job_id\": \"816064\", \"created_at\": \"2026-11-09T12:21:26+00:00\", \"bound_at\": \"2026-11-09T12:21:30+00:00\", \"elapsed_seconds\": 3420, \"slurm_status\": \"COMPLETED\", \"accounting_source\": \"sacct\", \"actual_cost\": \"6.840000\", \"settled_at\": \"2026-11-09T23:23:29+00:00\", \"exceeded_reserved_walltime\": false}}\r\n{\"path\": \"D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\output\\\\r13-backend-observe-20261109-r1\\\\job-816064\", \"files\": 103, \"sha256\": \"e2b21235a0b1dd455df538b41ef8123665c329a43989686cde6b2ed90529930a\", \"step\": null}\r\n"
+        },
+        "monitor.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        }
+      }
+    },
+    {
+      "deployment": "r13-decode-observe-20261109-r1",
+      "OS_lock_held": false,
+      "files": {
+        "monitor-current.json": {
+          "bytes": 293,
+          "sha256": "04db2d7700a80054a9a23308fa5d6706d27e5158a422b78ccdf133b0cef52042",
+          "text": "{\r\n  \"binding\": {\r\n    \"job\": \"814404\",\r\n    \"reservation\": \"r-f5d0ed5ff8314f398fbcf92b05a1db59\",\r\n    \"payload_sha256\": \"f18d20e711335eed0ac8aeb3a1463744bdae55c3d3bb2f02fd8cc31f7ad5d756\"\r\n  },\r\n  \"pid\": 53612,\r\n  \"stage\": \"export_ready_for_review\",\r\n  \"checked_epoch\": 1794220325.3097768\r\n}\r\n"
+        },
+        "monitor.stdout.log": {
+          "bytes": 1233,
+          "sha256": "0b93a75d05a48c82d32407cf78ce72bd83fba5b05eec0bf54b114c0235ec7b84",
+          "text": "{\"job\": \"814404\", \"state\": \"PENDING\", \"reason\": \"Priority\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794191281.8205495}\r\n{\"job\": \"814404\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794216225.3530817}\r\n{\"job\": \"814404\", \"state\": \"COMPLETED\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794220277.977927}\r\n{\"job\": \"814404\", \"gpu_released\": true, \"settlement\": {\"reservation_id\": \"r-f5d0ed5ff8314f398fbcf92b05a1db59\", \"label\": \"r13-decode-observe-20261109-r1\", \"external\": false, \"gpus\": 3, \"max_seconds\": 7200, \"reserved_cost\": \"14.400000\", \"partition\": \"acd_u\", \"rate_per_gpu_hour\": \"2.400000\", \"state\": \"settled\", \"job_id\": \"814404\", \"created_at\": \"2026-11-09T02:13:31+00:00\", \"bound_at\": \"2026-11-09T02:13:34+00:00\", \"elapsed_seconds\": 4077, \"slurm_status\": \"COMPLETED\", \"accounting_source\": \"sacct\", \"actual_cost\": \"8.154000\", \"settled_at\": \"2026-11-09T10:31:21+00:00\", \"exceeded_reserved_walltime\": false}}\r\n{\"path\": \"D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\output\\\\r13-decode-observe-20261109-r1\\\\job-814404\", \"files\": 101, \"sha256\": \"e9acefcf80ac9a0bf4d0a66f30a62c3146033a36d50373e85ffd413f36f6226c\", \"step\": null}\r\n"
+        },
+        "monitor.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "text": ""
+        }
+      }
+    }
+  ],
+  "old_completed_monitors_not_restarted": true,
+  "new_reservations": 0,
+  "new_GPU": 0,
+  "history_unique_paragraph_characters_read": 81818
+}

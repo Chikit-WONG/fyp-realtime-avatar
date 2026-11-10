@@ -1,0 +1,33 @@
+{
+  "binding": {
+    "job": "819892",
+    "reservation": "r-f9d3874c20eb44db9f20e4764b4cc9f4",
+    "payload_sha256": "1af2ea548cdfb9edb9d6c15b56a61ddd723d3da65d1434127b1bd695e7b0b281",
+    "qualification_sha256": "42e88bffc6b656ef55f0b850fadc0216abb7a03c470404b6762c32c9d5b92b53"
+  },
+  "actual": [
+    {
+      "ProcessId": 53540,
+      "ParentProcessId": 46664,
+      "ExecutablePath": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe",
+      "CommandLine": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe -X utf8 -I -B D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-voice-refinement-20261110-r1\\monitor.py"
+    }
+  ],
+  "query": "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $rows = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^pythonw?\\.exe$' -and $_.CommandLine -match 'r13-voice-refinement-20261110-r1[\\\\/]monitor\\.py' } | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine); ConvertTo-Json -InputObject $rows -Depth 3 -Compress",
+  "monitor_current": {
+    "stage": "observing",
+    "binding": {
+      "job": "819892",
+      "reservation": "r-f9d3874c20eb44db9f20e4764b4cc9f4",
+      "payload_sha256": "1af2ea548cdfb9edb9d6c15b56a61ddd723d3da65d1434127b1bd695e7b0b281",
+      "qualification_sha256": "42e88bffc6b656ef55f0b850fadc0216abb7a03c470404b6762c32c9d5b92b53"
+    },
+    "pid": 53540,
+    "checked_epoch": 1794320828.3618731,
+    "state": "RUNNING",
+    "reason": "None",
+    "service_ready": false
+  },
+  "stderr_bytes": 0,
+  "epoch": 1794320830.227886
+}
