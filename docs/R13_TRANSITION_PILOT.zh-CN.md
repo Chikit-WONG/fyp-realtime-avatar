@@ -657,3 +657,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 ## 817515
 
 [817515：新完整打断demo，停顿及host-step身份缺口保留](R13_HOST_STEP_OBSERVE.zh-CN.md)
+
+
+下一项独立观察：[818315 AY/AZ colour与严格scope诊断](R13_COLOUR_OBSERVE.zh-CN.md)。新CPU资格通过，GPU结果待取得；已交付817515完整打断demo及失败结论保留。

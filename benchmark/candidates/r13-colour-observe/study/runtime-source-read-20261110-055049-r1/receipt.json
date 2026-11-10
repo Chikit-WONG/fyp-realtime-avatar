@@ -1,0 +1,102 @@
+{
+  "epoch": 1794290010.1562681,
+  "binding": {
+    "job": "817515",
+    "reservation": "r-9a4204828678423793b46594f3a0df55",
+    "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+  },
+  "files": [
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/third_party/liveact/fast_sr.py",
+      "bytes": 12852,
+      "sha256": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8",
+      "layout_rows": [
+        {
+          "path": "third_party/liveact/fast_sr.py",
+          "bytes": 12852,
+          "sha256": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8"
+        }
+      ],
+      "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/third_party/liveact/fast_sr.py",
+      "local_sha_verified": true
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/runtime_base.py",
+      "bytes": 22632,
+      "sha256": "b82dcdb32aee618522ce4d3876322e7c6ab8e887360b1d959284d0298f3d262d",
+      "layout_rows": [],
+      "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/runtime_base.py",
+      "local_sha_verified": true
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/host_step_launch.py",
+      "bytes": 2115,
+      "sha256": "4a9f30044f0c3cc26928cf6d00def0031fea01a2324eb0d5b5c6fef7de42333d",
+      "layout_rows": [],
+      "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/host_step_launch.py",
+      "local_sha_verified": true
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/window_controller.py",
+      "bytes": 19294,
+      "sha256": "4beff2cd1b1668d7dad8052f4a7fb930d8f5db9703064bf810e231d347524f50",
+      "layout_rows": [],
+      "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/window_controller.py",
+      "local_sha_verified": true
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/revisions/AX/pipeline_vae_worker.py",
+      "bytes": 23261,
+      "sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "layout_rows": [],
+      "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/revisions/AX/pipeline_vae_worker.py",
+      "local_sha_verified": true
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/revisions/AY/pipeline_vae_worker.py",
+      "bytes": 23261,
+      "sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "layout_rows": [],
+      "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/revisions/AY/pipeline_vae_worker.py",
+      "local_sha_verified": true
+    }
+  ],
+  "queries": [
+    {
+      "command": [
+        "scontrol",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "slurm 23.11.11\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "scontrol",
+        "show",
+        "step",
+        "817515.batch",
+        "--oneliner"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "scontrol: error: scontrol_print_step: slurm_get_job_steps(817515.batch) failed: Invalid job id specified\n"
+    },
+    {
+      "command": [
+        "sacct",
+        "-n",
+        "-P",
+        "-j",
+        "817515",
+        "--format=JobID,State,NNodes,NodeList"
+      ],
+      "exit": 0,
+      "stdout": "817515|COMPLETED|1|ACD1-22\n817515.batch|COMPLETED|1|ACD1-22\n817515.extern|COMPLETED|1|ACD1-22\n",
+      "stderr": ""
+    }
+  ],
+  "CUDA_initialized": false,
+  "scope": "Read existing source/layout and exact completed job scheduler identity only. No job control, qualification, writes or GPU calls."
+}

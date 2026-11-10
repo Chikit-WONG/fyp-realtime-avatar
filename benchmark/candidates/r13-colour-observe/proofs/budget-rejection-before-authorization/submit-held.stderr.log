@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-colour-observe-20261110-r1\operator.py", line 138, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-colour-observe-20261110-r1\operator.py", line 124, in main
+    d=scope[{"stage":"stage","budget":"budget","submit-held":"submit"}[action]]()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-colour-observe-20261110-r1\operator.py", line 99, in submit
+    import json,subprocess
+                           
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-colour-observe-20261110-r1\operator.py", line 17, in budget
+    ("Decimal('190.00')","Decimal('500.00')"),("==9000","==7200"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\dh-engine-hpc3-live041-fp8-candidate-20261026-r1\mixed_budget_guard.py", line 216, in apply
+    raise BudgetError(f"reservation rejected: {amount(estimate)} CNY requested, {amount(available)} CNY available; notify the user before changing the approved budget")
+guard.BudgetError: reservation rejected: 14.400000 CNY requested, 13.507325 CNY available; notify the user before changing the approved budget

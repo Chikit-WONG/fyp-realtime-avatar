@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "OS_lock_held": true,
+  "binding": {
+    "job": "818315",
+    "reservation": "r-499a0d07094348d9816416134bb68564",
+    "payload_sha256": "4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca"
+  },
+  "checks": [
+    {
+      "deployment": "r13-colour-observe-20261110-r1",
+      "OS_lock_held": true,
+      "error": {
+        "errno": 13,
+        "winerror": null
+      }
+    },
+    {
+      "deployment": "r13-host-step-observe-20261110-r1",
+      "OS_lock_held": false,
+      "error": null
+    },
+    {
+      "deployment": "r13-backend-observe-20261109-r1",
+      "OS_lock_held": false,
+      "error": null
+    },
+    {
+      "deployment": "r13-decode-observe-20261109-r1",
+      "OS_lock_held": false,
+      "error": null
+    }
+  ],
+  "process_count": 1,
+  "epoch": 1794294425.1202717
+}

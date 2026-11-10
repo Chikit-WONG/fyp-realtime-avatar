@@ -1,0 +1,83 @@
+{
+  "completed_utc": "2026-11-10T06:21:52.555188+00:00",
+  "state": "LOCAL_PROBES_CHECKED_INDEPENDENT_DEPLOYMENT_REQUIRED",
+  "dependency_job": "817515",
+  "dependency_review_complete": true,
+  "dependency_accepted": false,
+  "dependency_publication_commit": "6a1f4479af92b33adb4e87e5e032ee8eab58fdab",
+  "runtime_source_read": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/receipt.json",
+  "runtime_source_files": 6,
+  "runtime_fast_sr_binding_verified": true,
+  "fast_sr": {
+    "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/third_party/liveact/fast_sr.py",
+    "bytes": 12852,
+    "sha256": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8",
+    "layout_rows": [
+      {
+        "path": "third_party/liveact/fast_sr.py",
+        "bytes": 12852,
+        "sha256": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8"
+      }
+    ],
+    "snapshot": "deployment/r13-post-host-step-study-20261110-r1/runtime-source-read-20261110-055049-r1/files/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/third_party/liveact/fast_sr.py",
+    "local_sha_verified": true
+  },
+  "scope_probe": "deployment/r13-post-host-step-study-20261110-r1/scope-probe-r1",
+  "scope_local_cases_passed": 37,
+  "scope_proof": "deployment/r13-post-host-step-study-20261110-r1/scope-probe-r1/local-check.json",
+  "slurm_schema": "deployment/r13-post-host-step-study-20261110-r1/scope-probe-r1/slurm-schema-proof.json",
+  "colour_probe": "deployment/r13-post-host-step-study-20261110-r1/colour-probe-r2",
+  "colour_local_cases_passed": 46,
+  "colour_wire_cases_passed": 4,
+  "local_current_cases_passed": 87,
+  "colour_proof": "deployment/r13-post-host-step-study-20261110-r1/colour-probe-r2/local-check-20261110-r2/proof.json",
+  "colour_wire_proof": "deployment/r13-post-host-step-study-20261110-r1/colour-probe-r2/wire-check-r2-fixed/result.json",
+  "observer_implemented": true,
+  "deployment_adapter_implemented": false,
+  "new_producer_observer": false,
+  "default_colour_flag": "LIVEACT_COLOUR_PHASE_TRACE=0",
+  "maximum_colour_marks": 32,
+  "failed_evidence": [
+    "deployment/r13-post-host-step-study-20261110-r1/colour-probe-r1/integrity-check-r1/result.json",
+    "deployment/r13-post-host-step-study-20261110-r1/colour-probe-r2/wire-check-r2/result.json"
+  ],
+  "failure_scopes": [
+    "Colour r1 passed initial 38 cases but failed eight additional mark/order/clock/overlap/source-identity negative cases; r1 source and failures retained byte-for-byte; r2 passes all 46.",
+    "Initial wire fixture used range.stop while the actual extracted worker uses output_frames.end: three errors and original fixture retained, corrected explicit scalar fixture passes all four."
+  ],
+  "limitations": [
+    "37 scheduler query/hostname cases use explicit substitutes; no successful new live Slurm scope capture. Old 817515 missing scope remains unverified.",
+    "Actual fast_sr CPU branches use CPU tensors and real CPU lstsq with rtol2e-5/atol2e-6; no GPU bitwise, performance, model or quality claim.",
+    "Only extracted _finish_videos CPU tests replace original cuda.synchronize; whole stripped pipeline AST preserves original CUDA calls.",
+    "Colour marks cover host launch/scalar/read/lstsq intervals; asynchronous prior tensor work can be included. solve_all overlaps its three children; never sum.",
+    "apply_host_return ends before the original final clamp/dtype return expression; function_return_ready follows the original call. Missing prefix/failed/unknown scopes remain unverified.",
+    "Source generation remains unknown and is never replaced by worker generation; no producer observer implemented."
+  ],
+  "stripped_whole_AST_equal": {
+    "fast_sr.py": true,
+    "pipeline_vae_worker.py": true,
+    "worker-demo-V.py": true
+  },
+  "CUDA_initialized": false,
+  "full_new_CPU_qualification": false,
+  "GPU_qualified": false,
+  "GPU_submitted": false,
+  "GPU_results": 0,
+  "candidate": null,
+  "job": null,
+  "reservation": null,
+  "new_reservations": 0,
+  "DiT_material_bottleneck_proven": false,
+  "pixel_benefit_proven": false,
+  "pruning_implemented": false,
+  "whole_r13_task_complete": false,
+  "budget": {
+    "settled_cny": "396.892675",
+    "all_reserved_cny": "39.600000",
+    "worst_case_cny": "436.492675",
+    "hard_cap_cny": "500",
+    "hypothetical_next_14_4_worst_cny": "450.892675",
+    "hypothetical_is_reserved": false
+  },
+  "demo_delivery": "deployment/r13-host-step-observe-20261110-r1/demo-chat-delivery-20261110.json"
+}

@@ -657,3 +657,6 @@ Next independent observation: [817515 AX/AY main-worker host phases](R13_HOST_ST
 ## 817515
 
 [817515: new complete interruption demo, unresolved holds and host-step scope failure](R13_HOST_STEP_OBSERVE.md)
+
+
+Next independent observation: [818315 AY/AZ colour phases and strict scope](R13_COLOUR_OBSERVE.md). Fresh CPU qualification passed; GPU results are pending. The delivered 817515 full interruption demo and its failures remain available.

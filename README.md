@@ -165,3 +165,6 @@ Read [contributing](CONTRIBUTING.md), [validation](docs/VALIDATION.md), [initial
 
 
 817515 AX/AY is reviewed; **continuity remains unaccepted**. [Latest complete action-interruption demo: AY, 10 November 2026, 85.45 seconds](assets/demos/r13-host-step-observe-AY-stress-early-full.mp4) retains both voices, the interrupted chin-hand task, new breakfast answer, all waits and a 0.9-second hold. Selected from this run, not proof of global superiority. [Full review](docs/R13_HOST_STEP_OBSERVE.md). Twelve complete calls retain25 whole-call events; AY host-step capture is unverified because the exact Slurm step is missing. AX's1.436-second exchange includes a1.391-second colour host span, not pure kernel time. GPU released,7.136 CNY settled once,105 hashes checked; settled plus all reservations436.492675 CNY of500. No new GPU reservation.
+
+
+Next independent observation: [818315 AY/AZ colour phases and strict scope](docs/R13_COLOUR_OBSERVE.md). Fresh CPU qualification passed; GPU results are pending. The delivered 817515 full interruption demo and its failures remain available.

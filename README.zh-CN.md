@@ -165,3 +165,6 @@ FYP 贡献是自己的设计、实现、受控实验和分析。上游功能、�
 
 
 817515 AX／AY审查完成，**连续性仍未验收**。[最新完整动作打断demo：AY，2026年11月10日，85.45秒](assets/demos/r13-host-step-observe-AY-stress-early-full.mp4)保留双方声音、托下巴任务中途打断、早餐新回答、全部等待及0.9秒停顿。这是本轮选片，不证明总体最优。[完整审查](docs/R13_HOST_STEP_OBSERVE.zh-CN.md)。12通完整，25个整通事件；AY主步骤缺确切Slurm step仍未验证。AX1.436秒交换中colour主机跨度1.391秒，不是纯内核时间。GPU释放，仅结算7.136元，105SHA核验；累计加全部预留436.492675元／500元，无新GPU预留。
+
+
+下一项独立观察：[818315 AY/AZ colour与严格scope诊断](docs/R13_COLOUR_OBSERVE.zh-CN.md)。新CPU资格通过，GPU结果待取得；已交付817515完整打断demo及失败结论保留。

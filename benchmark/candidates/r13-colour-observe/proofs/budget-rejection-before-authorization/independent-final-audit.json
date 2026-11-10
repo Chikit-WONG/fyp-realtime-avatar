@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "audit_kind": "Independent final source reversal and actual qualified runtime bindings, required service/CPU receipts and current ledger",
+  "payload_sha256": "4e0a1a192e14f79b422ea6bafec55069c8f52462f629fa4957136cd302e7deca",
+  "manifest_rows": 146,
+  "revision_digests": {
+    "AY": "977a021845574f58cb944f634582f780dddcf07263f172ae1028acc53329aeba",
+    "AZ": "a116387897ad7b3d41a71128cbb25bcd6e2b4d6d08094e7da93661098cf04bda"
+  },
+  "baseline_sixteen_original_files_exact": true,
+  "candidate_twelve_old_files_exact": true,
+  "whole_worker_pipeline_fast_sr_AST_reversal": true,
+  "original_CUDA_and_lstsq_calls_exact": true,
+  "original_denoise_body_exact": true,
+  "strict_scope_helper": true,
+  "successful_new_live_scope_capture": 0,
+  "producer_observer": false,
+  "maximum_marks": 32,
+  "new_GPU_reservations": 0,
+  "models": 95,
+  "old_frozen_packages": 10,
+  "full_CPU_gate": true,
+  "cpu_processes_all_reaped": true,
+  "settled_cny": "396.892675",
+  "other_reserved_cny": "39.600000",
+  "new_max_reservation_cny": "14.40",
+  "worst_case_cny": "450.892675",
+  "evidence_sha256": {
+    "semantic-qualification.json": "f52732941045ad898b0296ead657c97fa577bbddf8a01bbcb17e938a43f43eb4",
+    "cpu-validation-complete.json": "1dd68721212eb770b16c269f1d9e898403420bec73e909370f47df9f247c21a2",
+    "cpu-process-check.json": "afdb55b6a8cf2dc4d059b580d4707ad37ef805c9d38bf2c16e229ba049e3fbc5",
+    "submission-preflight.json": "e3c1b8bcb483de1f571451bbe085e6ea76a028f6caa3b08b88201558592fa33c",
+    "budget-authorization.json": "50c538d93b1f1e5b63e85d430ac95d490e1c1acd2e7ad5137fd1db97f51b1f3f",
+    "colour-probe-binding.json": "c0824e1b296bec462e4643cbe9f0a8f73f6557c2f54620a6619483c873c35665",
+    "operator.py": "be559b83678b2e5c29322f6a0a1c54745dc1e63b2833c9fa383eabfba418e927",
+    "export.py": "0a329eca1c13d84f042cd299535e4533f2606df74e4f65064fda46c797dcd945",
+    "construction-proof.json": "63b1349068200cbf1731a25ac8e5a5c8a37a6047e61d8c57347620498a3cd4db"
+  },
+  "limitations": [
+    "CPU output tolerance and explicit CUDA-sync substitution in extracted CPU cases are not H100 byte equivalence or speed/memory/quality acceptance.",
+    "Original colour spans can include pending CUDA work; host-return observations are not pure kernel durations.",
+    "New strict launch identity still needs real node capture; 817515 host records remain unverified.",
+    "Source generation remains unknown and no new producer observer exists.",
+    "No pixel optimization, PreSTP or pruning."
+  ],
+  "epoch": 1794293764.3036625
+}

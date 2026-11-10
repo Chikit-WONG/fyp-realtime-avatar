@@ -1,0 +1,23 @@
+{
+  "url": "https://raw.githubusercontent.com/SchedMD/slurm/slurm-23-11-11-1/src/api/job_step_info.c",
+  "installed_version": "slurm 23.11.11",
+  "fetch_epoch": 1794290263.9947865,
+  "scope": "Primary upstream formatter source for matching release; installed cluster binary could carry site patches. The completed job no longer has scontrol step output; historical launch retained only StepId/Nodes. Missing old scope remains unverified.",
+  "downloaded": true,
+  "sha256": "f1c57dae5392614c619e03a93d121d6ce9b6cd5be2109aeb345c61ec7b4ab87b",
+  "bytes": 24368,
+  "raw_LF_evidence": [
+    {
+      "lf": 197,
+      "text": "\txstrfmtcat(out, \"State=%s Partition=%s NodeList=%s\","
+    },
+    {
+      "lf": 203,
+      "text": "\tconvert_num_unit((float)_nodes_in_list(job_step_ptr->nodes),"
+    },
+    {
+      "lf": 207,
+      "text": "\txstrfmtcat(out, \"Nodes=%s CPUs=%u Tasks=%u Name=%s Network=%s\","
+    }
+  ]
+}
