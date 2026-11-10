@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "source_files": 218,
+  "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+  "resource_check": {
+    "passed": true,
+    "test_only": true,
+    "test_only_estimate_not_job_binding": true,
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--account=ckwong627",
+      "--partition=acd_u",
+      "--chdir=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2",
+      "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference.sbatch"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "sbatch: Job 819307 to start at 2026-11-17T21:50:20 using 12 processors on nodes ACD1-18 in partition acd_u\n",
+    "script_sha256": "084d18ba634cb50a0bbeda1e415770907b6c9942374dbad64dba99cb0641c529",
+    "actual_job_accounting": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "LF_bytes_verified": true,
+    "new_real_voice_samples": 0,
+    "epoch": 1794312800.6333845
+  },
+  "all_before_bytes_retained": true,
+  "epoch": 1794312803.8309796
+}

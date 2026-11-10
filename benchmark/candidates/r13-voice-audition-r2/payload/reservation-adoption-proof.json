@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "previous_deployment": "r13-voice-audition-20261110-r1",
+  "previous_source_manifest_sha256": "b2ee3f090301c0b83ca403a1ea86177d17847a47d55ffe2767ea9d02bfba6e9e",
+  "previous_qualification_sha256": "631167e31b6f4e7b7842c37ca23c197088851046c328b160885aae07b6746f5c",
+  "rejection": {
+    "submission-intent.json": {
+      "reservation": "r-376851b4cb3a452aa12be4151016a779",
+      "payload_sha256": "1d4b71212ea3ac86c02995a61192699d5f5db0e0cb79ee68fe2e826b54029dcd",
+      "qualification_sha256": "631167e31b6f4e7b7842c37ca23c197088851046c328b160885aae07b6746f5c",
+      "epoch": 1794311944.1958864
+    },
+    "submission-result.json": {
+      "command": [
+        "sbatch",
+        "--account=ckwong627",
+        "--partition=acd_u",
+        "--parsable",
+        "--hold",
+        "--chdir=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1",
+        "--comment=r-376851b4cb3a452aa12be4151016a779:1d4b71212ea3ac86c02995a61192699d5f5db0e0cb79ee68fe2e826b54029dcd",
+        "--export=ALL,DH_RESERVATION=r-376851b4cb3a452aa12be4151016a779,DH_PAYLOAD_SHA256=1d4b71212ea3ac86c02995a61192699d5f5db0e0cb79ee68fe2e826b54029dcd,DH_QUALIFICATION_SHA256=631167e31b6f4e7b7842c37ca23c197088851046c328b160885aae07b6746f5c",
+        "--output=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/logs/slurm-%j.out",
+        "--error=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/logs/slurm-%j.err",
+        "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/payload/reference.sbatch"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "sbatch: error: CPU 超限: 每 GPU 对应 CPU 不能超过 12 核\nsbatch: error: 申请核数：24 ；申请卡数: 1 (每卡 24 核)\nsbatch: error: Batch job submission failed: Unspecified error\n",
+      "epoch": 1794311944.2162395
+    },
+    "payload/job-binding.json": null,
+    "line_queue": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "resource_validation": {
+    "test_only": true,
+    "creates_job": false,
+    "command": [
+      "sbatch",
+      "--test-only",
+      "--account=ckwong627",
+      "--partition=acd_u",
+      "--cpus-per-task=12",
+      "--mem=240G",
+      "--chdir=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1",
+      "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/payload/reference.sbatch"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "sbatch: Job 819277 to start at 2026-11-17T21:32:04 using 12 processors on nodes ACD1-11 in partition acd_u\n",
+    "accounting_by_exact_name": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "epoch": 1794312283.5206952
+  },
+  "reservation": "r-376851b4cb3a452aa12be4151016a779",
+  "purpose": "Reuse only the existing unbound 1 GPU/3600 second/2.40 CNY reservation after a definitive zero-job scheduler rejection; no second reserve, no fake settlement, no shared policy change.",
+  "epoch": 1794312439.1459162
+}

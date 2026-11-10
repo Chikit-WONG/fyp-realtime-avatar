@@ -168,3 +168,6 @@ Read [contributing](CONTRIBUTING.md), [validation](docs/VALIDATION.md), [initial
 
 
 818315 AY/AZ **failed and is fully reviewed; continuity is not accepted**. AZ stopped before service readiness because an inserted import preceded `from __future__ import annotations`. Prior extracted-body/AST qualification missed whole-module compilation. AY has six complete recordings with seven whole-call gaps, up to 2.150 seconds; AZ has no recording and there are no valid pairs. [Failure and evidence](docs/R13_COLOUR_OBSERVE.md). GPUs released; 4.966 CNY settled once and all 76 export hashes verified. Settled plus all reservations is 441.458675 CNY; the original 50 CNY buffer is restored and compute headroom is 8.541325 CNY. Next priority: real male/female same-text voice auditions, as requested. The already delivered 817515 full demo remains selected; no new deployment or reservation.
+
+
+Current voice request: [six designed voice references, job 819398](docs/R13_VOICE_AUDITION.md). Independent CPU qualification passed, maximum 2.40 CNY; listening, same-text auditions and full action interruption remain pending.

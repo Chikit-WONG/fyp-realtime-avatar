@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "payload_sha256": "e70e05ed86d48eb25829f8d4a2bea3b8cf2e15428fc670ead5cee7f2e121f909",
+  "old_launcher_rejected": true,
+  "actual_new_controller_guard": true,
+  "entry": {
+    "root": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2",
+    "entry": "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/window_controller.py",
+    "gpu_count": 3,
+    "hard_seconds": 7200
+  },
+  "CPU_unit_tests": 8,
+  "unit_stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.017s\n\nOK\n",
+  "actual_shell_exit": 1,
+  "actual_shell_stderr": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/window_controller.py\", line 273, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/window_controller.py\", line 253, in main\n    w=Window();reason='Completed'\n  File \"/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/window_controller.py\", line 14, in __init__\n    self.job=os.environ['SLURM_JOB_ID']\n             ~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 717, in __getitem__\nKeyError: 'SLURM_JOB_ID'\n",
+  "slurm_environment_removed": true,
+  "children_started": false
+}

@@ -1,0 +1,44 @@
+{
+  "reservation": "r-376851b4cb3a452aa12be4151016a779",
+  "proof_sha256": "7a053b9ef0e975cf7578bbae26515072cc9ad714818b3dad636c5aef274126dd",
+  "actual": {
+    "submission-intent.json": {
+      "reservation": "r-376851b4cb3a452aa12be4151016a779",
+      "payload_sha256": "1d4b71212ea3ac86c02995a61192699d5f5db0e0cb79ee68fe2e826b54029dcd",
+      "qualification_sha256": "631167e31b6f4e7b7842c37ca23c197088851046c328b160885aae07b6746f5c",
+      "epoch": 1794311944.1958864
+    },
+    "submission-result.json": {
+      "command": [
+        "sbatch",
+        "--account=ckwong627",
+        "--partition=acd_u",
+        "--parsable",
+        "--hold",
+        "--chdir=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1",
+        "--comment=r-376851b4cb3a452aa12be4151016a779:1d4b71212ea3ac86c02995a61192699d5f5db0e0cb79ee68fe2e826b54029dcd",
+        "--export=ALL,DH_RESERVATION=r-376851b4cb3a452aa12be4151016a779,DH_PAYLOAD_SHA256=1d4b71212ea3ac86c02995a61192699d5f5db0e0cb79ee68fe2e826b54029dcd,DH_QUALIFICATION_SHA256=631167e31b6f4e7b7842c37ca23c197088851046c328b160885aae07b6746f5c",
+        "--output=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/logs/slurm-%j.out",
+        "--error=/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/logs/slurm-%j.err",
+        "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r1/payload/reference.sbatch"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "sbatch: error: CPU 超限: 每 GPU 对应 CPU 不能超过 12 核\nsbatch: error: 申请核数：24 ；申请卡数: 1 (每卡 24 核)\nsbatch: error: Batch job submission failed: Unspecified error\n",
+      "epoch": 1794311944.2162395
+    },
+    "payload/job-binding.json": null,
+    "line_queue": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "accounting_by_exact_name": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "new_reservation": false,
+  "epoch": 1794314095.568318
+}

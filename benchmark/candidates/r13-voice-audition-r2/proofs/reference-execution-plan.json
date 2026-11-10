@@ -1,0 +1,55 @@
+{
+  "phase": "references_only",
+  "source_deployment": "deployment/r13-voice-selection-study-20261110-r1",
+  "user_preference": "男女声都提供，先试听再选",
+  "scope": "Six offline designed voice references; all attempts retained. Not a completed audition or avatar validation.",
+  "resources": {
+    "partition": "acd_u",
+    "gpus": 1,
+    "hard_seconds": 3600,
+    "soft_seconds": 3540,
+    "maximum_cny": "2.400000",
+    "exclusions": [
+      "ACD1-12",
+      "ACD1-13",
+      "ACD1-59",
+      "ACD1-56"
+    ],
+    "cpus": 12,
+    "memory": "240G"
+  },
+  "requests": {
+    "profile_intent": [
+      "female",
+      "male"
+    ],
+    "seeds": [
+      1001,
+      1002,
+      1003
+    ],
+    "text": "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+    "body_limit_bytes": 4194304,
+    "response_seconds_min": 5,
+    "response_seconds_max": 30,
+    "automatic_retry": false
+  },
+  "sequence": [
+    "Fresh full CPU qualification, exact source binding, whole-module compile, actual imports and independent audit",
+    "Original budget guard reserve 2.40 before one held sbatch; verify actual job/script, release once",
+    "One actual H100 admission, strict actual NodeList/Nodes/StepId, original TTS service configuration and actual sampling SHA",
+    "Six requests only, preserve original responses and all failures; stop owned processes and let the allocation end",
+    "Terminal/accounting/GPU-release/line-empty proof then settle once, export once, verify every SHA",
+    "Listen to every complete reference and verify spoken text, no read-out descriptions, clipping or cutoff; labels/seeds do not verify actual gender or quality",
+    "Only then create separately qualified original authenticated registration and five identical plain-text auditions against the current voice",
+    "User listens and selects; separately qualify full ongoing p11/p12 action interruption/new task/recovery with all voices/waiting/failures"
+  ],
+  "public_catalog_changed": false,
+  "reference_registration": false,
+  "production_changed": false,
+  "authentication_changed": false,
+  "original_buffer_authorization_reused": false,
+  "real_new_voice_samples": 0,
+  "overall_accepted": false,
+  "reservation_policy": "Reuse the exact r1 unbound reservation only after definitive rejection, zero matching jobs and current original-ledger validation."
+}

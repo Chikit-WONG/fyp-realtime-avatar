@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "requested_profiles": [
+    "现有声音（对照）",
+    "自然聊天女声（待生成试听）",
+    "自然聊天男声（待生成试听）"
+  ],
+  "actual_available_new_profiles": 0,
+  "test_sentences": [
+    "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+    "你想先喝杯水，还是先聊聊今天的安排？",
+    "明天下午三点半开会，预算是二百三十八元五角，记得提前十分钟到。",
+    "今天辛苦了。没做好也没关系，我们休息一下，再一起想办法。",
+    "做好小组项目，可以先确定目标，再把任务分给合适的人，最后定期一起检查进度，遇到问题及时沟通。"
+  ],
+  "same_engine_and_settings": true,
+  "preview_reference_audio_is_not_generated_output": true,
+  "reference_sources": "Existing permitted recordings or separately generated/authorized references only; no identity imitation requested.",
+  "first_stage": "After 818315 finishes and is fully reviewed, inspect the real ledger; prepare a new independent voice candidate and qualify before any GPU reservation or deployment. Never reuse its single-job buffer authorization.",
+  "gates": [
+    "real authenticated registration and ready manifest",
+    "same Chinese text and bound model/sampling configuration for all voices",
+    "listen for intelligibility, conversational prosody, chunk seams, timbre stability, clipping and unwanted prompt reading",
+    "record exact audio/model/configuration SHA and reference-use approval",
+    "blind same-text comparison before calling any voice more natural",
+    "full independent CPU/HTTP/WebRTC/source/model/allocator/TTS/entry qualification and budget check before GPU candidate",
+    "complete both-sided speech and action interruption, recovery and natural tail with all waiting retained"
+  ],
+  "interruption_prompts": [
+    "请你用手指托着下巴，慢慢说三句话，介绍怎样做好小组项目。",
+    "等一下，把手放下来。只用一句话推荐一种早餐。"
+  ],
+  "prohibited_shortcuts": [
+    "do not change the frozen 818315 payload, production or authentication",
+    "do not expose private reference files or arbitrary backend speaker IDs",
+    "do not inject delivery descriptions into existing continuation text without independent proof",
+    "do not inherit current job CPU/GPU qualification",
+    "do not label test tones as human speech or publish them",
+    "do not equate a new voice or new date with better quality"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "settled_compute_cost": "401.858675",
+  "pending_reserved_cost": "42.000000",
+  "available_compute_budget": "6.141325",
+  "noncompute_buffer": "50.00",
+  "compute_limit": "450.00",
+  "committed_total_including_buffer": "493.858675",
+  "budget_exceeded": false,
+  "current_entry": {
+    "reservation_id": "r-376851b4cb3a452aa12be4151016a779",
+    "label": "r13-voice-audition-20261110-r1",
+    "external": false,
+    "gpus": 1,
+    "max_seconds": 3600,
+    "reserved_cost": "2.400000",
+    "partition": "acd_u",
+    "rate_per_gpu_hour": "2.400000",
+    "state": "bound",
+    "job_id": "819398",
+    "created_at": "2026-11-10T11:59:01+00:00",
+    "bound_at": "2026-11-10T12:35:01+00:00"
+  },
+  "other_pending_entries": [
+    {
+      "reservation_id": "r-d44c0b418f6c44858ed8d594df186061",
+      "label": "dh-engine-live041-hopper-fp8-full-20261026-r14",
+      "external": false,
+      "gpus": 3,
+      "max_seconds": 9000,
+      "reserved_cost": "18.000000",
+      "partition": "acd_u",
+      "rate_per_gpu_hour": "2.400000",
+      "state": "bound",
+      "job_id": "765656",
+      "created_at": "2026-10-26T00:14:26+00:00",
+      "bound_at": "2026-10-26T00:18:37+00:00"
+    },
+    {
+      "reservation_id": "r-6b7dd96f160d466985ad190968d5e894",
+      "label": "public-three-renderer-pilot-20261028-r1",
+      "external": false,
+      "gpus": 3,
+      "max_seconds": 10800,
+      "reserved_cost": "21.600000",
+      "partition": "acd_u",
+      "rate_per_gpu_hour": "2.400000",
+      "state": "bound",
+      "job_id": "773549",
+      "created_at": "2026-10-28T03:44:07+00:00",
+      "bound_at": "2026-10-28T03:44:13+00:00"
+    }
+  ],
+  "epoch": 1794314439.2908142
+}

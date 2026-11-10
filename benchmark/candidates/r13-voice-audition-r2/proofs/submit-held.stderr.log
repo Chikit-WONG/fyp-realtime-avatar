@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-audition-20261110-r2\operator.py", line 93, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-audition-20261110-r2\operator.py", line 87, in main
+    elif action=='submit-held':out=submit()
+                                   ^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-audition-20261110-r2\operator.py", line 64, in submit
+    c.save(H/'job.json',b);budget('bind',reservation=reservation,job=b['job']);return remote('status',b)
+                                                                                      ^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-audition-20261110-r2\operator.py", line 36, in remote
+    return json.loads(stage.transport().run('ROOT='+repr(c.ROOT.as_posix())+'\nACTION='+repr(action)+'\nARGS='+repr(args)+'\n'+code,timeout))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\dh-engine-upstream-20261025-r1\remote_transport.py", line 6, in run
+    if p.returncode:raise RuntimeError(p.stderr[-2000:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference_ops.py", line 31, in status
+    f=c.validate_job(p.stdout,binding) if p.returncode==0 else None
+      ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference_contract.py", line 67, in validate_job
+    for k,v in expected.items():need(f.get(k)==v,'job identity conflict '+k)
+                                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/workdir/fyp-r13-voice-audition-20261110-r2/payload/reference_contract.py", line 23, in need
+    if not value: raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: job identity conflict NumNodes
+
