@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "raw_LF": true,
+  "parse_errors": [],
+  "decode_traces": [],
+  "producer_waits": [],
+  "summary": {
+    "traces": 0,
+    "valid_traces": 0,
+    "producer_records": 0,
+    "parse_errors": 0
+  },
+  "limitations": [
+    "Host-clock intervals only; no CUDA event/kernel/DMA-completion measurement.",
+    "Final response receipt differs from prefix callback and is later than backend completion.",
+    "Publish return is enqueue, not JPEG completion or native/browser presentation.",
+    "Original gate set/clear lie inside observation brackets; producer polls at 5 ms.",
+    "Producer interval overlap is not causal proof; stage number is never a join key.",
+    "Source generation remains unknown when absent; worker generation is independent.",
+    "Only records in the same raw log and matching process/producer identities are correlated."
+  ]
+}

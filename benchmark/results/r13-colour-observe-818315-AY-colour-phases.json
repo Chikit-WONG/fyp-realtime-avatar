@@ -1,0 +1,139 @@
+{
+  "actual_colour_switch": false,
+  "launch": {
+    "pid": 1651354,
+    "job": "818315",
+    "revision": "AY",
+    "worker_features": {
+      "LIVEACT_COLOUR_PHASE_TRACE": "0",
+      "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+      "LIVEACT_DECODE_PHASE_TRACE": "1",
+      "LIVEACT_BACKEND_PHASE_TRACE": "1"
+    },
+    "effective_scope": {
+      "SLURM_JOB_ID": "818315",
+      "SLURMD_NODENAME": "ACD1-21",
+      "SLURM_STEP_ID": "batch"
+    },
+    "scope_proof": {
+      "job": "818315",
+      "node": "ACD1-21",
+      "slurm_step": "batch",
+      "scope_verified": true,
+      "source": "actual_scontrol_batch_step",
+      "query_exit": 0,
+      "reason": null,
+      "schema": "host-step-scope-v2",
+      "query_stdout_sha256": "4cbf1bdca23c565ec17fea59e4bbf8dcf52a865f16ef0ef999d0e68e05a37787",
+      "identity_field_counts": {
+        "StepId": 1,
+        "NodeList": 1,
+        "Nodes": 1,
+        "State": 1
+      },
+      "scheduler_fields": {
+        "StepId": "818315.batch",
+        "NodeList": "ACD1-21",
+        "Nodes": "1",
+        "State": "RUNNING"
+      }
+    },
+    "source_sha256": {
+      "worker-demo-V.py": "b66ca6e143ad91329bb151556c22c52477d29563ac2522acefa55059a956ebb5",
+      "pipeline_vae_worker.py": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "boundary_trace.py": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f",
+      "colour_trace.py": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+      "fast_sr.py": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8"
+    },
+    "maximum_marks": 32,
+    "original_GPU_calls_unchanged": true,
+    "producer_observer": false,
+    "epoch": 1794300349.5594223
+  },
+  "service_ready": {
+    "job": "818315",
+    "revision": "AY",
+    "revision_digest": "977a021845574f58cb944f634582f780dddcf07263f172ae1028acc53329aeba",
+    "ports": {
+      "engine": 44668,
+      "liveact": 52371,
+      "llm": 52263,
+      "voxcpm-tts": 17263,
+      "voxcpm-omni": 32227,
+      "turn": 15845
+    },
+    "output_resolution": [
+      352,
+      608
+    ],
+    "ready_epoch": 1794301109.6494572,
+    "deadline_epoch": 1794306541.0,
+    "backend_pids": {
+      "llm": 1495905,
+      "voxcpm-omni": 1558016,
+      "voxcpm-tts": 1627303,
+      "turn": 1495904
+    },
+    "health": {
+      "ok": true,
+      "active": false
+    }
+  },
+  "source_manifest": {
+    "label": "AY",
+    "files": {
+      "listen_style.py": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+      "media-T.py": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+      "gateway-rewind-V.py": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+      "worker-rewind-V.py": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d",
+      "worker-api-V.py": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753",
+      "worker-demo-V.py": "b66ca6e143ad91329bb151556c22c52477d29563ac2522acefa55059a956ebb5",
+      "model_memory.py": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+      "worker-step0-profile.py": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+      "feature.json": "8408b6736767645e76a2ad8f58ca5ee3ea4105f1401b42547cf1189ef4c5d929",
+      "speaker_filter.py": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+      "vad_owner.py": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07",
+      "spec_open.py": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+      "idle_pacing.py": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+      "pipeline_vae_worker.py": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "boundary_trace.py": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f",
+      "host_step_trace.py": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68",
+      "colour_trace.py": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+      "fast_sr.py": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8"
+    }
+  },
+  "raw_sources": [
+    {
+      "file": "private-diagnostics/liveact.log",
+      "bytes": 5013352,
+      "sha256": "90fa63ec4b4fa053b17a1dd8ac57f7da7f5f0cb8bdcd08fe85186b4766f1d78e"
+    },
+    {
+      "file": "private-diagnostics/runs/pipeline-vae.log",
+      "bytes": 1648127,
+      "sha256": "038cb1292e38ae75629f972ca4be80c4d22952e2e141ce75a4d5beaab2db34c7"
+    }
+  ],
+  "raw": {
+    "records": 0,
+    "format_and_identity_valid": 0,
+    "externally_scoped_valid": 0,
+    "rows": [],
+    "source_generation_policy": "Unknown remains unknown; never substituted by worker generation.",
+    "scope": "Host spans only. solve_all contains individual lstsq spans. No interval totals, CUDA completion, kernel time, DiT bottleneck or pixel gain are inferred."
+  },
+  "largest_separate_host_intervals": {},
+  "problems": [],
+  "scope_valid": true,
+  "whole_call_event_correlation_complete": false,
+  "producer_observer": false,
+  "PreSTP_gate_satisfied": false,
+  "limits": [
+    "Original raw-byte LF retained; failed/duplicate/overlapping records are never force-paired.",
+    "Original scalar reads, boolean indexing and lstsq host spans can include pending tensor work. Host return is not isolated CUDA completion.",
+    "solve_all encloses three lstsq calls; these spans must not be added.",
+    "apply_host_return precedes the original final clamp/dtype return; function_return_ready is after the whole function.",
+    "Exact backend/client, worker generation, engine source generation and browser correlations require separate validation. No nearest-frame or cross-generation join.",
+    "Original source generation remains unknown when absent. No pixel speedup, H100 byte equivalence, DiT bottleneck or pruning claim."
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "state": "PENDING",
+  "state": "FAILED_REVIEWED_NOT_ACCEPTED",
   "job": {
     "job": "818315",
     "reservation": "r-499a0d07094348d9816416134bb68564",
@@ -12,7 +12,7 @@
   "accepted": false,
   "optimization_implemented": false,
   "producer_observer": false,
-  "worst_case_cny": "450.892675",
+  "worst_case_cny": "441.458675",
   "previous_result_commit": "6a1f4479af92b33adb4e87e5e032ee8eab58fdab",
   "source_bytes": [
     {
@@ -680,5 +680,37 @@
       "sha256": "c08dfd266373736013b6073c612b83b374f07d1df4476371bc7a364881c6116e"
     }
   ],
-  "epoch": 1794294451.2539873
+  "epoch": 1794294451.2539873,
+  "active_gpu_job": null,
+  "active_reservation": null,
+  "review_complete": true,
+  "GPU_effect_proven": false,
+  "captured_calls": {
+    "AY": 6,
+    "AZ": 0
+  },
+  "colour_records": 0,
+  "settled_cny": "401.858675",
+  "all_reserved_cny": "39.600000",
+  "noncompute_buffer_cny": "50.000000",
+  "available_compute_budget_cny": "8.541325",
+  "single_job_buffer_credit_expired": true,
+  "verdict": "results/r13-colour-observe-818315-verdict.json",
+  "next": {
+    "next_priority": "deployment/r13-voice-selection-study-20261110-r1",
+    "request": "男女声都提供，先试听再选",
+    "real_new_voice_samples": 0,
+    "full_voice_CPU_qualification": 0,
+    "new_gpu_job": null,
+    "new_reservation": null,
+    "reason": "Honor user voice-selection request after current result review. Preserve independent startup repair as local preparation; do not automatically repeat colour GPU trial.",
+    "gates": [
+      "Distinct authorized male and female reference/sample sources and same-text real generated auditions.",
+      "Independent full-module compile/import coverage in addition to existing CPU/HTTP/WebRTC/source/model/allocator/TTS gates.",
+      "Fresh immutable candidate, budget guard and full action interruption/recovery capture before deployment/GPU claims."
+    ],
+    "compute_available_CNY": "8.541325",
+    "single_job_buffer_credit_expired": true
+  },
+  "updated_epoch": 1794304327.733153
 }

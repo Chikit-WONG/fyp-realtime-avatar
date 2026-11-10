@@ -1,0 +1,19 @@
+Loading apptainer/1.4.5
+  Loading requirement: go/1.25
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py", line 279, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py", line 269, in main
+    w.run(d);completed=time.time()
+    ~~~~~^^^
+  File "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py", line 224, in run
+    self.wait_http('liveact','/api/health',2400,lambda x:x.get('status')=='ok' and x.get('engine_resolution')==[352,608] and x.get('engine_world_size')==1)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py", line 120, in wait_http
+    self.alive()
+    ~~~~~~~~~~^^
+  File "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py", line 58, in alive
+    if n not in exempt and p.poll() is not None:raise RuntimeError((n,'exited',p.returncode))
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ('liveact', 'exited', 1)

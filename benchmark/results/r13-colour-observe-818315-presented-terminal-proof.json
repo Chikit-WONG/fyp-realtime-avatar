@@ -1,0 +1,95 @@
+{
+  "AY": {
+    "gate_starts": [
+      {
+        "stage": "fyp_owned_presented_gate_start",
+        "mono_ns": 7434271754785970,
+        "run": "v-20261110-165614-b420efab",
+        "command_id": "1794301408792785314",
+        "generation": 11,
+        "after_mono": 7434271.754779727,
+        "floor": 6129
+      }
+    ],
+    "completion_records": [
+      {
+        "complete": {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 7434274384520763,
+          "run": "v-20261110-165614-b420efab",
+          "command_id": "1794301408792785314",
+          "end_index": 6177,
+          "presented_index": 6176,
+          "presented_pts": 308.8,
+          "presented_observed_mono": 7434274.285447605,
+          "generation": 11,
+          "drawn_index": 6178,
+          "generated_frames": 6201,
+          "terminal_last_frame": 6176,
+          "gate": "native-presented-v1"
+        },
+        "gate_starts": [
+          {
+            "stage": "fyp_owned_presented_gate_start",
+            "mono_ns": 7434271754785970,
+            "run": "v-20261110-165614-b420efab",
+            "command_id": "1794301408792785314",
+            "generation": 11,
+            "after_mono": 7434271.754779727,
+            "floor": 6129
+          }
+        ],
+        "last_feedback_before_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 7434274285456833,
+            "run": "v-20261110-165614-b420efab",
+            "index": 6176,
+            "pts_ms": 308800,
+            "rtp_timestamp": 2975760097
+          }
+        ],
+        "first_terminal_feedback_after_complete": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 7434274401428050,
+            "run": "v-20261110-165614-b420efab",
+            "index": 6178,
+            "pts_ms": 308900,
+            "rtp_timestamp": 2975769097
+          }
+        ],
+        "strict_feedback_matches": [
+          {
+            "stage": "video_presented",
+            "mono_ns": 7434274285456833,
+            "run": "v-20261110-165614-b420efab",
+            "index": 6176,
+            "pts_ms": 308800,
+            "rtp_timestamp": 2975760097
+          }
+        ],
+        "emission_matches": [
+          {
+            "stage": "emitted",
+            "mono_ns": 7434274262401058,
+            "turn": null,
+            "generation": 11,
+            "run": "v-20261110-165614-b420efab",
+            "index": 6176,
+            "source_pts_ms": 308800.0,
+            "rtp_pts": 3623400,
+            "buffered": 25,
+            "mode": "listen"
+          }
+        ],
+        "problems": [],
+        "strictly_observed": true
+      }
+    ],
+    "branch_triggered": true,
+    "all_strict_completions_observed": true,
+    "uncompleted_gates": [],
+    "scope": "Feedback timestamps are server receipt times, not physical display timing. Correlate worker ActionPlan and memory-state proof separately; GET response metadata is not directly persisted. Both AY and AZ retain the strict presentation gate. Missing branch/complete is unverified. Any legacy completion in these revisions fails the strict proof."
+  }
+}

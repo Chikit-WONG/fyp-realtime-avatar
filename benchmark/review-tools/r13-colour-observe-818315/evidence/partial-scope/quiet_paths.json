@@ -1,0 +1,38 @@
+{
+  "expected_arms": [
+    "AY",
+    "AZ"
+  ],
+  "steps": [
+    {
+      "step": "step-001-AY",
+      "arm": "AY",
+      "required_missing": [],
+      "captured_phases": [
+        "pair-1",
+        "pair-2",
+        "pair-3",
+        "stress-early",
+        "stress-late",
+        "warmup"
+      ],
+      "capture_review_available": true,
+      "passed": null,
+      "reason": "Available captures require individual review."
+    },
+    {
+      "step": "step-002-AZ",
+      "arm": "AZ",
+      "required_missing": [
+        "step-complete.json",
+        "service-ready.json",
+        "trace.jsonl.gz"
+      ],
+      "captured_phases": [],
+      "capture_review_available": false,
+      "passed": false,
+      "reason": "Startup failed; no synthetic call or trace supplied."
+    }
+  ],
+  "paired_eligible": false
+}

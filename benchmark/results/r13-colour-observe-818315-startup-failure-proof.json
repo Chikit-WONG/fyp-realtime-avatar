@@ -1,0 +1,436 @@
+{
+  "job": "818315",
+  "epoch": 1794302900.4080496,
+  "actual_failure": "AZ isolated pipeline decoder rejected fast_sr.py at import: future import followed executable import.",
+  "raw_evidence": {
+    "step-002-AZ/private-diagnostics/runs/pipeline-vae.log": {
+      "bytes": 803,
+      "sha256": "337c0d1c5f92eb6e428e5fddff8bf8421628183b0f0df2e3859224fd5cb58c2c",
+      "raw_LF": [
+        {
+          "LF": 3,
+          "text": "Traceback (most recent call last):"
+        },
+        {
+          "LF": 4,
+          "text": "  File \"/opt/liveact/pipeline_vae_worker.py\", line 501, in <module>"
+        },
+        {
+          "LF": 5,
+          "text": "    main()"
+        },
+        {
+          "LF": 6,
+          "text": "  File \"/opt/liveact/pipeline_vae_worker.py\", line 189, in main"
+        },
+        {
+          "LF": 7,
+          "text": "    from fast_sr import BackgroundColorLock"
+        },
+        {
+          "LF": 8,
+          "text": "  File \"/opt/liveact/fast_sr.py\", line 13"
+        },
+        {
+          "LF": 9,
+          "text": "    from __future__ import annotations"
+        },
+        {
+          "LF": 10,
+          "text": "    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "LF": 11,
+          "text": "SyntaxError: from __future__ imports must occur at the beginning of the file"
+        },
+        {
+          "LF": 12,
+          "text": ""
+        }
+      ]
+    },
+    "step-002-AZ/private-diagnostics/liveact.log": {
+      "bytes": 22233,
+      "sha256": "f741868eb82ab46b654b6b4b5b71f2c798dd9d3802befd3e796f2d3bf6cb7f89",
+      "raw_LF": [
+        {
+          "LF": 192,
+          "text": "  File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/runpy.py\", line 86, in _run_code"
+        },
+        {
+          "LF": 193,
+          "text": "    exec(code, run_globals)"
+        },
+        {
+          "LF": 194,
+          "text": "  File \"/opt/liveact/demo.py\", line 5710, in <module>"
+        },
+        {
+          "LF": 195,
+          "text": "    engine = DistributedVideoEngine(args)"
+        },
+        {
+          "LF": 196,
+          "text": "  File \"/opt/liveact/demo.py\", line 795, in __init__"
+        },
+        {
+          "LF": 197,
+          "text": "    raise RuntimeError("
+        },
+        {
+          "LF": 198,
+          "text": "RuntimeError: pipeline VAE worker exited during startup; see /state/runs/pipeline-vae.log"
+        },
+        {
+          "LF": 199,
+          "text": ""
+        }
+      ]
+    },
+    "slurm.err": {
+      "bytes": 1394,
+      "sha256": "878af227696407af85198993eb7cc432af5d2b3c9187e11cdd0a1fd73dc655a4",
+      "raw_LF": [
+        {
+          "LF": 12,
+          "text": "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "LF": 13,
+          "text": "  File \"/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py\", line 120, in wait_http"
+        },
+        {
+          "LF": 14,
+          "text": "    self.alive()"
+        },
+        {
+          "LF": 15,
+          "text": "    ~~~~~~~~~~^^"
+        },
+        {
+          "LF": 16,
+          "text": "  File \"/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/window_controller.py\", line 58, in alive"
+        },
+        {
+          "LF": 17,
+          "text": "    if n not in exempt and p.poll() is not None:raise RuntimeError((n,'exited',p.returncode))"
+        },
+        {
+          "LF": 18,
+          "text": "                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "LF": 19,
+          "text": "RuntimeError: ('liveact', 'exited', 1)"
+        },
+        {
+          "LF": 20,
+          "text": ""
+        }
+      ]
+    }
+  },
+  "source_checks": {
+    "AY": {
+      "listen_style.py": {
+        "sha256": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "media-T.py": {
+        "sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "gateway-rewind-V.py": {
+        "sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-rewind-V.py": {
+        "sha256": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-api-V.py": {
+        "sha256": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-demo-V.py": {
+        "sha256": "b66ca6e143ad91329bb151556c22c52477d29563ac2522acefa55059a956ebb5",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "model_memory.py": {
+        "sha256": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-step0-profile.py": {
+        "sha256": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "speaker_filter.py": {
+        "sha256": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "vad_owner.py": {
+        "sha256": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "spec_open.py": {
+        "sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "idle_pacing.py": {
+        "sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "pipeline_vae_worker.py": {
+        "sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "boundary_trace.py": {
+        "sha256": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "host_step_trace.py": {
+        "sha256": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "colour_trace.py": {
+        "sha256": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "fast_sr.py": {
+        "sha256": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      }
+    },
+    "AZ": {
+      "listen_style.py": {
+        "sha256": "a3caf89262200c4ce9c7137836a17dfd0f6218714ded7a70dd7b646f34b5cdd5",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "media-T.py": {
+        "sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "gateway-rewind-V.py": {
+        "sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-rewind-V.py": {
+        "sha256": "ce4edda58d25df79489c7f3fbbebb4066b52ddbd459cdcaea0de6105686cf61d",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-api-V.py": {
+        "sha256": "09db748b9187a833f0bad980d8f1ad9e3edb13735712698e6b4fc21994492753",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-demo-V.py": {
+        "sha256": "328e6a427d27466dc897c7dfe8a6d14c927847b07f59afe665f88d5b12db24e2",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "model_memory.py": {
+        "sha256": "0d5eb1389690410c9253799250a09a3112131d5e0a6f62820ac0cadee6b51d47",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "worker-step0-profile.py": {
+        "sha256": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "speaker_filter.py": {
+        "sha256": "3a8c870bd77a8217b43a984a7d4c2659ffb90239898a2900c7903736ad2d4ced",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "vad_owner.py": {
+        "sha256": "b08eaa96ccd2627016996167333ee1202f90e3d817fbb262379bb0ad78db2b07",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "spec_open.py": {
+        "sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "idle_pacing.py": {
+        "sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "pipeline_vae_worker.py": {
+        "sha256": "2a30da922b98315801fdc786cdb8a2e7817af2b4058480c1c3b579ce0b8a25d7",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "boundary_trace.py": {
+        "sha256": "d70998d6266eb492237daa1a9f29802f88221c70d911657d9f7849c9d6c3c51d",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "host_step_trace.py": {
+        "sha256": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "colour_trace.py": {
+        "sha256": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+        "ast_parse": true,
+        "whole_file_compile": true,
+        "error": null
+      },
+      "fast_sr.py": {
+        "sha256": "7f75e28344b69dd5b574bbe5b719e855a34cf298ea38f0c85d0ac98def36a13e",
+        "ast_parse": true,
+        "whole_file_compile": false,
+        "error": {
+          "type": "SyntaxError",
+          "message": "from __future__ imports must occur at the beginning of the file",
+          "line": 13,
+          "offset": 1,
+          "text": "from __future__ import annotations\n"
+        }
+      }
+    }
+  },
+  "qualification_gap": {
+    "ast_parse_is_not_whole_file_compile": true,
+    "extracted_class_compile_did_not_compile_module_imports": true,
+    "original_tests_preserved": {
+      "payload/test_colour_probe.py": {
+        "sha256": "587f2c78aa571827972905e4560ae565d482624745d3e043118def42e051ad6e",
+        "matching_raw_LF": [
+          {
+            "raw_LF": 14,
+            "text": " path=bound(BASE,'fast_sr.py') if file=='fast_sr-original.py' else bound(PROBE,'fast_sr.py')"
+          },
+          {
+            "raw_LF": 15,
+            "text": " tree=ast.parse(path.read_text(encoding='utf-8-sig'))"
+          },
+          {
+            "raw_LF": 17,
+            "text": " ns=dict(torch=torch,F=F,_fyp_colour=c);exec(compile(ast.Module(body=[node],type_ignores=[]),str(HERE/file),'exec'),ns);return ns['BackgroundColorLock']"
+          },
+          {
+            "raw_LF": 18,
+            "text": "Original=actual_class('fast_sr-original.py');Probe=actual_class('fast_sr.py')"
+          },
+          {
+            "raw_LF": 20,
+            "text": " tree=ast.parse(file.read_text(encoding='utf-8-sig'));node=next(x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name=='_finish_videos')"
+          },
+          {
+            "raw_LF": 22,
+            "text": " exec(compile(ast.Module(body=[node],type_ignores=[]),str(file),'exec'),ns);return ns['_finish_videos']"
+          }
+        ]
+      },
+      "payload/test_colour_binding.py": {
+        "sha256": "de3c9b420b088ba42beed44b858e6883d61d6059fdf15aa71947e41a9dc0e9c4",
+        "matching_raw_LF": [
+          {
+            "raw_LF": 9,
+            "text": "  for name,target in [('worker-demo-V.py','demo.py'),('pipeline_vae_worker.py','pipeline_vae_worker.py'),('boundary_trace.py','boundary_trace.py'),('colour_trace.py','colour_trace.py'),('fast_sr.py','fast_sr.py')]:"
+          },
+          {
+            "raw_LF": 10,
+            "text": "   raw=(Path('/opt/liveact')/target).read_bytes();self.assertEqual(hashlib.sha256(raw).hexdigest(),manifest[name]);ast.parse(raw)"
+          },
+          {
+            "raw_LF": 11,
+            "text": "   if name in ('worker-demo-V.py','pipeline_vae_worker.py','fast_sr.py'):"
+          },
+          {
+            "raw_LF": 12,
+            "text": "    actual=RemoveColourObserver().visit(ast.parse(raw));baseline=ast.parse((P.parent/'revisions/AY'/name).read_bytes());self.assertEqual(ast.dump(actual),ast.dump(baseline))"
+          },
+          {
+            "raw_LF": 20,
+            "text": " def test_original_current_fast_sr_runtime_source_binding(self):"
+          },
+          {
+            "raw_LF": 21,
+            "text": "  info=json.loads((P/'colour-runtime-source-binding.json').read_text());raw=(P.parent/'revisions/AY/fast_sr.py').read_bytes()"
+          },
+          {
+            "raw_LF": 22,
+            "text": "  self.assertEqual(hashlib.sha256(raw).hexdigest(),info['runtime_fast_sr_sha256']);self.assertEqual(len(raw),info['runtime_fast_sr_bytes'])"
+          }
+        ]
+      },
+      "revision_operator.py": {
+        "sha256": "eba62a4dd039da6fa050cd57106a3917324339004693e43a6c65b51115034678",
+        "matching_raw_LF": []
+      }
+    }
+  },
+  "repair": {
+    "path": "output\\r13-colour-observe-20261110-r1\\job-818315\\review\\proposed-startup-repair\\fast_sr.py",
+    "sha256": "a30cb5807a27176892240a052ba879961c2b78f846b29a2ebf48a4e0ecbfb122",
+    "only_two_imports_reordered": true,
+    "whole_file_compile": true,
+    "exec_or_CUDA_initialized": false,
+    "deployed": false,
+    "qualified": false,
+    "reserved": false
+  },
+  "limits": [
+    "No frozen file, old qualification or deployed revision modified.",
+    "Whole-file compile is local source diagnosis; it does not establish imports, startup, CUDA or full service qualification.",
+    "AZ has no service-ready/captures; absence is failure/unverified, not a completed zero-event run."
+  ]
+}

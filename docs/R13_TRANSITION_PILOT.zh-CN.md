@@ -660,3 +660,8 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 下一项独立观察：[818315 AY/AZ colour与严格scope诊断](R13_COLOUR_OBSERVE.zh-CN.md)。新CPU资格通过，GPU结果待取得；已交付817515完整打断demo及失败结论保留。
+
+
+## 818315
+
+[818315：AZ启动失败；六通AY完整证据保留，下一优先男女声试听](R13_COLOUR_OBSERVE.zh-CN.md)

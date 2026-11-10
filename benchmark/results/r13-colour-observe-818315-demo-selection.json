@@ -1,0 +1,116 @@
+{
+  "decision": "retain_already_delivered_817515_AY_stress_early",
+  "old_path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\review\\r13-AY-stress-early-full.mp4",
+  "old_sha256": "80e455a50699cdbbaecb35359e993cf8d685ac76903e0f0babbc995c7f4fe7a3",
+  "new_complete_action_recordings": [
+    {
+      "arm": "AY",
+      "phase": "stress-early",
+      "source": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-colour-observe-20261110-r1\\job-818315\\step-001-AY\\captures\\stress-early\\20261110090250577.webm",
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-colour-observe-20261110-r1\\job-818315\\review\\r13-AY-stress-early-full.mp4",
+      "sha256": "7ea96217c34235c2a45732e347949751a63627bb9dfbd1d8ba1348e75264bbb7",
+      "audio_check": [
+        {
+          "at_s": 3.75,
+          "correlation": 0.999999675204036,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.0978108366418241,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        },
+        {
+          "at_s": 38.595,
+          "correlation": 0.9999991187722606,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.08094517525784416,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        },
+        {
+          "at_s": 40.69,
+          "correlation": 0.9999987714154676,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.05888022952070275,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        },
+        {
+          "at_s": 69.035,
+          "correlation": 0.9999996778887573,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.09795458244774974,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        }
+      ],
+      "full_decode": true,
+      "scope": "Entire recording, original speed, all waits and both server-injected user and decoded model voices. Input completeness and callback identities are audited separately in input-sequence-audit.json and full-call-audit.json; this export does not change them. Silent temporal quarters explicitly retained. Not physical microphone/speaker."
+    },
+    {
+      "arm": "AY",
+      "phase": "stress-late",
+      "source": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-colour-observe-20261110-r1\\job-818315\\step-001-AY\\captures\\stress-late\\20261110090411498.webm",
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-colour-observe-20261110-r1\\job-818315\\review\\r13-AY-stress-late-full.mp4",
+      "sha256": "c25aa2800c076101f0616c14ce761ec5e948569164dc3db8b6a611ae0f0cf4df",
+      "audio_check": [
+        {
+          "at_s": 4.0,
+          "correlation": 0.9999997032981036,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.09788170058220767,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        },
+        {
+          "at_s": 31.11,
+          "correlation": 0.9999991915338027,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.07739453181934003,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        },
+        {
+          "at_s": 41.47,
+          "correlation": 0.9999993271681435,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.08204666377733594,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        },
+        {
+          "at_s": 71.33,
+          "correlation": 0.9999997181130611,
+          "offset_ms": 21.333333333333332,
+          "rms": 0.09776318130245767,
+          "near_silence": false,
+          "offset_reliable": true,
+          "scope": "Voiced correlation above 0.98 and absolute offset below 50 ms."
+        }
+      ],
+      "full_decode": true,
+      "scope": "Entire recording, original speed, all waits and both server-injected user and decoded model voices. Input completeness and callback identities are audited separately in input-sequence-audit.json and full-call-audit.json; this export does not change them. Silent temporal quarters explicitly retained. Not physical microphone/speaker."
+    }
+  ],
+  "reasons": [
+    "No new functional voice/action optimization; AZ startup failed.",
+    "New early samples show finger at cheek/temple after notice, not a clearly established chin pose before interruption.",
+    "New late uses side-of-cheek support; both retain held-mouth waits and silent-mouth tails. No overall-superiority claim from dates or lower single timing."
+  ],
+  "old_demo_limitations": [
+    "899.9ms pause",
+    "quiet mouth motion",
+    "missing exact native owned endpoint"
+  ],
+  "chat_delivery_proof": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-host-step-observe-20261110-r1\\demo-chat-delivery-20261110.json",
+  "already_delivered": true,
+  "resend": false,
+  "rerecord": false,
+  "physical_acceptance": false
+}

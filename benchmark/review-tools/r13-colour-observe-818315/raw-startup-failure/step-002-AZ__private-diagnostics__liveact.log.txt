@@ -1,0 +1,198 @@
+/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[FypHostAllocator] {"configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8", "cuda_initialized": false, "epoch": 1794301582.0420115, "passed": true, "pinned_num_register_threads": 8, "pinned_use_cuda_host_register": true, "torch_version": "2.8.0+cu128"}
+/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/opt/liveact/wan/modules/model.py:31: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+/opt/liveact/wan/modules/model.py:42: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  @amp.autocast(enabled=False)
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:03<00:11,  3.71s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:30<00:34, 17.36s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:05<00:25, 25.17s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:13<00:00, 18.72s/it]Loading checkpoint shards: 100%|██████████| 4/4 [01:13<00:00, 18.48s/it]
+Some weights of the model checkpoint at /data/models/liveact/LiveAct were not used when initializing WanModel: 
+ ['blocks.33.self_attn.te_dpa._extra_state, blocks.27.self_attn.te_dpa._extra_state, blocks.17.self_attn.te_dpa._extra_state, blocks.37.self_attn.te_dpa._extra_state, blocks.36.self_attn.te_dpa._extra_state, blocks.34.self_attn.te_dpa._extra_state, blocks.25.self_attn.te_dpa._extra_state, blocks.18.self_attn.te_dpa._extra_state, blocks.15.self_attn.te_dpa._extra_state, blocks.20.self_attn.te_dpa._extra_state, blocks.21.self_attn.te_dpa._extra_state, blocks.1.self_attn.te_dpa._extra_state, blocks.35.self_attn.te_dpa._extra_state, blocks.10.self_attn.te_dpa._extra_state, blocks.2.self_attn.te_dpa._extra_state, blocks.7.self_attn.te_dpa._extra_state, blocks.0.self_attn.te_dpa._extra_state, blocks.5.self_attn.te_dpa._extra_state, blocks.24.self_attn.te_dpa._extra_state, blocks.28.self_attn.te_dpa._extra_state, blocks.13.self_attn.te_dpa._extra_state, blocks.26.self_attn.te_dpa._extra_state, blocks.6.self_attn.te_dpa._extra_state, blocks.14.self_attn.te_dpa._extra_state, blocks.29.self_attn.te_dpa._extra_state, blocks.16.self_attn.te_dpa._extra_state, blocks.31.self_attn.te_dpa._extra_state, blocks.38.self_attn.te_dpa._extra_state, blocks.32.self_attn.te_dpa._extra_state, blocks.12.self_attn.te_dpa._extra_state, blocks.11.self_attn.te_dpa._extra_state, blocks.23.self_attn.te_dpa._extra_state, blocks.39.self_attn.te_dpa._extra_state, blocks.8.self_attn.te_dpa._extra_state, blocks.19.self_attn.te_dpa._extra_state, blocks.30.self_attn.te_dpa._extra_state, blocks.3.self_attn.te_dpa._extra_state, blocks.22.self_attn.te_dpa._extra_state, blocks.9.self_attn.te_dpa._extra_state, blocks.4.self_attn.te_dpa._extra_state']
+There are modules in WanModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+INFO 11-10 17:07:46 [__init__.py:216] Automatically detected platform cuda.
+WARNING 11-10 17:07:48 [__init__.py:755] Current vLLM config is not set.
+[DiT] gemm_precision=fp8
+2026-11-10 17:07:52.144 | INFO     | lightx2v_platform.base.base:init_ai_device:17 - Initialized AI_DEVICE: cuda
+2026-11-10 17:07:52.144 | INFO     | lightx2v_platform.base.base:check_ai_device:34 - AI device for platform 'cuda' is available.
+2026-11-10 17:07:52.194 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:23 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-11-10 17:07:52.194 | INFO     | lightx2v.common.ops.attn.draft_attn:<module>:31 - flash_attn_varlen_func_v3 not found, please install flash_attn3 first
+spas_sage_attn is not installed.
+2026-11-10 17:07:52.274 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:17 - flash_attn.cute not found, please install flashattention4 first
+2026-11-10 17:07:52.274 | INFO     | lightx2v.common.ops.attn.dynamic_sparse_attn:<module>:24 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-11-10 17:07:52.275 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:11 - flash_attn2 not found, please install flash_attn2 first
+2026-11-10 17:07:52.275 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:19 - flash_attn3 not found, please install flash_attn3 first
+2026-11-10 17:07:52.275 | INFO     | lightx2v.common.ops.attn.flash_attn:<module>:27 - flash_attn.cute not found, please install flashattention4 first
+2026-11-10 17:07:52.306 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:23 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-11-10 17:07:52.307 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:55 - sageattn3 not found, please install sageattention first
+2026-11-10 17:07:52.307 | INFO     | lightx2v.common.ops.attn.sage_attn:<module>:61 - sageattn3_sparse not found, please install sageattention sparse first
+2026-11-10 17:07:52.320 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:15 - flash_attn.cute not found, please install flashattention4 first
+2026-11-10 17:07:52.320 | INFO     | lightx2v.common.ops.attn.sparse_operator:<module>:22 - sageattn3_sparse not found, please install sageattn3_sparse first
+2026-11-10 17:07:57.699 | INFO     | lightx2v.models.networks.wan.infer.audio.transformer_infer:<module>:8 - flash_attn_varlen_func not found, please install flash_attn2 first
+2026-11-10 17:07:58.718 | INFO     | lightx2v.utils.utils:load_weights:516 - Loading weights from /data/models/liveact/LiveAct/Wan2.1_VAE.pth
+[VAE] mode=flash_vae path=/data/models/liveact/LiveAct/flash_vaed/Flash_VAED_Wan.pth
+`torch_dtype` is deprecated! Use `dtype` instead!
+开始预热
+[Warmup][Rank 0] start
+/opt/liveact/wan/modules/clip.py:543: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(dtype=self.dtype):
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] iteration 1/2 done
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] iteration 2/2 done
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=1
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=5
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=1 offset=1
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=1 offset=2
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=1 offset=3
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=1 offset=4
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled T=1 offset=5
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady4 T=4 slot=6 compress=False
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady4 T=4 slot=10 compress=False
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady4 T=4 slot=6 compress=True
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady2 T=2 slot=6 compress=False
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady2 T=2 slot=8 compress=False
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady2 T=2 slot=10 compress=False
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady2 T=2 slot=12 compress=False
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+/opt/liveact/model_liveact/attention.py:236: UserWarning: Padding mask is disabled when using scaled_dot_product_attention. It can have a significant impact on performance.
+  warnings.warn(
+[Warmup][Rank 0] compiled micro_steady2 T=2 slot=6 compress=True
+[Warmup][Rank 0] compiled VAE T=2
+[Warmup][Rank 0] compiled VAE T=3
+[Warmup][Rank 0] compiled VAE T=4
+[Warmup][Rank 0] compiled VAE T=5
+[Warmup][Rank 0] compiled VAE T=7
+[Warmup][Rank 0] done
+Total Warmup time 161.2093s
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.72it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.14s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.30s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.16s/it]
+Some weights of the model checkpoint at /data/models/liveact/LiveAct were not used when initializing WanModel: 
+ ['blocks.33.self_attn.te_dpa._extra_state, blocks.27.self_attn.te_dpa._extra_state, blocks.17.self_attn.te_dpa._extra_state, blocks.37.self_attn.te_dpa._extra_state, blocks.36.self_attn.te_dpa._extra_state, blocks.34.self_attn.te_dpa._extra_state, blocks.25.self_attn.te_dpa._extra_state, blocks.18.self_attn.te_dpa._extra_state, blocks.15.self_attn.te_dpa._extra_state, blocks.20.self_attn.te_dpa._extra_state, blocks.21.self_attn.te_dpa._extra_state, blocks.1.self_attn.te_dpa._extra_state, blocks.35.self_attn.te_dpa._extra_state, blocks.10.self_attn.te_dpa._extra_state, blocks.2.self_attn.te_dpa._extra_state, blocks.7.self_attn.te_dpa._extra_state, blocks.0.self_attn.te_dpa._extra_state, blocks.5.self_attn.te_dpa._extra_state, blocks.24.self_attn.te_dpa._extra_state, blocks.28.self_attn.te_dpa._extra_state, blocks.13.self_attn.te_dpa._extra_state, blocks.26.self_attn.te_dpa._extra_state, blocks.6.self_attn.te_dpa._extra_state, blocks.14.self_attn.te_dpa._extra_state, blocks.29.self_attn.te_dpa._extra_state, blocks.16.self_attn.te_dpa._extra_state, blocks.31.self_attn.te_dpa._extra_state, blocks.38.self_attn.te_dpa._extra_state, blocks.32.self_attn.te_dpa._extra_state, blocks.12.self_attn.te_dpa._extra_state, blocks.11.self_attn.te_dpa._extra_state, blocks.23.self_attn.te_dpa._extra_state, blocks.39.self_attn.te_dpa._extra_state, blocks.8.self_attn.te_dpa._extra_state, blocks.19.self_attn.te_dpa._extra_state, blocks.30.self_attn.te_dpa._extra_state, blocks.3.self_attn.te_dpa._extra_state, blocks.22.self_attn.te_dpa._extra_state, blocks.9.self_attn.te_dpa._extra_state, blocks.4.self_attn.te_dpa._extra_state']
+There are modules in WanModel that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[Step0 stream] model ready on cuda:1
+[PipelineVAE] starting isolated decoder on cuda:1
+[PipelineVAE] background colour lock enabled
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/payload/allocator_worker.py", line 11, in <module>
+    runpy.run_path('/opt/liveact/demo.py',run_name='__main__')
+  File "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/opt/liveact/demo.py", line 5710, in <module>
+    engine = DistributedVideoEngine(args)
+  File "/opt/liveact/demo.py", line 795, in __init__
+    raise RuntimeError(
+RuntimeError: pipeline VAE worker exited during startup; see /state/runs/pipeline-vae.log

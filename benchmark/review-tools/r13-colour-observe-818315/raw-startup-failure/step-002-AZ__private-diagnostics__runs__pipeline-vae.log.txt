@@ -1,0 +1,11 @@
+/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/opt/liveact/pipeline_vae_worker.py", line 501, in <module>
+    main()
+  File "/opt/liveact/pipeline_vae_worker.py", line 189, in main
+    from fast_sr import BackgroundColorLock
+  File "/opt/liveact/fast_sr.py", line 13
+    from __future__ import annotations
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: from __future__ imports must occur at the beginning of the file

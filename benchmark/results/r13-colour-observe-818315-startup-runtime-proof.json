@@ -1,0 +1,1250 @@
+{
+  "job": "818315",
+  "node": "ACD1-21",
+  "identity": {
+    "passed": true,
+    "job_id": "818315",
+    "original_mask": "0,1,2",
+    "devices": [
+      {
+        "ordinal": 0,
+        "uuid": "GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+        "name": "NVIDIA H100 80GB HBM3",
+        "pci": "0000:AB:00.0",
+        "total_bytes": 85009367040,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "nvml": {
+          "index": "0",
+          "driver": "610.43.02",
+          "mig": "Disabled",
+          "used_mib": "0"
+        }
+      },
+      {
+        "ordinal": 1,
+        "uuid": "GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+        "name": "NVIDIA H100 80GB HBM3",
+        "pci": "0000:BA:00.0",
+        "total_bytes": 85009367040,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "nvml": {
+          "index": "1",
+          "driver": "610.43.02",
+          "mig": "Disabled",
+          "used_mib": "0"
+        }
+      },
+      {
+        "ordinal": 2,
+        "uuid": "GPU-53b619ea-ad9a-ec50-c718-9e56dfe4ccd8",
+        "name": "NVIDIA H100 80GB HBM3",
+        "pci": "0000:DB:00.0",
+        "total_bytes": 85009367040,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "nvml": {
+          "index": "2",
+          "driver": "610.43.02",
+          "mig": "Disabled",
+          "used_mib": "0"
+        }
+      }
+    ],
+    "ordered_indices": [
+      "0",
+      "1",
+      "2"
+    ],
+    "renderer_mask_verified": true,
+    "backend_mask_verified": true
+  },
+  "queries": [
+    {
+      "path": "window/gpu-admission.jsonl",
+      "sha256": "93533a48d742a25e935304ce320bebd32dcb4248bf602d530346cdd4dd39e571",
+      "raw_LF": 2,
+      "record": {
+        "epoch": 1794299426.2609565,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    },
+    {
+      "path": "window/gpu-admission.jsonl",
+      "sha256": "93533a48d742a25e935304ce320bebd32dcb4248bf602d530346cdd4dd39e571",
+      "raw_LF": 3,
+      "record": {
+        "epoch": 1794299426.3704736,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    },
+    {
+      "path": "window/gpu-admission.jsonl",
+      "sha256": "93533a48d742a25e935304ce320bebd32dcb4248bf602d530346cdd4dd39e571",
+      "raw_LF": 4,
+      "record": {
+        "epoch": 1794299426.4678402,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "bootstrap",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-53b619ea-ad9a-ec50-c718-9e56dfe4ccd8",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-53b619ea-ad9a-ec50-c718-9e56dfe4ccd8",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    },
+    {
+      "path": "step-001-AY/gpu-admission.jsonl",
+      "sha256": "028f50f108db8c66a17f8915ea09a06519ffe8a62fb4c6a353dde2fed97006a0",
+      "raw_LF": 1,
+      "record": {
+        "epoch": 1794300225.2880902,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    },
+    {
+      "path": "step-001-AY/gpu-admission.jsonl",
+      "sha256": "028f50f108db8c66a17f8915ea09a06519ffe8a62fb4c6a353dde2fed97006a0",
+      "raw_LF": 2,
+      "record": {
+        "epoch": 1794300225.3279896,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    },
+    {
+      "path": "step-002-AZ/gpu-admission.jsonl",
+      "sha256": "4cde40d757220faf2f8293855867f1711f56966e5e5bb2a3f195185e9e1b1062",
+      "raw_LF": 1,
+      "record": {
+        "epoch": 1794301540.036558,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    },
+    {
+      "path": "step-002-AZ/gpu-admission.jsonl",
+      "sha256": "4cde40d757220faf2f8293855867f1711f56966e5e5bb2a3f195185e9e1b1062",
+      "raw_LF": 2,
+      "record": {
+        "epoch": 1794301540.0975828,
+        "hostname": "ACD1-21",
+        "job": "818315",
+        "cuda_visible_devices": "0,1,2",
+        "slurm_job_gpus": "5,6,7",
+        "slurm_step_gpus": null,
+        "phase": "renderer",
+        "event": "compute_process_query",
+        "gpu_uuid": "GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+        "command": [
+          "nvidia-smi",
+          "--id=GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+          "--query-compute-apps=pid",
+          "--format=csv,noheader,nounits"
+        ],
+        "query_succeeded": true,
+        "returncode": 0,
+        "stdout": "",
+        "accepted": true
+      }
+    }
+  ],
+  "seven_raw_empty_process_queries": true,
+  "steps": {
+    "AY": {
+      "gpu_test_log": {
+        "path": "step-001-AY/gpu-preflight.log",
+        "sha256": "930e102ef4e1e24121c6bad9ba2dc74c64a6ea3b504b321f2a583ed237c52033"
+      },
+      "gpu_test_summary": {
+        "raw_LF": 20,
+        "text": "374 passed, 5 warnings in 114.67s (0:01:54)"
+      },
+      "gpu_preflight": {
+        "passed": true,
+        "revision": "AY",
+        "epoch": 1794300349.5263395
+      },
+      "service_ready": {
+        "job": "818315",
+        "revision": "AY",
+        "revision_digest": "977a021845574f58cb944f634582f780dddcf07263f172ae1028acc53329aeba",
+        "ports": {
+          "engine": 44668,
+          "liveact": 52371,
+          "llm": 52263,
+          "voxcpm-tts": 17263,
+          "voxcpm-omni": 32227,
+          "turn": 15845
+        },
+        "output_resolution": [
+          352,
+          608
+        ],
+        "ready_epoch": 1794301109.6494572,
+        "deadline_epoch": 1794306541.0,
+        "backend_pids": {
+          "llm": 1495905,
+          "voxcpm-omni": 1558016,
+          "voxcpm-tts": 1627303,
+          "turn": 1495904
+        },
+        "health": {
+          "ok": true,
+          "active": false
+        }
+      },
+      "service_ready_verified": true,
+      "revision_digest": "977a021845574f58cb944f634582f780dddcf07263f172ae1028acc53329aeba",
+      "launches": {
+        "decode-diagnostic-launch.json": {
+          "path": "step-001-AY/decode-diagnostic-launch.json",
+          "sha256": "e0a0132f53b161db66a50f6415fa03c6a46e86e272a30372b9902e1d28c2075c",
+          "record": {
+            "pid": 1651354,
+            "job": "818315",
+            "revision": "AY",
+            "worker_features": {
+              "LIVEACT_COLOUR_PHASE_TRACE": "0",
+              "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+              "LIVEACT_BACKEND_PHASE_TRACE": "1",
+              "LIVEACT_DECODE_PHASE_TRACE": "1",
+              "LIVEACT_STREAM_ARCHIVE": "0",
+              "LIVEACT_E2E_EXPORT_RGB_CHUNKS": null
+            },
+            "source_sha256": {
+              "worker-demo-V.py": "b66ca6e143ad91329bb151556c22c52477d29563ac2522acefa55059a956ebb5",
+              "worker-step0-profile.py": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+              "pipeline_vae_worker.py": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+              "boundary_trace.py": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f",
+              "host_step_trace.py": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68",
+              "colour_trace.py": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+              "fast_sr.py": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8"
+            },
+            "scope": "Effective child launch environment, not a later process environment dump; each AY trace records actual stream_archive.",
+            "epoch": 1794300349.5558267
+          }
+        },
+        "reserve-diagnostic-launch.json": {
+          "path": "step-001-AY/reserve-diagnostic-launch.json",
+          "sha256": "b9a947eb48aa1ecd7c0eb38fc594a5715cc5f2ad3d982da790b79ce24b1f9b6c",
+          "record": {
+            "pid": 1736502,
+            "job": "818315",
+            "revision": "AY",
+            "gateway_features": {
+              "DH_RESERVE_PHASE_TRACE": "1",
+              "DH_IDLE_READY_INVENTORY": "1"
+            },
+            "source_sha256": {
+              "spec_open.py": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+              "idle_pacing.py": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4"
+            },
+            "epoch": 1794300824.31517
+          }
+        },
+        "host-step-diagnostic-launch.json": {
+          "path": "step-001-AY/host-step-diagnostic-launch.json",
+          "sha256": "b9dd58b93fa8e9e43f36ca7aad32947ff21fd534c741c066f1bd735a6d8135c8",
+          "record": {
+            "pid": 1651354,
+            "job": "818315",
+            "revision": "AY",
+            "worker_features": {
+              "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+              "LIVEACT_DECODE_PHASE_TRACE": "1",
+              "LIVEACT_BACKEND_PHASE_TRACE": "1"
+            },
+            "effective_scope": {
+              "SLURM_JOB_ID": "818315",
+              "SLURMD_NODENAME": "ACD1-21",
+              "SLURM_STEP_ID": "batch"
+            },
+            "scope_proof": {
+              "job": "818315",
+              "node": "ACD1-21",
+              "slurm_step": "batch",
+              "scope_verified": true,
+              "source": "actual_scontrol_batch_step",
+              "query_exit": 0,
+              "reason": null,
+              "schema": "host-step-scope-v2",
+              "query_stdout_sha256": "4cbf1bdca23c565ec17fea59e4bbf8dcf52a865f16ef0ef999d0e68e05a37787",
+              "identity_field_counts": {
+                "StepId": 1,
+                "NodeList": 1,
+                "Nodes": 1,
+                "State": 1
+              },
+              "scheduler_fields": {
+                "StepId": "818315.batch",
+                "NodeList": "ACD1-21",
+                "Nodes": "1",
+                "State": "RUNNING"
+              }
+            },
+            "source_sha256": {
+              "worker-demo-V.py": "b66ca6e143ad91329bb151556c22c52477d29563ac2522acefa55059a956ebb5",
+              "host_step_trace.py": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68"
+            },
+            "main_worker_only": true,
+            "producer_observer": false,
+            "epoch": 1794300349.557698
+          }
+        },
+        "colour-diagnostic-launch.json": {
+          "path": "step-001-AY/colour-diagnostic-launch.json",
+          "sha256": "973996fd55c1de8fcd5cbe2a0979066ffe4cacdf58cee215d1b6281af3561cf5",
+          "record": {
+            "pid": 1651354,
+            "job": "818315",
+            "revision": "AY",
+            "worker_features": {
+              "LIVEACT_COLOUR_PHASE_TRACE": "0",
+              "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+              "LIVEACT_DECODE_PHASE_TRACE": "1",
+              "LIVEACT_BACKEND_PHASE_TRACE": "1"
+            },
+            "effective_scope": {
+              "SLURM_JOB_ID": "818315",
+              "SLURMD_NODENAME": "ACD1-21",
+              "SLURM_STEP_ID": "batch"
+            },
+            "scope_proof": {
+              "job": "818315",
+              "node": "ACD1-21",
+              "slurm_step": "batch",
+              "scope_verified": true,
+              "source": "actual_scontrol_batch_step",
+              "query_exit": 0,
+              "reason": null,
+              "schema": "host-step-scope-v2",
+              "query_stdout_sha256": "4cbf1bdca23c565ec17fea59e4bbf8dcf52a865f16ef0ef999d0e68e05a37787",
+              "identity_field_counts": {
+                "StepId": 1,
+                "NodeList": 1,
+                "Nodes": 1,
+                "State": 1
+              },
+              "scheduler_fields": {
+                "StepId": "818315.batch",
+                "NodeList": "ACD1-21",
+                "Nodes": "1",
+                "State": "RUNNING"
+              }
+            },
+            "source_sha256": {
+              "worker-demo-V.py": "b66ca6e143ad91329bb151556c22c52477d29563ac2522acefa55059a956ebb5",
+              "pipeline_vae_worker.py": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+              "boundary_trace.py": "c96e35b916a1af579034465b68eb69ff4b72dc6de1bb167d882df5411dc2080f",
+              "colour_trace.py": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+              "fast_sr.py": "b59ad82234fb6028174ace988fba6772432940efff9c519cbcb667a5782cf2d8"
+            },
+            "maximum_marks": 32,
+            "original_GPU_calls_unchanged": true,
+            "producer_observer": false,
+            "epoch": 1794300349.5594223
+          }
+        }
+      },
+      "renderer": {
+        "passed": true,
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:AB:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          },
+          {
+            "ordinal": 1,
+            "uuid": "GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:BA:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          }
+        ],
+        "backend_pids": {
+          "llm": 1495905,
+          "voxcpm-omni": 1558016,
+          "voxcpm-tts": 1627303,
+          "turn": 1495904
+        }
+      },
+      "host_step_scope_verified": true
+    },
+    "AZ": {
+      "gpu_test_log": {
+        "path": "step-002-AZ/gpu-preflight.log",
+        "sha256": "e7a0817f7b4191ace075a1c884d9384afe454692c797ce5bd0f04e491e5da1ec"
+      },
+      "gpu_test_summary": {
+        "raw_LF": 20,
+        "text": "374 passed, 5 warnings in 33.42s"
+      },
+      "gpu_preflight": {
+        "passed": true,
+        "revision": "AZ",
+        "epoch": 1794301578.6531193
+      },
+      "service_ready": null,
+      "service_ready_verified": false,
+      "revision_digest": "a116387897ad7b3d41a71128cbb25bcd6e2b4d6d08094e7da93661098cf04bda",
+      "launches": {
+        "decode-diagnostic-launch.json": {
+          "path": "step-002-AZ/decode-diagnostic-launch.json",
+          "sha256": "80a55fd69af14a138f4813290e9deae2990344326223be8c78bed66f16fe3c5b",
+          "record": {
+            "pid": 1994153,
+            "job": "818315",
+            "revision": "AZ",
+            "worker_features": {
+              "LIVEACT_COLOUR_PHASE_TRACE": "1",
+              "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+              "LIVEACT_BACKEND_PHASE_TRACE": "1",
+              "LIVEACT_DECODE_PHASE_TRACE": "1",
+              "LIVEACT_STREAM_ARCHIVE": "0",
+              "LIVEACT_E2E_EXPORT_RGB_CHUNKS": null
+            },
+            "source_sha256": {
+              "worker-demo-V.py": "328e6a427d27466dc897c7dfe8a6d14c927847b07f59afe665f88d5b12db24e2",
+              "worker-step0-profile.py": "bdc50794fbfb10a0b4e0161aa05f0f8fcfb85dc1f8920f23830bc66699c7acb0",
+              "pipeline_vae_worker.py": "2a30da922b98315801fdc786cdb8a2e7817af2b4058480c1c3b579ce0b8a25d7",
+              "boundary_trace.py": "d70998d6266eb492237daa1a9f29802f88221c70d911657d9f7849c9d6c3c51d",
+              "host_step_trace.py": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68",
+              "colour_trace.py": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+              "fast_sr.py": "7f75e28344b69dd5b574bbe5b719e855a34cf298ea38f0c85d0ac98def36a13e"
+            },
+            "scope": "Effective child launch environment, not a later process environment dump; each AY trace records actual stream_archive.",
+            "epoch": 1794301578.6722891
+          }
+        },
+        "reserve-diagnostic-launch.json": {
+          "missing": true,
+          "verified": false
+        },
+        "host-step-diagnostic-launch.json": {
+          "path": "step-002-AZ/host-step-diagnostic-launch.json",
+          "sha256": "cd85ac4c24cdaee2068770bfa2a0a9f2cc734b2c697d32df8826375cec7cf5fb",
+          "record": {
+            "pid": 1994153,
+            "job": "818315",
+            "revision": "AZ",
+            "worker_features": {
+              "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+              "LIVEACT_DECODE_PHASE_TRACE": "1",
+              "LIVEACT_BACKEND_PHASE_TRACE": "1"
+            },
+            "effective_scope": {
+              "SLURM_JOB_ID": "818315",
+              "SLURMD_NODENAME": "ACD1-21",
+              "SLURM_STEP_ID": "batch"
+            },
+            "scope_proof": {
+              "job": "818315",
+              "node": "ACD1-21",
+              "slurm_step": "batch",
+              "scope_verified": true,
+              "source": "actual_scontrol_batch_step",
+              "query_exit": 0,
+              "reason": null,
+              "schema": "host-step-scope-v2",
+              "query_stdout_sha256": "4cbf1bdca23c565ec17fea59e4bbf8dcf52a865f16ef0ef999d0e68e05a37787",
+              "identity_field_counts": {
+                "StepId": 1,
+                "NodeList": 1,
+                "Nodes": 1,
+                "State": 1
+              },
+              "scheduler_fields": {
+                "StepId": "818315.batch",
+                "NodeList": "ACD1-21",
+                "Nodes": "1",
+                "State": "RUNNING"
+              }
+            },
+            "source_sha256": {
+              "worker-demo-V.py": "328e6a427d27466dc897c7dfe8a6d14c927847b07f59afe665f88d5b12db24e2",
+              "host_step_trace.py": "0ea56e924f1ad3292fe53355f67383f55e348e200fb9d4c0ec5f8d1ca91dec68"
+            },
+            "main_worker_only": true,
+            "producer_observer": false,
+            "epoch": 1794301578.6741905
+          }
+        },
+        "colour-diagnostic-launch.json": {
+          "path": "step-002-AZ/colour-diagnostic-launch.json",
+          "sha256": "239ec3f0a2de8be512fe1d8e0e0c6f3c86a5b9805704b99ced06bbafb5e36ff9",
+          "record": {
+            "pid": 1994153,
+            "job": "818315",
+            "revision": "AZ",
+            "worker_features": {
+              "LIVEACT_COLOUR_PHASE_TRACE": "1",
+              "LIVEACT_HOST_STEP_PHASE_TRACE": "1",
+              "LIVEACT_DECODE_PHASE_TRACE": "1",
+              "LIVEACT_BACKEND_PHASE_TRACE": "1"
+            },
+            "effective_scope": {
+              "SLURM_JOB_ID": "818315",
+              "SLURMD_NODENAME": "ACD1-21",
+              "SLURM_STEP_ID": "batch"
+            },
+            "scope_proof": {
+              "job": "818315",
+              "node": "ACD1-21",
+              "slurm_step": "batch",
+              "scope_verified": true,
+              "source": "actual_scontrol_batch_step",
+              "query_exit": 0,
+              "reason": null,
+              "schema": "host-step-scope-v2",
+              "query_stdout_sha256": "4cbf1bdca23c565ec17fea59e4bbf8dcf52a865f16ef0ef999d0e68e05a37787",
+              "identity_field_counts": {
+                "StepId": 1,
+                "NodeList": 1,
+                "Nodes": 1,
+                "State": 1
+              },
+              "scheduler_fields": {
+                "StepId": "818315.batch",
+                "NodeList": "ACD1-21",
+                "Nodes": "1",
+                "State": "RUNNING"
+              }
+            },
+            "source_sha256": {
+              "worker-demo-V.py": "328e6a427d27466dc897c7dfe8a6d14c927847b07f59afe665f88d5b12db24e2",
+              "pipeline_vae_worker.py": "2a30da922b98315801fdc786cdb8a2e7817af2b4058480c1c3b579ce0b8a25d7",
+              "boundary_trace.py": "d70998d6266eb492237daa1a9f29802f88221c70d911657d9f7849c9d6c3c51d",
+              "colour_trace.py": "6fda5fbbe0c43c5a62d5f86a8bde16f09a93b05e0336579ae04361a7801f4bd7",
+              "fast_sr.py": "7f75e28344b69dd5b574bbe5b719e855a34cf298ea38f0c85d0ac98def36a13e"
+            },
+            "maximum_marks": 32,
+            "original_GPU_calls_unchanged": true,
+            "producer_observer": false,
+            "epoch": 1794301578.6758213
+          }
+        }
+      },
+      "renderer": {
+        "passed": true,
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-1977e7a5-cc75-7a51-0a7a-e4c02a076d00",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:AB:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          },
+          {
+            "ordinal": 1,
+            "uuid": "GPU-b25a1735-7927-9de8-04ad-a23ab334eee2",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:BA:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ]
+          }
+        ],
+        "backend_pids": {
+          "llm": 1495905,
+          "voxcpm-omni": 1558016,
+          "voxcpm-tts": 1627303,
+          "turn": 1495904
+        }
+      },
+      "host_step_scope_verified": true
+    }
+  },
+  "TTS": {
+    "passed": true,
+    "gpu_used": false,
+    "cuda_initialized": false,
+    "libraries": {
+      "/opt/fyp-cuda-libs/lib64/libcudart.so": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/libcudart.so.12": "218eec4c8385a32e258a0235be4d449986844f2d0de3430052f0924e6fe60f71",
+      "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so": "055e044be132c1e3037739a194b137072fe6117aaeccd63eb86ffd53c20a15e8"
+    },
+    "regular_project_inputs": true,
+    "paths": {
+      "legacy": [
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": true,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/libcudart.so.12.8.57"
+        },
+        {
+          "path": "/opt/fyp-cuda-link/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-link/targets/x86_64-linux/lib/stubs/libcuda.so"
+        }
+      ],
+      "project": [
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/libcudart.so.12",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/libcudart.so.12"
+        },
+        {
+          "path": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so",
+          "exists": true,
+          "is_file": true,
+          "is_symlink": false,
+          "resolved": "/opt/fyp-cuda-libs/lib64/stubs/libcuda.so"
+        }
+      ],
+      "epoch": 1794299433.3845978
+    },
+    "artifact": "/data/user/ckwong627/workdir/fyp-r13-colour-observe-20261110-r1/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+    "artifact_sha256": "ad2fb9ca1f54658f069696945a1a2cbdaf0611ba2eff9392c417a9962fe809a7",
+    "negative_control_failed": true,
+    "positive_link_passed": true,
+    "torch_version": "2.13.0+cu132",
+    "epoch": 1794299479.3483307
+  },
+  "speech_HTTP200": [
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 268,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:37240 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 274,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:42814 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 323,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43008 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 372,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43322 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 421,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43322 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 470,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43404 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 519,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43404 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 568,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43698 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 617,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:43880 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 666,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44180 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 715,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44180 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 764,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44180 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 813,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44314 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 863,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44314 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 912,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44594 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 961,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:44828 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1010,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45084 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1059,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45084 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1108,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45084 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1157,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45084 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1206,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45084 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1255,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45084 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1304,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45464 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1353,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45648 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1402,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1451,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1500,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1549,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1598,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1647,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1696,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:45984 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1745,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:46492 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1794,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47022 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1843,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47022 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1892,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47022 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1941,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47022 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 1990,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47180 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 2039,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47180 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 2088,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47180 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 2137,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     127.0.0.1:47496 - \"POST /v1/audio/speech HTTP/1.1\" 200 OK"
+    }
+  ],
+  "application_started": [
+    {
+      "path": "window/private-startup/llm.log",
+      "raw_LF": 749,
+      "text": "(APIServer pid=1496175) INFO:     Application startup complete."
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "raw_LF": 217,
+      "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m INFO:     Application startup complete."
+    }
+  ],
+  "retained_warnings": [
+    {
+      "path": "step-001-AY/private-diagnostics/engine.log",
+      "sha256": "09c5a89ac42c239cb680cd8d35cb64403b2c127ab74935d4b5112649bf6b741e",
+      "entries": [
+        {
+          "raw_LF": 40,
+          "text": "2026-11-10 16:56:26,332 WARNING main: LiveAct parked run v-20261110-165614-b420efab not warm yet (video 0.00s); serving anyway"
+        },
+        {
+          "raw_LF": 41,
+          "text": "2026-11-10 16:56:26,332 INFO main: LiveAct parked run v-20261110-165614-b420efab ready warm=False video=0.00s fed=2.85s"
+        },
+        {
+          "raw_LF": 48,
+          "text": "2026-11-10 16:56:54,570 WARNING engine.listen_style: [parked] listen cue failed: "
+        },
+        {
+          "raw_LF": 49,
+          "text": "2026-11-10 16:57:09,842 WARNING engine.avatar_scene: finite prompt failed: finite prompt plan observation timed out"
+        },
+        {
+          "raw_LF": 56,
+          "text": "2026-11-10 16:57:37,438 WARNING engine.listen_style: [parked] listen cue failed: "
+        },
+        {
+          "raw_LF": 57,
+          "text": "2026-11-10 16:57:53,069 WARNING engine.avatar_scene: finite prompt failed: finite prompt plan observation timed out"
+        },
+        {
+          "raw_LF": 64,
+          "text": "2026-11-10 16:58:20,789 WARNING engine.listen_style: [parked] listen cue failed: "
+        },
+        {
+          "raw_LF": 69,
+          "text": "2026-11-10 16:58:36,056 WARNING engine.avatar_scene: finite prompt failed: finite prompt plan observation timed out"
+        },
+        {
+          "raw_LF": 1145,
+          "text": "2026-11-10 16:58:51,894 WARNING server.session: speculative TTS flush timeout, cancel & fallback"
+        },
+        {
+          "raw_LF": 2429,
+          "text": "2026-11-10 16:59:01,166 WARNING engine: [193d5096] microphone ended: "
+        },
+        {
+          "raw_LF": 7420,
+          "text": "2026-11-10 16:59:40,049 WARNING engine.listen_style: [058ee765] user listening prompt failed: playback rewind owns prompt boundary; retry"
+        },
+        {
+          "raw_LF": 17697,
+          "text": "2026-11-10 17:00:57,444 WARNING engine.listen_style: [58f1e7a5] user listening prompt failed: playback rewind owns prompt boundary; retry"
+        },
+        {
+          "raw_LF": 27814,
+          "text": "2026-11-10 17:02:12,756 WARNING engine.listen_style: [f6062282] user listening prompt failed: playback rewind owns prompt boundary; retry"
+        },
+        {
+          "raw_LF": 32792,
+          "text": "2026-11-10 17:02:49,274 WARNING engine: [f6062282] microphone ended: "
+        },
+        {
+          "raw_LF": 49317,
+          "text": "2026-11-10 17:04:52,578 WARNING engine.listen_style: [1fcbab43] user listening prompt failed: playback rewind owns prompt boundary; retry"
+        },
+        {
+          "raw_LF": 54957,
+          "text": "2026-11-10 17:05:36,058 WARNING server.avatar.live: [parked] live avatar frames ended: peer closed connection without sending complete message body (incomplete chunked read)"
+        },
+        {
+          "raw_LF": 54958,
+          "text": "2026-11-10 17:05:36,058 WARNING server.avatar.live: [parked] live avatar events ended: peer closed connection without sending complete message body (incomplete chunked read)"
+        }
+      ]
+    },
+    {
+      "path": "step-001-AY/private-diagnostics/liveact.log",
+      "sha256": "90fa63ec4b4fa053b17a1dd8ac57f7da7f5f0cb8bdcd08fe85186b4766f1d78e",
+      "entries": [
+        {
+          "raw_LF": 15,
+          "text": "WARNING 11-10 16:47:25 [__init__.py:755] Current vLLM config is not set."
+        },
+        {
+          "raw_LF": 191,
+          "text": "INFO:werkzeug:\u001b[31m\u001b[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\u001b[0m"
+        }
+      ]
+    },
+    {
+      "path": "step-002-AZ/private-diagnostics/liveact.log",
+      "sha256": "f741868eb82ab46b654b6b4b5b71f2c798dd9d3802befd3e796f2d3bf6cb7f89",
+      "entries": [
+        {
+          "raw_LF": 15,
+          "text": "WARNING 11-10 17:07:48 [__init__.py:755] Current vLLM config is not set."
+        },
+        {
+          "raw_LF": 185,
+          "text": "Traceback (most recent call last):"
+        }
+      ]
+    },
+    {
+      "path": "step-002-AZ/private-diagnostics/runs/pipeline-vae.log",
+      "sha256": "337c0d1c5f92eb6e428e5fddff8bf8421628183b0f0df2e3859224fd5cb58c2c",
+      "entries": [
+        {
+          "raw_LF": 3,
+          "text": "Traceback (most recent call last):"
+        }
+      ]
+    },
+    {
+      "path": "window/private-startup/llm.log",
+      "sha256": "65d572675b32783dac18aa7700ab2cfe9bd82e2791912ced2b35bfb17fc83744",
+      "entries": [
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 699,
+          "text": "(EngineCore pid=1527526) 2026-11-10 16:36:15,723 - WARNING - autotuner.py:2219 - flashinfer.jit: [Autotuner]: Not saving configs to /runtime-cache/llm/flashinfer_autotune_cache/0.6.16.post3/90a/1d2a29ef4cc292572e911e7a083f5057426d35f7a2cfafb5e0875b61c922e81b/autotune_configs.json: the file was created in a different environment (cudnn_version: saved=91400 vs current=90701). Use a different cache path for the current environment, or delete the file to re-prime it."
+        },
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 709,
+          "text": "(EngineCore pid=1527526) WARNING 11-10 16:36:51 [torch_utils.py:250] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling."
+        },
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 714,
+          "text": "(APIServer pid=1496175) WARNING 11-10 16:36:57 [model.py:1713] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 1.0, 'top_k': 64, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`."
+        },
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 757,
+          "text": "(EngineCore pid=1527526) WARNING 11-10 16:58:52 [jit_monitor.py:141] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+        },
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 760,
+          "text": "(EngineCore pid=1527526) WARNING 11-10 16:59:07 [jit_monitor.py:141] Triton kernel JIT compilation during inference: apply_token_bitmask_inplace_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+        },
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 872,
+          "text": "(APIServer pid=1496175) WARNING 11-10 17:11:13 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1"
+        },
+        {
+          "path": "window/private-startup/llm.log",
+          "raw_LF": 873,
+          "text": "(APIServer pid=1496175) WARNING 11-10 17:11:13 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 1527526"
+        }
+      ]
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "sha256": "5343bb95bee71649ae24d72b50694dac8b2b3286c90d17553056b97a8f029661",
+      "entries": [
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 14,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m ERROR 11-10 16:41:13 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 15,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m ERROR 11-10 16:41:15 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 20,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m WARNING 11-10 16:41:15 [utils.py:250] Dropping unknown OmniEngineArgs field 'enable_broadcast_weight_load' (not declared on the dataclass)"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 21,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m WARNING 11-10 16:41:15 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_OMNI_SPEAKER_REGISTRATION_POLICY"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 26,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m WARNING 11-10 16:41:15 [model.py:2364] Casting bfloat16 to torch.bfloat16."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 29,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m WARNING 11-10 16:41:15 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 30,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m WARNING 11-10 16:41:15 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 43,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:41:48\u001b[0m \u001b[90m[base.py:183]\u001b[0m [LLM Worker 0] Sleep Mode DISABLED."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 44,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:41:48\u001b[0m \u001b[90m[base.py:183]\u001b[0m [LLM Worker 0] Sleep Mode DISABLED."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 67,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:42:03\u001b[0m \u001b[90m[base.py:183]\u001b[0m [LLM Worker 0] Sleep Mode DISABLED."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 78,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:42:28\u001b[0m \u001b[90m[torch_utils.py:275]\u001b[0m OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 80,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[31mERROR\u001b[0m \u001b[90m11-10 16:42:28\u001b[0m \u001b[90m[repo_utils.py:119]\u001b[0m Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 81,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[31mERROR\u001b[0m \u001b[90m11-10 16:42:30\u001b[0m \u001b[90m[repo_utils.py:117]\u001b[0m Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 82,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:42:31\u001b[0m \u001b[90m[scheduler.py:224]\u001b[0m Using custom scheduler class vllm_omni.model_executor.models.voxcpm2.scheduler.VoxCPM2OmniARAsyncScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 83,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:42:31\u001b[0m \u001b[90m[omni_scheduler_mixin.py:138]\u001b[0m OMNI scheduler forces v1 model runner for omni hooks."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 85,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:42:31\u001b[0m \u001b[90m[vllm.py:1547]\u001b[0m Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 86,
+          "text": "\u001b[0;36m(StageEngineCoreProc_stage0_replica0 pid=1602941)\u001b[0;0m \u001b[33mWARNING\u001b[0m \u001b[90m11-10 16:42:31\u001b[0m \u001b[90m[vllm.py:1570]\u001b[0m Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 91,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m ERROR 11-10 16:42:31 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 92,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m ERROR 11-10 16:42:33 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+        },
+        {
+          "path": "window/private-startup/voxcpm-omni.log",
+          "raw_LF": 105,
+          "text": "\u001b[0;36m(APIServer pid=1558157)\u001b[0;0m WARNING 11-10 16:42:38 [capabilities.py:63] Failed to load codec frame rate from speech tokenizer config: /data/models/VoxCPM2 does not appear to have a file named speech_tokenizer/config.json. Checkout 'https://huggingface.co//data/models/VoxCPM2/tree/main' for available files."
+        }
+      ]
+    }
+  ],
+  "NUL_audit": [
+    {
+      "path": "step-001-AY/private-diagnostics/engine.log",
+      "sha256": "09c5a89ac42c239cb680cd8d35cb64403b2c127ab74935d4b5112649bf6b741e",
+      "NUL": 0,
+      "bytes": 12130074
+    },
+    {
+      "path": "step-001-AY/private-diagnostics/liveact.log",
+      "sha256": "90fa63ec4b4fa053b17a1dd8ac57f7da7f5f0cb8bdcd08fe85186b4766f1d78e",
+      "NUL": 0,
+      "bytes": 5013352
+    },
+    {
+      "path": "step-001-AY/private-diagnostics/runs/pipeline-vae.log",
+      "sha256": "038cb1292e38ae75629f972ca4be80c4d22952e2e141ce75a4d5beaab2db34c7",
+      "NUL": 0,
+      "bytes": 1648127
+    },
+    {
+      "path": "step-002-AZ/private-diagnostics/liveact.log",
+      "sha256": "f741868eb82ab46b654b6b4b5b71f2c798dd9d3802befd3e796f2d3bf6cb7f89",
+      "NUL": 0,
+      "bytes": 22233
+    },
+    {
+      "path": "step-002-AZ/private-diagnostics/runs/pipeline-vae.log",
+      "sha256": "337c0d1c5f92eb6e428e5fddff8bf8421628183b0f0df2e3859224fd5cb58c2c",
+      "NUL": 0,
+      "bytes": 803
+    }
+  ],
+  "scope": "Current original bytes and raw LF only. Missing host-step scope remains invalid; GPU preflight, link checks and service readiness do not imply continuity, output equivalence, speed or physical acceptance."
+}

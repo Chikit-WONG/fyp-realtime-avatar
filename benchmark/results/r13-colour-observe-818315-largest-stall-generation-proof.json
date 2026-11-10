@@ -1,0 +1,116 @@
+{
+  "job": "818315",
+  "phase": "pair-1",
+  "browser_interval_s": [
+    37.1972,
+    39.3471
+  ],
+  "display_gap_ms": 2149.9,
+  "callback_gap_ms": 2149.9,
+  "server_emit_gap_ms": 2149.345,
+  "source_indices": [
+    1533,
+    1537
+  ],
+  "source_advance_including_normal_step_ms": 200,
+  "old_worker": {
+    "raw_LF": 2578,
+    "generation": 1,
+    "stage": 192,
+    "first": 1561,
+    "model_invocation_host_ms": 1911.1160235479474,
+    "original_timer_host_ms": 1911.7929693311453
+  },
+  "new_worker": {
+    "ACK_raw_LF": 2584,
+    "host_raw_LF": 2593,
+    "decode_raw_LF": 2600,
+    "trace_id": "1651522:196",
+    "generation": 2,
+    "stage": 189,
+    "first": 1537,
+    "model_invocation_host_ms": 166.76805168390274,
+    "original_timer_host_ms": 176.10867600888014,
+    "exchange_ms": 88.221644051373,
+    "ACK_to_source_ms": 447.6490316390991
+  },
+  "raw_evidence": [
+    {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-colour-observe-20261110-r1\\job-818315\\step-001-AY\\private-diagnostics\\liveact.log",
+      "sha256": "90fa63ec4b4fa053b17a1dd8ac57f7da7f5f0cb8bdcd08fe85186b4766f1d78e",
+      "lines": [
+        {
+          "raw_LF": 2578,
+          "text": "[FypHostStepPhase] {\"version\":1,\"kind\":\"host_step\",\"invocation_id\":195,\"job\":\"818315\",\"node\":\"ACD1-21\",\"slurm_step\":\"batch\",\"pid\":1651522,\"thread\":140065354282688,\"rank\":0,\"device\":\"0\",\"run\":\"v-20261110-165614-b420efab\",\"worker_generation\":1,\"source_generation\":null,\"stage\":192,\"step\":1,\"first\":1561,\"last\":1568,\"marks\":[[\"entry\",7434042.479019951],[\"configure_start\",7434042.479021315],[\"configure_end\",7434042.479461926],[\"pre_sync_start\",7434042.479464448],[\"pre_sync_end\",7434042.479491419],[\"original_timer_start\",7434042.479491965],[\"model_start\",7434042.479550294],[\"model_return\",7434044.390666317],[\"advance_start\",7434044.390955384],[\"advance_return\",7434044.391108843],[\"tail_sync_start\",7434044.391153581],[\"tail_sync_end\",7434044.391283389],[\"original_timer_end\",7434044.391284934],[\"function_return_ready\",7434044.391333174],[\"finish\",7434044.391366106]],\"dropped_marks\":0,\"error\":null,\"complete\":true,\"end_worker_generation\":1,\"end_run\":\"v-20261110-165614-b420efab\"}"
+        },
+        {
+          "raw_LF": 2579,
+          "text": "[FypProducerPhase] {\"index\": 193, \"frames\": 8, \"device\": \"cuda:1\", \"journal_capture_ms\": 25.2334363758564, \"configure_enqueue_ms\": 0.04538241773843765, \"decoder_gate_wait_ms\": 5.08706271648407, \"model_and_existing_sync_ms\": 1928.8919428363442, \"total_ms\": 1959.2578243464231, \"pid\": 1651522, \"producer_id\": 140066122230624, \"producer_thread\": 140065124644544, \"gate_start_perf\": 7434042.505157229, \"gate_end_perf\": 7434042.510244291}"
+        },
+        {
+          "raw_LF": 2581,
+          "text": "[FypDecodePhase] {\"trace_id\":\"1651522:195\",\"pid\":1651522,\"run\":\"v-20261110-165614-b420efab\",\"worker_generation\":1,\"source_generation\":null,\"stage\":192,\"first_frame\":1561,\"last_frame\":1568,\"frames\":8,\"producer_id\":140066122230624,\"archive\":false,\"marks\":[{\"name\":\"submitted_before_original_gate_set\",\"perf\":7434044.3919093,\"thread\":140065354282688},{\"name\":\"task_started\",\"perf\":7434044.392257,\"thread\":140065393080000},{\"name\":\"latent_host_copy_done\",\"perf\":7434044.392663405,\"thread\":140065393080000},{\"name\":\"exchange_start\",\"perf\":7434044.392666743,\"thread\":140065393080000},{\"name\":\"final_response_received\",\"perf\":7434044.456881654,\"thread\":140065393080000},{\"name\":\"response_and_first_frame_processing_done\",\"perf\":7434044.456945353,\"thread\":140065393080000},{\"name\":\"rgb_dump_done_or_disabled\",\"perf\":7434044.456954067,\"thread\":140065393080000},{\"name\":\"remainder_publish_start\",\"perf\":7434044.45696249,\"thread\":140065393080000},{\"name\":\"remainder_publish_returned\",\"perf\":7434044.457065614,\"thread\":140065393080000},{\"name\":\"hls_write_done_or_disabled\",\"perf\":7434044.457067625,\"thread\":140065393080000},{\"name\":\"archive_write_done_or_disabled\",\"perf\":7434044.457068984,\"thread\":140065393080000},{\"name\":\"task_body_end\",\"perf\":7434044.471752262,\"thread\":140065393080000},{\"name\":\"future_callback_after_original_gate_clear\",\"perf\":7434044.471799775,\"thread\":140065393080000}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        },
+        {
+          "raw_LF": 2582,
+          "text": "[FypResidentUndo] {\"legacy_bytes\": 5296896000, \"copied_bytes\": 4590643200, \"copy_segments\": 640, \"device_read_bytes\": 4590643200, \"host_read_bytes\": 0, \"last_capture\": {\"size\": 706252800, \"device_stored\": true, \"device_resident_before\": 16243814400, \"driver_free_before\": 34496905216, \"device_cap\": 17179869184, \"device_headroom\": 10737418240, \"device_capture_count\": 181, \"host_fallback_count\": 13, \"history_frames\": 128, \"history_entries\": 15, \"history_source_span\": 128, \"history_evictions\": {\"entries\": 0, \"bytes\": 0, \"horizon\": 176}, \"host_pool_bytes\": 3531264000, \"host_pool_cap\": 8589934592, \"pool_reused_bytes\": 0, \"new_host_bytes\": 0, \"host_segment_latents\": 2, \"snapshot_ranges\": 1, \"original_ranges\": 1, \"snapshot_parts\": 160, \"owner_device\": \"cuda:1\", \"history_bytes\": 18362572800, \"combined_bytes\": 21893836800, \"combined_cap\": 34359738368, \"storage_allocate_ms\": 0.0, \"copy_enqueue_ms\": 0.0}}"
+        },
+        {
+          "raw_LF": 2583,
+          "text": "[FypResidentUndo] {\"legacy_bytes\": 4590643200, \"copied_bytes\": 4590643200, \"copy_segments\": 640, \"device_read_bytes\": 4590643200, \"host_read_bytes\": 0, \"last_capture\": {\"size\": 2471884800, \"device_stored\": true, \"device_resident_before\": 14478182400, \"driver_free_before\": 16020537344, \"device_cap\": 17179869184, \"device_headroom\": 10737418240, \"device_capture_count\": 180, \"host_fallback_count\": 13, \"history_frames\": 128, \"history_entries\": 15, \"history_source_span\": 128, \"history_evictions\": {\"entries\": 0, \"bytes\": 0, \"horizon\": 175}, \"host_pool_bytes\": 3531264000, \"host_pool_cap\": 8589934592, \"pool_reused_bytes\": 0, \"new_host_bytes\": 0, \"host_segment_latents\": 2, \"snapshot_ranges\": 1, \"original_ranges\": 1, \"snapshot_parts\": 160, \"owner_device\": \"cuda:0\", \"history_bytes\": 18362572800, \"combined_bytes\": 21893836800, \"combined_cap\": 34359738368, \"storage_allocate_ms\": 0.0, \"copy_enqueue_ms\": 0.0}}"
+        },
+        {
+          "raw_LF": 2584,
+          "text": "[PlaybackRewind][v-20261110-165614-b420efab] {\"accepted\": true, \"generation\": 2, \"first_frame\": 1537, \"keep_seconds\": 76.85, \"total_audio_seconds\": 77.65, \"mode\": \"interrupt\", \"restore_ms\": 119.81579940766096, \"audio_wait\": \"stage\", \"interrupt_restart\": true, \"restart_prime\": {\"version\": 1, \"first_frame\": 1537, \"end_frame\": 1545, \"required_frame\": 1553, \"required_audio_sec\": 77.65, \"keep_samples\": 1844400, \"total_samples\": 1863600, \"appended_samples\": 19200, \"sample_rate\": 24000}, \"gesture_history\": true, \"gesture_history_used\": false}INFO:werkzeug:127.0.0.1 - - [10/Nov/2026 16:59:41] \"POST /api/runs/v-20261110-165614-b420efab/audio/rewind/commit HTTP/1.1\" 200 -"
+        },
+        {
+          "raw_LF": 2593,
+          "text": "[FypHostStepPhase] {\"version\":1,\"kind\":\"host_step\",\"invocation_id\":196,\"job\":\"818315\",\"node\":\"ACD1-21\",\"slurm_step\":\"batch\",\"pid\":1651522,\"thread\":140065354282688,\"rank\":0,\"device\":\"0\",\"run\":\"v-20261110-165614-b420efab\",\"worker_generation\":2,\"source_generation\":null,\"stage\":189,\"step\":1,\"first\":1537,\"last\":1544,\"marks\":[[\"entry\",7434044.686792796],[\"configure_start\",7434044.686794075],[\"configure_end\",7434044.687397912],[\"pre_sync_start\",7434044.687400806],[\"pre_sync_end\",7434044.687515273],[\"original_timer_start\",7434044.687516215],[\"model_start\",7434044.687577501],[\"model_return\",7434044.854345553],[\"advance_start\",7434044.854382404],[\"advance_return\",7434044.854425335],[\"tail_sync_start\",7434044.854442662],[\"tail_sync_end\",7434044.863624441],[\"original_timer_end\",7434044.863624891],[\"function_return_ready\",7434044.863658044],[\"finish\",7434044.863685103]],\"dropped_marks\":0,\"error\":null,\"complete\":true,\"end_worker_generation\":2,\"end_run\":\"v-20261110-165614-b420efab\"}"
+        },
+        {
+          "raw_LF": 2600,
+          "text": "[FypDecodePhase] {\"trace_id\":\"1651522:196\",\"pid\":1651522,\"run\":\"v-20261110-165614-b420efab\",\"worker_generation\":2,\"source_generation\":null,\"stage\":189,\"first_frame\":1537,\"last_frame\":1544,\"frames\":8,\"producer_id\":140066122230624,\"archive\":false,\"marks\":[{\"name\":\"submitted_before_original_gate_set\",\"perf\":7434044.86395917,\"thread\":140065354282688},{\"name\":\"task_started\",\"perf\":7434044.8642399,\"thread\":140065393080000},{\"name\":\"latent_host_copy_done\",\"perf\":7434044.864404737,\"thread\":140065393080000},{\"name\":\"exchange_start\",\"perf\":7434044.864407499,\"thread\":140065393080000},{\"name\":\"final_response_received\",\"perf\":7434044.952629143,\"thread\":140065393080000},{\"name\":\"response_and_first_frame_processing_done\",\"perf\":7434044.952719319,\"thread\":140065393080000},{\"name\":\"rgb_dump_done_or_disabled\",\"perf\":7434044.952730404,\"thread\":140065393080000},{\"name\":\"remainder_publish_start\",\"perf\":7434044.952737847,\"thread\":140065393080000},{\"name\":\"remainder_publish_returned\",\"perf\":7434044.952830135,\"thread\":140065393080000},{\"name\":\"hls_write_done_or_disabled\",\"perf\":7434044.952831901,\"thread\":140065393080000},{\"name\":\"archive_write_done_or_disabled\",\"perf\":7434044.952832842,\"thread\":140065393080000},{\"name\":\"task_body_end\",\"perf\":7434044.972644088,\"thread\":140065393080000},{\"name\":\"future_callback_after_original_gate_clear\",\"perf\":7434044.972687435,\"thread\":140065393080000}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        }
+      ]
+    },
+    {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-colour-observe-20261110-r1\\job-818315\\step-001-AY\\private-diagnostics\\engine.log",
+      "sha256": "09c5a89ac42c239cb680cd8d35cb64403b2c127ab74935d4b5112649bf6b741e",
+      "lines": [
+        {
+          "raw_LF": 7422,
+          "text": "2026-11-10 16:59:40,052 INFO engine.av_trace: avtrace {\"stage\":\"emitted\",\"mono_ns\":7434042816595094,\"turn\":null,\"generation\":1,\"run\":\"v-20261110-165614-b420efab\",\"index\":1533,\"source_pts_ms\":76650.0,\"rtp_pts\":3337200,\"buffered\":28,\"mode\":\"listen\"}"
+        },
+        {
+          "raw_LF": 7514,
+          "text": "2026-11-10 16:59:41,696 INFO engine.av_trace: avtrace {\"stage\":\"listen_service\",\"mono_ns\":7434044460193510,\"run\":\"v-20261110-165614-b420efab\",\"generation\":1,\"index\":192,\"frames\":8,\"seconds\":2.004664560779929}"
+        },
+        {
+          "raw_LF": 7519,
+          "text": "2026-11-10 16:59:41,749 INFO engine.playback_rewind: [058ee765] playback rewind marker: cut=1537 generation=2"
+        },
+        {
+          "raw_LF": 7521,
+          "text": "2026-11-10 16:59:41,750 INFO engine.playback_rewind: [058ee765] playback rewind applied: {\"accepted\": true, \"audio_wait\": \"stage\", \"first_frame\": 1537, \"generation\": 2, \"gesture_history\": true, \"gesture_history_used\": false, \"interrupt_restart\": true, \"keep_seconds\": 76.85, \"mode\": \"interrupt\", \"restart_prime\": {\"appended_samples\": 19200, \"end_frame\": 1545, \"first_frame\": 1537, \"keep_samples\": 1844400, \"required_audio_sec\": 77.65, \"required_frame\": 1553, \"sample_rate\": 24000, \"total_samples\": 1863600, \"version\": 1}, \"restore_ms\": 119.81579940766096, \"total_audio_seconds\": 77.65}"
+        },
+        {
+          "raw_LF": 7522,
+          "text": "2026-11-10 16:59:41,761 INFO engine.av_trace: avtrace {\"stage\":\"listen_window\",\"mono_ns\":7434044525534941,\"run\":\"v-20261110-165614-b420efab\",\"generation\":2,\"index\":189,\"first\":1537,\"end\":1545,\"required\":77.65,\"ready\":false,\"idle_proof\":null,\"producer_ready\":null,\"decoder_idle\":null,\"decoder_pending\":null}"
+        },
+        {
+          "raw_LF": 7527,
+          "text": "2026-11-10 16:59:41,807 INFO engine.av_trace: avtrace {\"stage\":\"listen_window\",\"mono_ns\":7434044571363027,\"run\":\"v-20261110-165614-b420efab\",\"generation\":2,\"index\":189,\"first\":1537,\"end\":1545,\"required\":77.65,\"ready\":true,\"idle_proof\":null,\"producer_ready\":null,\"decoder_idle\":null,\"decoder_pending\":null}"
+        },
+        {
+          "raw_LF": 7552,
+          "text": "2026-11-10 16:59:42,198 INFO engine.av_trace: avtrace {\"stage\":\"source\",\"mono_ns\":7434044962012069,\"run\":\"v-20261110-165614-b420efab\",\"index\":1537,\"generation\":2,\"pts_ms\":76850,\"buffered\":1}"
+        },
+        {
+          "raw_LF": 7558,
+          "text": "2026-11-10 16:59:42,202 INFO engine.av_trace: avtrace {\"stage\":\"emitted\",\"mono_ns\":7434044965940455,\"turn\":null,\"generation\":2,\"run\":\"v-20261110-165614-b420efab\",\"index\":1537,\"source_pts_ms\":76850.0,\"rtp_pts\":3529800,\"buffered\":5,\"mode\":\"listen\"}"
+        }
+      ]
+    }
+  ],
+  "scope": "The old-generation model host call precedes the completed dual-owner restore ACK. Reused first1537 from earlier generation1 trace192 is excluded from new generation2 source. Temporal overlap is not unique causality or pure DiT/kernel time. Producer1928.892ms overlaps and is not added."
+}

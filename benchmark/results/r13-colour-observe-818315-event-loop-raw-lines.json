@@ -1,0 +1,24 @@
+{
+  "AY": {
+    "raw_sha256": "09c5a89ac42c239cb680cd8d35cb64403b2c127ab74935d4b5112649bf6b741e",
+    "lag_lines": [
+      {
+        "raw_LF": 80,
+        "text": "2026-11-10 16:58:43,729 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":7433986492925609,\"age_ms\":151,\"stack\":[\"asyncexitstack.py:18:__call__\",\"routing.py:670:__call__\",\"routing.py:2734:app\",\"routing.py:354:handle\",\"routing.py:184:app\",\"_exception_handler.py:42:wrapped_app\",\"routing.py:181:app\",\"routing.py:796:app\",\"app.py:332:websocket_endpoint\",\"app.py:612:serve_websocket\",\"rtcpeerconnection.py:295:__init__\",\"rtcdtlstransport.py:190:generateCertificate\",\"__init__.py:11:default_backend\",\"__init__.py:7:<module>\",\"backend.py:19:<module>\",\"__init__.py:11:<module>\",\"base.py:12:<module>\",\"modes.py:9:<module>\"]}"
+      },
+      {
+        "raw_LF": 84,
+        "text": "2026-11-10 16:58:44,161 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":7433986925671104,\"lag_ms\":670}"
+      },
+      {
+        "raw_LF": 3333,
+        "text": "2026-11-10 16:59:09,809 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":7434012573299251,\"age_ms\":393,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\"]}"
+      },
+      {
+        "raw_LF": 3336,
+        "text": "2026-11-10 16:59:09,821 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":7434012585794010,\"lag_ms\":356}"
+      }
+    ],
+    "scope": "Instantaneous stack samples and loop lag are retained observations, not a unique causal explanation of multi-second holds."
+  }
+}
