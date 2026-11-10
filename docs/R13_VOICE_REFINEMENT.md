@@ -1,3 +1,5 @@
+> 819892 completed. Original S1 and six new full observations are ready; improvement requires actual listening. [Latest results](R13_VOICE_REFINEMENT_RESULTS.md). Submission details below are historical.
+
 # S1 female voice refinement — job 819892
 
 The user prefers the direction of sample S1, but finds its delivery announcer-like and its opening “早上好” unsteady or buzzy. Their later clarification supersedes the earlier word “noise”: no background-noise diagnosis has been established. S1 remains intact and is not a final approved voice or registered reference. Female voices now take priority for the requested female avatar; male candidates are preserved for possible later use.

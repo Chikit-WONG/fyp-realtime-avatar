@@ -1,0 +1,304 @@
+{
+  "binding": {
+    "job": "819892",
+    "reservation": "r-f9d3874c20eb44db9f20e4764b4cc9f4",
+    "payload_sha256": "1af2ea548cdfb9edb9d6c15b56a61ddd723d3da65d1434127b1bd695e7b0b281",
+    "qualification_sha256": "42e88bffc6b656ef55f0b850fadc0216abb7a03c470404b6762c32c9d5b92b53"
+  },
+  "text": "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+  "samples": [
+    {
+      "id": "R1",
+      "attempt": "baseline-cold",
+      "profile_intent": "female",
+      "seed": 1001,
+      "original_wav": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/baseline-cold/reference.wav",
+      "sha256": "4a367dcc95d8e90e520f20a6243c3cf23e5f83892fa01bdacc1b681e37593759",
+      "bytes": 553004,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 276480,
+        "seconds": 5.76,
+        "pcm_sha256": "bb5b80e28780706c2fd57a48efe2f9bc489e8a8dcaa71c599fbfd44446bd7c95",
+        "peak": 0.394378662109375,
+        "rms": 0.06999222961115288,
+        "full_scale_samples": 0
+      },
+      "request_original": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/baseline-cold/request.json",
+      "client_seconds": 16.721243381500244,
+      "client_start_epoch": 1794321566.1376388,
+      "client_end_epoch": 1794321582.8588822,
+      "server": {
+        "start": {
+          "raw_LF": 218,
+          "request_id": "speech-ae4c5926429dec16",
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:26 [serving_speech.py:2004] TTS speech request speech-ae4c5926429dec16: model=voxcpm2"
+        },
+        "end": {
+          "raw_LF": 263,
+          "request_id": "speech-ae4c5926429dec16",
+          "total_ms": 16659.22,
+          "response_bytes": 553004,
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:42 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ae4c5926429dec16 stream=false status=ok total_ms=16659.22 response_bytes=553004"
+        },
+        "join_scope": "Strict six-attempt plan order, nonoverlapping client receipt times and alternating raw server start/end occurrence order; response byte counts are consistency checks only, NOT unique keys. HTTP does not echo server request ID. No invented ID echo."
+      },
+      "spoken_text_verified": false,
+      "audible_gender_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null,
+      "listened_by_agent": false,
+      "human_review": null
+    },
+    {
+      "id": "R2",
+      "attempt": "baseline-repeat",
+      "profile_intent": "female",
+      "seed": 1001,
+      "original_wav": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/baseline-repeat/reference.wav",
+      "sha256": "4a367dcc95d8e90e520f20a6243c3cf23e5f83892fa01bdacc1b681e37593759",
+      "bytes": 553004,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 276480,
+        "seconds": 5.76,
+        "pcm_sha256": "bb5b80e28780706c2fd57a48efe2f9bc489e8a8dcaa71c599fbfd44446bd7c95",
+        "peak": 0.394378662109375,
+        "rms": 0.06999222961115288,
+        "full_scale_samples": 0
+      },
+      "request_original": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/baseline-repeat/request.json",
+      "client_seconds": 0.48356008529663086,
+      "client_start_epoch": 1794321582.9330502,
+      "client_end_epoch": 1794321583.4166102,
+      "server": {
+        "start": {
+          "raw_LF": 265,
+          "request_id": "speech-abb991b39b016447",
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:42 [serving_speech.py:2004] TTS speech request speech-abb991b39b016447: model=voxcpm2"
+        },
+        "end": {
+          "raw_LF": 310,
+          "request_id": "speech-abb991b39b016447",
+          "total_ms": 474.25,
+          "response_bytes": 553004,
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-abb991b39b016447 stream=false status=ok total_ms=474.25 response_bytes=553004"
+        },
+        "join_scope": "Strict six-attempt plan order, nonoverlapping client receipt times and alternating raw server start/end occurrence order; response byte counts are consistency checks only, NOT unique keys. HTTP does not echo server request ID. No invented ID echo."
+      },
+      "spoken_text_verified": false,
+      "audible_gender_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null,
+      "listened_by_agent": false,
+      "human_review": null
+    },
+    {
+      "id": "R3",
+      "attempt": "chat-a-1001",
+      "profile_intent": "female",
+      "seed": 1001,
+      "original_wav": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-a-1001/reference.wav",
+      "sha256": "157460fcc96e5bd2640a9e21b56821c504d46e65df573b4acd323649a24db641",
+      "bytes": 583724,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 291840,
+        "seconds": 6.08,
+        "pcm_sha256": "fe2bae71aac83da82ed768df906c01547abe9f684f36d3afc8e0b64e9ae8c198",
+        "peak": 0.50201416015625,
+        "rms": 0.07271477447143053,
+        "full_scale_samples": 0
+      },
+      "request_original": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-a-1001/request.json",
+      "client_seconds": 0.5273251533508301,
+      "client_start_epoch": 1794321583.4902508,
+      "client_end_epoch": 1794321584.017576,
+      "server": {
+        "start": {
+          "raw_LF": 312,
+          "request_id": "speech-bdb5116e9d1ff6cf",
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:43 [serving_speech.py:2004] TTS speech request speech-bdb5116e9d1ff6cf: model=voxcpm2"
+        },
+        "end": {
+          "raw_LF": 357,
+          "request_id": "speech-bdb5116e9d1ff6cf",
+          "total_ms": 517.5,
+          "response_bytes": 583724,
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bdb5116e9d1ff6cf stream=false status=ok total_ms=517.50 response_bytes=583724"
+        },
+        "join_scope": "Strict six-attempt plan order, nonoverlapping client receipt times and alternating raw server start/end occurrence order; response byte counts are consistency checks only, NOT unique keys. HTTP does not echo server request ID. No invented ID echo."
+      },
+      "spoken_text_verified": false,
+      "audible_gender_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null,
+      "listened_by_agent": false,
+      "human_review": null
+    },
+    {
+      "id": "R4",
+      "attempt": "chat-a-1002",
+      "profile_intent": "female",
+      "seed": 1002,
+      "original_wav": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-a-1002/reference.wav",
+      "sha256": "12a472e61ed72c03db51a0a6b4b93a00034783573c099cc0a109be3622d91f0d",
+      "bytes": 506924,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 253440,
+        "seconds": 5.28,
+        "pcm_sha256": "144ca2eb480e3346de9b660785b710f5c31f1168d92c1611e28c1090b2546a6f",
+        "peak": 0.686798095703125,
+        "rms": 0.09367297070932384,
+        "full_scale_samples": 0
+      },
+      "request_original": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-a-1002/request.json",
+      "client_seconds": 0.43970179557800293,
+      "client_start_epoch": 1794321584.094355,
+      "client_end_epoch": 1794321584.534057,
+      "server": {
+        "start": {
+          "raw_LF": 359,
+          "request_id": "speech-8170f9ac911f3a07",
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2004] TTS speech request speech-8170f9ac911f3a07: model=voxcpm2"
+        },
+        "end": {
+          "raw_LF": 404,
+          "request_id": "speech-8170f9ac911f3a07",
+          "total_ms": 431.51,
+          "response_bytes": 506924,
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8170f9ac911f3a07 stream=false status=ok total_ms=431.51 response_bytes=506924"
+        },
+        "join_scope": "Strict six-attempt plan order, nonoverlapping client receipt times and alternating raw server start/end occurrence order; response byte counts are consistency checks only, NOT unique keys. HTTP does not echo server request ID. No invented ID echo."
+      },
+      "spoken_text_verified": false,
+      "audible_gender_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null,
+      "listened_by_agent": false,
+      "human_review": null
+    },
+    {
+      "id": "R5",
+      "attempt": "chat-b-1001",
+      "profile_intent": "female",
+      "seed": 1001,
+      "original_wav": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1001/reference.wav",
+      "sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "bytes": 506924,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 253440,
+        "seconds": 5.28,
+        "pcm_sha256": "2698fa63807818c592875ed1908c939de12eac1bce34aba06c647d70fce3c62d",
+        "peak": 0.492218017578125,
+        "rms": 0.07933353187367183,
+        "full_scale_samples": 0
+      },
+      "request_original": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1001/request.json",
+      "client_seconds": 0.44962024688720703,
+      "client_start_epoch": 1794321584.6027834,
+      "client_end_epoch": 1794321585.0524037,
+      "server": {
+        "start": {
+          "raw_LF": 406,
+          "request_id": "speech-9e6a218737d8f0b3",
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2004] TTS speech request speech-9e6a218737d8f0b3: model=voxcpm2"
+        },
+        "end": {
+          "raw_LF": 451,
+          "request_id": "speech-9e6a218737d8f0b3",
+          "total_ms": 440.55,
+          "response_bytes": 506924,
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-9e6a218737d8f0b3 stream=false status=ok total_ms=440.55 response_bytes=506924"
+        },
+        "join_scope": "Strict six-attempt plan order, nonoverlapping client receipt times and alternating raw server start/end occurrence order; response byte counts are consistency checks only, NOT unique keys. HTTP does not echo server request ID. No invented ID echo."
+      },
+      "spoken_text_verified": false,
+      "audible_gender_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null,
+      "listened_by_agent": false,
+      "human_review": null
+    },
+    {
+      "id": "R6",
+      "attempt": "chat-b-1002",
+      "profile_intent": "female",
+      "seed": 1002,
+      "original_wav": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1002/reference.wav",
+      "sha256": "1fab1448fddaa8744f673bd6661101153691b8ddbc01281f5c5495d79c36ec34",
+      "bytes": 491564,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 245760,
+        "seconds": 5.12,
+        "pcm_sha256": "cdd4e203cef70d49440298d58383d731245d1c6e74b4af744f4a8f03ec196960",
+        "peak": 0.596954345703125,
+        "rms": 0.09261826561478599,
+        "full_scale_samples": 0
+      },
+      "request_original": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1002/request.json",
+      "client_seconds": 0.43312573432922363,
+      "client_start_epoch": 1794321585.119877,
+      "client_end_epoch": 1794321585.5530028,
+      "server": {
+        "start": {
+          "raw_LF": 453,
+          "request_id": "speech-bccf88fd181d22bc",
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:45 [serving_speech.py:2004] TTS speech request speech-bccf88fd181d22bc: model=voxcpm2"
+        },
+        "end": {
+          "raw_LF": 498,
+          "request_id": "speech-bccf88fd181d22bc",
+          "total_ms": 424.39,
+          "response_bytes": 491564,
+          "text": "(APIServer pid=1341422) INFO 11-10 22:39:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bccf88fd181d22bc stream=false status=ok total_ms=424.39 response_bytes=491564"
+        },
+        "join_scope": "Strict six-attempt plan order, nonoverlapping client receipt times and alternating raw server start/end occurrence order; response byte counts are consistency checks only, NOT unique keys. HTTP does not echo server request ID. No invented ID echo."
+      },
+      "spoken_text_verified": false,
+      "audible_gender_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null,
+      "listened_by_agent": false,
+      "human_review": null
+    }
+  ],
+  "old_S1": {
+    "path": "output/r13-voice-audition-20261110-r2/job-819398/review/S1.wav",
+    "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+    "measurement": {
+      "sample_rate": 48000,
+      "frames": 276480,
+      "seconds": 5.76,
+      "pcm_sha256": "a6545424933fda6b47939c7ee771de1f6269f9010e3b7cc2430487a5d9249b21",
+      "peak": 0.394439697265625,
+      "rms": 0.06999233615155565,
+      "full_scale_samples": 0
+    }
+  },
+  "wav_sha_groups": {
+    "4a367dcc95d8e90e520f20a6243c3cf23e5f83892fa01bdacc1b681e37593759": [
+      "R1",
+      "R2"
+    ],
+    "157460fcc96e5bd2640a9e21b56821c504d46e65df573b4acd323649a24db641": [
+      "R3"
+    ],
+    "12a472e61ed72c03db51a0a6b4b93a00034783573c099cc0a109be3622d91f0d": [
+      "R4"
+    ],
+    "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171": [
+      "R5"
+    ],
+    "1fab1448fddaa8744f673bd6661101153691b8ddbc01281f5c5495d79c36ec34": [
+      "R6"
+    ]
+  },
+  "unique_wav_hashes": 5,
+  "all_original_outputs_retained": true,
+  "sample_delivery_is_reference_preselection": true,
+  "registered_five_sentence_auditions": 0
+}

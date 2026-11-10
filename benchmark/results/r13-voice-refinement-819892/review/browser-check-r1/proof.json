@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "checks": [
+    "Seven originals load; design intent hidden initially",
+    "Original S1 full duration at 1x, decoded, ended",
+    "Original R1 full duration at 1x, decoded, ended",
+    "Original R2 full duration at 1x, decoded, ended",
+    "Original R3 full duration at 1x, decoded, ended",
+    "Original R4 full duration at 1x, decoded, ended",
+    "Original R5 full duration at 1x, decoded, ended",
+    "Original R6 full duration at 1x, decoded, ended",
+    "Starting a different original pauses the previous one",
+    "Design intentions revealed only on request",
+    "Feedback builds selected sample IDs without registration or deployment",
+    "No horizontal overflow at 390",
+    "No horizontal overflow at 1280"
+  ],
+  "decoded": [
+    {
+      "id": "S1",
+      "duration": 5.76,
+      "currentTime": 5.76,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 552960,
+      "error": null,
+      "rate": 1
+    },
+    {
+      "id": "S2",
+      "duration": 5.76,
+      "currentTime": 5.76,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 552960,
+      "error": null,
+      "rate": 1
+    },
+    {
+      "id": "S3",
+      "duration": 5.76,
+      "currentTime": 5.76,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 552960,
+      "error": null,
+      "rate": 1
+    },
+    {
+      "id": "S4",
+      "duration": 6.08,
+      "currentTime": 6.08,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 583680,
+      "error": null,
+      "rate": 1
+    },
+    {
+      "id": "S5",
+      "duration": 5.28,
+      "currentTime": 5.28,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 506880,
+      "error": null,
+      "rate": 1
+    },
+    {
+      "id": "S6",
+      "duration": 5.28,
+      "currentTime": 5.28,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 506880,
+      "error": null,
+      "rate": 1
+    },
+    {
+      "id": "S7",
+      "duration": 5.12,
+      "currentTime": 5.12,
+      "ended": true,
+      "ready": 4,
+      "decodedBytes": 491520,
+      "error": null,
+      "rate": 1
+    }
+  ],
+  "JS_errors": [],
+  "chrome_pid": 62716,
+  "chrome_exit": 0,
+  "full_original_audio": true,
+  "test_audio_substitution": false,
+  "muted_browser": true,
+  "agent_heard_audio": false,
+  "physical_listening": false,
+  "feedback_is_test_fixture": true,
+  "scope": "Real local Chrome decoded and played all seven original complete WAV files at 1x while muted. This verifies playback, not pronunciation, gender or naturalness."
+}

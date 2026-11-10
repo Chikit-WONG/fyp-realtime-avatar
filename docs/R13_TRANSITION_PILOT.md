@@ -667,7 +667,7 @@ Next independent observation: [818315 AY/AZ colour phases and strict scope](R13_
 [818315: AZ startup failure; six complete AY recordings retained; voice auditions next](R13_COLOUR_OBSERVE.md)
 
 
-Current voice request: [819398 originals and S1 feedback](R13_VOICE_REFERENCE_RESULTS.md). Settled at 0.472 CNY; the user prefers S1 for the hands-in-front female image, with announcer-like delivery and unsteady/buzzy opening still to improve. Registration and complete avatar validation remain pending.
+Historical voice result: [819398 originals and S1 feedback](R13_VOICE_REFERENCE_RESULTS.md). Settled at 0.472 CNY; the user prefers S1 for the hands-in-front female image, with announcer-like delivery and unsteady/buzzy opening still to improve. Registration and complete avatar validation remain pending.
 
 
-Current voice request: [S1 female delivery and opening-stability comparison, job 819892](R13_VOICE_REFINEMENT.md). Full independent CPU qualification passed, maximum 2.40 CNY; original S1 is retained and real voice improvement plus the requested female-avatar demo remain unverified.
+Current voice request: [819892 completed; full S1 and R1–R6 comparison](R13_VOICE_REFINEMENT_RESULTS.md). Cost 0.532 CNY; R1/R2 are byte-identical. Improvement awaits user listening; no registration or avatar replacement.

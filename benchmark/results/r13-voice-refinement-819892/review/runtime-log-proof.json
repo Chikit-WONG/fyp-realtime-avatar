@@ -1,0 +1,181 @@
+{
+  "source": "state/voxcpm-omni.log",
+  "sha256": "50b48af9b33fc1ceaa638612a4540c0469ee49479d0656306764d31c6c96a7b0",
+  "raw_LF_count": 522,
+  "original_bytes_preserved": true,
+  "warnings_and_errors": [
+    {
+      "raw_LF": 14,
+      "text": "(APIServer pid=1341422) ERROR 11-10 22:32:04 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+    },
+    {
+      "raw_LF": 15,
+      "text": "(APIServer pid=1341422) ERROR 11-10 22:32:06 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+    },
+    {
+      "raw_LF": 20,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:32:06 [utils.py:250] Dropping unknown OmniEngineArgs field 'enable_broadcast_weight_load' (not declared on the dataclass)"
+    },
+    {
+      "raw_LF": 21,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:32:06 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_OMNI_SPEAKER_REGISTRATION_POLICY"
+    },
+    {
+      "raw_LF": 23,
+      "text": "(APIServer pid=1341422) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:1036: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime."
+    },
+    {
+      "raw_LF": 26,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:33:03 [model.py:2364] Casting bfloat16 to torch.bfloat16."
+    },
+    {
+      "raw_LF": 29,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:33:03 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+    },
+    {
+      "raw_LF": 30,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:33:03 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+    },
+    {
+      "raw_LF": 35,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:33:03 [stage_runtime.py:1040] [stage_init] Stage-0 replica 0 physical devices 'GPU-3971d4c3-0abd-7980-7795-cf0b26ee6b97' are not integer GPU ids; all serial LLM replicas will share one init group"
+    },
+    {
+      "raw_LF": 44,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:33:47 [base.py:183] [LLM Worker 0] Sleep Mode DISABLED."
+    },
+    {
+      "raw_LF": 45,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:33:47 [base.py:183] [LLM Worker 0] Sleep Mode DISABLED."
+    },
+    {
+      "raw_LF": 50,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`."
+    },
+    {
+      "raw_LF": 68,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:34:11 [base.py:183] [LLM Worker 0] Sleep Mode DISABLED."
+    },
+    {
+      "raw_LF": 78,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:35:26 [torch_utils.py:275] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling."
+    },
+    {
+      "raw_LF": 80,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) ERROR 11-10 22:35:26 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+    },
+    {
+      "raw_LF": 81,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) ERROR 11-10 22:35:28 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+    },
+    {
+      "raw_LF": 82,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:35:29 [scheduler.py:224] Using custom scheduler class vllm_omni.model_executor.models.voxcpm2.scheduler.VoxCPM2OmniARAsyncScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled."
+    },
+    {
+      "raw_LF": 83,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:35:32 [omni_scheduler_mixin.py:138] OMNI scheduler forces v1 model runner for omni hooks."
+    },
+    {
+      "raw_LF": 84,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:35:32 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+    },
+    {
+      "raw_LF": 85,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=1391677) WARNING 11-10 22:35:32 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+    },
+    {
+      "raw_LF": 90,
+      "text": "(APIServer pid=1341422) ERROR 11-10 22:35:32 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+    },
+    {
+      "raw_LF": 91,
+      "text": "(APIServer pid=1341422) ERROR 11-10 22:35:34 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+    },
+    {
+      "raw_LF": 104,
+      "text": "(APIServer pid=1341422) WARNING 11-10 22:35:38 [capabilities.py:63] Failed to load codec frame rate from speech tokenizer config: /data/models/VoxCPM2 does not appear to have a file named speech_tokenizer/config.json. Checkout 'https://huggingface.co//data/models/VoxCPM2/tree/main' for available files."
+    },
+    {
+      "raw_LF": 520,
+      "text": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/multiprocessing/resource_tracker.py:255: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown"
+    }
+  ],
+  "request_starts": [
+    {
+      "raw_LF": 218,
+      "request_id": "speech-ae4c5926429dec16",
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:26 [serving_speech.py:2004] TTS speech request speech-ae4c5926429dec16: model=voxcpm2"
+    },
+    {
+      "raw_LF": 265,
+      "request_id": "speech-abb991b39b016447",
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:42 [serving_speech.py:2004] TTS speech request speech-abb991b39b016447: model=voxcpm2"
+    },
+    {
+      "raw_LF": 312,
+      "request_id": "speech-bdb5116e9d1ff6cf",
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:43 [serving_speech.py:2004] TTS speech request speech-bdb5116e9d1ff6cf: model=voxcpm2"
+    },
+    {
+      "raw_LF": 359,
+      "request_id": "speech-8170f9ac911f3a07",
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2004] TTS speech request speech-8170f9ac911f3a07: model=voxcpm2"
+    },
+    {
+      "raw_LF": 406,
+      "request_id": "speech-9e6a218737d8f0b3",
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2004] TTS speech request speech-9e6a218737d8f0b3: model=voxcpm2"
+    },
+    {
+      "raw_LF": 453,
+      "request_id": "speech-bccf88fd181d22bc",
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:45 [serving_speech.py:2004] TTS speech request speech-bccf88fd181d22bc: model=voxcpm2"
+    }
+  ],
+  "request_ends": [
+    {
+      "raw_LF": 263,
+      "request_id": "speech-ae4c5926429dec16",
+      "total_ms": 16659.22,
+      "response_bytes": 553004,
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:42 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ae4c5926429dec16 stream=false status=ok total_ms=16659.22 response_bytes=553004"
+    },
+    {
+      "raw_LF": 310,
+      "request_id": "speech-abb991b39b016447",
+      "total_ms": 474.25,
+      "response_bytes": 553004,
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-abb991b39b016447 stream=false status=ok total_ms=474.25 response_bytes=553004"
+    },
+    {
+      "raw_LF": 357,
+      "request_id": "speech-bdb5116e9d1ff6cf",
+      "total_ms": 517.5,
+      "response_bytes": 583724,
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bdb5116e9d1ff6cf stream=false status=ok total_ms=517.50 response_bytes=583724"
+    },
+    {
+      "raw_LF": 404,
+      "request_id": "speech-8170f9ac911f3a07",
+      "total_ms": 431.51,
+      "response_bytes": 506924,
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8170f9ac911f3a07 stream=false status=ok total_ms=431.51 response_bytes=506924"
+    },
+    {
+      "raw_LF": 451,
+      "request_id": "speech-9e6a218737d8f0b3",
+      "total_ms": 440.55,
+      "response_bytes": 506924,
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-9e6a218737d8f0b3 stream=false status=ok total_ms=440.55 response_bytes=506924"
+    },
+    {
+      "raw_LF": 498,
+      "request_id": "speech-bccf88fd181d22bc",
+      "total_ms": 424.39,
+      "response_bytes": 491564,
+      "text": "(APIServer pid=1341422) INFO 11-10 22:39:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bccf88fd181d22bc stream=false status=ok total_ms=424.39 response_bytes=491564"
+    }
+  ],
+  "note": "All startup fallback errors and warnings, model compilation notices and exit semaphore warning retained; successful requests do not imply no warnings."
+}

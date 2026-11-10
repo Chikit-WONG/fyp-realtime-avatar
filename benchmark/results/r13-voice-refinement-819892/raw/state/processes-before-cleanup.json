@@ -1,0 +1,30 @@
+[
+  {
+    "pid": 1341275,
+    "ppid": 1322750,
+    "pgid": 1341275,
+    "sid": 1341275,
+    "command": "Apptainer runtime parent: python312-bookworm-dev.sif"
+  },
+  {
+    "pid": 1341422,
+    "ppid": 1341275,
+    "pgid": 1341275,
+    "sid": 1341275,
+    "command": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/bin/python /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/bin/vllm serve /data/models/VoxCPM2 --omni --served-model-name voxcpm2 --host 127.0.0.1 --port 18506 --gpu-memory-utilization 0.30 --max-num-seqs 1 --enforce-eager --deploy-config voxcpm2.yaml --trust-remote-code"
+  },
+  {
+    "pid": 1391674,
+    "ppid": 1341422,
+    "pgid": 1341275,
+    "sid": 1341275,
+    "command": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/bin/python -B -s -c from multiprocessing.resource_tracker import main;main(36)"
+  },
+  {
+    "pid": 1391677,
+    "ppid": 1341422,
+    "pgid": 1341275,
+    "sid": 1341275,
+    "command": "VLLM::StageEngineCoreProc_stage0_replica0_DP0"
+  }
+]

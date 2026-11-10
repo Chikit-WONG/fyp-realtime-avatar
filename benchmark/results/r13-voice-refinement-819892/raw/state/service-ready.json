@@ -1,0 +1,67 @@
+{
+  "binding": {
+    "job": "819892",
+    "reservation": "r-f9d3874c20eb44db9f20e4764b4cc9f4",
+    "payload_sha256": "1af2ea548cdfb9edb9d6c15b56a61ddd723d3da65d1434127b1bd695e7b0b281",
+    "qualification_sha256": "42e88bffc6b656ef55f0b850fadc0216abb7a03c470404b6762c32c9d5b92b53"
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "object": "list",
+      "data": [
+        {
+          "id": "voxcpm2",
+          "object": "model",
+          "created": 1794321552,
+          "owned_by": "vllm",
+          "root": "/data/models/VoxCPM2",
+          "parent": null,
+          "max_model_len": 4096,
+          "permission": [
+            {
+              "id": "modelperm-bd37064fc5db043d",
+              "object": "model_permission",
+              "created": 1794321552,
+              "allow_create_engine": false,
+              "allow_sampling": true,
+              "allow_logprobs": true,
+              "allow_search_indices": false,
+              "allow_view": true,
+              "allow_fine_tuning": false,
+              "organization": "*",
+              "group": null,
+              "is_blocking": false
+            }
+          ]
+        }
+      ]
+    },
+    "epoch": 1794321552.713065
+  },
+  "scope": {
+    "job": "819892",
+    "node": "ACD1-4",
+    "slurm_step": "batch",
+    "scope_verified": true,
+    "source": "actual_scontrol_batch_step",
+    "query_exit": 0,
+    "reason": null,
+    "schema": "host-step-scope-v2",
+    "query_stdout_sha256": "c70210b7935c7c4badbbe2b7eefad4c41e92bd7f80e331572826e4ef3a9168e5",
+    "identity_field_counts": {
+      "StepId": 1,
+      "NodeList": 1,
+      "Nodes": 1,
+      "State": 1
+    },
+    "scheduler_fields": {
+      "StepId": "819892.batch",
+      "NodeList": "ACD1-4",
+      "Nodes": "1",
+      "State": "RUNNING"
+    }
+  },
+  "pid": 1341275,
+  "gpu_uuid": "GPU-3971d4c3-0abd-7980-7795-cf0b26ee6b97"
+}

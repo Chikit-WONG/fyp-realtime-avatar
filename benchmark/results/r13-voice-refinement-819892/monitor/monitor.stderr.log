@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-refinement-20261110-r1\monitor.py", line 46, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-refinement-20261110-r1\monitor.py", line 43, in main
+    subprocess.run([sys.executable,'-X','utf8','-I','-B',str(H/'export.py')],check=True)
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\environments\liveact-validation\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe', '-X', 'utf8', '-I', '-B', 'D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-voice-refinement-20261110-r1\\export.py']' returned non-zero exit status 3221225786.
