@@ -1,0 +1,53 @@
+{
+  "binding": {
+    "job": "817515",
+    "reservation": "r-9a4204828678423793b46594f3a0df55",
+    "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+  },
+  "commands": [
+    {
+      "binding": {
+        "job": "817515",
+        "reservation": "r-9a4204828678423793b46594f3a0df55",
+        "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+      },
+      "id": "20261110092707783-cf129e9b",
+      "op": "test",
+      "revision": "AX",
+      "digest": "10f054dc16487eb12190bcccf13168d3ba854009668e808b442fc0a5a83d2279",
+      "suite": "formal"
+    },
+    {
+      "binding": {
+        "job": "817515",
+        "reservation": "r-9a4204828678423793b46594f3a0df55",
+        "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+      },
+      "id": "20261110092713112-fed88282",
+      "op": "test",
+      "revision": "AY",
+      "digest": "cafa9d861533dcf6535d219639dcfadc2a763ac4e66c9d8599eecc378b1b69f7",
+      "suite": "formal"
+    },
+    {
+      "binding": {
+        "job": "817515",
+        "reservation": "r-9a4204828678423793b46594f3a0df55",
+        "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50"
+      },
+      "id": "20261110092718428-75ba3f29",
+      "op": "stop"
+    }
+  ],
+  "actual_sbatch_entry": {
+    "root": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1",
+    "entry": "/data/user/ckwong627/workdir/fyp-r13-host-step-observe-20261110-r1/payload/window_controller.py",
+    "gpu_count": 3,
+    "hard_seconds": 7200,
+    "soft_seconds": 7140,
+    "submitted_script_sha256": "a0385cbbb72fca1d4696b45e7ee8d8db6ca8f38169b1f6283cb989f7312d14d6",
+    "excluded_failed_node": "ACD1-56"
+  },
+  "verified": true,
+  "epoch": 1794274042.4015062
+}

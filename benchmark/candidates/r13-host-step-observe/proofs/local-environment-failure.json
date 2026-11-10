@@ -1,0 +1,16 @@
+{
+  "preserved": true,
+  "scope": "Original tool output remains in chat; this receipt records the exact error types and failing test names, not an invented full log.",
+  "command": "local test_window_protocol.py under default filesystem sandbox",
+  "exit": 1,
+  "tests_run": 25,
+  "errors": 2,
+  "failed_tests": {
+    "test_failed_child_or_expired_allocation_stops_loop": "PermissionError: [WinError 5] 拒绝访问。 sandbox Temp directory cleanup",
+    "test_revision_tamper_or_unqualified_rejected": "PermissionError: [WinError 5] 拒绝访问。 sandbox Temp/X creation and cleanup"
+  },
+  "source_sha256": "3f4ea1edeff4b77b9c53eb2862ce4218622722f826996fccbeb3d24c97ccae98",
+  "application_source_changed": false,
+  "resolution": "Run actual required Linux HPC3 qualification with project-authorized transport; do not relax tests.",
+  "epoch": 1794273066.8649445
+}

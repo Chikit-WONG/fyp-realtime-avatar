@@ -649,3 +649,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 ## 816064
 
 [816064：后端观察完成，长停顿和精确末端缺口仍在](R13_BACKEND_OBSERVE.zh-CN.md)
+
+
+下一项独立观察：[817515 AX/AY主worker分段诊断](R13_HOST_STEP_OBSERVE.zh-CN.md)。新CPU资格已通过，GPU结果待取得；816064未验收结论保留。

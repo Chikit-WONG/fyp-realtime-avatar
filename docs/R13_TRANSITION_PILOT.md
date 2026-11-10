@@ -649,3 +649,6 @@ Next independent observation: [816064 AW/AX backend phases and reserve progress]
 ## 816064
 
 [816064: backend observation complete; long holds and missing endpoints remain](R13_BACKEND_OBSERVE.md)
+
+
+Next independent observation: [817515 AX/AY main-worker host phases](R13_HOST_STEP_OBSERVE.md). Fresh CPU admission passed; GPU results are pending. 816064 remains unaccepted.

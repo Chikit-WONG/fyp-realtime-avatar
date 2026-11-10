@@ -1,0 +1,134 @@
+{
+  "AW": {
+    "raw_log_sha256": "9f2c78634dd4d3b42571e51b84adc187671b9fefebeb4ad3cabc451173da3c80",
+    "lags": [
+      {
+        "lag": {
+          "raw_LF": 79,
+          "occurrence": 1,
+          "byte_offset": 21886,
+          "session": 0,
+          "event": {
+            "stage": "loop_lag",
+            "mono_ns": 10075893914349636,
+            "lag_ms": 3170
+          }
+        },
+        "preceding_raw_stacks": [
+          {
+            "raw_LF": 75,
+            "occurrence": 1,
+            "byte_offset": 20713,
+            "session": 0,
+            "event": {
+              "stage": "loop_stack",
+              "mono_ns": 10075891011012116,
+              "age_ms": 150,
+              "stack": [
+                "asyncexitstack.py:18:__call__",
+                "routing.py:670:__call__",
+                "routing.py:2734:app",
+                "routing.py:354:handle",
+                "routing.py:184:app",
+                "_exception_handler.py:42:wrapped_app",
+                "routing.py:181:app",
+                "routing.py:796:app",
+                "app.py:332:websocket_endpoint",
+                "app.py:612:serve_websocket",
+                "rtcpeerconnection.py:295:__init__",
+                "rtcdtlstransport.py:190:generateCertificate",
+                "__init__.py:11:default_backend",
+                "__init__.py:7:<module>",
+                "backend.py:19:<module>",
+                "__init__.py:11:<module>",
+                "base.py:12:<module>",
+                "modes.py:9:<module>"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "lag": {
+          "raw_LF": 524,
+          "occurrence": 1,
+          "byte_offset": 118591,
+          "session": 1,
+          "event": {
+            "stage": "loop_lag",
+            "mono_ns": 10075897960118403,
+            "lag_ms": 420
+          }
+        },
+        "preceding_raw_stacks": []
+      },
+      {
+        "lag": {
+          "raw_LF": 2491,
+          "occurrence": 1,
+          "byte_offset": 547089,
+          "session": 2,
+          "event": {
+            "stage": "loop_lag",
+            "mono_ns": 10075915297777559,
+            "lag_ms": 998
+          }
+        },
+        "preceding_raw_stacks": []
+      }
+    ],
+    "scope": "Raw LF/occurrence/session preserved. Instantaneous stacks within6s are observations, not unique causal attribution. Startup work and recording intervals must remain separately aligned."
+  },
+  "AX": {
+    "raw_log_sha256": "36299875dfbc55bb77fc51c804295260d1db3ddc0d41a3d3bf892f1ba542db7e",
+    "lags": [
+      {
+        "lag": {
+          "raw_LF": 75,
+          "occurrence": 1,
+          "byte_offset": 19514,
+          "session": 0,
+          "event": {
+            "stage": "loop_lag",
+            "mono_ns": 10077066044337865,
+            "lag_ms": 520
+          }
+        },
+        "preceding_raw_stacks": [
+          {
+            "raw_LF": 71,
+            "occurrence": 1,
+            "byte_offset": 18341,
+            "session": 0,
+            "event": {
+              "stage": "loop_stack",
+              "mono_ns": 10077065737239800,
+              "age_ms": 151,
+              "stack": [
+                "asyncexitstack.py:18:__call__",
+                "routing.py:670:__call__",
+                "routing.py:2734:app",
+                "routing.py:354:handle",
+                "routing.py:184:app",
+                "_exception_handler.py:42:wrapped_app",
+                "routing.py:181:app",
+                "routing.py:796:app",
+                "app.py:332:websocket_endpoint",
+                "app.py:612:serve_websocket",
+                "rtcpeerconnection.py:295:__init__",
+                "rtcdtlstransport.py:190:generateCertificate",
+                "__init__.py:11:default_backend",
+                "__init__.py:7:<module>",
+                "backend.py:19:<module>",
+                "__init__.py:11:<module>",
+                "base.py:12:<module>",
+                "modes.py:9:<module>"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "scope": "Raw LF/occurrence/session preserved. Instantaneous stacks within6s are observations, not unique causal attribution. Startup work and recording intervals must remain separately aligned."
+  }
+}

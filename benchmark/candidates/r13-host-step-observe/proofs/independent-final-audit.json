@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "audit_kind": "Independent final source reversal, qualified actual bindings, all required receipts and current budget; no repeated old-job qualification",
+  "payload_sha256": "7bc0e760c7b31d44490488e892e432f7b60b7646e6c0526435560847d4e45a50",
+  "manifest_rows": 135,
+  "revision_digests": {
+    "AX": "10f054dc16487eb12190bcccf13168d3ba854009668e808b442fc0a5a83d2279",
+    "AY": "cafa9d861533dcf6535d219639dcfadc2a763ac4e66c9d8599eecc378b1b69f7"
+  },
+  "baseline_fifteen_files_exact": true,
+  "candidate_thirteen_other_files_exact": true,
+  "whole_worker_reverse_AST": true,
+  "original_sync_model_advance_calls_exact": true,
+  "main_worker_only": true,
+  "producer_observer": false,
+  "maximum_marks": 32,
+  "new_GPU_reservations": 0,
+  "models": 95,
+  "old_frozen_packages": 9,
+  "full_CPU_gate": true,
+  "cpu_processes_all_reaped": true,
+  "settled_cny": "389.756675",
+  "other_reserved_cny": "39.600000",
+  "new_max_reservation_cny": "14.40",
+  "worst_case_cny": "443.756675",
+  "evidence_sha256": {
+    "semantic-qualification.json": "0b3237b2b4696b59274726add92f291630805877b8fed0f192af329a661f1c5f",
+    "cpu-validation-complete.json": "f95ac0b68d96cd473e05c1ef09fab03074f07d78a9b9bf10224ed90a9f02e838",
+    "cpu-process-check.json": "5c0944d99335c47cc8a1e08aa886b673032027eb1b7b79accf93ed128135fbc9",
+    "submission-preflight.json": "704f36d11699400431aa6b0608166ac3e93f6d75be08c03b68d14377d7a1e8e0",
+    "budget-authorization.json": "16134eadbd32ef425289d30ed485dabfc9aac247f8edcac41cc423a0077c9d83",
+    "host-step-probe-binding.json": "bae53b05d5c3a5a690cc15e7c6c2741bb5b043eb1c8c3ab9c19aecbd94a4fae6",
+    "operator.py": "51dd17e0f62403a7fb7007106a8d458762ef4dcc25055f39402c2f796b66e183",
+    "export.py": "98ba8f38bc23f9a1c7e1ea8f45d115f1a05b13f58f547733adfedb0eb93b1546",
+    "construction-proof.json": "d325e8587932162080416a0e203f356d4309c3f5e8ded5893b80e762063a073c"
+  },
+  "limitations": [
+    "CPU qualification is not H100 correctness, overhead, memory or continuity acceptance.",
+    "Host intervals include original synchronization and scheduling, not pure DiT kernels.",
+    "Producer remains the original observer; source generation remains unknown.",
+    "No pixel optimization, PreSTP capture or pruning is qualified."
+  ],
+  "epoch": 1794273862.7220187
+}

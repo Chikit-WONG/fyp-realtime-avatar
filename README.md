@@ -162,3 +162,6 @@ Read [contributing](CONTRIBUTING.md), [validation](docs/VALIDATION.md), [initial
 
 
 816064 AW/AX backend observation is reviewed; **continuity remains unaccepted**. All 12 calls are complete, with three formal pairs, but AW still holds for 5.933 s. AX supplies 1,085 matched backend traces; the rare 4.597 s AW exchange remains without a backend breakdown. [Review](docs/R13_BACKEND_OBSERVE.md) · [Original-speed comparison](assets/demos/r13-backend-observe-AW-AX-full.mp4) · [Complete AW counterexample](assets/demos/r13-backend-observe-AW-pair-1-full.mp4). GPUs released; 6.84 CNY settled once; 103 export hashes verified. Settled plus all remaining reservations: 429.356675 CNY of 500. No new GPU reservation or optimization claim; 814404 and earlier failures remain unchanged.
+
+
+Next independent observation: [817515 AX/AY main-worker host phases](docs/R13_HOST_STEP_OBSERVE.md). Fresh CPU admission passed; GPU results are pending. 816064 remains unaccepted.

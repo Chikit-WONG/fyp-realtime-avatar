@@ -1,0 +1,75 @@
+{
+  "state": "LOCAL_OBSERVER_R2_CHECKED_DEPLOYMENT_REQUIRED",
+  "dependency_job": "816064",
+  "dependency_review_complete": true,
+  "dependency_publication_commit": "8739591be1ffa1c4e321a1b1592e656936fb47ad",
+  "actual_counterexamples": [
+    {
+      "proof": "output/r13-backend-observe-20261109-r1/job-816064/review/review-supplement.json",
+      "sha256": "e919fc92bb8468c652f23559c2636a6503cbb6e83536cd06a85c986413c0b2e0"
+    },
+    {
+      "proof": "output/r13-backend-observe-20261109-r1/job-816064/review/recorded-counterexamples.json",
+      "sha256": "5b2cea085e9ab0f1f675f4325dbed7d02c22533d99bf7351cbbbe12a104919e6"
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "rare_transport_backend_exchange",
+      "evidence": "AW4.596690s exchange under known generation0; enabled AX backend did not reproduce it.",
+      "next": "Design bounded observation that keeps backend coverage for the relevant future candidate and includes response-owned transfer/decode/SR fields under exact request identity. Do not infer a fix from another arm without the rare event."
+    },
+    {
+      "name": "post_ACK_final_step_host_delay",
+      "evidence": "New generation1 first1609 arrives1881.80009ms afterACK; original final-step host timing1607.012128ms.",
+      "next": "Before any GPU candidate, design timing marks around the existing cache configuration, pre-existing sync, model invocation, denoise advancement and trailing sync; preserve calls and output exactly. CPU-extracted negative tests must separate phases and reject ambiguous rank/run/stage/generation. Device execution and resource contention remain unproven."
+    },
+    {
+      "name": "ordinary_speculative_path_coverage",
+      "evidence": "AX pair2 fourth ordinary bypasses deferred markers through retained _maybe_open, with35220 prefed bytes.",
+      "next": "Inspect speculative promotion/rollback/dedup/fallback and reserve checks independently. Build local actual-source cases before considering new logging; do not merge marker absence with actual missing PCM."
+    }
+  ],
+  "non_goals": [
+    "No threshold, wait, gate-clear, capacity, identity, action-length, audio, model, Conda or production change.",
+    "No claim that source audit/CPU equivalence proves H100 speed, output or memory.",
+    "No pruning or PreSTP dense capture until actual diagnostic evidence establishes material DiT work.",
+    "Pixel layout remains independent with fixedPCM/sameworker8ABBA pairs/dualrank/actualswitch/byte/memory/failedpair/fullconversation requirements."
+  ],
+  "admission_before_any_new_GPU": [
+    "New independent source with actual counterexample and bounded scope",
+    "Full CPU/HTTP/WebRTC/entry/source/model/allocator/TTS and process-reap qualification",
+    "Independent final source/semantics/budget audit and immutable freeze",
+    "Actual ledger plus all independent reservations below500CNY",
+    "One sequential3H100 ordinary queue job at most120min14.40CNY,7140soft7200hard, excludeACD1-56 and keep node UUID/process admission",
+    "Autonomous both-voice/full-wait captures, terminal/release/queue-empty then only missing settle/export/SHA, complete review/player/Canvas/privatepublication"
+  ],
+  "observer_implemented": true,
+  "CPU_qualified": false,
+  "GPU_qualified": false,
+  "GPU_submitted": false,
+  "active_GPU_job": null,
+  "active_reservation": null,
+  "new_reservations": 0,
+  "DiT_material_bottleneck_proven": false,
+  "PreSTP_gate_satisfied": false,
+  "pruning_implemented": false,
+  "pixel_layout_changed": false,
+  "budget": {
+    "settled_cny": "389.756675",
+    "other_reserved_cny": "39.600000",
+    "current_job_reserved_cny": "0.000000",
+    "all_reserved_cny": "39.600000",
+    "worst_case_cny": "429.356675",
+    "cap_cny": "500"
+  },
+  "prototype": "probe-r2",
+  "observer_scope": "main-worker denoise host boundaries only",
+  "local_cases_passed": 68,
+  "local_proof": "local-observer-complete.json",
+  "next": "Prepare a new independent AX/AY observation-only deployment from the checked probe-r2: retain AX frozen baseline files, bind the new helper explicitly, wire candidate-only LIVEACT_HOST_STEP_PHASE_TRACE=1 and source/entry/export/launch receipts. Confirm the shared av_handoff snapshot against the actual new service. Keep main-worker host spans separate from unchanged producer model+sync spans, with producer identity gaps unverified. Then run full new CPU/HTTP/WebRTC/entry/source/model/allocator/TTS qualification and independent audit, freeze and budget guard before any new reservation/submission. No old qualification, settlement, export, command or publication is to be repeated; no DiT/PreSTP gate is established.",
+  "planned_baseline": "AX retained bytes, explicit default-off helper binding",
+  "planned_candidate": "AY observer only; not yet constructed/qualified/frozen",
+  "proposed_new_reservation_cny": "14.400000",
+  "hypothetical_worst_case_after_new_reservation_cny": "443.756675"
+}
