@@ -1,0 +1,245 @@
+{
+  "AW": {
+    "lags_at_least_250_ms": [
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 10075893914349636,
+          "lag_ms": 3170
+        },
+        "preceding_samples": [
+          {
+            "stage": "loop_stack",
+            "mono_ns": 10075891011012116,
+            "age_ms": 150,
+            "stack": [
+              "asyncexitstack.py:18:__call__",
+              "routing.py:670:__call__",
+              "routing.py:2734:app",
+              "routing.py:354:handle",
+              "routing.py:184:app",
+              "_exception_handler.py:42:wrapped_app",
+              "routing.py:181:app",
+              "routing.py:796:app",
+              "app.py:332:websocket_endpoint",
+              "app.py:612:serve_websocket",
+              "rtcpeerconnection.py:295:__init__",
+              "rtcdtlstransport.py:190:generateCertificate",
+              "__init__.py:11:default_backend",
+              "__init__.py:7:<module>",
+              "backend.py:19:<module>",
+              "__init__.py:11:<module>",
+              "base.py:12:<module>",
+              "modes.py:9:<module>"
+            ]
+          }
+        ]
+      },
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 10075897960118403,
+          "lag_ms": 420
+        },
+        "preceding_samples": []
+      },
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 10075915297777559,
+          "lag_ms": 998
+        },
+        "preceding_samples": []
+      }
+    ],
+    "all_stack_samples": [
+      {
+        "stage": "loop_stack",
+        "mono_ns": 10075891011012116,
+        "age_ms": 150,
+        "stack": [
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:612:serve_websocket",
+          "rtcpeerconnection.py:295:__init__",
+          "rtcdtlstransport.py:190:generateCertificate",
+          "__init__.py:11:default_backend",
+          "__init__.py:7:<module>",
+          "backend.py:19:<module>",
+          "__init__.py:11:<module>",
+          "base.py:12:<module>",
+          "modes.py:9:<module>"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 10075894898519451,
+        "age_ms": 207,
+        "stack": [
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "live.py:1483:_forward_frames",
+          "live.py:267:_bytes",
+          "session.py:1031:send_bytes",
+          "media.py:1534:send_bytes",
+          "playback_rewind.py:842:put",
+          "media.py:561:put_jpeg",
+          "av_trace.py:30:event",
+          "__init__.py:1477:info",
+          "__init__.py:1624:_log",
+          "__init__.py:1634:handle",
+          "__init__.py:1696:callHandlers",
+          "__init__.py:968:handle",
+          "__init__.py:1103:emit"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 10075898031681032,
+        "age_ms": 463,
+        "stack": [
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "fanout.py:69:pump",
+          "media.py:1343:recv",
+          "media.py:1255:_tick",
+          "media.py:1216:_play_unique_idle",
+          "media.py:1138:_draw",
+          "media.py:463:_decode",
+          "Image.py:986:convert",
+          "ImageFile.py:390:load"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 10075915301480149,
+        "age_ms": 1038,
+        "stack": [
+          "runpy.py:196:_run_module_as_main",
+          "runpy.py:86:_run_code",
+          "__main__.py:4:<module>",
+          "core.py:1631:__call__",
+          "core.py:1552:main",
+          "core.py:1415:invoke",
+          "core.py:910:invoke",
+          "main.py:440:main",
+          "main.py:621:run",
+          "server.py:77:run",
+          "_compat.py:60:asyncio_run",
+          "media.py:2053:consume_microphone",
+          "__init__.py:210:<lambda>"
+        ]
+      }
+    ],
+    "scope": "Sampling is instantaneous and does not prove full-stall causality. Compare full-call display/RTP/source intervals and other worker/logging waits separately. No new CUDA synchronization."
+  },
+  "AX": {
+    "lags_at_least_250_ms": [
+      {
+        "lag": {
+          "stage": "loop_lag",
+          "mono_ns": 10077066044337865,
+          "lag_ms": 520
+        },
+        "preceding_samples": [
+          {
+            "stage": "loop_stack",
+            "mono_ns": 10077065737239800,
+            "age_ms": 151,
+            "stack": [
+              "asyncexitstack.py:18:__call__",
+              "routing.py:670:__call__",
+              "routing.py:2734:app",
+              "routing.py:354:handle",
+              "routing.py:184:app",
+              "_exception_handler.py:42:wrapped_app",
+              "routing.py:181:app",
+              "routing.py:796:app",
+              "app.py:332:websocket_endpoint",
+              "app.py:612:serve_websocket",
+              "rtcpeerconnection.py:295:__init__",
+              "rtcdtlstransport.py:190:generateCertificate",
+              "__init__.py:11:default_backend",
+              "__init__.py:7:<module>",
+              "backend.py:19:<module>",
+              "__init__.py:11:<module>",
+              "base.py:12:<module>",
+              "modes.py:9:<module>"
+            ]
+          }
+        ]
+      }
+    ],
+    "all_stack_samples": [
+      {
+        "stage": "loop_stack",
+        "mono_ns": 10077065737239800,
+        "age_ms": 151,
+        "stack": [
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:612:serve_websocket",
+          "rtcpeerconnection.py:295:__init__",
+          "rtcdtlstransport.py:190:generateCertificate",
+          "__init__.py:11:default_backend",
+          "__init__.py:7:<module>",
+          "backend.py:19:<module>",
+          "__init__.py:11:<module>",
+          "base.py:12:<module>",
+          "modes.py:9:<module>"
+        ]
+      },
+      {
+        "stage": "loop_stack",
+        "mono_ns": 10077079425827926,
+        "age_ms": 291,
+        "stack": [
+          "applications.py:96:__call__",
+          "errors.py:151:__call__",
+          "exceptions.py:63:__call__",
+          "_exception_handler.py:42:wrapped_app",
+          "asyncexitstack.py:18:__call__",
+          "routing.py:670:__call__",
+          "routing.py:2734:app",
+          "routing.py:354:handle",
+          "routing.py:184:app",
+          "_exception_handler.py:42:wrapped_app",
+          "routing.py:181:app",
+          "routing.py:796:app",
+          "app.py:332:websocket_endpoint",
+          "app.py:799:serve_websocket",
+          "rtcpeerconnection.py:893:setRemoteDescription",
+          "sdp.py:558:parse",
+          "<string>:3:__init__",
+          "_weakrefset.py:39:_remove"
+        ]
+      }
+    ],
+    "scope": "Sampling is instantaneous and does not prove full-stall causality. Compare full-call display/RTP/source intervals and other worker/logging waits separately. No new CUDA synchronization."
+  }
+}

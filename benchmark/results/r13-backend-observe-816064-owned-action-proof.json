@@ -1,0 +1,289 @@
+{
+  "AW": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1794265057358419002",
+            "historical_command": "1794265057358419002",
+            "release_id": "1794265060845081275",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 2323,
+              "command_id": "1794265060845081275",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 198,
+              "first_index": 1609,
+              "end_index": 1617,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 2336,
+              "command_id": "1794265060845081275",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 199,
+              "first_index": 1617,
+              "end_index": 1625,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 16,
+                "remaining": 16,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 2344,
+              "command_id": "1794265060845081275",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 200,
+              "first_index": 1625,
+              "end_index": 1641,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 2358,
+              "command_id": "1794265060845081275",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 201,
+              "first_index": 1641,
+              "end_index": 1649,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 10075953013158239,
+          "run": "v-20261110-065356-0c38484e",
+          "version": 1,
+          "command_id": "1794265057358419002",
+          "release_id": "1794265060845081275"
+        }
+      ],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 10076308734597845,
+          "run": "v-20261110-065356-0c38484e",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    }
+  },
+  "AX": {
+    "warmup": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-1": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-2": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "pair-3": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    },
+    "stress-early": {
+      "records": [
+        {
+          "ack": {
+            "command_id": "1794266451629974067",
+            "historical_command": "1794266451629974067",
+            "release_id": "1794266454286394481",
+            "release_stages": 2,
+            "version": 1
+          },
+          "generation_observed": true,
+          "worker_phases": [
+            {
+              "line": 6655,
+              "command_id": "1794266454286394481",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 732,
+              "first_index": 6001,
+              "end_index": 6009,
+              "prefetched": false,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 8,
+                "remaining": 24,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 6666,
+              "command_id": "1794266454286394481",
+              "phase": 0,
+              "latent_count": 4,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 733,
+              "first_index": 6009,
+              "end_index": 6025,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 24,
+                "remaining": 8,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 6682,
+              "command_id": "1794266454286394481",
+              "phase": 0,
+              "latent_count": 2,
+              "prompt_sha1": "a4b934b8696c796492d521d09ded79b0e8e3cce6",
+              "terminal": false,
+              "stage_index": 734,
+              "first_index": 6025,
+              "end_index": 6033,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": "",
+              "frame_budget": {
+                "kind": "phase",
+                "requested": 32,
+                "emitted": 32,
+                "remaining": 0,
+                "overshoot": 0,
+                "unit": 16
+              }
+            },
+            {
+              "line": 6696,
+              "command_id": "1794266454286394481",
+              "phase": 1,
+              "latent_count": 2,
+              "prompt_sha1": "bc4b38367d10a70483834806988f47ba102d9779",
+              "terminal": true,
+              "stage_index": 735,
+              "first_index": 6033,
+              "end_index": 6041,
+              "prefetched": true,
+              "relocation_version": 1,
+              "relocation_status": ""
+            }
+          ],
+          "worker_terminal_seen": true,
+          "adopted": true,
+          "completion_seen": true
+        }
+      ],
+      "requested": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 10077346454471190,
+          "run": "v-20261110-071355-1afa4ec0",
+          "version": 1,
+          "command_id": "1794266451629974067",
+          "release_id": "1794266454286394481"
+        }
+      ],
+      "guards": []
+    },
+    "stress-late": {
+      "records": [],
+      "requested": [],
+      "guards": []
+    }
+  }
+}

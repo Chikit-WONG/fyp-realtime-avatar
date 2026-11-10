@@ -644,3 +644,8 @@ Next independent diagnostic: [814404 AV/AW decode phases](R13_DECODE_OBSERVE.md)
 
 
 Next independent observation: [816064 AW/AX backend phases and reserve progress](R13_BACKEND_OBSERVE.md). New CPU admission passed; GPU results are pending. 814404 remains unaccepted.
+
+
+## 816064
+
+[816064: backend observation complete; long holds and missing endpoints remain](R13_BACKEND_OBSERVE.md)

@@ -644,3 +644,8 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 下一项独立观测：[816064 AW/AX 后端阶段与reserve进展](R13_BACKEND_OBSERVE.zh-CN.md)。新CPU资格通过，GPU结果待取得；814404未验收结论保留。
+
+
+## 816064
+
+[816064：后端观察完成，长停顿和精确末端缺口仍在](R13_BACKEND_OBSERVE.zh-CN.md)

@@ -1,0 +1,1211 @@
+{
+  "binding": {
+    "job": "816064",
+    "reservation": "r-c495063e92054bed80c25b57621f77eb",
+    "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7"
+  },
+  "checked_epoch": 1794267240.9430704,
+  "status": {
+    "job": "816064",
+    "scheduler": null,
+    "queue": "",
+    "accounting": [
+      "816064",
+      "COMPLETED",
+      "3420",
+      "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+      "2026-11-10T06:26:16",
+      "2026-11-10T07:23:16",
+      "ACD1-25"
+    ],
+    "active_arm": "window",
+    "arms": {
+      "window": {
+        "gpu-identity.json": {
+          "passed": true,
+          "job_id": "816064",
+          "original_mask": "0,1,2",
+          "devices": [
+            {
+              "ordinal": 0,
+              "uuid": "GPU-8c2665a5-301c-4892-6a14-a341afba2125",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:2A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "0",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            },
+            {
+              "ordinal": 1,
+              "uuid": "GPU-5fa7802a-5f1e-a664-727b-ee039f009b55",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:3A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "1",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            },
+            {
+              "ordinal": 2,
+              "uuid": "GPU-bcea0937-18ff-8600-5cf4-41c6cb2f8a57",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:5D:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "2",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            }
+          ],
+          "ordered_indices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "renderer_mask_verified": true,
+          "backend_mask_verified": true
+        },
+        "network-plan.json": {
+          "ports": {
+            "engine": 28005,
+            "liveact": 26157,
+            "llm": 12865,
+            "voxcpm-tts": 10575,
+            "voxcpm-omni": 50119,
+            "turn": 56389
+          },
+          "relay_min": 58816,
+          "relay_max": 58835,
+          "local_browser_ports": {
+            "engine": 18580,
+            "turn": 18578
+          },
+          "socket_reservations_held_until_child_launch": true,
+          "job": "816064"
+        },
+        "service-ready.json": null,
+        "processes-reaped.json": {
+          "all_reaped": true,
+          "children": {
+            "engine": {
+              "pid": 366572,
+              "exit": -15
+            },
+            "liveact": {
+              "pid": 3891198,
+              "exit": -15
+            },
+            "voxcpm-tts": {
+              "pid": 1320057,
+              "exit": -15
+            },
+            "voxcpm-omni": {
+              "pid": 1234173,
+              "exit": -9
+            },
+            "llm": {
+              "pid": 1075213,
+              "exit": 0
+            },
+            "turn": {
+              "pid": 1075212,
+              "exit": -15
+            }
+          },
+          "epoch": 1794266595.4048016
+        },
+        "controller-end-reason.json": {
+          "type": "Completed",
+          "epoch": 1794266595.4100978
+        }
+      }
+    },
+    "evidence": {
+      "gpu-identity.json": {
+        "passed": true,
+        "job_id": "816064",
+        "original_mask": "0,1,2",
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-8c2665a5-301c-4892-6a14-a341afba2125",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:2A:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "0",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          },
+          {
+            "ordinal": 1,
+            "uuid": "GPU-5fa7802a-5f1e-a664-727b-ee039f009b55",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:3A:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "1",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          },
+          {
+            "ordinal": 2,
+            "uuid": "GPU-bcea0937-18ff-8600-5cf4-41c6cb2f8a57",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:5D:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "2",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          }
+        ],
+        "ordered_indices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "renderer_mask_verified": true,
+        "backend_mask_verified": true
+      },
+      "network-plan.json": {
+        "ports": {
+          "engine": 28005,
+          "liveact": 26157,
+          "llm": 12865,
+          "voxcpm-tts": 10575,
+          "voxcpm-omni": 50119,
+          "turn": 56389
+        },
+        "relay_min": 58816,
+        "relay_max": 58835,
+        "local_browser_ports": {
+          "engine": 18580,
+          "turn": 18578
+        },
+        "socket_reservations_held_until_child_launch": true,
+        "job": "816064"
+      },
+      "service-ready.json": null,
+      "processes-reaped.json": {
+        "all_reaped": true,
+        "children": {
+          "engine": {
+            "pid": 366572,
+            "exit": -15
+          },
+          "liveact": {
+            "pid": 3891198,
+            "exit": -15
+          },
+          "voxcpm-tts": {
+            "pid": 1320057,
+            "exit": -15
+          },
+          "voxcpm-omni": {
+            "pid": 1234173,
+            "exit": -9
+          },
+          "llm": {
+            "pid": 1075213,
+            "exit": 0
+          },
+          "turn": {
+            "pid": 1075212,
+            "exit": -15
+          }
+        },
+        "epoch": 1794266595.4048016
+      },
+      "controller-end-reason.json": {
+        "type": "Completed",
+        "epoch": 1794266595.4100978
+      }
+    },
+    "log_tails": {
+      "slurm-816064.err": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\n",
+      "llm.log": "etions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6922 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6932 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6938 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:15 [loggers.py:310] Engine 000: Avg prompt throughput: 65.3 tokens/s, Avg generation throughput: 8.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.6%\n(APIServer pid=1075605) INFO:     127.0.0.1:6954 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6966 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7114 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7118 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7138 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:25 [loggers.py:310] Engine 000: Avg prompt throughput: 42.1 tokens/s, Avg generation throughput: 13.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO:     127.0.0.1:7158 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7162 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:35 [loggers.py:310] Engine 000: Avg prompt throughput: 52.0 tokens/s, Avg generation throughput: 4.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO 11-10 07:22:45 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO:     127.0.0.1:7348 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7362 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7368 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:55 [loggers.py:310] Engine 000: Avg prompt throughput: 40.0 tokens/s, Avg generation throughput: 6.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.9%\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1329] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1465] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1496] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1342] [shutdown] EngineCore: exiting busy loop\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:114] [shutdown] API server: shutdown triggered\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:130] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:689] [shutdown] MPClient: start timeout=0s\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:691] [shutdown] MPClient: stopping engine manager\n(APIServer pid=1075605) INFO 11-10 07:23:03 [utils.py:615] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=1075605) WARNING 11-10 07:23:03 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=1075605) WARNING 11-10 07:23:03 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 1156097\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:693] [shutdown] MPClient: engine manager stopped\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:694] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:696] [shutdown] MPClient: complete\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] AsyncLLM output_handler failed.\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] Traceback (most recent call last):\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/async_llm.py\", line 690, in output_handler\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]     outputs = await engine_core.get_output_async()\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/core_client.py\", line 1104, in get_output_async\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]     raise self._format_exception(outputs) from None\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:139] [shutdown] API server: engine client stopped\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:142] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:163] [shutdown] API server: shutting down FastAPI HTTP server\n(APIServer pid=1075605) INFO:     Shutting down\n(APIServer pid=1075605) INFO:     Waiting for application shutdown.\n(APIServer pid=1075605) INFO:     Application shutdown complete.\n/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+      "voxcpm-omni.log": "925] | Field            |   Value |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] +------------------+---------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] | e2e_total_ms     | 476.022 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] | e2e_total_tokens |      85 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] +------------------+---------+\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:966] [OmniTiming] req=speech-8dd2e71525e7d186-bfc89a1a total=0.48s preprocess=0.00s engine=0.48s stages=[0:0.47s]\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] \r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] [StageRequestStats [request_id=speech-8dd2e71525e7d186-bfc89a1a]]\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | Field                           |             0 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_duration_s                |         4.960 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_generated_frames          |       238,080 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_sample_rate               |        48,000 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | batch_id                        |            84 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | batch_size                      |             1 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | inter_output_latencies_ms       | 13.445 (n=30) |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | inter_output_latency_ms         |        13.445 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | num_tokens_in                   |            54 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | num_tokens_out                  |            31 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | output_unit_count               |         7,680 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | output_unit_type                |         audio |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | serving_time_to_first_output_ms |        81.548 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | stage_gen_time_ms               |       473.847 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_itl_ms                     |        13.420 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_itls_ms                    | 13.420 (n=30) |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_tpot_ms                    |        13.420 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_ttft_ms                    |        81.378 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [serving_speech.py:1751] [SpeechE2E] request_id=speech-8dd2e71525e7d186 stream=true status=ok total_ms=553.53 first_chunk_ms=124.23\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:129] [shutdown] API server: shutdown triggered\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_base.py:771] [AsyncOmni] Shutting down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [orchestrator.py:524] [Orchestrator] Received shutdown signal\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:744] [shutdown] MPClient: start timeout=default\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:746] [shutdown] MPClient: stopping engine manager\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [utils.py:632] [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:748] [shutdown] MPClient: engine manager stopped\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:749] [shutdown] MPClient: cleaning up background resources\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:751] [shutdown] MPClient: complete\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:154] [shutdown] API server: engine client stopped\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Shutting down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Waiting for application shutdown.\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Application shutdown complete.\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_base.py:771] [AsyncOmni] Shutting down\n",
+      "voxcpm-tts.log": ".0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:20:52,413 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '最后就是按时交进度，别临到最后才开始赶。': first_pcm=71ms total=316ms\n2026-11-10 07:20:56,898 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:20:56,902 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:20:57,119 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '好，这就放下来。': first_pcm=72ms total=216ms\n2026-11-10 07:21:00,274 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:00,279 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:00,429 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '要是赶时间的话，': first_pcm=82ms total=150ms\n2026-11-10 07:21:00,878 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:00,882 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:01,177 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '来个热乎的包子或者饭团挺方便的。': first_pcm=72ms total=295ms\n2026-11-10 07:21:27,765 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:27,774 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50688 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:28,117 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让电脑或者机器变得聪明点，': first_pcm=119ms total=343ms\n2026-11-10 07:21:28,404 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:28,409 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50688 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:28,770 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '能像人一样去处理事情。': first_pcm=86ms total=361ms\n2026-11-10 07:21:45,769 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:45,777 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50894 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:46,084 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让机器像人一样去思考和解决问题，': first_pcm=114ms total=307ms\n2026-11-10 07:21:46,365 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:46,370 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50894 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:46,639 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '不过它学得比人快多了。': first_pcm=75ms total=269ms\n2026-11-10 07:22:17,211 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:17,222 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:17,612 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '别最后全压在一个人身上。': first_pcm=115ms total=389ms\n2026-11-10 07:22:17,618 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:17,625 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:18,054 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '其次大家沟通得勤快点，有事直接说，别憋着。': first_pcm=70ms total=427ms\n2026-11-10 07:22:18,059 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:18,069 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:18,507 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '最后进度得盯着，别等到最后一天才发现还没做完。': first_pcm=70ms total=438ms\n2026-11-10 07:22:23,822 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:23,828 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51358 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:24,057 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '好，手放下来了。': first_pcm=73ms total=229ms\n2026-11-10 07:22:27,231 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:27,237 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51358 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:27,582 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '要是想省事的话，来个热腾腾的包子加豆浆就行。': first_pcm=76ms total=345ms\n2026-11-10 07:22:52,861 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:52,872 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51602 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:53,420 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让机器模拟人的思维，去处理那些本来得靠脑子干的活儿。': first_pcm=116ms total=547ms\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [1320181]\n",
+      "warmup.log": "models ok: llm (51.9G under /data/models)\nmodels ok: tts (4.6G under /data/models)\nmodels ok: engine (5.0G under /data/models)\nmodels ok: hindi (2.1G under /data/models)\nmodels ok: liveact (55.0G under /data/models)\nvLLM warmup done in 0.3s\n"
+    }
+  },
+  "budget": {
+    "settled_compute_cost": "389.756675",
+    "pending_reserved_cost": "39.600000"
+  },
+  "worst_case_cny": "429.356675",
+  "monitor": {
+    "binding": {
+      "job": "816064",
+      "reservation": "r-c495063e92054bed80c25b57621f77eb",
+      "payload_sha256": "f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7"
+    },
+    "pid": 66944,
+    "stage": "export_ready_for_review",
+    "checked_epoch": 1794266642.6574907
+  },
+  "actual_monitor_processes": [],
+  "OS_lock_released": true,
+  "lock_bytes_read_or_written": false,
+  "settlement": {
+    "job": "816064",
+    "gpu_released": true,
+    "status": {
+      "job": "816064",
+      "scheduler": {
+        "JobId": "816064",
+        "JobName": "fyp-r13-restart-latency",
+        "UserId": "ckwong627(13355)",
+        "GroupId": "formal(10034)",
+        "MCS_label": "N/A",
+        "Priority": "3882",
+        "Nice": "0",
+        "Account": "ckwong627",
+        "QOS": "formal-user",
+        "JobState": "COMPLETED",
+        "Reason": "None",
+        "Dependency": "(null)",
+        "Requeue": "0",
+        "Restarts": "0",
+        "BatchFlag": "1",
+        "Reboot": "0",
+        "ExitCode": "0:0",
+        "RunTime": "00:57:00",
+        "TimeLimit": "02:00:00",
+        "TimeMin": "N/A",
+        "SubmitTime": "2026-11-09T20:21:35",
+        "EligibleTime": "2026-11-09T20:25:23",
+        "AccrueTime": "2026-11-09T20:25:23",
+        "StartTime": "2026-11-10T06:26:16",
+        "EndTime": "2026-11-10T07:23:16",
+        "Deadline": "N/A",
+        "SuspendTime": "None",
+        "SecsPreSuspend": "0",
+        "LastSchedEval": "2026-11-10T06:26:16",
+        "Scheduler": "Backfill",
+        "Partition": "acd_u",
+        "Sid": "ACD-Login-1:1627971",
+        "ReqNodeList": "(null)",
+        "ExcNodeList": "ACD1-[12-13,56,59]",
+        "NodeList": "ACD1-25",
+        "BatchHost": "ACD1-25",
+        "NumNodes": "1",
+        "NumCPUs": "24",
+        "NumTasks": "1",
+        "Task": "24",
+        "T": "0:0:*:*",
+        "ReqTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+        "AllocTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+        "Node": "*",
+        "C": "0:0:*:*",
+        "CoreSpec": "*",
+        "MinCPUsNode": "24",
+        "MinMemoryNode": "256G",
+        "MinTmpDiskNode": "0",
+        "Features": "(null)",
+        "DelayBoot": "00:00:00",
+        "OverSubscribe": "OK",
+        "Contiguous": "0",
+        "Licenses": "(null)",
+        "Network": "(null)",
+        "Command": "/data/user/ckwong627/workdir/fyp-r13-backend-observe-20261109-r1/payload/interactive.sbatch",
+        "WorkDir": "/data/user/ckwong627/workdir/fyp-r13-backend-observe-20261109-r1",
+        "Comment": "r-c495063e92054bed80c25b57621f77eb:f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7",
+        "StdErr": "/data/user/ckwong627/workdir/fyp-r13-backend-observe-20261109-r1/logs/slurm-816064.err",
+        "StdIn": "/dev/null",
+        "StdOut": "/data/user/ckwong627/workdir/fyp-r13-backend-observe-20261109-r1/logs/slurm-816064.out",
+        "TresPerNode": "gres/gpu:3",
+        "TresPerTask": "cpu:24"
+      },
+      "queue": "",
+      "accounting": [
+        "816064",
+        "COMPLETED",
+        "3420",
+        "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+        "2026-11-10T06:26:16",
+        "2026-11-10T07:23:16",
+        "ACD1-25"
+      ],
+      "active_arm": "window",
+      "arms": {
+        "window": {
+          "gpu-identity.json": {
+            "passed": true,
+            "job_id": "816064",
+            "original_mask": "0,1,2",
+            "devices": [
+              {
+                "ordinal": 0,
+                "uuid": "GPU-8c2665a5-301c-4892-6a14-a341afba2125",
+                "name": "NVIDIA H100 80GB HBM3",
+                "pci": "0000:2A:00.0",
+                "total_bytes": 85009367040,
+                "compute_capability": [
+                  9,
+                  0
+                ],
+                "nvml": {
+                  "index": "0",
+                  "driver": "610.43.02",
+                  "mig": "Disabled",
+                  "used_mib": "0"
+                }
+              },
+              {
+                "ordinal": 1,
+                "uuid": "GPU-5fa7802a-5f1e-a664-727b-ee039f009b55",
+                "name": "NVIDIA H100 80GB HBM3",
+                "pci": "0000:3A:00.0",
+                "total_bytes": 85009367040,
+                "compute_capability": [
+                  9,
+                  0
+                ],
+                "nvml": {
+                  "index": "1",
+                  "driver": "610.43.02",
+                  "mig": "Disabled",
+                  "used_mib": "0"
+                }
+              },
+              {
+                "ordinal": 2,
+                "uuid": "GPU-bcea0937-18ff-8600-5cf4-41c6cb2f8a57",
+                "name": "NVIDIA H100 80GB HBM3",
+                "pci": "0000:5D:00.0",
+                "total_bytes": 85009367040,
+                "compute_capability": [
+                  9,
+                  0
+                ],
+                "nvml": {
+                  "index": "2",
+                  "driver": "610.43.02",
+                  "mig": "Disabled",
+                  "used_mib": "0"
+                }
+              }
+            ],
+            "ordered_indices": [
+              "0",
+              "1",
+              "2"
+            ],
+            "renderer_mask_verified": true,
+            "backend_mask_verified": true
+          },
+          "network-plan.json": {
+            "ports": {
+              "engine": 28005,
+              "liveact": 26157,
+              "llm": 12865,
+              "voxcpm-tts": 10575,
+              "voxcpm-omni": 50119,
+              "turn": 56389
+            },
+            "relay_min": 58816,
+            "relay_max": 58835,
+            "local_browser_ports": {
+              "engine": 18580,
+              "turn": 18578
+            },
+            "socket_reservations_held_until_child_launch": true,
+            "job": "816064"
+          },
+          "service-ready.json": null,
+          "processes-reaped.json": {
+            "all_reaped": true,
+            "children": {
+              "engine": {
+                "pid": 366572,
+                "exit": -15
+              },
+              "liveact": {
+                "pid": 3891198,
+                "exit": -15
+              },
+              "voxcpm-tts": {
+                "pid": 1320057,
+                "exit": -15
+              },
+              "voxcpm-omni": {
+                "pid": 1234173,
+                "exit": -9
+              },
+              "llm": {
+                "pid": 1075213,
+                "exit": 0
+              },
+              "turn": {
+                "pid": 1075212,
+                "exit": -15
+              }
+            },
+            "epoch": 1794266595.4048016
+          },
+          "controller-end-reason.json": {
+            "type": "Completed",
+            "epoch": 1794266595.4100978
+          }
+        }
+      },
+      "evidence": {
+        "gpu-identity.json": {
+          "passed": true,
+          "job_id": "816064",
+          "original_mask": "0,1,2",
+          "devices": [
+            {
+              "ordinal": 0,
+              "uuid": "GPU-8c2665a5-301c-4892-6a14-a341afba2125",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:2A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "0",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            },
+            {
+              "ordinal": 1,
+              "uuid": "GPU-5fa7802a-5f1e-a664-727b-ee039f009b55",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:3A:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "1",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            },
+            {
+              "ordinal": 2,
+              "uuid": "GPU-bcea0937-18ff-8600-5cf4-41c6cb2f8a57",
+              "name": "NVIDIA H100 80GB HBM3",
+              "pci": "0000:5D:00.0",
+              "total_bytes": 85009367040,
+              "compute_capability": [
+                9,
+                0
+              ],
+              "nvml": {
+                "index": "2",
+                "driver": "610.43.02",
+                "mig": "Disabled",
+                "used_mib": "0"
+              }
+            }
+          ],
+          "ordered_indices": [
+            "0",
+            "1",
+            "2"
+          ],
+          "renderer_mask_verified": true,
+          "backend_mask_verified": true
+        },
+        "network-plan.json": {
+          "ports": {
+            "engine": 28005,
+            "liveact": 26157,
+            "llm": 12865,
+            "voxcpm-tts": 10575,
+            "voxcpm-omni": 50119,
+            "turn": 56389
+          },
+          "relay_min": 58816,
+          "relay_max": 58835,
+          "local_browser_ports": {
+            "engine": 18580,
+            "turn": 18578
+          },
+          "socket_reservations_held_until_child_launch": true,
+          "job": "816064"
+        },
+        "service-ready.json": null,
+        "processes-reaped.json": {
+          "all_reaped": true,
+          "children": {
+            "engine": {
+              "pid": 366572,
+              "exit": -15
+            },
+            "liveact": {
+              "pid": 3891198,
+              "exit": -15
+            },
+            "voxcpm-tts": {
+              "pid": 1320057,
+              "exit": -15
+            },
+            "voxcpm-omni": {
+              "pid": 1234173,
+              "exit": -9
+            },
+            "llm": {
+              "pid": 1075213,
+              "exit": 0
+            },
+            "turn": {
+              "pid": 1075212,
+              "exit": -15
+            }
+          },
+          "epoch": 1794266595.4048016
+        },
+        "controller-end-reason.json": {
+          "type": "Completed",
+          "epoch": 1794266595.4100978
+        }
+      },
+      "log_tails": {
+        "slurm-816064.err": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\n",
+        "llm.log": "etions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6922 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6932 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6938 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:15 [loggers.py:310] Engine 000: Avg prompt throughput: 65.3 tokens/s, Avg generation throughput: 8.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.6%\n(APIServer pid=1075605) INFO:     127.0.0.1:6954 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:6966 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7114 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7118 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7138 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:25 [loggers.py:310] Engine 000: Avg prompt throughput: 42.1 tokens/s, Avg generation throughput: 13.8 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO:     127.0.0.1:7158 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7162 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:35 [loggers.py:310] Engine 000: Avg prompt throughput: 52.0 tokens/s, Avg generation throughput: 4.7 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO 11-10 07:22:45 [loggers.py:310] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.8%\n(APIServer pid=1075605) INFO:     127.0.0.1:7348 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7362 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO:     127.0.0.1:7368 - \"POST /v1/chat/completions HTTP/1.1\" 200 OK\n(APIServer pid=1075605) INFO 11-10 07:22:55 [loggers.py:310] Engine 000: Avg prompt throughput: 40.0 tokens/s, Avg generation throughput: 6.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.9%\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1329] [shutdown] EngineCore: trigger received signal=SIGTERM\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1465] [shutdown] EngineCore: start mode=abort timeout=0s\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1496] [shutdown] EngineCore: request processing complete; starting resource teardown\n(EngineCore pid=1156097) INFO 11-10 07:23:03 [core.py:1342] [shutdown] EngineCore: exiting busy loop\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:114] [shutdown] API server: shutdown triggered\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:130] [shutdown] API server: stopping engine client mode=abort timeout=0s\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:689] [shutdown] MPClient: start timeout=0s\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:691] [shutdown] MPClient: stopping engine manager\n(APIServer pid=1075605) INFO 11-10 07:23:03 [utils.py:615] [shutdown] Process manager: send sigterm to process EngineCore\n(APIServer pid=1075605) WARNING 11-10 07:23:03 [utils.py:635] [shutdown] Process manager: force killing remaining processes count=1\n(APIServer pid=1075605) WARNING 11-10 07:23:03 [utils.py:640] [shutdown] Process manager: force killing remaining process EngineCore pid 1156097\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:693] [shutdown] MPClient: engine manager stopped\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:694] [shutdown] MPClient: cleaning up background resources\n(APIServer pid=1075605) INFO 11-10 07:23:03 [core_client.py:696] [shutdown] MPClient: complete\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] AsyncLLM output_handler failed.\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] Traceback (most recent call last):\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/async_llm.py\", line 690, in output_handler\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]     outputs = await engine_core.get_output_async()\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]   File \"/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/site-packages/vllm/v1/engine/core_client.py\", line 1104, in get_output_async\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744]     raise self._format_exception(outputs) from None\r\n(APIServer pid=1075605) ERROR 11-10 07:23:03 [async_llm.py:744] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:139] [shutdown] API server: engine client stopped\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:142] [shutdown] API server: signalling HTTP server shutdown\n(APIServer pid=1075605) INFO 11-10 07:23:03 [launcher.py:163] [shutdown] API server: shutting down FastAPI HTTP server\n(APIServer pid=1075605) INFO:     Shutting down\n(APIServer pid=1075605) INFO:     Waiting for application shutdown.\n(APIServer pid=1075605) INFO:     Application shutdown complete.\n/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/llm/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '\n",
+        "voxcpm-omni.log": "925] | Field            |   Value |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] +------------------+---------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] | e2e_total_ms     | 476.022 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] | e2e_total_tokens |      85 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:925] +------------------+---------+\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:966] [OmniTiming] req=speech-8dd2e71525e7d186-bfc89a1a total=0.48s preprocess=0.00s engine=0.48s stages=[0:0.47s]\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] \r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] [StageRequestStats [request_id=speech-8dd2e71525e7d186-bfc89a1a]]\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | Field                           |             0 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_duration_s                |         4.960 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_generated_frames          |       238,080 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | audio_sample_rate               |        48,000 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | batch_id                        |            84 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | batch_size                      |             1 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | inter_output_latencies_ms       | 13.445 (n=30) |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | inter_output_latency_ms         |        13.445 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | num_tokens_in                   |            54 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | num_tokens_out                  |            31 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | output_unit_count               |         7,680 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | output_unit_type                |         audio |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | serving_time_to_first_output_ms |        81.548 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | stage_gen_time_ms               |       473.847 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_itl_ms                     |        13.420 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_itls_ms                    | 13.420 (n=30) |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_tpot_ms                    |        13.420 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] | vllm_ttft_ms                    |        81.378 |\r\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [stats.py:1009] +---------------------------------+---------------+\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:22:53 [serving_speech.py:1751] [SpeechE2E] request_id=speech-8dd2e71525e7d186 stream=true status=ok total_ms=553.53 first_chunk_ms=124.23\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:129] [shutdown] API server: shutdown triggered\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_base.py:771] [AsyncOmni] Shutting down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [orchestrator.py:524] [Orchestrator] Received shutdown signal\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:744] [shutdown] MPClient: start timeout=default\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:746] [shutdown] MPClient: stopping engine manager\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [utils.py:632] [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:748] [shutdown] MPClient: engine manager stopped\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:749] [shutdown] MPClient: cleaning up background resources\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [core_client.py:751] [shutdown] MPClient: complete\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:154] [shutdown] API server: engine client stopped\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Shutting down\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Waiting for application shutdown.\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO:     Application shutdown complete.\n\u001b[0;36m(APIServer pid=1234330)\u001b[0;0m INFO 11-10 07:23:03 [omni_base.py:771] [AsyncOmni] Shutting down\n",
+        "voxcpm-tts.log": ".0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:20:52,413 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '最后就是按时交进度，别临到最后才开始赶。': first_pcm=71ms total=316ms\n2026-11-10 07:20:56,898 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:20:56,902 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:20:57,119 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '好，这就放下来。': first_pcm=72ms total=216ms\n2026-11-10 07:21:00,274 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:00,279 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:00,429 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '要是赶时间的话，': first_pcm=82ms total=150ms\n2026-11-10 07:21:00,878 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:00,882 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50258 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:01,177 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '来个热乎的包子或者饭团挺方便的。': first_pcm=72ms total=295ms\n2026-11-10 07:21:27,765 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:27,774 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50688 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:28,117 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让电脑或者机器变得聪明点，': first_pcm=119ms total=343ms\n2026-11-10 07:21:28,404 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:28,409 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50688 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:28,770 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '能像人一样去处理事情。': first_pcm=86ms total=361ms\n2026-11-10 07:21:45,769 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:45,777 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50894 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:46,084 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让机器像人一样去思考和解决问题，': first_pcm=114ms total=307ms\n2026-11-10 07:21:46,365 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:21:46,370 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:50894 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:21:46,639 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '不过它学得比人快多了。': first_pcm=75ms total=269ms\n2026-11-10 07:22:17,211 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:17,222 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:17,612 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '别最后全压在一个人身上。': first_pcm=115ms total=389ms\n2026-11-10 07:22:17,618 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:17,625 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:18,054 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '其次大家沟通得勤快点，有事直接说，别憋着。': first_pcm=70ms total=427ms\n2026-11-10 07:22:18,059 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:18,069 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51206 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:18,507 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '最后进度得盯着，别等到最后一天才发现还没做完。': first_pcm=70ms total=438ms\n2026-11-10 07:22:23,822 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:23,828 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51358 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:24,057 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '好，手放下来了。': first_pcm=73ms total=229ms\n2026-11-10 07:22:27,231 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:27,237 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51358 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:27,582 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '要是想省事的话，来个热腾腾的包子加豆浆就行。': first_pcm=76ms total=345ms\n2026-11-10 07:22:52,861 INFO httpx: HTTP Request: GET http://127.0.0.1:50119/v1/audio/voices \"HTTP/1.1 200 OK\"\n2026-11-10 07:22:52,872 INFO httpx: HTTP Request: POST http://127.0.0.1:50119/v1/audio/speech \"HTTP/1.1 200 OK\"\nINFO:     127.0.0.1:51602 - \"POST /tts HTTP/1.1\" 200 OK\n2026-11-10 07:22:53,420 INFO voxcpm_omni_proxy: tts spk=spk_cbfa6d0359b94167 '就是让机器模拟人的思维，去处理那些本来得靠脑子干的活儿。': first_pcm=116ms total=547ms\nINFO:     Shutting down\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\nINFO:     Finished server process [1320181]\n",
+        "warmup.log": "models ok: llm (51.9G under /data/models)\nmodels ok: tts (4.6G under /data/models)\nmodels ok: engine (5.0G under /data/models)\nmodels ok: hindi (2.1G under /data/models)\nmodels ok: liveact (55.0G under /data/models)\nvLLM warmup done in 0.3s\n"
+      }
+    },
+    "settlement": {
+      "reservation_id": "r-c495063e92054bed80c25b57621f77eb",
+      "label": "r13-backend-observe-20261109-r1",
+      "external": false,
+      "gpus": 3,
+      "max_seconds": 7200,
+      "reserved_cost": "14.400000",
+      "partition": "acd_u",
+      "rate_per_gpu_hour": "2.400000",
+      "state": "settled",
+      "job_id": "816064",
+      "created_at": "2026-11-09T12:21:26+00:00",
+      "bound_at": "2026-11-09T12:21:30+00:00",
+      "elapsed_seconds": 3420,
+      "slurm_status": "COMPLETED",
+      "accounting_source": "sacct",
+      "actual_cost": "6.840000",
+      "settled_at": "2026-11-09T23:23:29+00:00",
+      "exceeded_reserved_walltime": false
+    }
+  },
+  "controller_end": {
+    "type": "Completed",
+    "epoch": 1794266595.4100978
+  },
+  "processes_reaped": {
+    "all_reaped": true,
+    "children": {
+      "engine": {
+        "pid": 366572,
+        "exit": -15
+      },
+      "liveact": {
+        "pid": 3891198,
+        "exit": -15
+      },
+      "voxcpm-tts": {
+        "pid": 1320057,
+        "exit": -15
+      },
+      "voxcpm-omni": {
+        "pid": 1234173,
+        "exit": -9
+      },
+      "llm": {
+        "pid": 1075213,
+        "exit": 0
+      },
+      "turn": {
+        "pid": 1075212,
+        "exit": -15
+      }
+    },
+    "epoch": 1794266595.4048016
+  },
+  "archive_sha256": "e2b21235a0b1dd455df538b41ef8123665c329a43989686cde6b2ed90529930a",
+  "archive_bytes": 196776580,
+  "files_verified": [
+    {
+      "path": "qualification/job-binding.json",
+      "bytes": 156,
+      "sha256": "16747b5cb58355dc3e4b86d5f55d2a66bdd400e7c787455633aa5fda64ac4690"
+    },
+    {
+      "path": "qualification/payload-manifest.json",
+      "bytes": 24059,
+      "sha256": "606a7c8bba43c7dbaaa874451ef766608b9716866929014867b3264a16ab0bc1"
+    },
+    {
+      "path": "qualification/cpu-preflight.json",
+      "bytes": 2475,
+      "sha256": "67cb60696c9604845d4687a6e5d37e5e7d45b2e987c221e52cc5091b30653695"
+    },
+    {
+      "path": "qualification/browser-qualification.json",
+      "bytes": 26450,
+      "sha256": "a5596434bac851b83b1994fbc167b7d867a950c4e78160f5c8e9125f4aa82f43"
+    },
+    {
+      "path": "window/gpu-identity.json",
+      "bytes": 1354,
+      "sha256": "613444a0bfd72e75de7eb9fa5dda5719cfd685b2477d5e2bfceada21b4516ccb"
+    },
+    {
+      "path": "window/network-plan.json",
+      "bytes": 340,
+      "sha256": "6e0f2bb55644a004b0c37e145bc3bf77cea2a71be8deb130878890cf624e9816"
+    },
+    {
+      "path": "window/controller-end-reason.json",
+      "bytes": 57,
+      "sha256": "6568f363d16da84d6b18ca56aebdb05ef038d129c6e79e7b419f56b7dc9a8a5d"
+    },
+    {
+      "path": "window/processes-reaped.json",
+      "bytes": 455,
+      "sha256": "33bb42668ca726471a6efd26c2953e53eef9268487c2e9f11ffdf4dca2239847"
+    },
+    {
+      "path": "window/gpu-admission.jsonl",
+      "bytes": 2206,
+      "sha256": "73106e1addffa8304c9e80d6bfcdfc0b08418f196b82a330942af413bb096e81"
+    },
+    {
+      "path": "step-001-AW/renderer-identity.json",
+      "bytes": 664,
+      "sha256": "4c2aaa43411c746cc967ac6ac6165d73b2ce67aa2fa7be9755d521019cb2561c"
+    },
+    {
+      "path": "step-001-AW/reserve-diagnostic-launch.json",
+      "bytes": 392,
+      "sha256": "fca20d740790361f11e62a219bd8098048c66c4ffc309929c88667a6b525b655"
+    },
+    {
+      "path": "step-001-AW/service-ready.json",
+      "bytes": 572,
+      "sha256": "c2da86bf93f7c0c945385062dc78601dce13b8bdfc90e234c4a6cdc4c2d0bec0"
+    },
+    {
+      "path": "step-001-AW/step-complete.json",
+      "bytes": 472,
+      "sha256": "e2d51c8986acd00b9eb1ad87ad1581007931a06e2c65d5d1fa69b5c28fb61782"
+    },
+    {
+      "path": "step-001-AW/decode-diagnostic-launch.json",
+      "bytes": 816,
+      "sha256": "0f0757db2a0005d37bcd424a394bd8177a6216f201a13314458484e7f8ab92bf"
+    },
+    {
+      "path": "step-001-AW/allocator-runtime.json",
+      "bytes": 293,
+      "sha256": "63abf3f900e6896785cabd54799620ab18ba6baaf39c6e64e607891b3ac6b163"
+    },
+    {
+      "path": "step-001-AW/browser-result.json",
+      "bytes": 3634,
+      "sha256": "4661b100e1f1ad9a30c9f202b1ec426fdb23e81a1ea023fdb826494de046d52a"
+    },
+    {
+      "path": "step-001-AW/gpu-admission.jsonl",
+      "bytes": 954,
+      "sha256": "c6234a6b910b227896c0911750414e0062b6c649212ae2a17eb338932a885c39"
+    },
+    {
+      "path": "step-001-AW/gpu-preflight.log",
+      "bytes": 1835,
+      "sha256": "4b843ac46a5f173a54aa857e53b8e7f2208bc99f2f4631645d44c3e4c652b260"
+    },
+    {
+      "path": "step-001-AW/browser.log",
+      "bytes": 2729,
+      "sha256": "4960ae45287876de3a5261ee2da408446827c5ae4c701b4e67b4c13d6629da85"
+    },
+    {
+      "path": "step-001-AW/gpu-preflight.json",
+      "bytes": 72,
+      "sha256": "b4aa758bbc858741b698b9fba06d59284555e5e7a8b30d82e83d8023391fbdb9"
+    },
+    {
+      "path": "step-001-AW/step-services-reaped.json",
+      "bytes": 172,
+      "sha256": "86a15f4c3ac302add22dfff3f4769a4f110cadb4c8027fd7f4699cfaa6643ce4"
+    },
+    {
+      "path": "step-001-AW/captures/warmup/20261109225638406.webm",
+      "bytes": 4023469,
+      "sha256": "aa0857f1c1fb2bf276aa19afa80615b48a7004730795eeaee84aebfd3f12f1da"
+    },
+    {
+      "path": "step-001-AW/captures/warmup/summary.json",
+      "bytes": 472,
+      "sha256": "42672bcc199a2338dcd25f3b1d0ae1f0cc728bae329be5d73919a81617097b0f"
+    },
+    {
+      "path": "step-001-AW/captures/warmup/last-frame.png",
+      "bytes": 282403,
+      "sha256": "61344024d85cbd0e339212415aaa8a9488b3913af9e0b0138efe5e0c9efb0101"
+    },
+    {
+      "path": "step-001-AW/captures/warmup/20261109225638406.json",
+      "bytes": 190496,
+      "sha256": "44bb0ba3b0a11ca6c5c1959eaa54225d5093ec06fedf8f509cbae457edc3b351"
+    },
+    {
+      "path": "step-001-AW/captures/pair-3/20261109225942893.json",
+      "bytes": 898207,
+      "sha256": "79c5c46b1ca37677c7c6ee741bafb492c6ccaf5e68818ea101ccabc2f779a0d4"
+    },
+    {
+      "path": "step-001-AW/captures/pair-3/summary.json",
+      "bytes": 508,
+      "sha256": "072ae6087851efd4c18ad1e9cdc567c144adf0bddced8a982489448954311af6"
+    },
+    {
+      "path": "step-001-AW/captures/pair-3/last-frame.png",
+      "bytes": 297984,
+      "sha256": "572423b46e8abc31115b314ae721abf3603853858cca789db137980029fe235d"
+    },
+    {
+      "path": "step-001-AW/captures/pair-3/20261109225942893.webm",
+      "bytes": 17092641,
+      "sha256": "71a44bacca9a1cdd3ce7815d3c0c4e511e6f21902a49d3c740b8da12e7e02166"
+    },
+    {
+      "path": "step-001-AW/captures/stress-early/20261109230059023.webm",
+      "bytes": 18581706,
+      "sha256": "4a6d9ff7251944e6fe0175e18e5c88136abeeda4b6c1d00ad132911644b6855e"
+    },
+    {
+      "path": "step-001-AW/captures/stress-early/summary.json",
+      "bytes": 514,
+      "sha256": "5113bd11a868455a08a14d0d839efdb03d33049b3098d9a86f16005e5d2357ab"
+    },
+    {
+      "path": "step-001-AW/captures/stress-early/last-frame.png",
+      "bytes": 307954,
+      "sha256": "3d30a6e5ae4236ad456736f0f33d61112718e85c69ca75766171bf0d5d3ac08d"
+    },
+    {
+      "path": "step-001-AW/captures/stress-early/20261109230059023.json",
+      "bytes": 963195,
+      "sha256": "1d01cf13b62dbefa2a7a8cf7a95a6cd876856a8089e8ddcfe4660df31ccf717e"
+    },
+    {
+      "path": "step-001-AW/captures/pair-2/20261109225827606.json",
+      "bytes": 888484,
+      "sha256": "a7c1bba22dc3617900832473a9cd2d808790b4229f10385da0c19a98b5c67d6e"
+    },
+    {
+      "path": "step-001-AW/captures/pair-2/summary.json",
+      "bytes": 508,
+      "sha256": "ccf6007e2c9028d4ef43ed238610186601825c390bc30cafdb9db64051b26522"
+    },
+    {
+      "path": "step-001-AW/captures/pair-2/last-frame.png",
+      "bytes": 303113,
+      "sha256": "6ec7b77489492dd738a14946682ed98bf7dff939cca6835b94c8c10d5fda460d"
+    },
+    {
+      "path": "step-001-AW/captures/pair-2/20261109225827606.webm",
+      "bytes": 16885460,
+      "sha256": "3ce465979f2df24da6cf4e25248707e0e852d9bdb23f7ed5c2cb1aa316c0c89c"
+    },
+    {
+      "path": "step-001-AW/captures/pair-1/20261109225700907.webm",
+      "bytes": 19310668,
+      "sha256": "e8377677060bd39aeff4cf9fb468bd0576891fae64039a8ac8eb243c7911ff8c"
+    },
+    {
+      "path": "step-001-AW/captures/pair-1/summary.json",
+      "bytes": 508,
+      "sha256": "ef3de119db12521ecfe3b217807fdb3b6e6a002cb0bcfcaabdf9afee08fbd210"
+    },
+    {
+      "path": "step-001-AW/captures/pair-1/last-frame.png",
+      "bytes": 301932,
+      "sha256": "a15a652bf63935f489d92aff3c8436590d00d92bee67d25d7cb535d4259dd5dd"
+    },
+    {
+      "path": "step-001-AW/captures/pair-1/20261109225700907.json",
+      "bytes": 978454,
+      "sha256": "52583a9484cb248d138fb16e1c76196f1ce51335366f4add64cb6b32f8477ed5"
+    },
+    {
+      "path": "step-001-AW/captures/stress-late/20261109230220861.json",
+      "bytes": 1017629,
+      "sha256": "9d43672af15a2b2f6796b524632aba0b1207e0f3f325c02c076eb791d67c741a"
+    },
+    {
+      "path": "step-001-AW/captures/stress-late/20261109230220861.webm",
+      "bytes": 19458461,
+      "sha256": "6e1aa9bdd5ec6870713367581040fd9891170d7d1c39c964d5090aa8d565e010"
+    },
+    {
+      "path": "step-001-AW/captures/stress-late/summary.json",
+      "bytes": 513,
+      "sha256": "d7dd9a4555addfeed363a94be71312e57a88d58620b08b1ac9472aa7a4fe9938"
+    },
+    {
+      "path": "step-001-AW/captures/stress-late/last-frame.png",
+      "bytes": 308953,
+      "sha256": "7b8b35a15aabcdeb8d302626285566f96cedb26dfc53e0ac635616925413068c"
+    },
+    {
+      "path": "step-001-AW/trace.jsonl.gz",
+      "bytes": 902619,
+      "sha256": "443326023d57d4d055f0b4426cceb764ec971bd7d5260da91de0eed20df48219"
+    },
+    {
+      "path": "revisions/AW/manifest.json",
+      "bytes": 1434,
+      "sha256": "b6838b39727b30f2df86869bf399b6c09d8b9484f87c29387f6cdfb517d2cb69"
+    },
+    {
+      "path": "revisions/AW/feature.json",
+      "bytes": 2484,
+      "sha256": "0b8304064c6280b89da8ef34501aa54a8c51a23d5b7723e06581a62094d4d1d3"
+    },
+    {
+      "path": "revisions/AW/qualified.json",
+      "bytes": 3257,
+      "sha256": "08b436b0d7525634b0f582fa39f82f4759a54a45b683573a62e3fce838c023fc"
+    },
+    {
+      "path": "step-002-AX/renderer-identity.json",
+      "bytes": 664,
+      "sha256": "4c2aaa43411c746cc967ac6ac6165d73b2ce67aa2fa7be9755d521019cb2561c"
+    },
+    {
+      "path": "step-002-AX/reserve-diagnostic-launch.json",
+      "bytes": 391,
+      "sha256": "762366316df18db76ba6caf58de886ef76609ba361a04912b68bf239bff73262"
+    },
+    {
+      "path": "step-002-AX/service-ready.json",
+      "bytes": 571,
+      "sha256": "2ec4c078ac18544e39511186082203a9546d733b261d2332ee602fc53a9e625e"
+    },
+    {
+      "path": "step-002-AX/step-complete.json",
+      "bytes": 472,
+      "sha256": "427ebfef3f6683d110010b75c0c75880749e63f79c56982f1a3b8bcfa5b38731"
+    },
+    {
+      "path": "step-002-AX/decode-diagnostic-launch.json",
+      "bytes": 815,
+      "sha256": "1c32f075106df62ec79a78632245bea233d726db0f43f31dc2b959b11bb2914e"
+    },
+    {
+      "path": "step-002-AX/allocator-runtime.json",
+      "bytes": 292,
+      "sha256": "ec4e230c949e44aef171cf4d589655444dd55f21e14dcf4a7ecbb778364be7b6"
+    },
+    {
+      "path": "step-002-AX/browser-result.json",
+      "bytes": 3634,
+      "sha256": "924e4190b7c5b44a71b921141a72906e7fe447d5ccd3ad29e5f2823f9094e736"
+    },
+    {
+      "path": "step-002-AX/gpu-admission.jsonl",
+      "bytes": 952,
+      "sha256": "6f00fdacefcfb754989264f3e932d8abe19fd53c1f1a5a3cdf65f1c530f221a7"
+    },
+    {
+      "path": "step-002-AX/gpu-preflight.log",
+      "bytes": 1834,
+      "sha256": "90a04fa25dd9daf2b5fa8fad2fd7bd665d8f84b5dd6bf31cb79fc8e8d36b7790"
+    },
+    {
+      "path": "step-002-AX/browser.log",
+      "bytes": 2729,
+      "sha256": "5585925be1171574be08172e9544ea78d6e4acc302777438e6eab222a09f8745"
+    },
+    {
+      "path": "step-002-AX/gpu-preflight.json",
+      "bytes": 72,
+      "sha256": "3e89aab0606b6a4d03a244f43b53e1dc38c3e0a14f6482a03d764be491492b78"
+    },
+    {
+      "path": "step-002-AX/captures/warmup/20261109231613211.webm",
+      "bytes": 2643149,
+      "sha256": "f40c72709d1729317c4b7c171f3623ea0914edb81c691251a0914bcaa66f7231"
+    },
+    {
+      "path": "step-002-AX/captures/warmup/summary.json",
+      "bytes": 472,
+      "sha256": "b90f177e6a05037af8c8f0edca7f9cebc27538c28092828e0a2af4d71b42dbf6"
+    },
+    {
+      "path": "step-002-AX/captures/warmup/last-frame.png",
+      "bytes": 290993,
+      "sha256": "669c4c485ba92ba5f0135a0a5734865d51b4600502cc5c5890067184cfa11047"
+    },
+    {
+      "path": "step-002-AX/captures/warmup/20261109231613211.json",
+      "bytes": 129606,
+      "sha256": "34e5810f0758dd2beca281a645814dd031bd9a5945d4b267979975f4ecbf8065"
+    },
+    {
+      "path": "step-002-AX/captures/pair-3/20261109231900753.webm",
+      "bytes": 16776327,
+      "sha256": "24200d0444b074705f87be398f4c6bfcab874301027f962de43d608b1068cfb0"
+    },
+    {
+      "path": "step-002-AX/captures/pair-3/20261109231900753.json",
+      "bytes": 887839,
+      "sha256": "ec72f5de3ce03f2e582a914a3d53d64fad4b0db2e6bf8a9150ddaf5aef8f3f10"
+    },
+    {
+      "path": "step-002-AX/captures/pair-3/summary.json",
+      "bytes": 508,
+      "sha256": "16062474a907229065cff0f099cfd2119a93361a364cec598ca818ee31bd93b3"
+    },
+    {
+      "path": "step-002-AX/captures/pair-3/last-frame.png",
+      "bytes": 303645,
+      "sha256": "45514d227d74857684037585fa64e7b1bd3fbb8ff84812d770baecc25b9222e6"
+    },
+    {
+      "path": "step-002-AX/captures/stress-early/20261109232016219.json",
+      "bytes": 979519,
+      "sha256": "7933f2f7cecd2cbb8eea48044411c5a43217bc845fb750ef9a7ef2109037c125"
+    },
+    {
+      "path": "step-002-AX/captures/stress-early/summary.json",
+      "bytes": 514,
+      "sha256": "4b500d0d5d0cb7de139826d02a84eb311745ebad85cff2ef27446d79839a59ec"
+    },
+    {
+      "path": "step-002-AX/captures/stress-early/last-frame.png",
+      "bytes": 299166,
+      "sha256": "7fd82dffa1460742e9cf534c908a6906aea6238063f4fc4d4bb01753ac5b687b"
+    },
+    {
+      "path": "step-002-AX/captures/stress-early/20261109232016219.webm",
+      "bytes": 18778617,
+      "sha256": "5958ec5a9bd1e17d17fd8a84a23d4d7b477b2fcba3aff1d9b0a9af2c1c5764e2"
+    },
+    {
+      "path": "step-002-AX/captures/pair-2/20261109231742493.json",
+      "bytes": 907683,
+      "sha256": "9fdb12ae710638aff9568c367a9a76b3944499ec149f8a440377b2eeaf0a5353"
+    },
+    {
+      "path": "step-002-AX/captures/pair-2/summary.json",
+      "bytes": 508,
+      "sha256": "2b80c24250b14019a023e320846148a664db2fa650f8e6e46f15310739c69e3d"
+    },
+    {
+      "path": "step-002-AX/captures/pair-2/last-frame.png",
+      "bytes": 304016,
+      "sha256": "d7b326f338b17c8c2d0df754d7b86be8fd35fd12b68da915a8e36c9bb5263b5f"
+    },
+    {
+      "path": "step-002-AX/captures/pair-2/20261109231742493.webm",
+      "bytes": 17592364,
+      "sha256": "c97b1091f33f03a7b7687ecb909ca450bd7ef72483d192675595524f506565e9"
+    },
+    {
+      "path": "step-002-AX/captures/pair-1/20261109231626805.json",
+      "bytes": 877316,
+      "sha256": "7c926ba4452822626af987adc9dfbb4af58e85e5002f8424dadaae6556cae3a1"
+    },
+    {
+      "path": "step-002-AX/captures/pair-1/summary.json",
+      "bytes": 508,
+      "sha256": "b2e1cf97d9c922c5d518d5954938b2aaed9f2312b22208c2bad4e7d55a95b0c8"
+    },
+    {
+      "path": "step-002-AX/captures/pair-1/last-frame.png",
+      "bytes": 293410,
+      "sha256": "22c4c4f620e93473fbde16b520fa43cc1812745a1346f6b36355d74926a1f1a7"
+    },
+    {
+      "path": "step-002-AX/captures/pair-1/20261109231626805.webm",
+      "bytes": 17053698,
+      "sha256": "8dc122271557d2db541a49378a16df9495ee82e7cbb73c66cc3866d58503b5c7"
+    },
+    {
+      "path": "step-002-AX/captures/stress-late/20261109232139949.webm",
+      "bytes": 18760121,
+      "sha256": "f3f9d102721561e252f616f72bd94835c15cf065b284dcab1a406bf7b9429a56"
+    },
+    {
+      "path": "step-002-AX/captures/stress-late/summary.json",
+      "bytes": 513,
+      "sha256": "b92971722c805227cd1da69f495f1d0f2c5f73e296b782fe4768b18a6693de92"
+    },
+    {
+      "path": "step-002-AX/captures/stress-late/last-frame.png",
+      "bytes": 304841,
+      "sha256": "966faa16cdf80fb8a3af7d2eb69ae7e647cdfa449386e259000e7cb1fb02bb64"
+    },
+    {
+      "path": "step-002-AX/captures/stress-late/20261109232139949.json",
+      "bytes": 983835,
+      "sha256": "32c0452179e82c3c7927c38e09c75ba2c7e173844b2e5d5d8e8a26bdf277e202"
+    },
+    {
+      "path": "step-002-AX/trace.jsonl.gz",
+      "bytes": 884273,
+      "sha256": "b39ae158262847ea8d1abce4c69754cbfefa78b818bb3324bde0de38bd47929c"
+    },
+    {
+      "path": "revisions/AX/manifest.json",
+      "bytes": 1434,
+      "sha256": "fe331117138b15a7721fc2c5065e507250c2f1778e8e5f06a0fcbcc575b8f5f1"
+    },
+    {
+      "path": "revisions/AX/feature.json",
+      "bytes": 2561,
+      "sha256": "2db96fc6ed3b59c84a63acaa2bdb3a701bbc6f65f284681b294400291501bf6c"
+    },
+    {
+      "path": "revisions/AX/qualified.json",
+      "bytes": 3258,
+      "sha256": "6c75b256eec202ab3bd46f7623e8bd70ead1301d45cb02ab83736d3a339e2e77"
+    },
+    {
+      "path": "window/window-state.json",
+      "bytes": 1447,
+      "sha256": "f00d665d4ef3959eb9feae2769be40fca5fb412706478e2bd8d273adafcf0225"
+    },
+    {
+      "path": "window/private-startup/tts-link-runtime.json",
+      "bytes": 2326,
+      "sha256": "f63e7cfc2a28643a00127d812ce6bdf39693e533bd35c944755c059600c190d3"
+    },
+    {
+      "path": "window/private-startup/tts-link-paths.json",
+      "bytes": 1355,
+      "sha256": "37d0adec80fd807f234af6217033629b8f3040df4864cf1ce4827d90699a0e0f"
+    },
+    {
+      "path": "window/private-startup/tts-link-check.log",
+      "bytes": 1932,
+      "sha256": "e2125f8f9a5ba4edc8218e0369f82633c97bfe0d068cdead29945e672eda7d7e"
+    },
+    {
+      "path": "window/private-startup/llm.log",
+      "bytes": 178964,
+      "sha256": "124f50c2951c519954e4e177e139ebe9f18f7e11857dbd9d5e72bb5e7a0c8b91"
+    },
+    {
+      "path": "window/private-startup/voxcpm-omni.log",
+      "bytes": 529596,
+      "sha256": "6af1e075b34fd3dbeb52aacb034aaf254176dd17137d7039bb4c27d23a3fd76d"
+    },
+    {
+      "path": "window/private-startup/warmup.log",
+      "bytes": 241,
+      "sha256": "359e676b0fd2f01745d9f08ff3e6f2fdaf47dcd705b02faea2ec6982a4b1a71b"
+    },
+    {
+      "path": "slurm.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "slurm.err",
+      "bytes": 55,
+      "sha256": "3327f1222f89a74d576a360102b1400d5e75e37229cd309db5a011a665ba7283"
+    },
+    {
+      "path": "step-001-AW/private-diagnostics/engine.log",
+      "bytes": 12349274,
+      "sha256": "9f2c78634dd4d3b42571e51b84adc187671b9fefebeb4ad3cabc451173da3c80"
+    },
+    {
+      "path": "step-001-AW/private-diagnostics/liveact.log",
+      "bytes": 3045939,
+      "sha256": "c572e861f3f0413bffc2f25ef8f86a508cca27ab229ca2f1e444006230de7d47"
+    },
+    {
+      "path": "step-001-AW/private-diagnostics/runs/pipeline-vae.log",
+      "bytes": 3737,
+      "sha256": "98dbb70b920ee2d85e4f26e39ae0eae082f91f8b59ba33bb72b073249558a78d"
+    },
+    {
+      "path": "step-002-AX/private-diagnostics/engine.log",
+      "bytes": 11965507,
+      "sha256": "36299875dfbc55bb77fc51c804295260d1db3ddc0d41a3d3bf892f1ba542db7e"
+    },
+    {
+      "path": "step-002-AX/private-diagnostics/liveact.log",
+      "bytes": 3885205,
+      "sha256": "17fda7df5e60d2ffa712c74a59334f3ade90e840efa8097368045a22781ba36a"
+    },
+    {
+      "path": "step-002-AX/private-diagnostics/runs/pipeline-vae.log",
+      "bytes": 1636573,
+      "sha256": "dc2441abe7ecbdb6ead41ab975d43240f3c83937e1ae0d6becec42bf6914e71c"
+    }
+  ],
+  "logs": {
+    "monitor.stdout.log": {
+      "bytes": 1356,
+      "sha256": "1c42a0442dfad888d1b506c23207602536995695d87c8030a874de52183d6011",
+      "text": "{\"job\": \"816064\", \"state\": \"PENDING\", \"reason\": \"Priority\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794227159.48413}\r\n{\"job\": \"816064\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": null, \"ready\": false, \"epoch\": 1794263177.5997474}\r\n{\"job\": \"816064\", \"state\": \"RUNNING\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794263212.8309376}\r\n{\"job\": \"816064\", \"state\": \"COMPLETED\", \"reason\": \"None\", \"active_arm\": \"window\", \"ready\": false, \"epoch\": 1794266607.0314763}\r\n{\"job\": \"816064\", \"gpu_released\": true, \"settlement\": {\"reservation_id\": \"r-c495063e92054bed80c25b57621f77eb\", \"label\": \"r13-backend-observe-20261109-r1\", \"external\": false, \"gpus\": 3, \"max_seconds\": 7200, \"reserved_cost\": \"14.400000\", \"partition\": \"acd_u\", \"rate_per_gpu_hour\": \"2.400000\", \"state\": \"settled\", \"job_id\": \"816064\", \"created_at\": \"2026-11-09T12:21:26+00:00\", \"bound_at\": \"2026-11-09T12:21:30+00:00\", \"elapsed_seconds\": 3420, \"slurm_status\": \"COMPLETED\", \"accounting_source\": \"sacct\", \"actual_cost\": \"6.840000\", \"settled_at\": \"2026-11-09T23:23:29+00:00\", \"exceeded_reserved_walltime\": false}}\r\n{\"path\": \"D:\\\\Users\\\\chikitwong\\\\Desktop\\\\Class\\\\AIAA4490-Final_Year_Capstone_Project\\\\output\\\\r13-backend-observe-20261109-r1\\\\job-816064\", \"files\": 103, \"sha256\": \"e2b21235a0b1dd455df538b41ef8123665c329a43989686cde6b2ed90529930a\", \"step\": null}\r\n"
+    },
+    "monitor.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    }
+  },
+  "repeated_settle": false,
+  "repeated_export": false,
+  "monitor_restarted": false,
+  "review_started": false
+}

@@ -1,0 +1,759 @@
+{
+  "job": "816064",
+  "review_complete": true,
+  "accepted": false,
+  "recorded_utc": "2026-11-10T00:13:14.651933+00:00",
+  "optimization_implemented": false,
+  "GPU_effect_proven": false,
+  "terminal": {
+    "state": "COMPLETED",
+    "node": "ACD1-25",
+    "start_Beijing": "2026-11-10 06:26:16",
+    "end_Beijing": "2026-11-10 07:23:16",
+    "seconds": 3420,
+    "settled_once_cny": "6.840000",
+    "children_all_reaped": 6,
+    "GPU_released": true,
+    "owned_queue_empty": true,
+    "monitor_exited": true,
+    "export_files_sha_verified": 103,
+    "archive_sha256": "e2b21235a0b1dd455df538b41ef8123665c329a43989686cde6b2ed90529930a"
+  },
+  "budget": {
+    "settled_cny": "389.756675",
+    "all_reserved_cny": "39.600000",
+    "worst_case_cny": "429.356675",
+    "hard_cap_cny": "500"
+  },
+  "inputs": {
+    "captured": 12,
+    "complete": 12,
+    "formal_pairs": 3,
+    "holdout_pairs": 2,
+    "warmups": 2,
+    "summary": {
+      "AW": {
+        "formal": {
+          "calls": 3,
+          "complete": 3,
+          "ordinary_voice": {
+            "median_s": 3.122,
+            "n": 6
+          },
+          "ordinary_picture": {
+            "median_s": 3.248,
+            "n": 6
+          },
+          "long_voice": {
+            "median_s": 2.844,
+            "n": 3
+          },
+          "long_picture": {
+            "median_s": 2.954,
+            "n": 3
+          },
+          "stop_old_voice": {
+            "median_s": 0.549,
+            "n": 3
+          },
+          "old_picture_replaced": {
+            "median_s": 0.564,
+            "n": 3
+          },
+          "recovery_voice": {
+            "median_s": 3.682,
+            "n": 3
+          },
+          "recovery_picture": {
+            "median_s": 3.852,
+            "n": 3
+          },
+          "call_names": [
+            "pair-1",
+            "pair-2",
+            "pair-3"
+          ],
+          "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+        },
+        "formal_complete_descriptive": {
+          "calls": 3,
+          "complete": 3,
+          "ordinary_voice": {
+            "median_s": 3.122,
+            "n": 6
+          },
+          "ordinary_picture": {
+            "median_s": 3.248,
+            "n": 6
+          },
+          "long_voice": {
+            "median_s": 2.844,
+            "n": 3
+          },
+          "long_picture": {
+            "median_s": 2.954,
+            "n": 3
+          },
+          "stop_old_voice": {
+            "median_s": 0.549,
+            "n": 3
+          },
+          "old_picture_replaced": {
+            "median_s": 0.564,
+            "n": 3
+          },
+          "recovery_voice": {
+            "median_s": 3.682,
+            "n": 3
+          },
+          "recovery_picture": {
+            "median_s": 3.852,
+            "n": 3
+          },
+          "call_names": [
+            "pair-1",
+            "pair-2",
+            "pair-3"
+          ],
+          "scope": "Individual complete formal calls; not paired-equivalent across arms."
+        },
+        "holdout": {
+          "calls": 2,
+          "complete": 2,
+          "ordinary_voice": {
+            "median_s": 3.849,
+            "n": 4
+          },
+          "ordinary_picture": {
+            "median_s": 3.9225,
+            "n": 4
+          },
+          "long_voice": {
+            "median_s": 2.7030000000000003,
+            "n": 2
+          },
+          "long_picture": {
+            "median_s": 2.805,
+            "n": 2
+          },
+          "stop_old_voice": {
+            "median_s": 0.5095000000000001,
+            "n": 2
+          },
+          "old_picture_replaced": {
+            "median_s": 0.51,
+            "n": 2
+          },
+          "recovery_voice": {
+            "median_s": 2.749,
+            "n": 2
+          },
+          "recovery_picture": {
+            "median_s": 2.899,
+            "n": 2
+          },
+          "call_names": [
+            "stress-early",
+            "stress-late"
+          ]
+        },
+        "warmup": {
+          "calls": 1,
+          "complete": 1,
+          "ordinary_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "ordinary_picture": {
+            "median_s": null,
+            "n": 0
+          },
+          "long_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "long_picture": {
+            "median_s": null,
+            "n": 0
+          },
+          "stop_old_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "old_picture_replaced": {
+            "median_s": null,
+            "n": 0
+          },
+          "recovery_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "recovery_picture": {
+            "median_s": null,
+            "n": 0
+          }
+        },
+        "failed_or_incomplete": [],
+        "formal_captured": 3
+      },
+      "AX": {
+        "formal": {
+          "calls": 3,
+          "complete": 3,
+          "ordinary_voice": {
+            "median_s": 2.807,
+            "n": 6
+          },
+          "ordinary_picture": {
+            "median_s": 2.9645,
+            "n": 6
+          },
+          "long_voice": {
+            "median_s": 2.679,
+            "n": 3
+          },
+          "long_picture": {
+            "median_s": 2.787,
+            "n": 3
+          },
+          "stop_old_voice": {
+            "median_s": 0.589,
+            "n": 1
+          },
+          "old_picture_replaced": {
+            "median_s": 0.562,
+            "n": 3
+          },
+          "recovery_voice": {
+            "median_s": 3.121,
+            "n": 3
+          },
+          "recovery_picture": {
+            "median_s": 3.292,
+            "n": 3
+          },
+          "call_names": [
+            "pair-1",
+            "pair-2",
+            "pair-3"
+          ],
+          "scope": "Complete matched pairs only; fixed group order and different generated responses prevent population-level causal inference."
+        },
+        "formal_complete_descriptive": {
+          "calls": 3,
+          "complete": 3,
+          "ordinary_voice": {
+            "median_s": 2.807,
+            "n": 6
+          },
+          "ordinary_picture": {
+            "median_s": 2.9645,
+            "n": 6
+          },
+          "long_voice": {
+            "median_s": 2.679,
+            "n": 3
+          },
+          "long_picture": {
+            "median_s": 2.787,
+            "n": 3
+          },
+          "stop_old_voice": {
+            "median_s": 0.589,
+            "n": 1
+          },
+          "old_picture_replaced": {
+            "median_s": 0.562,
+            "n": 3
+          },
+          "recovery_voice": {
+            "median_s": 3.121,
+            "n": 3
+          },
+          "recovery_picture": {
+            "median_s": 3.292,
+            "n": 3
+          },
+          "call_names": [
+            "pair-1",
+            "pair-2",
+            "pair-3"
+          ],
+          "scope": "Individual complete formal calls; not paired-equivalent across arms."
+        },
+        "holdout": {
+          "calls": 2,
+          "complete": 2,
+          "ordinary_voice": {
+            "median_s": 2.817,
+            "n": 4
+          },
+          "ordinary_picture": {
+            "median_s": 2.956,
+            "n": 4
+          },
+          "long_voice": {
+            "median_s": 2.5294999999999996,
+            "n": 2
+          },
+          "long_picture": {
+            "median_s": 2.6535,
+            "n": 2
+          },
+          "stop_old_voice": {
+            "median_s": 0.567,
+            "n": 2
+          },
+          "old_picture_replaced": {
+            "median_s": 0.5305,
+            "n": 2
+          },
+          "recovery_voice": {
+            "median_s": 3.0265,
+            "n": 2
+          },
+          "recovery_picture": {
+            "median_s": 3.169,
+            "n": 2
+          },
+          "call_names": [
+            "stress-early",
+            "stress-late"
+          ]
+        },
+        "warmup": {
+          "calls": 1,
+          "complete": 1,
+          "ordinary_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "ordinary_picture": {
+            "median_s": null,
+            "n": 0
+          },
+          "long_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "long_picture": {
+            "median_s": null,
+            "n": 0
+          },
+          "stop_old_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "old_picture_replaced": {
+            "median_s": null,
+            "n": 0
+          },
+          "recovery_voice": {
+            "median_s": null,
+            "n": 0
+          },
+          "recovery_picture": {
+            "median_s": null,
+            "n": 0
+          }
+        },
+        "failed_or_incomplete": [],
+        "formal_captured": 3
+      }
+    },
+    "scope": "Fixed AW-before-AX order and different generated responses; descriptive results do not establish population/causal speedup. AX formal2/3 natural pre-notice silence excluded from cancellation speed."
+  },
+  "failure_findings": {
+    "whole_call_union": 19,
+    "AW_union": 12,
+    "AX_union": 7,
+    "display_or_callback_ge250ms": 18,
+    "known_source_advances_ge500ms": 7,
+    "unknown_callbacks": 0,
+    "terminal_no_callback_ge250ms": 0,
+    "AW_largest_display_gap_ms": 5916.4,
+    "AW_largest_callback_gap_ms": 5933.1,
+    "AW_source_indices": [
+      1597,
+      1609
+    ],
+    "AW_source_advance_ms": 600,
+    "source_advance_includes_normal_50ms": true,
+    "AW_expected_display_clock_regression_preserved": true,
+    "quiet_mouth_motion": true,
+    "quiet_full_15s_windows": 20,
+    "exact_owned_native_AW1648": false,
+    "exact_owned_native_AX6040": true,
+    "natural_tail_exact_native": 3,
+    "natural_tail_total": 6,
+    "ordinary_wait_admit": {
+      "AW": [
+        16,
+        16
+      ],
+      "AX": [
+        15,
+        15
+      ]
+    },
+    "ordinary_openings_each": 16,
+    "AX_alternate_speculative_opening": "pair-2 fourth ordinary; retained source path, outside _FypOrdinaryDeferred coverage",
+    "PCM_content_dump": false,
+    "short_flush_branch_exercised": false
+  },
+  "decode_backend": {
+    "AW_decode_traces": 1117,
+    "AX_decode_traces": 1085,
+    "AW_backend_flag": false,
+    "AW_backend_records": 0,
+    "AX_backend_flag": true,
+    "AX_backend_records": 2170,
+    "AX_backend_pairs": 1085,
+    "source_generation_unknown_in_all_probe_records": true,
+    "AX_backend_decode_original_sync_ms": {
+      "n": 1085,
+      "median": 43.975751,
+      "p95": 76.204996,
+      "maximum": 79.781777
+    },
+    "scope": "All bounded host spans include queued work/transfers/original synchronization where applicable. No pure kernel timing; overlaps not additive. Largest AW exchange4.596690s not reproduced with backend enabled AX; no causal DiT or pixel claim.",
+    "stats": {
+      "AW": {
+        "decode": {
+          "queue_and_submit_to_task": {
+            "n": 1117,
+            "median": 0.21602772176265717,
+            "p95": 0.3860294818878174,
+            "maximum": 4390.58518409729
+          },
+          "latent_host_copy": {
+            "n": 1117,
+            "median": 0.16441196203231812,
+            "p95": 0.36984868347644806,
+            "maximum": 37.41835989058018
+          },
+          "exchange_host_elapsed": {
+            "n": 1117,
+            "median": 46.250833198428154,
+            "p95": 87.86020055413246,
+            "maximum": 4596.690000966191
+          },
+          "prefix_callback_host_elapsed": {
+            "n": 1117,
+            "median": 0,
+            "p95": 0,
+            "maximum": 0
+          },
+          "final_response_to_body_end": {
+            "n": 1117,
+            "median": 15.37809893488884,
+            "p95": 62.49367818236351,
+            "maximum": 1363.0869220942259
+          },
+          "body_to_after_clear_callback": {
+            "n": 1117,
+            "median": 0.04199892282485962,
+            "p95": 0.10487064719200134,
+            "maximum": 0.7882397621870041
+          },
+          "entire_observed_guard_window": {
+            "n": 1117,
+            "median": 68.06585565209389,
+            "p95": 136.615589261055,
+            "maximum": 4629.9111507833
+          },
+          "publish_enqueue": {
+            "n": 1117,
+            "median": 0.07215328514575958,
+            "p95": 0.09554065763950348,
+            "maximum": 0.5247648805379868
+          },
+          "hls_write_or_disabled": {
+            "n": 1117,
+            "median": 0.0018961727619171143,
+            "p95": 0.0025276094675064087,
+            "maximum": 0.01623481512069702
+          },
+          "archive_write_or_disabled": {
+            "n": 1117,
+            "median": 0.0011529773473739624,
+            "p95": 0.001519918441772461,
+            "maximum": 0.01597777009010315
+          }
+        },
+        "backend": {},
+        "reserve": {
+          "snapshots": 451,
+          "fields": {},
+          "issues": [],
+          "ordinary_wait": 16,
+          "ordinary_admit": 16,
+          "inventory": 8,
+          "all_bytes_agree": true,
+          "below_minimum": 0,
+          "deferred_stage_counts": {
+            "idle_reserve_ready": 6,
+            "ordinary_user_opening": 16,
+            "fyp_ordinary_pcm_wait": 16,
+            "handoff_reserve_state": 451,
+            "handoff_idle_ready": 21,
+            "fyp_ordinary_pcm_admit": 16,
+            "fyp_idle_ready_inventory": 8
+          },
+          "PCM_content_dump": false,
+          "scope": "Snapshot intervals can span ordinary and replacement waits. No timeout was reproduced; AW lacks exact required/progress fields. No below-minimum/force-flush branch observed."
+        }
+      },
+      "AX": {
+        "decode": {
+          "queue_and_submit_to_task": {
+            "n": 1085,
+            "median": 0.2133287489414215,
+            "p95": 0.34057535231113434,
+            "maximum": 1.4906972646713257
+          },
+          "latent_host_copy": {
+            "n": 1085,
+            "median": 0.1651272177696228,
+            "p95": 0.337967649102211,
+            "maximum": 0.9782444685697556
+          },
+          "exchange_host_elapsed": {
+            "n": 1085,
+            "median": 49.620846286416054,
+            "p95": 87.97326497733593,
+            "maximum": 166.2241816520691
+          },
+          "prefix_callback_host_elapsed": {
+            "n": 1085,
+            "median": 0,
+            "p95": 0,
+            "maximum": 0
+          },
+          "final_response_to_body_end": {
+            "n": 1085,
+            "median": 16.44047349691391,
+            "p95": 63.91670182347298,
+            "maximum": 353.81294414401054
+          },
+          "body_to_after_clear_callback": {
+            "n": 1085,
+            "median": 0.04124082624912262,
+            "p95": 0.09334459900856018,
+            "maximum": 1.125166192650795
+          },
+          "entire_observed_guard_window": {
+            "n": 1085,
+            "median": 71.80701568722725,
+            "p95": 124.03594516217709,
+            "maximum": 430.0553612411022
+          },
+          "publish_enqueue": {
+            "n": 1085,
+            "median": 0.06950274109840393,
+            "p95": 0.09079091250896454,
+            "maximum": 0.8522681891918182
+          },
+          "hls_write_or_disabled": {
+            "n": 1085,
+            "median": 0.001991167664527893,
+            "p95": 0.0027157366275787354,
+            "maximum": 0.010035932064056396
+          },
+          "archive_write_or_disabled": {
+            "n": 1085,
+            "median": 0.00095367431640625,
+            "p95": 0.001300126314163208,
+            "maximum": 0.01006200909614563
+          }
+        },
+        "backend": {
+          "backend_accepted_to_request_received": {
+            "n": 1085,
+            "median": 0.292693,
+            "p95": 0.433707,
+            "maximum": 1.182961
+          },
+          "backend_colour_final": {
+            "n": 1085,
+            "median": 0.340079,
+            "p95": 2.494194,
+            "maximum": 96.606833
+          },
+          "backend_colour_sr_original_sync_final": {
+            "n": 1085,
+            "median": 0.020574,
+            "p95": 2.414268,
+            "maximum": 2.436092
+          },
+          "backend_decode_body_start_to_decode_original_sync_end": {
+            "n": 1085,
+            "median": 43.975751,
+            "p95": 76.204996,
+            "maximum": 79.781777
+          },
+          "backend_decode_original_sync_start_to_decode_original_sync_end": {
+            "n": 1085,
+            "median": 27.486713,
+            "p95": 59.6423,
+            "maximum": 63.4572
+          },
+          "backend_final_pickle_done_to_final_send_done": {
+            "n": 1085,
+            "median": 0.774522,
+            "p95": 0.900064,
+            "maximum": 2.151377
+          },
+          "backend_final_pickle_start_to_final_pickle_done": {
+            "n": 1085,
+            "median": 0.781819,
+            "p95": 1.141403,
+            "maximum": 2.93899
+          },
+          "backend_latent_transfer_start_to_latent_transfer_host_return": {
+            "n": 1085,
+            "median": 0.191457,
+            "p95": 0.242211,
+            "maximum": 0.888103
+          },
+          "backend_pixel_pack_host_copy_final": {
+            "n": 1085,
+            "median": 0.486427,
+            "p95": 2.900559,
+            "maximum": 5.642389
+          },
+          "client_connect_start_to_connect_done": {
+            "n": 1085,
+            "median": 0.023321,
+            "p95": 0.06289,
+            "maximum": 0.869553
+          },
+          "client_request_pickle_start_to_request_pickle_done": {
+            "n": 1085,
+            "median": 0.1413,
+            "p95": 0.199237,
+            "maximum": 0.292291
+          },
+          "client_request_send_done_to_first_response_received": {
+            "n": 1085,
+            "median": 49.113092,
+            "p95": 87.306927,
+            "maximum": 165.674526
+          }
+        },
+        "reserve": {
+          "snapshots": 232,
+          "fields": {
+            "required_budget_ms": {
+              "n": 232,
+              "median": 1200.0,
+              "p95": 1200.0,
+              "maximum": 1200.0
+            },
+            "actual_deficit_ms": {
+              "n": 232,
+              "median": 250.0,
+              "p95": 449.99999999999994,
+              "maximum": 549.9999999999999
+            },
+            "elapsed_ms": {
+              "n": 232,
+              "median": 244.89125795662403,
+              "p95": 872.9133456945419,
+              "maximum": 1038.7709997594357
+            },
+            "no_progress_ms": {
+              "n": 232,
+              "median": 124.03967697173357,
+              "p95": 792.8585465997458,
+              "maximum": 1038.7709997594357
+            },
+            "best_deficit_ms": {
+              "n": 232,
+              "median": 99.99999999999987,
+              "p95": 350.0,
+              "maximum": 399.9999999999999
+            }
+          },
+          "issues": [],
+          "ordinary_wait": 15,
+          "ordinary_admit": 15,
+          "inventory": 11,
+          "all_bytes_agree": true,
+          "below_minimum": 0,
+          "deferred_stage_counts": {
+            "idle_reserve_ready": 6,
+            "ordinary_user_opening": 16,
+            "fyp_ordinary_pcm_wait": 15,
+            "handoff_idle_ready": 19,
+            "fyp_ordinary_pcm_admit": 15,
+            "handoff_reserve_state": 232,
+            "fyp_idle_ready_inventory": 11
+          },
+          "PCM_content_dump": false,
+          "scope": "Snapshot intervals can span ordinary and replacement waits. No timeout was reproduced; AW lacks exact required/progress fields. No below-minimum/force-flush branch observed."
+        }
+      }
+    }
+  },
+  "runtime": {
+    "GPU_checks_each": 374,
+    "GPU_warnings_each": 5,
+    "empty_original_compute_queries": 7,
+    "dual_owner_ACKs": {
+      "AW": 12,
+      "AX": 13
+    },
+    "prime_exact_19200_each": 5,
+    "VAD_sessions_each": 6,
+    "VAD_all_threads_exited": true,
+    "host_register": true,
+    "host_register_threads": 8,
+    "segment_latents": 2,
+    "pool_GiB": 8,
+    "combined_limit_GiB": 32,
+    "history_per_GPU_GiB": 16,
+    "free_headroom_GiB": 10,
+    "source_frames": 128,
+    "entries": 32,
+    "TTS_three_regular_libraries": true,
+    "TTS_sampling_sha256": "85111034be5912cf6c5a8460f381b4cccdc1ca56e14aaa722318bdff9bcd60ae",
+    "each_step_service_ready": true,
+    "scope": "Warnings and untriggered branches retained in startup/runtime proofs. Segment counts are not token endpoints; prior job successes not inherited."
+  },
+  "visual_scope": {
+    "blind_images": 24,
+    "dense_images": 8,
+    "tail_images": 6,
+    "quiet_detail_images": 5,
+    "title_images": 2,
+    "physical_audiovisual_acceptance": false,
+    "full_speed_human_viewing": false,
+    "blind_record_sha256": "1978916b482d16eb0d8b239a9353eec7d654f34ce367a3ad94511e5ece019932"
+  },
+  "media": {
+    "new_videos": 9,
+    "full_counterexamples": 7,
+    "chapters": 15,
+    "frames": 3387,
+    "FPS": 25,
+    "seconds": 135.48,
+    "exact_PCM_join_max_offset_ms": 0,
+    "full_decode_passed": true,
+    "voiced_quarter_samples": 27,
+    "minimum_correlation": 0.999924703451324,
+    "maximum_abs_offset_ms": 21.333333333333332,
+    "scope": "Full exports retain both injected-user and decoded-avatar audio and all waits. Silent quarters explicitly retained. Other raw captures remain in immutable export."
+  },
+  "study_decision": {
+    "local_next": "Audit retained speculative ordinary branch and rare exchange/post-ACK delay from exact frozen source and original LF; preserve unverified content and synchronization attribution. Design a new bounded observer only if missing causal coverage is necessary; independent full qualification/freeze/budget guard before another sequential GPU job.",
+    "DiT_material_bottleneck_proven": false,
+    "PreSTP_gate_satisfied": false,
+    "PreSTP_GPU_captures": 0,
+    "pruning_implemented": false,
+    "pixel_benefit_isolated": false,
+    "new_GPU_job": null,
+    "new_reservation": null,
+    "whole_r13_task_complete": false
+  }
+}

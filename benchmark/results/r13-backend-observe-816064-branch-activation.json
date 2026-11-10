@@ -1,0 +1,2177 @@
+{
+  "AW": {
+    "warmup": {
+      "negotiations": [],
+      "accepted_interrupts": [],
+      "finite_audio_floor": [],
+      "natural_handoff": [],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [],
+      "history_restore_ms": [],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "d3a9898a",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 11.383
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "d3a9898a",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 11.459
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "pair-1": {
+      "negotiations": [
+        {
+          "wall_ms": 1794265060851.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 1598,
+            "preferred": 1599,
+            "first_frame": 1609,
+            "oldest_common_frame": 1513,
+            "common_count": 15,
+            "journal_bytes": 18362572800,
+            "history_used": true
+          },
+          "session": 2,
+          "estimated_mono_ms": 10075953019.367432,
+          "clock_residual_range_ms": 0.696
+        },
+        {
+          "wall_ms": 1794265064927.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "resync",
+            "first_frame": 1609,
+            "generation": 1,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 80.45,
+            "mode": "interrupt",
+            "owned_action": {
+              "command_id": "1794265057358419002",
+              "historical_command": "1794265057358419002",
+              "release_id": "1794265060845081275",
+              "release_stages": 2,
+              "version": 1
+            },
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 1617,
+              "first_frame": 1609,
+              "keep_samples": 1930800,
+              "required_audio_sec": 81.25,
+              "required_frame": 1625,
+              "sample_rate": 24000,
+              "total_samples": 1950000,
+              "version": 1
+            },
+            "restore_ms": 209.71207320690155,
+            "total_audio_seconds": 81.25
+          },
+          "session": 2,
+          "estimated_mono_ms": 10075957095.392822,
+          "clock_residual_range_ms": 0.815,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794265064927.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "resync",
+            "first_frame": 1609,
+            "generation": 1,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 80.45,
+            "mode": "interrupt",
+            "owned_action": {
+              "command_id": "1794265057358419002",
+              "historical_command": "1794265057358419002",
+              "release_id": "1794265060845081275",
+              "release_stages": 2,
+              "version": 1
+            },
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 1617,
+              "first_frame": 1609,
+              "keep_samples": 1930800,
+              "required_audio_sec": 81.25,
+              "required_frame": 1625,
+              "sample_rate": 24000,
+              "total_samples": 1950000,
+              "version": 1
+            },
+            "restore_ms": 209.71207320690155,
+            "total_audio_seconds": 81.25
+          },
+          "session": 2,
+          "estimated_mono_ms": 10075957095.392822,
+          "clock_residual_range_ms": 0.815,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10075953013360400,
+          "run": "v-20261110-065356-0c38484e",
+          "drawn_frame": 1596,
+          "committed_frame": 1598,
+          "preferred_frame": 1599,
+          "real_pcm_end_sec": 79.9,
+          "transport_source_sec": 80.07,
+          "bounded_source_sec": 79.9,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [],
+      "empty_window_recovery": [],
+      "owned_action_events": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 10075953013158239,
+          "run": "v-20261110-065356-0c38484e",
+          "version": 1,
+          "command_id": "1794265057358419002",
+          "release_id": "1794265060845081275"
+        },
+        {
+          "stage": "fyp_owned_release_adopted",
+          "mono_ns": 10075957095523901,
+          "run": "v-20261110-065356-0c38484e",
+          "version": 1,
+          "command_id": "1794265057358419002",
+          "release_id": "1794265060845081275"
+        },
+        {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 10075961069055391,
+          "run": "v-20261110-065356-0c38484e",
+          "command_id": "1794265060845081275",
+          "end_index": 1649,
+          "presented_index": 1649,
+          "presented_pts": 82.45,
+          "presented_observed_mono": 10075961.039208088,
+          "generation": 1,
+          "drawn_index": 1650,
+          "generated_frames": 1673,
+          "terminal_last_frame": 1648,
+          "gate": "native-presented-v1"
+        }
+      ],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10075953005367394,
+          "run": "v-20261110-065356-0c38484e",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        209.71207320690155
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 15.614
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 19.348
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 55.329
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 55.342
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 67.893
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 67.914
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "935a5e11",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 82.368
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "pair-2": {
+      "negotiations": [
+        {
+          "wall_ms": 1794265143190.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 3159,
+            "preferred": 3160,
+            "first_frame": 3161,
+            "oldest_common_frame": 3081,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": false
+          },
+          "session": 3,
+          "estimated_mono_ms": 10076035358.487305,
+          "clock_residual_range_ms": 0.98
+        },
+        {
+          "wall_ms": 1794265143397.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 3161,
+            "generation": 4,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 158.05,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 3169,
+              "first_frame": 3161,
+              "keep_samples": 3793200,
+              "required_audio_sec": 158.85,
+              "required_frame": 3177,
+              "sample_rate": 24000,
+              "total_samples": 3812400,
+              "version": 1
+            },
+            "restore_ms": 97.09584154188633,
+            "total_audio_seconds": 158.85
+          },
+          "session": 3,
+          "estimated_mono_ms": 10076035565.21875,
+          "clock_residual_range_ms": 0.742,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794265143397.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 3161,
+            "generation": 4,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 158.05,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 3169,
+              "first_frame": 3161,
+              "keep_samples": 3793200,
+              "required_audio_sec": 158.85,
+              "required_frame": 3177,
+              "sample_rate": 24000,
+              "total_samples": 3812400,
+              "version": 1
+            },
+            "restore_ms": 97.09584154188633,
+            "total_audio_seconds": 158.85
+          },
+          "session": 3,
+          "estimated_mono_ms": 10076035565.21875,
+          "clock_residual_range_ms": 0.742,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10076035352060729,
+          "run": "v-20261110-065356-0c38484e",
+          "drawn_frame": 3156,
+          "committed_frame": 3159,
+          "preferred_frame": 3160,
+          "real_pcm_end_sec": 157.92000000000002,
+          "transport_source_sec": 158.09,
+          "bounded_source_sec": 157.92000000000002,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [
+        {
+          "stage": "fyp_natural_handoff",
+          "mono_ns": 10076011567254962,
+          "run": "v-20261110-065356-0c38484e",
+          "completed_end": 134.17,
+          "lip_until": 134.17,
+          "buffered_before": 21,
+          "buffered_after": 21
+        }
+      ],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10076035351028568,
+          "run": "v-20261110-065356-0c38484e",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        97.09584154188633
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 11.514
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 11.53
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 24.128
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 28.012
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 46.58
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 46.596
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 59.117
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1ac86a88",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 62.623
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "pair-3": {
+      "negotiations": [
+        {
+          "wall_ms": 1794265218234.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 4670,
+            "preferred": 4671,
+            "first_frame": 4673,
+            "oldest_common_frame": 4585,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": false
+          },
+          "session": 4,
+          "estimated_mono_ms": 10076110402.348145,
+          "clock_residual_range_ms": 0.998
+        },
+        {
+          "wall_ms": 1794265218440.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 4673,
+            "generation": 7,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 233.65,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 4681,
+              "first_frame": 4673,
+              "keep_samples": 5607600,
+              "required_audio_sec": 234.45,
+              "required_frame": 4689,
+              "sample_rate": 24000,
+              "total_samples": 5626800,
+              "version": 1
+            },
+            "restore_ms": 93.32912415266037,
+            "total_audio_seconds": 234.45
+          },
+          "session": 4,
+          "estimated_mono_ms": 10076110608.739502,
+          "clock_residual_range_ms": 0.953,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794265218440.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 4673,
+            "generation": 7,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 233.65,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 4681,
+              "first_frame": 4673,
+              "keep_samples": 5607600,
+              "required_audio_sec": 234.45,
+              "required_frame": 4689,
+              "sample_rate": 24000,
+              "total_samples": 5626800,
+              "version": 1
+            },
+            "restore_ms": 93.32912415266037,
+            "total_audio_seconds": 234.45
+          },
+          "session": 4,
+          "estimated_mono_ms": 10076110608.739502,
+          "clock_residual_range_ms": 0.953,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10076110396295801,
+          "run": "v-20261110-065356-0c38484e",
+          "drawn_frame": 4668,
+          "committed_frame": 4670,
+          "preferred_frame": 4671,
+          "real_pcm_end_sec": 233.5,
+          "transport_source_sec": 233.67000000000002,
+          "bounded_source_sec": 233.5,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10076110395039702,
+          "run": "v-20261110-065356-0c38484e",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        93.32912415266037
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 12.464
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 12.481
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 25.021
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 28.799
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 46.37
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 46.386
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 58.958
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "4a470aeb",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 62.756
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "stress-early": {
+      "negotiations": [
+        {
+          "wall_ms": 1794265298915.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 6305,
+            "preferred": 6306,
+            "first_frame": 6321,
+            "oldest_common_frame": 6241,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": true
+          },
+          "session": 5,
+          "estimated_mono_ms": 10076191083.565674,
+          "clock_residual_range_ms": 0.948
+        },
+        {
+          "wall_ms": 1794265299276.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 6321,
+            "generation": 9,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 316.05,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 9600,
+              "end_frame": 6329,
+              "first_frame": 6321,
+              "keep_samples": 7585200,
+              "required_audio_sec": 316.45,
+              "required_frame": 6329,
+              "sample_rate": 24000,
+              "total_samples": 7594800,
+              "version": 1
+            },
+            "restore_ms": 232.69098065793514,
+            "total_audio_seconds": 316.45
+          },
+          "session": 5,
+          "estimated_mono_ms": 10076191444.470459,
+          "clock_residual_range_ms": 0.934,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794265299276.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 6321,
+            "generation": 9,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 316.05,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 9600,
+              "end_frame": 6329,
+              "first_frame": 6321,
+              "keep_samples": 7585200,
+              "required_audio_sec": 316.45,
+              "required_frame": 6329,
+              "sample_rate": 24000,
+              "total_samples": 7594800,
+              "version": 1
+            },
+            "restore_ms": 232.69098065793514,
+            "total_audio_seconds": 316.45
+          },
+          "session": 5,
+          "estimated_mono_ms": 10076191444.470459,
+          "clock_residual_range_ms": 0.934,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10076191075294049,
+          "run": "v-20261110-065356-0c38484e",
+          "drawn_frame": 6302,
+          "committed_frame": 6305,
+          "preferred_frame": 6306,
+          "real_pcm_end_sec": 315.22,
+          "transport_source_sec": 315.39,
+          "bounded_source_sec": 315.22,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [
+        {
+          "stage": "fyp_natural_handoff",
+          "mono_ns": 10076229288720730,
+          "run": "v-20261110-065356-0c38484e",
+          "completed_end": 353.01,
+          "lip_until": 353.01,
+          "buffered_before": 20,
+          "buffered_after": 20
+        }
+      ],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10076191074082949,
+          "run": "v-20261110-065356-0c38484e",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        232.69098065793514
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 13.509
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 17.033
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 29.593
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 29.604
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 51.689
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 51.706
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 64.255
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "44fb59ad",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 67.971
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "stress-late": {
+      "negotiations": [
+        {
+          "wall_ms": 1794265383414.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 8006,
+            "preferred": 8007,
+            "first_frame": 8009,
+            "oldest_common_frame": 7953,
+            "common_count": 15,
+            "journal_bytes": 18362572800,
+            "history_used": true
+          },
+          "session": 6,
+          "estimated_mono_ms": 10076275582.763916,
+          "clock_residual_range_ms": 1.002
+        },
+        {
+          "wall_ms": 1794265383722.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "resync",
+            "first_frame": 8009,
+            "generation": 11,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 400.45,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 8017,
+              "first_frame": 8009,
+              "keep_samples": 9610800,
+              "required_audio_sec": 401.25,
+              "required_frame": 8025,
+              "sample_rate": 24000,
+              "total_samples": 9630000,
+              "version": 1
+            },
+            "restore_ms": 290.12489691376686,
+            "total_audio_seconds": 401.25
+          },
+          "session": 6,
+          "estimated_mono_ms": 10076275890.705078,
+          "clock_residual_range_ms": 0.631,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794265383722.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "resync",
+            "first_frame": 8009,
+            "generation": 11,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 400.45,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 8017,
+              "first_frame": 8009,
+              "keep_samples": 9610800,
+              "required_audio_sec": 401.25,
+              "required_frame": 8025,
+              "sample_rate": 24000,
+              "total_samples": 9630000,
+              "version": 1
+            },
+            "restore_ms": 290.12489691376686,
+            "total_audio_seconds": 401.25
+          },
+          "session": 6,
+          "estimated_mono_ms": 10076275890.705078,
+          "clock_residual_range_ms": 0.631,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10076275576422227,
+          "run": "v-20261110-065356-0c38484e",
+          "drawn_frame": 8004,
+          "committed_frame": 8006,
+          "preferred_frame": 8007,
+          "real_pcm_end_sec": 400.29999999999995,
+          "transport_source_sec": 400.46999999999997,
+          "bounded_source_sec": 400.29999999999995,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [
+        {
+          "stage": "fyp_natural_handoff",
+          "mono_ns": 10076247848924869,
+          "run": "v-20261110-065356-0c38484e",
+          "completed_end": 372.49,
+          "lip_until": 372.49,
+          "buffered_before": 15,
+          "buffered_after": 15
+        }
+      ],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10076275575048943,
+          "run": "v-20261110-065356-0c38484e",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        290.12489691376686
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 14.537
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 14.618
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 27.226
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 27.24
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 55.052
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 58.776
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 71.297
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "9649a5fe",
+          "run": "v-20261110-065356-0c38484e",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 75.232
+        }
+      ],
+      "blocked_interrupt_guards": [
+        {
+          "stage": "fyp_interrupt_guard",
+          "mono_ns": 10076308734597845,
+          "run": "v-20261110-065356-0c38484e",
+          "video_missing": false,
+          "drawn_missing": false,
+          "retiring_missing": true,
+          "epoch_missing": true,
+          "action_busy": false,
+          "scene_busy": false,
+          "pause_busy": false
+        }
+      ]
+    }
+  },
+  "AX": {
+    "warmup": {
+      "negotiations": [],
+      "accepted_interrupts": [],
+      "finite_audio_floor": [],
+      "natural_handoff": [
+        {
+          "stage": "fyp_natural_handoff",
+          "mono_ns": 10077075630687272,
+          "run": "v-20261110-071355-1afa4ec0",
+          "completed_end": 27.45,
+          "lip_until": 27.45,
+          "buffered_before": 20,
+          "buffered_after": 20
+        }
+      ],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [],
+      "history_restore_ms": [],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "2f318e27",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 3.297
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "pair-1": {
+      "negotiations": [
+        {
+          "wall_ms": 1794266223731.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 1342,
+            "preferred": 1343,
+            "first_frame": 1353,
+            "oldest_common_frame": 1273,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": false
+          },
+          "session": 2,
+          "estimated_mono_ms": 10077115899.517578,
+          "clock_residual_range_ms": 0.927
+        },
+        {
+          "wall_ms": 1794266223863.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 1353,
+            "generation": 1,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 67.65,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 1361,
+              "first_frame": 1353,
+              "keep_samples": 1623600,
+              "required_audio_sec": 68.45,
+              "required_frame": 1369,
+              "sample_rate": 24000,
+              "total_samples": 1642800,
+              "version": 1
+            },
+            "restore_ms": 121.07612751424313,
+            "total_audio_seconds": 68.45
+          },
+          "session": 2,
+          "estimated_mono_ms": 10077116031.444092,
+          "clock_residual_range_ms": 0.804,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794266223863.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 1353,
+            "generation": 1,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 67.65,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 1361,
+              "first_frame": 1353,
+              "keep_samples": 1623600,
+              "required_audio_sec": 68.45,
+              "required_frame": 1369,
+              "sample_rate": 24000,
+              "total_samples": 1642800,
+              "version": 1
+            },
+            "restore_ms": 121.07612751424313,
+            "total_audio_seconds": 68.45
+          },
+          "session": 2,
+          "estimated_mono_ms": 10077116031.444092,
+          "clock_residual_range_ms": 0.804,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10077115883065728,
+          "run": "v-20261110-071355-1afa4ec0",
+          "drawn_frame": 1340,
+          "committed_frame": 1342,
+          "preferred_frame": 1343,
+          "real_pcm_end_sec": 67.1,
+          "transport_source_sec": 67.27000000000001,
+          "bounded_source_sec": 67.1,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10077115881881972,
+          "run": "v-20261110-071355-1afa4ec0",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        121.07612751424313
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 3.024
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 3.038
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 15.606
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 19.521
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 45.939
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 45.963
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 58.485
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 58.516
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "a13f6741",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 71.331
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "pair-2": {
+      "negotiations": [
+        {
+          "wall_ms": 1794266301338.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 2910,
+            "preferred": 2911,
+            "first_frame": 2921,
+            "oldest_common_frame": 2833,
+            "common_count": 15,
+            "journal_bytes": 18362572800,
+            "history_used": true
+          },
+          "session": 3,
+          "estimated_mono_ms": 10077193506.680176,
+          "clock_residual_range_ms": 0.995
+        },
+        {
+          "wall_ms": 1794266301579.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "initial",
+            "first_frame": 2921,
+            "generation": 3,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 146.05,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 2929,
+              "first_frame": 2921,
+              "keep_samples": 3505200,
+              "required_audio_sec": 146.85,
+              "required_frame": 2937,
+              "sample_rate": 24000,
+              "total_samples": 3524400,
+              "version": 1
+            },
+            "restore_ms": 234.33387465775013,
+            "total_audio_seconds": 146.85
+          },
+          "session": 3,
+          "estimated_mono_ms": 10077193747.228516,
+          "clock_residual_range_ms": 0.842,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794266301579.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "initial",
+            "first_frame": 2921,
+            "generation": 3,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 146.05,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 2929,
+              "first_frame": 2921,
+              "keep_samples": 3505200,
+              "required_audio_sec": 146.85,
+              "required_frame": 2937,
+              "sample_rate": 24000,
+              "total_samples": 3524400,
+              "version": 1
+            },
+            "restore_ms": 234.33387465775013,
+            "total_audio_seconds": 146.85
+          },
+          "session": 3,
+          "estimated_mono_ms": 10077193747.228516,
+          "clock_residual_range_ms": 0.842,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10077193500959203,
+          "run": "v-20261110-071355-1afa4ec0",
+          "drawn_frame": 2907,
+          "committed_frame": 2910,
+          "preferred_frame": 2911,
+          "real_pcm_end_sec": 145.5,
+          "transport_source_sec": 145.67000000000002,
+          "bounded_source_sec": 145.5,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10077193499669533,
+          "run": "v-20261110-071355-1afa4ec0",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        234.33387465775013
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 14.087
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 14.103
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 26.634
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 30.559
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 49.142
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 49.158
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 61.724
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "1b6dccb4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 65.442
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "pair-3": {
+      "negotiations": [
+        {
+          "wall_ms": 1794266375690.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 4398,
+            "preferred": 4399,
+            "first_frame": 4409,
+            "oldest_common_frame": 4329,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": false
+          },
+          "session": 4,
+          "estimated_mono_ms": 10077267858.470215,
+          "clock_residual_range_ms": 0.801
+        },
+        {
+          "wall_ms": 1794266375985.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 4409,
+            "generation": 6,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 220.45,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 4417,
+              "first_frame": 4409,
+              "keep_samples": 5290800,
+              "required_audio_sec": 221.25,
+              "required_frame": 4425,
+              "sample_rate": 24000,
+              "total_samples": 5310000,
+              "version": 1
+            },
+            "restore_ms": 115.47653377056122,
+            "total_audio_seconds": 221.25
+          },
+          "session": 4,
+          "estimated_mono_ms": 10077268153.81665,
+          "clock_residual_range_ms": 0.638,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794266375985.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 4409,
+            "generation": 6,
+            "gesture_history": true,
+            "gesture_history_used": false,
+            "interrupt_restart": true,
+            "keep_seconds": 220.45,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 4417,
+              "first_frame": 4409,
+              "keep_samples": 5290800,
+              "required_audio_sec": 221.25,
+              "required_frame": 4425,
+              "sample_rate": 24000,
+              "total_samples": 5310000,
+              "version": 1
+            },
+            "restore_ms": 115.47653377056122,
+            "total_audio_seconds": 221.25
+          },
+          "session": 4,
+          "estimated_mono_ms": 10077268153.81665,
+          "clock_residual_range_ms": 0.638,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10077267851353594,
+          "run": "v-20261110-071355-1afa4ec0",
+          "drawn_frame": 4395,
+          "committed_frame": 4398,
+          "preferred_frame": 4399,
+          "real_pcm_end_sec": 219.88000000000002,
+          "transport_source_sec": 220.05,
+          "bounded_source_sec": 219.88000000000002,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10077267849956134,
+          "run": "v-20261110-071355-1afa4ec0",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        115.47653377056122
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 12.513
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 12.532
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 25.086
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 28.65
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 46.457
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 46.468
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 59.007
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "6fcc79a4",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 63.033
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "stress-early": {
+      "negotiations": [
+        {
+          "wall_ms": 1794266454291.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 5992,
+            "preferred": 5993,
+            "first_frame": 6001,
+            "oldest_common_frame": 5913,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": true
+          },
+          "session": 5,
+          "estimated_mono_ms": 10077346459.666504,
+          "clock_residual_range_ms": 0.75
+        },
+        {
+          "wall_ms": 1794266454466.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 6001,
+            "generation": 8,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 300.05,
+            "mode": "interrupt",
+            "owned_action": {
+              "command_id": "1794266451629974067",
+              "historical_command": "1794266451629974067",
+              "release_id": "1794266454286394481",
+              "release_stages": 2,
+              "version": 1
+            },
+            "restart_prime": {
+              "appended_samples": 9600,
+              "end_frame": 6009,
+              "first_frame": 6001,
+              "keep_samples": 7201200,
+              "required_audio_sec": 300.45,
+              "required_frame": 6009,
+              "sample_rate": 24000,
+              "total_samples": 7210800,
+              "version": 1
+            },
+            "restore_ms": 101.2601051479578,
+            "total_audio_seconds": 300.45
+          },
+          "session": 5,
+          "estimated_mono_ms": 10077346634.170166,
+          "clock_residual_range_ms": 0.896,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794266454466.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 6001,
+            "generation": 8,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 300.05,
+            "mode": "interrupt",
+            "owned_action": {
+              "command_id": "1794266451629974067",
+              "historical_command": "1794266451629974067",
+              "release_id": "1794266454286394481",
+              "release_stages": 2,
+              "version": 1
+            },
+            "restart_prime": {
+              "appended_samples": 9600,
+              "end_frame": 6009,
+              "first_frame": 6001,
+              "keep_samples": 7201200,
+              "required_audio_sec": 300.45,
+              "required_frame": 6009,
+              "sample_rate": 24000,
+              "total_samples": 7210800,
+              "version": 1
+            },
+            "restore_ms": 101.2601051479578,
+            "total_audio_seconds": 300.45
+          },
+          "session": 5,
+          "estimated_mono_ms": 10077346634.170166,
+          "clock_residual_range_ms": 0.896,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10077346454655381,
+          "run": "v-20261110-071355-1afa4ec0",
+          "drawn_frame": 5989,
+          "committed_frame": 5992,
+          "preferred_frame": 5993,
+          "real_pcm_end_sec": 299.58,
+          "transport_source_sec": 299.74999999999994,
+          "bounded_source_sec": 299.58,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [
+        {
+          "stage": "fyp_natural_handoff",
+          "mono_ns": 10077320012103107,
+          "run": "v-20261110-071355-1afa4ec0",
+          "completed_end": 273.05,
+          "lip_until": 273.03999999999996,
+          "buffered_before": 20,
+          "buffered_after": 20
+        }
+      ],
+      "empty_window_recovery": [],
+      "owned_action_events": [
+        {
+          "stage": "fyp_owned_action_offer",
+          "mono_ns": 10077346454471190,
+          "run": "v-20261110-071355-1afa4ec0",
+          "version": 1,
+          "command_id": "1794266451629974067",
+          "release_id": "1794266454286394481"
+        },
+        {
+          "stage": "fyp_owned_release_adopted",
+          "mono_ns": 10077346634170219,
+          "run": "v-20261110-071355-1afa4ec0",
+          "version": 1,
+          "command_id": "1794266451629974067",
+          "release_id": "1794266454286394481"
+        },
+        {
+          "stage": "fyp_owned_release_complete",
+          "mono_ns": 10077349286760686,
+          "run": "v-20261110-071355-1afa4ec0",
+          "command_id": "1794266454286394481",
+          "end_index": 6041,
+          "presented_index": 6040,
+          "presented_pts": 302.0,
+          "presented_observed_mono": 10077349.270529658,
+          "generation": 8,
+          "drawn_index": 6041,
+          "generated_frames": 6065,
+          "terminal_last_frame": 6040,
+          "gate": "native-presented-v1"
+        }
+      ],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10077346442965081,
+          "run": "v-20261110-071355-1afa4ec0",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        101.2601051479578
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 12.674
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 16.237
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 51.728
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 51.767
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 64.36
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 64.372
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "0aa64f29",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 80.529
+        }
+      ],
+      "blocked_interrupt_guards": []
+    },
+    "stress-late": {
+      "negotiations": [
+        {
+          "wall_ms": 1794266541382.0,
+          "kind": "offer",
+          "data": {
+            "drawn": 7744,
+            "preferred": 7745,
+            "first_frame": 7745,
+            "oldest_common_frame": 7689,
+            "common_count": 14,
+            "journal_bytes": 18362572800,
+            "history_used": true
+          },
+          "session": 6,
+          "estimated_mono_ms": 10077433550.450928,
+          "clock_residual_range_ms": 0.798
+        },
+        {
+          "wall_ms": 1794266541656.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 7745,
+            "generation": 11,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 387.25,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 7753,
+              "first_frame": 7745,
+              "keep_samples": 9294000,
+              "required_audio_sec": 388.05,
+              "required_frame": 7761,
+              "sample_rate": 24000,
+              "total_samples": 9313200,
+              "version": 1
+            },
+            "restore_ms": 109.17072929441929,
+            "total_audio_seconds": 388.05
+          },
+          "session": 6,
+          "estimated_mono_ms": 10077433824.723877,
+          "clock_residual_range_ms": 0.955,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "accepted_interrupts": [
+        {
+          "wall_ms": 1794266541656.0,
+          "kind": "ack",
+          "data": {
+            "accepted": true,
+            "audio_wait": "stage",
+            "first_frame": 7745,
+            "generation": 11,
+            "gesture_history": true,
+            "gesture_history_used": true,
+            "interrupt_restart": true,
+            "keep_seconds": 387.25,
+            "mode": "interrupt",
+            "restart_prime": {
+              "appended_samples": 19200,
+              "end_frame": 7753,
+              "first_frame": 7745,
+              "keep_samples": 9294000,
+              "required_audio_sec": 388.05,
+              "required_frame": 7761,
+              "sample_rate": 24000,
+              "total_samples": 9313200,
+              "version": 1
+            },
+            "restore_ms": 109.17072929441929,
+            "total_audio_seconds": 388.05
+          },
+          "session": 6,
+          "estimated_mono_ms": 10077433824.723877,
+          "clock_residual_range_ms": 0.955,
+          "ack_generation_observed_in_browser": true
+        }
+      ],
+      "finite_audio_floor": [
+        {
+          "stage": "fyp_retiring_source_floor",
+          "mono_ns": 10077433543662109,
+          "run": "v-20261110-071355-1afa4ec0",
+          "drawn_frame": 7741,
+          "committed_frame": 7744,
+          "preferred_frame": 7745,
+          "real_pcm_end_sec": 387.15999999999997,
+          "transport_source_sec": 387.33,
+          "bounded_source_sec": 387.15999999999997,
+          "queued_ms": 80.0
+        }
+      ],
+      "natural_handoff": [
+        {
+          "stage": "fyp_natural_handoff",
+          "mono_ns": 10077406337485974,
+          "run": "v-20261110-071355-1afa4ec0",
+          "completed_end": 359.84999999999997,
+          "lip_until": 359.84999999999997,
+          "buffered_before": 28,
+          "buffered_after": 28
+        }
+      ],
+      "empty_window_recovery": [],
+      "owned_action_events": [],
+      "short_tail": [
+        {
+          "stage": "fyp_short_tail_cut",
+          "mono_ns": 10077433542372210,
+          "run": "v-20261110-071355-1afa4ec0",
+          "kept_ms": 80.0
+        }
+      ],
+      "history_restore_ms": [
+        109.17072929441929
+      ],
+      "requested_action_cues": [
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 13.941
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The right hand makes one small movement to bring two fingertips beside the existing hairline at the right temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The right hand stays on the right side and never crosses the face. The left hand stays lowered. Do not touch the left side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 17.903
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 53.088
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Make one small relaxed posture adjustment by settling the shoulders while remaining seated, then hold still. Keep the same face, clothing, room, size and place in frame. Mouth stays closed, no head turn, no hand-to-face movement, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 53.1
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 65.644
+        },
+        {
+          "stage": "pilot_idle_cue_returned",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person. Rests the backs of the fingers of one hand lightly against one cheek, fingers clearly visible. The other hand stays lowered. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 65.774
+        },
+        {
+          "stage": "pilot_idle_cue_sent",
+          "host": true,
+          "cue": "Continuous fixed-camera shot of the same person looking straight at the camera, head level and motionless. The left hand makes one small movement to bring two fingertips beside the existing hairline at the left temple for a brief light touch in place, with barely any movement of the hair itself. The fingertips remain at this single point, the palm faces the camera, the face stays fully visible. The left hand stays on the left side and never crosses the face. The right hand stays lowered. Do not touch the right side of the hair. Keep the fingers visible and away from the eye and cheek. Keep the original hairstyle exactly as in the reference image: the same hairline, hair volume and outer silhouette throughout. Any tied hair stays securely tied in its original position. Hair remains in its original arrangement, no new loose hair. Keep the same face, clothing, room, size and framing. Mouth stays closed, head stays still, no head turn, no talking.",
+          "sid": "5bf045a3",
+          "run": "v-20261110-071355-1afa4ec0",
+          "same_rendered_run": true,
+          "parked_owner": false,
+          "approx_recording_s": 79.5
+        }
+      ],
+      "blocked_interrupt_guards": []
+    }
+  }
+}

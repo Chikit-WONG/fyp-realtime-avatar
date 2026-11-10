@@ -1,5 +1,5 @@
 {
-  "state": "PENDING",
+  "state": "COMPLETED_REVIEWED_NOT_ACCEPTED",
   "job": {
     "job": "816064",
     "reservation": "r-c495063e92054bed80c25b57621f77eb",
@@ -8,10 +8,10 @@
   "baseline": "AW",
   "candidate": "AX",
   "CPU_qualified": true,
-  "GPU_diagnostic_results": 0,
+  "GPU_diagnostic_results": 1,
   "optimization_implemented": false,
   "accepted": false,
-  "worst_case_cny": "436.916675",
+  "worst_case_cny": "429.356675",
   "previous_result_job": "814404",
   "previous_result_commit": "5e9de2a3c59f0b706219face336f6208a19ca9aa",
   "source_bytes": [
@@ -428,5 +428,24 @@
       "sha256": "e5094e08b9d2fa3f59ed3bdfe9e8f4a33613aa0380057597e859f79bd9c3ee78"
     }
   ],
-  "epoch": 1794227187.9540043
+  "epoch": 1794227187.9540043,
+  "active_gpu_job": null,
+  "active_reservation": null,
+  "review_complete": true,
+  "GPU_effect_proven": false,
+  "settled_cny": "389.756675",
+  "all_reserved_cny": "39.600000",
+  "verdict": "results/r13-backend-observe-816064-verdict.json",
+  "next": {
+    "local_next": "Audit retained speculative ordinary branch and rare exchange/post-ACK delay from exact frozen source and original LF; preserve unverified content and synchronization attribution. Design a new bounded observer only if missing causal coverage is necessary; independent full qualification/freeze/budget guard before another sequential GPU job.",
+    "DiT_material_bottleneck_proven": false,
+    "PreSTP_gate_satisfied": false,
+    "PreSTP_GPU_captures": 0,
+    "pruning_implemented": false,
+    "pixel_benefit_isolated": false,
+    "new_GPU_job": null,
+    "new_reservation": null,
+    "whole_r13_task_complete": false
+  },
+  "updated_utc": "2026-11-10T00:20:18.788986+00:00"
 }

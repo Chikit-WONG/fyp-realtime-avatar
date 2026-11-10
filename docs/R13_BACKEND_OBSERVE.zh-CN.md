@@ -1,13 +1,30 @@
-# AW/AX 后端与reserve观测：作业 816064
+# AW／AX后端与reserve观察816064
 
-814404已完成审查和私有发布，仍未验收。AV前两条正式在原reserve门超时，终止前57.753／59.820秒无回调；AW仍有3.8998秒停顿，源4096→4097正常前进50ms。精确worker记录中，解码exchange为4.781615秒，同处最终响应后为16.145ms。这些主机区间没有证明纯DiT或VAE内核耗时。
+**审查完成，仍未验收。** 本轮只做观察。AW原13文件逐字节保留，额外绑定原后端和默认关闭helper；AX仅增加有界客户端／后端阶段计时与reserve进展字段。原同步、完成后清门、5ms轮询、输出、声音、动作、线程、容量全部保持，无像素重排、剪枝或性能优化。
 
-新的独立AW/AX作业目前为 **PENDING**，尚无GPU诊断结果。AW保留814404 AW原13个文件逐字节一致，并将原始后端及默认关闭的共用观测helper纳入只读绑定，因此15文件manifest具有新digest。AX仅增加worker socket exchange、原后端接收/复制/decode/同步/colour/SR/RGB打包及主机复制/pickle/send的有界主机时间戳，以及原reserve事件中的实际required、deficit、elapsed与no-progress值。AX启用两个新开关；两版均保留原decode计时。
+2026年11月10日北京时间06:26:16–07:23:16，ACD1-25运行3420秒，仅结算6.840000元。六子进程回收、GPU释放、本线队列空、监控正常退出。103个导出文件及归档SHA `e2b21235a0b1dd455df538b41ef8123665c329a43989686cde6b2ed90529930a`通过。累计389.756675元＋全部剩余独立预留39.60元＝429.356675元，低于500元。没有重提、重发命令、重复资格、结算或导出。
 
-原计算、舍入、输出表达式、同步、gate清除点、5ms轮询、线程、容量、动作、PCM、已播边界及owner/run/场景限制保持。没有像素布局优化、pruning或新增CUDA事件。每条client/backend记录最多48个mark；按同节点捕获scope、run/pid/producer/worker身份和原始字节LF关联，源代际未知保持未知，缺失/失败/歧义保留。
+12通输入完整且内容SHA／顺序符合fixture。3对正式、早晚两对、两预热分别统计。正式普通首声AW3.122／AX2.807秒，各6；恢复3.682／3.121秒，各3。旧声取消AW3样本0.549秒、AX仅1样本0.589秒；AX正式2／3通知前自然停声已排除。固定AW先AX后、回答不同，不证明总体或因果提速。
 
-两版新HPC3 CPU资格各439项worker通过、19项GPU专用跳过、162项gateway通过，包含真实提取体/Future/transport/负例及实际只读后端绑定检查。17项controller、8项入口、20次Chromium导航、allocator/TTS、560帧真实VAD及12次reset/1120状态数组、双Conda HTTP和四通CPU WebRTC均通过。独立终审核对精确源码反向还原、原CUDA调用、95模型文件、8旧冻结包、实际进程退出和预算。CPU通过不等于H100字节一致、开销、显存峰值或物理验收。
+整通18个显示或回调≥250ms间隔、7次已知源前进≥500ms，合并19事件（AW12／AX7）。源前进包含正常50ms；未知回调0，终止前≥250ms无回调0。AW正式1的expected-display时钟倒退与纯源前进事件保留，不平滑。AW预热回调停433.4ms；第四普通输入之后，AW正式1停283.4ms、AW晚插话停500.0ms。AX预热无阈值事件不能抹除其他失败或警告。
 
-payload `f6c0d10d8641a124d522c083e769af0e3939fa120f7c50b2a732784185550ad7`，预留 `r-c495063e92054bed80c25b57621f77eb`。AW formal、AX formal、STOP各真实排队一次，命令digest与Slurm入口已核对。普通3H100，7140秒软限/7200秒硬限，最多14.40元，节点自主录双方声音和所有等待并退出，不续租。结算382.916675元加全部独立预留54.000000元，最坏 **436.916675元**，不超过500元；排队不当消耗，不触碰无关暂挂作业。
+AW正式1在39.8168–45.7332秒停顿：显示5916.4ms、回调5933.1ms、服务器发帧5932.216ms。1597→1609跨源代际前进600ms。原worker LF2308 trace200／stage199／first1617属于**回退前worker代际0**：exchange4596.690001ms、final-response后32.589987ms、guard4629.911151ms。后trace201排队4390.585184ms；producer201 LF2310 gate4563.103801ms同时覆盖两者，不可相加。双owner恢复并ACK到worker代际1后，新首1609是trace202／stage198 LF2339，exchange42.311555ms；ACK至source1881.80009ms。LF2337的`wan_stage_198_step_1`为1607.012128ms主机区间，包含排队及原同步，不是纯DiT内核。跨代际仅按首帧接近会错配最大交换。
 
-真实终态、GPU释放、一次结算及导出SHA后，先实际匿名抽帧覆盖完整插话至恢复和15秒尾部，再解盲整通审查；核对全部显示/回调间隔、源前跳、未知/独立代际、fixture完整性、native/PCM/VAD/allocator/TTS及新增原始后端/reserve证明。缺尾不纳完整配对，固定顺序与不同回答不作因果提速，发布入队/drained不冒充呈现。DiT与像素假设仍未验证，不因主机计时自动推进PreSTP。本次只发布新候选源码证据，不重传旧媒体，全部旧失败保留。
+AW1117／AX1085条完整有界decode记录；probe均缺source generation，保持未知，engine源代际与worker代际独立核实。prefix与archive写分支未触发。AW新backend开关关闭、0记录；AX2170记录成1085唯一完整配对，无非法或未配对。AX后端decode含原同步中位43.975751／p95 76.204996／最大79.781777ms，原同步子跨度重叠不相加。AX发送至首回应最大165.674526ms为启动trace2／stage1，其中colour96.606833ms。AX未复现AW多秒交换；历史及本次最大AW交换仍缺后端内部细分。主机跨度不是CUDA内核时间，未证明DiT实质瓶颈或像素布局收益。
+
+普通wait/admit AW16／16、AX15／15，已记录字节数与原begin一致，最小19200字节。两版各16次ordinary opening；AX正式2第四普通走保留的预开场路径：engine LF20374普通开场、LF20922–20925 rewind／stage0／playback_open、LF20938记录35220 prefed字节。原`_maybe_open`直接live begin后promote早开turn；它不经过`_FypOrdinaryDeferred`，不能写成第16次普通defer门通过。没有GPU PCM内容dump，短force flush未触发。AX232次reserve快照有实际required1200ms／deficit／elapsed／no_progress，最大无进展1038.771ms；AW451快照没有新字段。较长等待仍发帧，库存marker AW8／AX11有实际源窗口、target和准入对应。旧reserve超时未复现不等于修复。
+
+strict owned实际触发AW正式1与AX早插话，均为连续32＋8帧ActionPlan。AW精确末帧1648有emitted与浏览器、native仅1649，精确末端未验证；AX6040三者精确对应。原≥end-1门及adopt之后近期反馈另证。自然尾部AW2682–2683、7059–7060、7447–7449；AX546–548、5459–5460、7195–7196均连续源／发送并精确浏览器对应，但AW7449及AX5460／7196缺精确native末端。drained仅发送，不是物理呈现。每recv一帧、下一recv才drained、60帧／10秒及全部失效规则保留。
+
+20段完整15秒数字人解码音量窗口低于0.008RMS，抽帧仍见嘴部动作。替换回答区间没有对应natural-tail start，不作尾帧因果归因。实际先看24匿名图（运行状态已知，解盲前保存scope），再看8密集、6尾部、5静音细节、2标题首帧；15张单独phase-anchor卡未另看。这不是完整原速人工或物理声画验收。
+
+每版GPU374检查通过、5警告保留；7次原始bootstrap／renderer进程查询为空。12／13次ACK前双owner完成；每版5次prime精确19200样本且首窗口真实输出。每版6个VAD会话实际线程退出，native最大1、FIFO上限8，复用线程ID不强接。host-register true／8、2-latent、8GiB池、32GiB合计、每GPU16GiB历史、10GiB空闲、128源帧32条不变；分段数非逐token端点。TTS三普通项目库、实际sampling SHA `85111034be5912cf6c5a8460f381b4cccdc1ca56e14aaa722318bdff9bcd60ae`、84次成功speech和每step真实service-ready核实；警告／未触发项保留，monitor window-ready不代替服务回执。
+
+两声轨对照15章3387帧／25FPS＝135.48秒，精确PCM拼接偏移0ms。7完整反例保留双方注入／解码声与全部等待，全片解码通过；27个有声四分区样本最低相关0.99992470345、最大绝对偏移21.333333ms，1静音区明确保留。播放器旧36组不变，现37组513章；实际隔离Chrome完成30次跳转，正音视频解码数和0.666628秒推进，随后退出。静音浏览器不等于物理声音验收。Canvas仅文件更新，不冒称编辑器渲染。
+
+后续先本地查稀有exchange、ACK后主机延迟及预开场分支，保留失败和缺口。主机跨度不触发PreSTP或像素实验。任何新GPU候选仍须独立源码、完整CPU／HTTP／WebRTC／源码／模型／allocator／TTS资格、冻结、预算守卫后逐次有界实测。不得提前清gate、缩动作、隐藏等待、放宽owner／scene／run／内存／已播前缀或改音频。
+
+
+[r13-backend-observe-AW-AX-full.mp4](../assets/demos/r13-backend-observe-AW-AX-full.mp4) · [r13-backend-observe-AW-AX-right.mp4](../assets/demos/r13-backend-observe-AW-AX-right.mp4) · [r13-backend-observe-AW-warmup-full.mp4](../assets/demos/r13-backend-observe-AW-warmup-full.mp4) · [r13-backend-observe-AW-pair-1-full.mp4](../assets/demos/r13-backend-observe-AW-pair-1-full.mp4) · [r13-backend-observe-AW-stress-early-full.mp4](../assets/demos/r13-backend-observe-AW-stress-early-full.mp4) · [r13-backend-observe-AW-stress-late-full.mp4](../assets/demos/r13-backend-observe-AW-stress-late-full.mp4) · [r13-backend-observe-AX-pair-1-full.mp4](../assets/demos/r13-backend-observe-AX-pair-1-full.mp4) · [r13-backend-observe-AX-pair-2-full.mp4](../assets/demos/r13-backend-observe-AX-pair-2-full.mp4) · [r13-backend-observe-AX-stress-early-full.mp4](../assets/demos/r13-backend-observe-AX-stress-early-full.mp4)
+
+[Machine-readable verdict](../benchmark/results/r13-backend-observe-816064-verdict.json)
