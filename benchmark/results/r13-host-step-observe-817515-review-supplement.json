@@ -1,0 +1,4043 @@
+{
+  "job": "817515",
+  "recorded_utc": "2026-11-10T05:21:54.375182+00:00",
+  "ordinary": {
+    "AX": {
+      "ordinary_openings": [
+        {
+          "opening": {
+            "raw_LF": 403,
+            "occurrence": 1,
+            "byte_offset": 90859,
+            "session": 1,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016787577884022
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 1183,
+              "occurrence": 1,
+              "byte_offset": 257253,
+              "session": 1,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016793562404493,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 1584,
+              "occurrence": 1,
+              "byte_offset": 347812,
+              "session": 1,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016796422128799,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 1598,
+              "occurrence": 1,
+              "byte_offset": 350547,
+              "session": 1,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016796470380110,
+                "turn": "a9c9e3229f20:1",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 35250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 1599,
+              "occurrence": 1,
+              "byte_offset": 350754,
+              "session": 1,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016796470498371,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 1651,
+              "occurrence": 1,
+              "byte_offset": 362204,
+              "session": 1,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016796905483251,
+                "turn": "a9c9e3229f20:1",
+                "samples": 9600,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 1726,
+              "occurrence": 1,
+              "byte_offset": 378907,
+              "session": 1,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016797374636856,
+                "turn": "a9c9e3229f20:1",
+                "forced": false,
+                "offset_ms": 35250.0,
+                "held_ms": 2400.0000000000005,
+                "wait_ms": 904.2616249062121,
+                "handoff_wait_ms": 302.14157002046704,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 2646,
+            "occurrence": 1,
+            "byte_offset": 580037,
+            "session": 2,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016806973571445
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 3295,
+              "occurrence": 1,
+              "byte_offset": 718426,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016811571593922,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 3331,
+              "occurrence": 1,
+              "byte_offset": 726163,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016811752596763,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 3352,
+              "occurrence": 1,
+              "byte_offset": 730359,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016811882273531,
+                "turn": "7f645bd9e48b:1",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 52050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 3353,
+              "occurrence": 1,
+              "byte_offset": 730566,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016811882385319,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 3434,
+              "occurrence": 1,
+              "byte_offset": 747695,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016812505416871,
+                "turn": "7f645bd9e48b:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 3536,
+              "occurrence": 1,
+              "byte_offset": 770042,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016813148763907,
+                "turn": "7f645bd9e48b:1",
+                "forced": false,
+                "offset_ms": 52050.0,
+                "held_ms": 5560.000000000001,
+                "wait_ms": 1266.489443834871,
+                "handoff_wait_ms": 503.0252537690103,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 6471,
+            "occurrence": 1,
+            "byte_offset": 1419606,
+            "session": 2,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016835455056409
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 6937,
+              "occurrence": 1,
+              "byte_offset": 1517437,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016839241837674,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 7122,
+              "occurrence": 1,
+              "byte_offset": 1568906,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016840224260985,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 7134,
+              "occurrence": 1,
+              "byte_offset": 1571023,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016840296253165,
+                "turn": "7f645bd9e48b:2",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 79650.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 7135,
+              "occurrence": 1,
+              "byte_offset": 1571230,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016840296372402,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 7210,
+              "occurrence": 1,
+              "byte_offset": 1587308,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016840867317634,
+                "turn": "7f645bd9e48b:2",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 7319,
+              "occurrence": 1,
+              "byte_offset": 1611252,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016841561238068,
+                "turn": "7f645bd9e48b:2",
+                "forced": false,
+                "offset_ms": 79650.0,
+                "held_ms": 13080.000000000002,
+                "wait_ms": 1264.9837490171194,
+                "handoff_wait_ms": 514.0177053399384,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 8150,
+              "occurrence": 1,
+              "byte_offset": 1788174,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016847335865528,
+                "turn": "7f645bd9e48b:3",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 86450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 8162,
+              "occurrence": 1,
+              "byte_offset": 1790085,
+              "session": 2,
+              "event": {
+                "stage": "spec_prefeed",
+                "mono_ns": 3016847383498121,
+                "bytes": 35220,
+                "cached_bytes": 74880,
+                "minimum_ms": 400.0
+              }
+            },
+            {
+              "raw_LF": 8196,
+              "occurrence": 1,
+              "byte_offset": 1797152,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016847662566417,
+                "turn": "7f645bd9e48b:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 8309,
+              "occurrence": 1,
+              "byte_offset": 1821178,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016848441928725,
+                "turn": "7f645bd9e48b:3",
+                "forced": false,
+                "offset_ms": 86450.0,
+                "held_ms": 4920.0,
+                "wait_ms": 1106.0587707906961,
+                "handoff_wait_ms": 646.1385092698038,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 11126,
+            "occurrence": 1,
+            "byte_offset": 2442804,
+            "session": 2,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016870015086883
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 11682,
+              "occurrence": 1,
+              "byte_offset": 2561624,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016873936391578,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 1,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 11726,
+              "occurrence": 1,
+              "byte_offset": 2573721,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016874124472939,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 1,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 11738,
+              "occurrence": 1,
+              "byte_offset": 2575974,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016874172842087,
+                "turn": "7f645bd9e48b:4",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 113650.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 11739,
+              "occurrence": 1,
+              "byte_offset": 2576182,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016874173018921,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 11817,
+              "occurrence": 1,
+              "byte_offset": 2592842,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016874783622706,
+                "turn": "7f645bd9e48b:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 11938,
+              "occurrence": 1,
+              "byte_offset": 2619508,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016875633508793,
+                "turn": "7f645bd9e48b:4",
+                "forced": false,
+                "offset_ms": 113650.0,
+                "held_ms": 4920.0,
+                "wait_ms": 1460.657597053796,
+                "handoff_wait_ms": 705.1198752596974,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 13153,
+            "occurrence": 1,
+            "byte_offset": 2891472,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016886856208246
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 13720,
+              "occurrence": 1,
+              "byte_offset": 3012405,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016890857134811,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 13723,
+              "occurrence": 1,
+              "byte_offset": 3012898,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016890857702074,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 13737,
+              "occurrence": 1,
+              "byte_offset": 3015452,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016890920350032,
+                "turn": "2beb74543e1d:1",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 131250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 13738,
+              "occurrence": 1,
+              "byte_offset": 3015660,
+              "session": 3,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016890920626151,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 13794,
+              "occurrence": 1,
+              "byte_offset": 3027459,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016891292244008,
+                "turn": "2beb74543e1d:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 13927,
+              "occurrence": 1,
+              "byte_offset": 3056904,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016892231614409,
+                "turn": "2beb74543e1d:1",
+                "forced": false,
+                "offset_ms": 131250.0,
+                "held_ms": 5560.000000000001,
+                "wait_ms": 1311.2674788571894,
+                "handoff_wait_ms": 809.6348340623081,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 16834,
+            "occurrence": 1,
+            "byte_offset": 3701661,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016914212754319
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 17428,
+              "occurrence": 1,
+              "byte_offset": 3828099,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016918390375507,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 17489,
+              "occurrence": 1,
+              "byte_offset": 3843127,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016918720261700,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 17501,
+              "occurrence": 1,
+              "byte_offset": 3845249,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016918775181955,
+                "turn": "2beb74543e1d:2",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 159250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 17502,
+              "occurrence": 1,
+              "byte_offset": 3845457,
+              "session": 3,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016918775385310,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 17571,
+              "occurrence": 1,
+              "byte_offset": 3860236,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016919304308125,
+                "turn": "2beb74543e1d:2",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 17706,
+              "occurrence": 1,
+              "byte_offset": 3889693,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016920177687623,
+                "turn": "2beb74543e1d:2",
+                "forced": false,
+                "offset_ms": 159250.0,
+                "held_ms": 12600.000000000002,
+                "wait_ms": 1402.502364013344,
+                "handoff_wait_ms": 701.9665143452585,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 18668,
+              "occurrence": 1,
+              "byte_offset": 4105307,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016926802223620,
+                "turn": "2beb74543e1d:3",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 166050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 18669,
+              "occurrence": 1,
+              "byte_offset": 4105515,
+              "session": 3,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016926802334729,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 18730,
+              "occurrence": 1,
+              "byte_offset": 4118742,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016927341474637,
+                "turn": "2beb74543e1d:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 18760,
+              "occurrence": 1,
+              "byte_offset": 4125075,
+              "session": 3,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3016927504866501,
+                "elapsed_ms": 702.7263292111456,
+                "offset_ms": 166050.0,
+                "run": "v-20261110-123022-845ac64c"
+              }
+            },
+            {
+              "raw_LF": 18761,
+              "occurrence": 1,
+              "byte_offset": 4125277,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016927504978472,
+                "turn": "2beb74543e1d:3",
+                "forced": false,
+                "offset_ms": 166050.0,
+                "held_ms": 5399.999999999999,
+                "wait_ms": 702.7594018727541,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 21697,
+            "occurrence": 1,
+            "byte_offset": 4777486,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016949576957100
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 22266,
+              "occurrence": 1,
+              "byte_offset": 4899775,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016953577730972,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 3,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 22377,
+              "occurrence": 1,
+              "byte_offset": 4931703,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016954135876918,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 3,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 22390,
+              "occurrence": 1,
+              "byte_offset": 4934262,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016954180809731,
+                "turn": "2beb74543e1d:4",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 194050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 22391,
+              "occurrence": 1,
+              "byte_offset": 4934470,
+              "session": 3,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016954180928259,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 22459,
+              "occurrence": 1,
+              "byte_offset": 4948960,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016954674124829,
+                "turn": "2beb74543e1d:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 22584,
+              "occurrence": 1,
+              "byte_offset": 4976290,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016955487118343,
+                "turn": "2beb74543e1d:4",
+                "forced": false,
+                "offset_ms": 194050.0,
+                "held_ms": 5240.0,
+                "wait_ms": 1306.3086490146816,
+                "handoff_wait_ms": 652.9991189017892,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 23847,
+            "occurrence": 1,
+            "byte_offset": 5259231,
+            "session": 4,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016966871412782
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 24402,
+              "occurrence": 1,
+              "byte_offset": 5377780,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3016970873890908,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 24562,
+              "occurrence": 1,
+              "byte_offset": 5423662,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3016971672835790,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 24576,
+              "occurrence": 1,
+              "byte_offset": 5426413,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3016971732294404,
+                "turn": "1455eb15e1fe:1",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 212850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 24577,
+              "occurrence": 1,
+              "byte_offset": 5426621,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3016971732417992,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 24654,
+              "occurrence": 1,
+              "byte_offset": 5442822,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3016972359294547,
+                "turn": "1455eb15e1fe:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 24756,
+              "occurrence": 1,
+              "byte_offset": 5465465,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3016973035485219,
+                "turn": "1455eb15e1fe:1",
+                "forced": false,
+                "offset_ms": 212850.0,
+                "held_ms": 7320.000000000002,
+                "wait_ms": 1303.1979408115149,
+                "handoff_wait_ms": 499.6871128678322,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 27862,
+            "occurrence": 1,
+            "byte_offset": 6154223,
+            "session": 4,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3016996942362642
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 28498,
+              "occurrence": 1,
+              "byte_offset": 6289996,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017001142280498,
+                "turn": "1455eb15e1fe:2",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 242450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 28500,
+              "occurrence": 1,
+              "byte_offset": 6290364,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017001142734975,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 28503,
+              "occurrence": 1,
+              "byte_offset": 6290857,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017001144138732,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 28523,
+              "occurrence": 1,
+              "byte_offset": 6294698,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017001237131013,
+                "turn": "1455eb15e1fe:3",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 242450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 28524,
+              "occurrence": 1,
+              "byte_offset": 6294906,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017001237238884,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 28581,
+              "occurrence": 1,
+              "byte_offset": 6307009,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017001656147631,
+                "turn": "1455eb15e1fe:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 28793,
+              "occurrence": 1,
+              "byte_offset": 6352984,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017003048490857,
+                "turn": "1455eb15e1fe:3",
+                "forced": false,
+                "offset_ms": 242450.0,
+                "held_ms": 11640.0,
+                "wait_ms": 1811.3549128174782,
+                "handoff_wait_ms": 1260.5488961562514,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 29643,
+              "occurrence": 1,
+              "byte_offset": 6535602,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017009086652706,
+                "turn": "1455eb15e1fe:4",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 248850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 29644,
+              "occurrence": 1,
+              "byte_offset": 6535810,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017009086767245,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 29705,
+              "occurrence": 1,
+              "byte_offset": 6549014,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017009597639565,
+                "turn": "1455eb15e1fe:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 29732,
+              "occurrence": 1,
+              "byte_offset": 6554662,
+              "session": 4,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3017009740374435,
+                "elapsed_ms": 653.8063306361437,
+                "offset_ms": 248850.0,
+                "run": "v-20261110-123022-845ac64c"
+              }
+            },
+            {
+              "raw_LF": 29760,
+              "occurrence": 1,
+              "byte_offset": 6560663,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017009990972407,
+                "turn": "1455eb15e1fe:4",
+                "forced": false,
+                "offset_ms": 248850.0,
+                "held_ms": 6840.000000000001,
+                "wait_ms": 904.3214367702603,
+                "handoff_wait_ms": 250.39600720629096,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 32893,
+            "occurrence": 1,
+            "byte_offset": 7257969,
+            "session": 4,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017033508428956
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 33456,
+              "occurrence": 1,
+              "byte_offset": 7378851,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017037433478667,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 5,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 33460,
+              "occurrence": 1,
+              "byte_offset": 7379537,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017037434200313,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 5,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 33474,
+              "occurrence": 1,
+              "byte_offset": 7382135,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017037487897477,
+                "turn": "1455eb15e1fe:5",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 277650.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 33475,
+              "occurrence": 1,
+              "byte_offset": 7382343,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017037488020425,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 33552,
+              "occurrence": 1,
+              "byte_offset": 7398803,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017038076823558,
+                "turn": "1455eb15e1fe:5",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 33652,
+              "occurrence": 1,
+              "byte_offset": 7421064,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017038805495956,
+                "turn": "1455eb15e1fe:5",
+                "forced": false,
+                "offset_ms": 277650.0,
+                "held_ms": 4760.0,
+                "wait_ms": 1317.5994232296944,
+                "handoff_wait_ms": 595.3957852907479,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 34852,
+            "occurrence": 1,
+            "byte_offset": 7686917,
+            "session": 5,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017049712092326
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 35396,
+              "occurrence": 1,
+              "byte_offset": 7802919,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017053714745852,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 35428,
+              "occurrence": 1,
+              "byte_offset": 7811141,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017053818173088,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 35442,
+              "occurrence": 1,
+              "byte_offset": 7813892,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017053871739803,
+                "turn": "22e99bc3ef5f:1",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 294850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 35443,
+              "occurrence": 1,
+              "byte_offset": 7814100,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017053871878030,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 35517,
+              "occurrence": 1,
+              "byte_offset": 7829806,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017054417611195,
+                "turn": "22e99bc3ef5f:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 35631,
+              "occurrence": 1,
+              "byte_offset": 7855025,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017055287316969,
+                "turn": "22e99bc3ef5f:1",
+                "forced": false,
+                "offset_ms": 294850.0,
+                "held_ms": 6520.000000000001,
+                "wait_ms": 1415.5737622641027,
+                "handoff_wait_ms": 705.8288939297199,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 38699,
+            "occurrence": 1,
+            "byte_offset": 8536243,
+            "session": 5,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017078431876816
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 39671,
+              "occurrence": 1,
+              "byte_offset": 8744437,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017085289520725,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 39696,
+              "occurrence": 1,
+              "byte_offset": 8749638,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017085478132237,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 39719,
+              "occurrence": 1,
+              "byte_offset": 8754291,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017085654897759,
+                "turn": "22e99bc3ef5f:2",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 326050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 39720,
+              "occurrence": 1,
+              "byte_offset": 8754499,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017085655033964,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 39768,
+              "occurrence": 1,
+              "byte_offset": 8764841,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017086067071843,
+                "turn": "22e99bc3ef5f:2",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 39833,
+              "occurrence": 1,
+              "byte_offset": 8778761,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017086467044890,
+                "turn": "22e99bc3ef5f:2",
+                "forced": false,
+                "offset_ms": 326050.0,
+                "held_ms": 11160.000000000002,
+                "wait_ms": 812.1488327160478,
+                "handoff_wait_ms": 256.65502389892936,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 41004,
+              "occurrence": 1,
+              "byte_offset": 9027749,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017094824575885,
+                "turn": "22e99bc3ef5f:3",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 334050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 41005,
+              "occurrence": 1,
+              "byte_offset": 9027957,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017094824696105,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 41073,
+              "occurrence": 1,
+              "byte_offset": 9042840,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017095381636692,
+                "turn": "22e99bc3ef5f:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 41098,
+              "occurrence": 1,
+              "byte_offset": 9047971,
+              "session": 5,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3017095530086282,
+                "elapsed_ms": 705.5824301205575,
+                "offset_ms": 334050.0,
+                "run": "v-20261110-123022-845ac64c"
+              }
+            },
+            {
+              "raw_LF": 41099,
+              "occurrence": 1,
+              "byte_offset": 9048173,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017095530171664,
+                "turn": "22e99bc3ef5f:3",
+                "forced": false,
+                "offset_ms": 334050.0,
+                "held_ms": 4600.0,
+                "wait_ms": 705.6031231768429,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 43919,
+            "occurrence": 1,
+            "byte_offset": 9674529,
+            "session": 5,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017116751783702
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 44480,
+              "occurrence": 1,
+              "byte_offset": 9794342,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017120671852675,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 7,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 44503,
+              "occurrence": 1,
+              "byte_offset": 9799863,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017120714456721,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 7,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 44539,
+              "occurrence": 1,
+              "byte_offset": 9807316,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017121008078645,
+                "turn": "22e99bc3ef5f:4",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 360050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 44540,
+              "occurrence": 1,
+              "byte_offset": 9807524,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017121008192310,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 44597,
+              "occurrence": 1,
+              "byte_offset": 9819870,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017121481143868,
+                "turn": "22e99bc3ef5f:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 44623,
+              "occurrence": 1,
+              "byte_offset": 9826065,
+              "session": 5,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3017121610167107,
+                "elapsed_ms": 602.1496723406017,
+                "offset_ms": 360050.0,
+                "run": "v-20261110-123022-845ac64c"
+              }
+            },
+            {
+              "raw_LF": 44624,
+              "occurrence": 1,
+              "byte_offset": 9826267,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017121610305447,
+                "turn": "22e99bc3ef5f:4",
+                "forced": false,
+                "offset_ms": 360050.0,
+                "held_ms": 6520.000000000001,
+                "wait_ms": 602.2332832217216,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 46058,
+            "occurrence": 1,
+            "byte_offset": 10147659,
+            "session": 6,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017134291501240
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 46624,
+              "occurrence": 1,
+              "byte_offset": 10268501,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017138291915510,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 46627,
+              "occurrence": 1,
+              "byte_offset": 10268994,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017138292745745,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 46637,
+              "occurrence": 1,
+              "byte_offset": 10270716,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017138314422056,
+                "turn": "420d4f560c53:1",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 378850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 46638,
+              "occurrence": 1,
+              "byte_offset": 10270924,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017138314533341,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 46689,
+              "occurrence": 1,
+              "byte_offset": 10281728,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017138752290122,
+                "turn": "420d4f560c53:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 46767,
+              "occurrence": 1,
+              "byte_offset": 10299212,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017139267816201,
+                "turn": "420d4f560c53:1",
+                "forced": false,
+                "offset_ms": 378850.0,
+                "held_ms": 3480.0,
+                "wait_ms": 953.3989648334682,
+                "handoff_wait_ms": 350.09731398895383,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 49442,
+            "occurrence": 1,
+            "byte_offset": 10889436,
+            "session": 6,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017159333269576
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 50404,
+              "occurrence": 1,
+              "byte_offset": 11095929,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017166194181272,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 50489,
+              "occurrence": 1,
+              "byte_offset": 11118145,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017166627486733,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 0,
+                "buffered_pcm_bytes": 38580
+              }
+            },
+            {
+              "raw_LF": 50500,
+              "occurrence": 1,
+              "byte_offset": 11120067,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017166679014034,
+                "turn": "420d4f560c53:2",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 407650.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 50501,
+              "occurrence": 1,
+              "byte_offset": 11120275,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017166679126049,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 38580
+              }
+            },
+            {
+              "raw_LF": 50571,
+              "occurrence": 1,
+              "byte_offset": 11135469,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017167220162399,
+                "turn": "420d4f560c53:2",
+                "samples": 7670,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 50700,
+              "occurrence": 1,
+              "byte_offset": 11163870,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017168079722426,
+                "turn": "420d4f560c53:2",
+                "forced": false,
+                "offset_ms": 407650.0,
+                "held_ms": 13630.0,
+                "wait_ms": 1400.714528746903,
+                "handoff_wait_ms": 698.7252668477595,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 52051,
+              "occurrence": 1,
+              "byte_offset": 11452375,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017177546858633,
+                "turn": "420d4f560c53:3",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 416850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 52052,
+              "occurrence": 1,
+              "byte_offset": 11452583,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017177546974814,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 52113,
+              "occurrence": 1,
+              "byte_offset": 11465747,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017178068220992,
+                "turn": "420d4f560c53:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 52137,
+              "occurrence": 1,
+              "byte_offset": 11470687,
+              "session": 6,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3017178197353830,
+                "elapsed_ms": 650.5613420158625,
+                "offset_ms": 416850.0,
+                "run": "v-20261110-123022-845ac64c"
+              }
+            },
+            {
+              "raw_LF": 52138,
+              "occurrence": 1,
+              "byte_offset": 11470889,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017178197467299,
+                "turn": "420d4f560c53:3",
+                "forced": false,
+                "offset_ms": 416850.0,
+                "held_ms": 4760.0,
+                "wait_ms": 650.6129270419478,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 54980,
+            "occurrence": 1,
+            "byte_offset": 12104256,
+            "session": 6,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3017199647081834
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 55545,
+              "occurrence": 1,
+              "byte_offset": 12225576,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3017203567732173,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 10,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 55548,
+              "occurrence": 1,
+              "byte_offset": 12226070,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3017203568597745,
+                "run": "v-20261110-123022-845ac64c",
+                "generation": 10,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 55568,
+              "occurrence": 1,
+              "byte_offset": 12230024,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3017203727388330,
+                "turn": "420d4f560c53:4",
+                "run": "v-20261110-123022-845ac64c",
+                "offset_ms": 442850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 55569,
+              "occurrence": 1,
+              "byte_offset": 12230232,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3017203727513272,
+                "run": "v-20261110-123022-845ac64c",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 55640,
+              "occurrence": 1,
+              "byte_offset": 12247465,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3017204310686510,
+                "turn": "420d4f560c53:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 55668,
+              "occurrence": 1,
+              "byte_offset": 12253956,
+              "session": 6,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3017204479290989,
+                "elapsed_ms": 751.9725980237126,
+                "offset_ms": 442850.0,
+                "run": "v-20261110-123022-845ac64c"
+              }
+            },
+            {
+              "raw_LF": 55669,
+              "occurrence": 1,
+              "byte_offset": 12254158,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3017204479393603,
+                "turn": "420d4f560c53:4",
+                "forced": false,
+                "offset_ms": 442850.0,
+                "held_ms": 3480.0,
+                "wait_ms": 752.012213692069,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        }
+      ],
+      "missing_wait": []
+    },
+    "AY": {
+      "ordinary_openings": [
+        {
+          "opening": {
+            "raw_LF": 358,
+            "occurrence": 1,
+            "byte_offset": 81788,
+            "session": 1,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018043626991636
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 822,
+              "occurrence": 1,
+              "byte_offset": 178827,
+              "session": 1,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018046747109258,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 825,
+              "occurrence": 1,
+              "byte_offset": 179319,
+              "session": 1,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018046747923879,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 835,
+              "occurrence": 1,
+              "byte_offset": 181063,
+              "session": 1,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018046802808457,
+                "turn": "8ecc5ce08f97:1",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 23250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 836,
+              "occurrence": 1,
+              "byte_offset": 181270,
+              "session": 1,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018046802936105,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 908,
+              "occurrence": 1,
+              "byte_offset": 196719,
+              "session": 1,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018047416459889,
+                "turn": "8ecc5ce08f97:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 938,
+              "occurrence": 1,
+              "byte_offset": 203734,
+              "session": 1,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018047560611059,
+                "elapsed_ms": 757.8966128639877,
+                "offset_ms": 23250.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 939,
+              "occurrence": 1,
+              "byte_offset": 203935,
+              "session": 1,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018047560721564,
+                "turn": "8ecc5ce08f97:1",
+                "forced": false,
+                "offset_ms": 23250.0,
+                "held_ms": 2200.0,
+                "wait_ms": 757.9217529855669,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 1916,
+            "occurrence": 1,
+            "byte_offset": 415354,
+            "session": 2,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018058037587094
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 2470,
+              "occurrence": 1,
+              "byte_offset": 532947,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018061961908745,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 2473,
+              "occurrence": 1,
+              "byte_offset": 533440,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018061962495123,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 2482,
+              "occurrence": 1,
+              "byte_offset": 534830,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018062007363145,
+                "turn": "aa2e12b704cb:1",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 36850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 2483,
+              "occurrence": 1,
+              "byte_offset": 535037,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018062007485138,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 2538,
+              "occurrence": 1,
+              "byte_offset": 546397,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018062391920512,
+                "turn": "aa2e12b704cb:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 2626,
+              "occurrence": 1,
+              "byte_offset": 565972,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018062971094588,
+                "turn": "aa2e12b704cb:1",
+                "forced": false,
+                "offset_ms": 36850.0,
+                "held_ms": 6520.000000000001,
+                "wait_ms": 963.7377122417092,
+                "handoff_wait_ms": 453.72323924675584,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 5659,
+            "occurrence": 1,
+            "byte_offset": 1236520,
+            "session": 2,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018085956049899
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 6206,
+              "occurrence": 1,
+              "byte_offset": 1353137,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018089807376991,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 6233,
+              "occurrence": 1,
+              "byte_offset": 1358858,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018089997570545,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 6247,
+              "occurrence": 1,
+              "byte_offset": 1361597,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018090082721347,
+                "turn": "aa2e12b704cb:2",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 64849.99999999999,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 6248,
+              "occurrence": 1,
+              "byte_offset": 1361814,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018090082837132,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 6313,
+              "occurrence": 1,
+              "byte_offset": 1376011,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018090653251188,
+                "turn": "aa2e12b704cb:2",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 6339,
+              "occurrence": 1,
+              "byte_offset": 1381462,
+              "session": 2,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018090787498598,
+                "elapsed_ms": 704.7943179495633,
+                "offset_ms": 64849.99999999999,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 6356,
+              "occurrence": 1,
+              "byte_offset": 1385102,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018090926828338,
+                "turn": "aa2e12b704cb:2",
+                "forced": false,
+                "offset_ms": 64849.99999999999,
+                "held_ms": 12346.250000000002,
+                "wait_ms": 844.1120279021561,
+                "handoff_wait_ms": 138.92594072967768,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 7227,
+              "occurrence": 1,
+              "byte_offset": 1570805,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018096927353663,
+                "turn": "aa2e12b704cb:3",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 70850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 7663,
+              "occurrence": 1,
+              "byte_offset": 1686329,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018099919130441,
+                "turn": "aa2e12b704cb:4",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 73250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 7664,
+              "occurrence": 1,
+              "byte_offset": 1686536,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018099919275963,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 7727,
+              "occurrence": 1,
+              "byte_offset": 1699802,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018100465389053,
+                "turn": "aa2e12b704cb:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 7750,
+              "occurrence": 1,
+              "byte_offset": 1704436,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018100621497135,
+                "turn": "aa2e12b704cb:4",
+                "forced": false,
+                "offset_ms": 73250.0,
+                "held_ms": 4600.0,
+                "wait_ms": 702.3745789192617,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 10554,
+            "occurrence": 1,
+            "byte_offset": 2323072,
+            "session": 2,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018121790573556
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 11133,
+              "occurrence": 1,
+              "byte_offset": 2446175,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018125764438667,
+                "turn": "aa2e12b704cb:5",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 98850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 11136,
+              "occurrence": 1,
+              "byte_offset": 2446836,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018125765110334,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 5,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 11419,
+              "occurrence": 1,
+              "byte_offset": 2529444,
+              "session": 2,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018127216370641,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 5,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 11432,
+              "occurrence": 1,
+              "byte_offset": 2531998,
+              "session": 2,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018127264039428,
+                "turn": "aa2e12b704cb:6",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 100850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 11433,
+              "occurrence": 1,
+              "byte_offset": 2532206,
+              "session": 2,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018127264154739,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 11471,
+              "occurrence": 1,
+              "byte_offset": 2540170,
+              "session": 2,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018127583446347,
+                "turn": "aa2e12b704cb:6",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 11571,
+              "occurrence": 1,
+              "byte_offset": 2562327,
+              "session": 2,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018128219371611,
+                "turn": "aa2e12b704cb:6",
+                "forced": false,
+                "offset_ms": 100850.0,
+                "held_ms": 3959.9999999999995,
+                "wait_ms": 955.3298368118703,
+                "handoff_wait_ms": 502.60628340765834,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 12649,
+            "occurrence": 1,
+            "byte_offset": 2802034,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018138153630803
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 13224,
+              "occurrence": 1,
+              "byte_offset": 2924088,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018142154155780,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 13227,
+              "occurrence": 1,
+              "byte_offset": 2924581,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018142154952822,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 13238,
+              "occurrence": 1,
+              "byte_offset": 2926433,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018142198989069,
+                "turn": "a04f6f258f27:1",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 116850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 13239,
+              "occurrence": 1,
+              "byte_offset": 2926641,
+              "session": 3,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018142199108650,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 13288,
+              "occurrence": 1,
+              "byte_offset": 2937070,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018142590090451,
+                "turn": "a04f6f258f27:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 13370,
+              "occurrence": 1,
+              "byte_offset": 2955434,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018143149509242,
+                "turn": "a04f6f258f27:1",
+                "forced": false,
+                "offset_ms": 116850.0,
+                "held_ms": 3800.0,
+                "wait_ms": 950.5246779881418,
+                "handoff_wait_ms": 400.22256784141064,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 16076,
+            "occurrence": 1,
+            "byte_offset": 3554088,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018163436596648
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 16634,
+              "occurrence": 1,
+              "byte_offset": 3673826,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018167337903516,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 16789,
+              "occurrence": 1,
+              "byte_offset": 3718352,
+              "session": 3,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018168154180906,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 16823,
+              "occurrence": 1,
+              "byte_offset": 3725440,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018168455016557,
+                "turn": "a04f6f258f27:2",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 142850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 16824,
+              "occurrence": 1,
+              "byte_offset": 3725648,
+              "session": 3,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018168455141146,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 16876,
+              "occurrence": 1,
+              "byte_offset": 3736920,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018168882132934,
+                "turn": "a04f6f258f27:2",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 16907,
+              "occurrence": 1,
+              "byte_offset": 3744202,
+              "session": 3,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018169058558566,
+                "elapsed_ms": 603.6445540376008,
+                "offset_ms": 142850.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 16915,
+              "occurrence": 1,
+              "byte_offset": 3745861,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018169108478629,
+                "turn": "a04f6f258f27:2",
+                "forced": false,
+                "offset_ms": 142850.0,
+                "held_ms": 6680.000000000002,
+                "wait_ms": 653.4589231014252,
+                "handoff_wait_ms": 49.71620021387935,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 17727,
+              "occurrence": 1,
+              "byte_offset": 3919615,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018174656403397,
+                "turn": "a04f6f258f27:3",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 148450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 17737,
+              "occurrence": 1,
+              "byte_offset": 3921775,
+              "session": 3,
+              "event": {
+                "stage": "spec_prefeed",
+                "mono_ns": 3018174709051076,
+                "bytes": 35220,
+                "cached_bytes": 74880,
+                "minimum_ms": 400.0
+              }
+            },
+            {
+              "raw_LF": 17796,
+              "occurrence": 1,
+              "byte_offset": 3933862,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018175159951342,
+                "turn": "a04f6f258f27:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 17825,
+              "occurrence": 1,
+              "byte_offset": 3939858,
+              "session": 3,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018175313448143,
+                "elapsed_ms": 657.1594108827412,
+                "offset_ms": 148450.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 17826,
+              "occurrence": 1,
+              "byte_offset": 3940060,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018175313595693,
+                "turn": "a04f6f258f27:3",
+                "forced": false,
+                "offset_ms": 148450.0,
+                "held_ms": 5880.0,
+                "wait_ms": 657.2038820013404,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 20815,
+            "occurrence": 1,
+            "byte_offset": 4605741,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018197827779695
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 21392,
+              "occurrence": 1,
+              "byte_offset": 4729028,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018201813269779,
+                "turn": "a04f6f258f27:4",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 176450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 21405,
+              "occurrence": 1,
+              "byte_offset": 4731109,
+              "session": 3,
+              "event": {
+                "stage": "spec_prefeed",
+                "mono_ns": 3018201861606924,
+                "bytes": 35220,
+                "cached_bytes": 167040,
+                "minimum_ms": 400.0
+              }
+            },
+            {
+              "raw_LF": 21457,
+              "occurrence": 1,
+              "byte_offset": 4742227,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018202207950661,
+                "turn": "a04f6f258f27:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 21624,
+              "occurrence": 1,
+              "byte_offset": 4778623,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018203322650222,
+                "turn": "a04f6f258f27:4",
+                "forced": false,
+                "offset_ms": 176450.0,
+                "held_ms": 3480.0,
+                "wait_ms": 1509.3871988356113,
+                "handoff_wait_ms": 957.2849022224545,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": false
+        },
+        {
+          "opening": {
+            "raw_LF": 22643,
+            "occurrence": 1,
+            "byte_offset": 5006706,
+            "session": 4,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018212818359259
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 23198,
+              "occurrence": 1,
+              "byte_offset": 5124735,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018216819148359,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 23201,
+              "occurrence": 1,
+              "byte_offset": 5125228,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018216819993719,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 23214,
+              "occurrence": 1,
+              "byte_offset": 5127479,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018216874992869,
+                "turn": "81eb36100c07:1",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 192050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 23215,
+              "occurrence": 1,
+              "byte_offset": 5127687,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018216875121046,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 23261,
+              "occurrence": 1,
+              "byte_offset": 5137409,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018217250364710,
+                "turn": "81eb36100c07:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 23356,
+              "occurrence": 1,
+              "byte_offset": 5158371,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018217831875099,
+                "turn": "81eb36100c07:1",
+                "forced": false,
+                "offset_ms": 192050.0,
+                "held_ms": 3800.0,
+                "wait_ms": 956.8892698734999,
+                "handoff_wait_ms": 453.44402687624097,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 26053,
+            "occurrence": 1,
+            "byte_offset": 5755208,
+            "session": 4,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018238101457308
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 26591,
+              "occurrence": 1,
+              "byte_offset": 5870773,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018241943241513,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 26619,
+              "occurrence": 1,
+              "byte_offset": 5876514,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018242055574545,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 26632,
+              "occurrence": 1,
+              "byte_offset": 5878836,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018242132210565,
+                "turn": "81eb36100c07:2",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 217650.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 26633,
+              "occurrence": 1,
+              "byte_offset": 5879044,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018242132363507,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 26697,
+              "occurrence": 1,
+              "byte_offset": 5892716,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018242593055436,
+                "turn": "81eb36100c07:2",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 26819,
+              "occurrence": 1,
+              "byte_offset": 5919556,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018243438485486,
+                "turn": "81eb36100c07:2",
+                "forced": false,
+                "offset_ms": 217650.0,
+                "held_ms": 12120.000000000004,
+                "wait_ms": 1306.2779530882835,
+                "handoff_wait_ms": 703.6291547119617,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 27890,
+              "occurrence": 1,
+              "byte_offset": 6165403,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018250533841826,
+                "turn": "81eb36100c07:3",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 225250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 27891,
+              "occurrence": 1,
+              "byte_offset": 6165611,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018250533967403,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 27934,
+              "occurrence": 1,
+              "byte_offset": 6174767,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018250889115548,
+                "turn": "81eb36100c07:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 28029,
+              "occurrence": 1,
+              "byte_offset": 6195059,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018251485979081,
+                "turn": "81eb36100c07:3",
+                "forced": false,
+                "offset_ms": 225250.0,
+                "held_ms": 5080.0,
+                "wait_ms": 952.1478451788425,
+                "handoff_wait_ms": 451.640079729259,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 30910,
+            "occurrence": 1,
+            "byte_offset": 6835301,
+            "session": 4,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018273217504364
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 31475,
+              "occurrence": 1,
+              "byte_offset": 6956610,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018277146023983,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 9,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 31509,
+              "occurrence": 1,
+              "byte_offset": 6965511,
+              "session": 4,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018277271707703,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 9,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 31553,
+              "occurrence": 1,
+              "byte_offset": 6974769,
+              "session": 4,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018277675555792,
+                "turn": "81eb36100c07:4",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 252050.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 31554,
+              "occurrence": 1,
+              "byte_offset": 6974977,
+              "session": 4,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018277675705674,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 31611,
+              "occurrence": 1,
+              "byte_offset": 6987230,
+              "session": 4,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018278164632666,
+                "turn": "81eb36100c07:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 31643,
+              "occurrence": 1,
+              "byte_offset": 6994805,
+              "session": 4,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018278327920342,
+                "elapsed_ms": 652.4954373016953,
+                "offset_ms": 252050.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 31644,
+              "occurrence": 1,
+              "byte_offset": 6995007,
+              "session": 4,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018278328074389,
+                "turn": "81eb36100c07:4",
+                "forced": false,
+                "offset_ms": 252050.0,
+                "held_ms": 3800.0,
+                "wait_ms": 652.5156376883388,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 32724,
+            "occurrence": 1,
+            "byte_offset": 7234539,
+            "session": 5,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018288233987941
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 33279,
+              "occurrence": 1,
+              "byte_offset": 7353265,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018292155304620,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 33293,
+              "occurrence": 1,
+              "byte_offset": 7356198,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018292176735948,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 33305,
+              "occurrence": 1,
+              "byte_offset": 7358256,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018292233155080,
+                "turn": "3532da7fe629:1",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 268450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 33306,
+              "occurrence": 1,
+              "byte_offset": 7358464,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018292233312252,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 33377,
+              "occurrence": 1,
+              "byte_offset": 7373466,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018292747546520,
+                "turn": "3532da7fe629:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 33507,
+              "occurrence": 1,
+              "byte_offset": 7401995,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018293562356755,
+                "turn": "3532da7fe629:1",
+                "forced": false,
+                "offset_ms": 268450.0,
+                "held_ms": 7000.000000000001,
+                "wait_ms": 1329.2062226682901,
+                "handoff_wait_ms": 654.4109312817454,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 36584,
+            "occurrence": 1,
+            "byte_offset": 8086489,
+            "session": 5,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018316874039578
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 37552,
+              "occurrence": 1,
+              "byte_offset": 8293843,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018323835283116,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 37689,
+              "occurrence": 1,
+              "byte_offset": 8332640,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018324577189528,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 37701,
+              "occurrence": 1,
+              "byte_offset": 8334762,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018324636360432,
+                "turn": "3532da7fe629:2",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 300850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 37702,
+              "occurrence": 1,
+              "byte_offset": 8334970,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018324636486953,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 37768,
+              "occurrence": 1,
+              "byte_offset": 8349096,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018325122876736,
+                "turn": "3532da7fe629:2",
+                "samples": 9600,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 37893,
+              "occurrence": 1,
+              "byte_offset": 8376555,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018325992610050,
+                "turn": "3532da7fe629:2",
+                "forced": false,
+                "offset_ms": 300850.0,
+                "held_ms": 10880.000000000002,
+                "wait_ms": 1356.231546960771,
+                "handoff_wait_ms": 702.7889951132238,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 39183,
+              "occurrence": 1,
+              "byte_offset": 8663432,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018334898481108,
+                "turn": "3532da7fe629:3",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 309650.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 39184,
+              "occurrence": 1,
+              "byte_offset": 8663640,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018334898602741,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 39249,
+              "occurrence": 1,
+              "byte_offset": 8677775,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018335459419739,
+                "turn": "3532da7fe629:3",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 39275,
+              "occurrence": 1,
+              "byte_offset": 8683213,
+              "session": 5,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018335599661630,
+                "elapsed_ms": 701.2866479344666,
+                "offset_ms": 309650.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 39276,
+              "occurrence": 1,
+              "byte_offset": 8683415,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018335599848991,
+                "turn": "3532da7fe629:3",
+                "forced": false,
+                "offset_ms": 309650.0,
+                "held_ms": 5080.0,
+                "wait_ms": 701.3862989842892,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 42185,
+            "occurrence": 1,
+            "byte_offset": 9329618,
+            "session": 5,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018357357945163
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 42733,
+              "occurrence": 1,
+              "byte_offset": 9446688,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018361278999257,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 12,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 42913,
+              "occurrence": 1,
+              "byte_offset": 9499468,
+              "session": 5,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018362177313675,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 12,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 42948,
+              "occurrence": 1,
+              "byte_offset": 9506770,
+              "session": 5,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018362473777258,
+                "turn": "3532da7fe629:4",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 337250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 42949,
+              "occurrence": 1,
+              "byte_offset": 9506978,
+              "session": 5,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018362473900996,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 43010,
+              "occurrence": 1,
+              "byte_offset": 9520245,
+              "session": 5,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018362997364972,
+                "turn": "3532da7fe629:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 43036,
+              "occurrence": 1,
+              "byte_offset": 9526457,
+              "session": 5,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018363124395289,
+                "elapsed_ms": 650.6934692151845,
+                "offset_ms": 337250.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 43045,
+              "occurrence": 1,
+              "byte_offset": 9528318,
+              "session": 5,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018363175130802,
+                "turn": "3532da7fe629:4",
+                "forced": false,
+                "offset_ms": 337250.0,
+                "held_ms": 6040.000000000001,
+                "wait_ms": 701.35981682688,
+                "handoff_wait_ms": 50.53713032975793,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 44412,
+            "occurrence": 1,
+            "byte_offset": 9835068,
+            "session": 6,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018375181035892
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 44963,
+              "occurrence": 1,
+              "byte_offset": 9952789,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018379102147161,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 44966,
+              "occurrence": 1,
+              "byte_offset": 9953281,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018379102772655,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 44977,
+              "occurrence": 1,
+              "byte_offset": 9955152,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018379152530618,
+                "turn": "7ba27c97cfc8:1",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 355250.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 44978,
+              "occurrence": 1,
+              "byte_offset": 9955360,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018379152676993,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 35220
+              }
+            },
+            {
+              "raw_LF": 45026,
+              "occurrence": 1,
+              "byte_offset": 9965453,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018379544082329,
+                "turn": "7ba27c97cfc8:1",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 45111,
+              "occurrence": 1,
+              "byte_offset": 9984562,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018380105875297,
+                "turn": "7ba27c97cfc8:1",
+                "forced": false,
+                "offset_ms": 355250.0,
+                "held_ms": 5880.000000000001,
+                "wait_ms": 953.352530952543,
+                "handoff_wait_ms": 401.8400269560516,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 48105,
+            "occurrence": 1,
+            "byte_offset": 10649195,
+            "session": 6,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018402619259779
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 49057,
+              "occurrence": 1,
+              "byte_offset": 10853270,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018409497137515,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 49211,
+              "occurrence": 1,
+              "byte_offset": 10895436,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018410298529632,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 0,
+                "buffered_pcm_bytes": 39540
+              }
+            },
+            {
+              "raw_LF": 49223,
+              "occurrence": 1,
+              "byte_offset": 10897558,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018410356344386,
+                "turn": "7ba27c97cfc8:2",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 386850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 49224,
+              "occurrence": 1,
+              "byte_offset": 10897766,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018410356994340,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 39540
+              }
+            },
+            {
+              "raw_LF": 49289,
+              "occurrence": 1,
+              "byte_offset": 10911801,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018410853525158,
+                "turn": "7ba27c97cfc8:2",
+                "samples": 8150,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 49415,
+              "occurrence": 1,
+              "byte_offset": 10939666,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018411726519176,
+                "turn": "7ba27c97cfc8:2",
+                "forced": false,
+                "offset_ms": 386850.0,
+                "held_ms": 14930.000000000002,
+                "wait_ms": 1370.1835507526994,
+                "handoff_wait_ms": 704.4470659457147,
+                "lead_ms": 250.0
+              }
+            },
+            {
+              "raw_LF": 50793,
+              "occurrence": 1,
+              "byte_offset": 11238047,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018421331386826,
+                "turn": "7ba27c97cfc8:3",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 396850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 50794,
+              "occurrence": 1,
+              "byte_offset": 11238255,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018421332231977,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 50834,
+              "occurrence": 1,
+              "byte_offset": 11246721,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018421661070543,
+                "turn": "7ba27c97cfc8:3",
+                "samples": 9600,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 50940,
+              "occurrence": 1,
+              "byte_offset": 11269537,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018422352998618,
+                "turn": "7ba27c97cfc8:3",
+                "forced": false,
+                "offset_ms": 396850.0,
+                "held_ms": 4160.0,
+                "wait_ms": 1021.6186940670013,
+                "handoff_wait_ms": 513.4377158246934,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        },
+        {
+          "opening": {
+            "raw_LF": 53446,
+            "occurrence": 1,
+            "byte_offset": 11823404,
+            "session": 6,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018443105023615
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 54194,
+              "occurrence": 1,
+              "byte_offset": 11985384,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_wait",
+                "mono_ns": 3018448829038275,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 14,
+                "min_pcm_bytes": 19200
+              }
+            },
+            {
+              "raw_LF": 54837,
+              "occurrence": 1,
+              "byte_offset": 12148608,
+              "session": 6,
+              "event": {
+                "stage": "fyp_ordinary_pcm_admit",
+                "mono_ns": 3018453022327868,
+                "run": "v-20261110-125137-4ec45cd8",
+                "generation": 14,
+                "buffered_pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 54868,
+              "occurrence": 1,
+              "byte_offset": 12155024,
+              "session": 6,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018453305517973,
+                "turn": "7ba27c97cfc8:4",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 424850.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 54869,
+              "occurrence": 1,
+              "byte_offset": 12155232,
+              "session": 6,
+              "event": {
+                "stage": "handoff_begin_turn",
+                "mono_ns": 3018453305632131,
+                "run": "v-20261110-125137-4ec45cd8",
+                "pcm_bytes": 21580
+              }
+            },
+            {
+              "raw_LF": 54984,
+              "occurrence": 1,
+              "byte_offset": 12181952,
+              "session": 6,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018454366613313,
+                "turn": "7ba27c97cfc8:4",
+                "samples": 9600,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 55005,
+              "occurrence": 1,
+              "byte_offset": 12186861,
+              "session": 6,
+              "event": {
+                "stage": "opening_picture_ready",
+                "mono_ns": 3018454507927299,
+                "elapsed_ms": 1202.4826724082232,
+                "offset_ms": 424850.0,
+                "run": "v-20261110-125137-4ec45cd8"
+              }
+            },
+            {
+              "raw_LF": 55006,
+              "occurrence": 1,
+              "byte_offset": 12187064,
+              "session": 6,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018454508047252,
+                "turn": "7ba27c97cfc8:4",
+                "forced": false,
+                "offset_ms": 424850.0,
+                "held_ms": 5120.0,
+                "wait_ms": 1202.5361121632159,
+                "handoff_wait_ms": 0,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": true
+        }
+      ],
+      "missing_wait": [
+        {
+          "opening": {
+            "raw_LF": 20815,
+            "occurrence": 1,
+            "byte_offset": 4605741,
+            "session": 3,
+            "event": {
+              "stage": "ordinary_user_opening",
+              "mono_ns": 3018197827779695
+            }
+          },
+          "records": [
+            {
+              "raw_LF": 21392,
+              "occurrence": 1,
+              "byte_offset": 4729028,
+              "session": 3,
+              "event": {
+                "stage": "playback_open",
+                "mono_ns": 3018201813269779,
+                "turn": "a04f6f258f27:4",
+                "run": "v-20261110-125137-4ec45cd8",
+                "offset_ms": 176450.0,
+                "lookahead_ms": 300.0
+              }
+            },
+            {
+              "raw_LF": 21405,
+              "occurrence": 1,
+              "byte_offset": 4731109,
+              "session": 3,
+              "event": {
+                "stage": "spec_prefeed",
+                "mono_ns": 3018201861606924,
+                "bytes": 35220,
+                "cached_bytes": 167040,
+                "minimum_ms": 400.0
+              }
+            },
+            {
+              "raw_LF": 21457,
+              "occurrence": 1,
+              "byte_offset": 4742227,
+              "session": 3,
+              "event": {
+                "stage": "pcm_first_received",
+                "mono_ns": 3018202207950661,
+                "turn": "a04f6f258f27:4",
+                "samples": 5990,
+                "sample_rate": 24000
+              }
+            },
+            {
+              "raw_LF": 21624,
+              "occurrence": 1,
+              "byte_offset": 4778623,
+              "session": 3,
+              "event": {
+                "stage": "pcm_release",
+                "mono_ns": 3018203322650222,
+                "turn": "a04f6f258f27:4",
+                "forced": false,
+                "offset_ms": 176450.0,
+                "held_ms": 3480.0,
+                "wait_ms": 1509.3871988356113,
+                "handoff_wait_ms": 957.2849022224545,
+                "lead_ms": 250.0
+              }
+            }
+          ],
+          "has_wait": false
+        }
+      ]
+    }
+  },
+  "fourth_ordinary": {
+    "AX": {
+      "pair-1": {
+        "start_ms": 64480.09999990463,
+        "events_after_input": []
+      },
+      "pair-2": {
+        "start_ms": 64211.90000009537,
+        "events_after_input": []
+      },
+      "pair-3": {
+        "start_ms": 68155.19999980927,
+        "events_after_input": []
+      },
+      "stress-early": {
+        "start_ms": 68619.2999997139,
+        "events_after_input": []
+      },
+      "stress-late": {
+        "start_ms": 66896.40000009537,
+        "events_after_input": [
+          {
+            "start_ms": 72290.5,
+            "end_ms": 72640.5,
+            "display_gap_ms": 350,
+            "callback_gap_ms": 349.9,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              8856,
+              8857
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 335.643,
+            "crossed_boundaries": []
+          }
+        ]
+      }
+    },
+    "AY": {
+      "pair-1": {
+        "start_ms": 67119.09999990463,
+        "events_after_input": []
+      },
+      "pair-2": {
+        "start_ms": 61184.0,
+        "events_after_input": []
+      },
+      "pair-3": {
+        "start_ms": 61838.90000009537,
+        "events_after_input": []
+      },
+      "stress-early": {
+        "start_ms": 70720.90000009537,
+        "events_after_input": []
+      },
+      "stress-late": {
+        "start_ms": 69488.7999997139,
+        "events_after_input": [
+          {
+            "start_ms": 81616.7,
+            "end_ms": 82116.7,
+            "display_gap_ms": 500.0,
+            "callback_gap_ms": 500.0,
+            "source_advance_ms": 50.0,
+            "source_indices": [
+              8496,
+              8497
+            ],
+            "identities_known": [
+              true,
+              true
+            ],
+            "same_run": true,
+            "generation_changed": true,
+            "presented_frames_advance": 1,
+            "server_emit_gap_ms": 509.412,
+            "crossed_boundaries": []
+          }
+        ]
+      }
+    }
+  },
+  "scope": "Current raw byte-LF occurrences and sessions, no inherited events. Missing deferred marker is not automatically success; speculative/preopen path requires exact source and original log evidence."
+}

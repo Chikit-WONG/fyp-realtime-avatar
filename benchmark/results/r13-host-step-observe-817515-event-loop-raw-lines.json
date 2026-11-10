@@ -1,0 +1,166 @@
+{
+  "AX": {
+    "raw_sha256": "1bd08545e54558f919464b0e9600cf27d24b44c1bd478913adcc76e1ba46ecc8",
+    "lag_lines": [
+      {
+        "raw_LF": 75,
+        "text": "2026-11-10 12:33:02,179 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3016783938398710,\"age_ms\":151,\"stack\":[\"asyncexitstack.py:18:__call__\",\"routing.py:670:__call__\",\"routing.py:2734:app\",\"routing.py:354:handle\",\"routing.py:184:app\",\"_exception_handler.py:42:wrapped_app\",\"routing.py:181:app\",\"routing.py:796:app\",\"app.py:332:websocket_endpoint\",\"app.py:612:serve_websocket\",\"rtcpeerconnection.py:295:__init__\",\"rtcdtlstransport.py:190:generateCertificate\",\"__init__.py:11:default_backend\",\"__init__.py:7:<module>\",\"backend.py:19:<module>\",\"__init__.py:11:<module>\",\"base.py:12:<module>\",\"modes.py:9:<module>\"]}"
+      },
+      {
+        "raw_LF": 79,
+        "text": "2026-11-10 12:33:02,738 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3016784497039478,\"lag_ms\":814}"
+      },
+      {
+        "raw_LF": 165,
+        "text": "2026-11-10 12:33:03,898 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3016785657069597,\"lag_ms\":205}"
+      },
+      {
+        "raw_LF": 188,
+        "text": "2026-11-10 12:33:04,093 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3016785852249849,\"lag_ms\":145}"
+      },
+      {
+        "raw_LF": 192,
+        "text": "2026-11-10 12:33:04,096 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3016785855029939,\"age_ms\":250,\"stack\":[\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"live.py:1386:_consume_events\",\"playback_rewind.py:150:events\",\"idle_pacing.py:147:observe_worker\",\"listen_budget.py:124:observe\",\"av_trace.py:30:event\",\"__init__.py:1477:info\",\"__init__.py:1624:_log\",\"__init__.py:1634:handle\",\"__init__.py:1696:callHandlers\",\"__init__.py:968:handle\",\"__init__.py:1103:emit\"]}"
+      },
+      {
+        "raw_LF": 248,
+        "text": "2026-11-10 12:33:04,623 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3016786381813043,\"age_ms\":177,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\"]}"
+      },
+      {
+        "raw_LF": 261,
+        "text": "2026-11-10 12:33:04,669 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3016786428463187,\"lag_ms\":175}"
+      },
+      {
+        "raw_LF": 538,
+        "text": "2026-11-10 12:33:07,343 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3016789101868087,\"age_ms\":562,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\"]}"
+      },
+      {
+        "raw_LF": 572,
+        "text": "2026-11-10 12:33:07,354 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3016789113298216,\"lag_ms\":526}"
+      },
+      {
+        "raw_LF": 2384,
+        "text": "2026-11-10 12:33:23,157 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3016804916094173,\"lag_ms\":1046}"
+      },
+      {
+        "raw_LF": 2431,
+        "text": "2026-11-10 12:33:23,181 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3016804940345504,\"age_ms\":1088,\"stack\":[\"applications.py:1163:__call__\",\"applications.py:96:__call__\",\"errors.py:151:__call__\",\"exceptions.py:63:__call__\",\"_exception_handler.py:42:wrapped_app\",\"asyncexitstack.py:18:__call__\",\"routing.py:670:__call__\",\"routing.py:2734:app\",\"routing.py:354:handle\",\"routing.py:184:app\",\"_exception_handler.py:42:wrapped_app\",\"routing.py:181:app\",\"routing.py:796:app\",\"app.py:332:websocket_endpoint\",\"app.py:799:serve_websocket\",\"rtcpeerconnection.py:893:setRemoteDescription\",\"sdp.py:513:parse\",\"_weakrefset.py:39:_remove\"]}"
+      }
+    ],
+    "scope": "Instantaneous stack samples and loop lag are retained observations, not a unique causal explanation of multi-second holds."
+  },
+  "AY": {
+    "raw_sha256": "e34b4217593459f79c6eaa03db87720ac3af3cbd8caa50df8d4802ef7d2c201a",
+    "lag_lines": [
+      {
+        "raw_LF": 74,
+        "text": "2026-11-10 12:53:59,376 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018041135388619,\"age_ms\":151,\"stack\":[\"asyncexitstack.py:18:__call__\",\"routing.py:670:__call__\",\"routing.py:2734:app\",\"routing.py:354:handle\",\"routing.py:184:app\",\"_exception_handler.py:42:wrapped_app\",\"routing.py:181:app\",\"routing.py:796:app\",\"app.py:332:websocket_endpoint\",\"app.py:612:serve_websocket\",\"rtcpeerconnection.py:295:__init__\",\"rtcdtlstransport.py:190:generateCertificate\",\"__init__.py:11:default_backend\",\"__init__.py:7:<module>\",\"backend.py:19:<module>\",\"__init__.py:11:<module>\",\"base.py:12:<module>\",\"modes.py:9:<module>\"]}"
+      },
+      {
+        "raw_LF": 78,
+        "text": "2026-11-10 12:53:59,656 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018041415323827,\"lag_ms\":540}"
+      },
+      {
+        "raw_LF": 1552,
+        "text": "2026-11-10 12:54:12,305 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018054064558135,\"lag_ms\":215}"
+      },
+      {
+        "raw_LF": 1561,
+        "text": "2026-11-10 12:54:12,343 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018054101777754,\"age_ms\":261,\"stack\":[\"_exception_handler.py:42:wrapped_app\",\"routing.py:181:app\",\"routing.py:796:app\",\"app.py:332:websocket_endpoint\",\"app.py:799:serve_websocket\",\"rtcpeerconnection.py:920:setRemoteDescription\",\"rtcpeerconnection.py:101:find_common_codecs\",\"copy.py:172:deepcopy\",\"copy.py:271:_reconstruct\",\"copy.py:146:deepcopy\",\"copy.py:231:_deepcopy_dict\",\"copy.py:146:deepcopy\",\"copy.py:206:_deepcopy_list\",\"copy.py:172:deepcopy\",\"copy.py:271:_reconstruct\",\"copy.py:146:deepcopy\",\"copy.py:229:_deepcopy_dict\",\"_weakrefset.py:39:_remove\"]}"
+      },
+      {
+        "raw_LF": 51879,
+        "text": "2026-11-10 13:00:27,891 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018429650180375,\"lag_ms\":171}"
+      },
+      {
+        "raw_LF": 51885,
+        "text": "2026-11-10 13:00:27,946 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018429705415449,\"age_ms\":208,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"rtcrtpsender.py:401:_run_rtp\",\"playback_feedback.py:33:_packet\",\"rtcdtlstransport.py:713:_send_rtp\",\"__init__.py:236:protect\",\"__init__.py:274:__process\"]}"
+      },
+      {
+        "raw_LF": 52032,
+        "text": "2026-11-10 13:00:30,118 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018431876766892,\"age_ms\":931,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"futures.py:309:_set_result_unless_cancelled\"]}"
+      },
+      {
+        "raw_LF": 52109,
+        "text": "2026-11-10 13:00:30,595 INFO engine.av_trace: avtrace {\"stage\":\"fanout_drop\",\"mono_ns\":3018432354167355,\"rtp_pts\":5279400}"
+      },
+      {
+        "raw_LF": 52110,
+        "text": "2026-11-10 13:00:30,596 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018432354903142,\"lag_ms\":1545}"
+      },
+      {
+        "raw_LF": 52139,
+        "text": "2026-11-10 13:00:30,934 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018432692937683,\"lag_ms\":288}"
+      },
+      {
+        "raw_LF": 52142,
+        "text": "2026-11-10 13:00:30,953 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018432711677204,\"age_ms\":266,\"stack\":[\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\",\"media.py:366:recv\",\"av_trace.py:30:event\",\"__init__.py:1477:info\",\"__init__.py:1624:_log\",\"__init__.py:1634:handle\",\"__init__.py:1696:callHandlers\",\"__init__.py:968:handle\",\"__init__.py:1103:emit\"]}"
+      },
+      {
+        "raw_LF": 52276,
+        "text": "2026-11-10 13:00:32,100 INFO engine.av_trace: avtrace {\"stage\":\"fanout_drop\",\"mono_ns\":3018433858818992,\"rtp_pts\":5407200}"
+      },
+      {
+        "raw_LF": 52289,
+        "text": "2026-11-10 13:00:32,108 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018433867366828,\"lag_ms\":210}"
+      },
+      {
+        "raw_LF": 52290,
+        "text": "2026-11-10 13:00:32,136 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018433894979470,\"age_ms\":176,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"websockets_sansio_impl.py:195:data_received\",\"protocol.py:271:receive_data\",\"server.py:567:parse\",\"protocol.py:601:parse\",\"frames.py:317:parse\",\"permessage_deflate.py:143:decode\"]}"
+      },
+      {
+        "raw_LF": 52383,
+        "text": "2026-11-10 13:00:32,978 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018434736804260,\"age_ms\":232,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\"]}"
+      },
+      {
+        "raw_LF": 52386,
+        "text": "2026-11-10 13:00:32,984 INFO engine.av_trace: avtrace {\"stage\":\"fanout_drop\",\"mono_ns\":3018434742733720,\"rtp_pts\":5488200}"
+      },
+      {
+        "raw_LF": 52387,
+        "text": "2026-11-10 13:00:32,984 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018434743469123,\"lag_ms\":215}"
+      },
+      {
+        "raw_LF": 52540,
+        "text": "2026-11-10 13:00:34,472 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018436230900617,\"age_ms\":225,\"stack\":[\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\",\"media.py:1343:recv\",\"media.py:1255:_tick\",\"media.py:1216:_play_unique_idle\",\"media.py:1138:_draw\",\"media.py:463:_decode\",\"Image.py:986:convert\",\"ImageFile.py:335:load\",\"ImageFile.py:416:load_prepare\"]}"
+      },
+      {
+        "raw_LF": 52543,
+        "text": "2026-11-10 13:00:34,498 INFO engine.av_trace: avtrace {\"stage\":\"fanout_drop\",\"mono_ns\":3018436256990172,\"rtp_pts\":5612400}"
+      },
+      {
+        "raw_LF": 52548,
+        "text": "2026-11-10 13:00:34,515 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018436274512252,\"lag_ms\":362}"
+      },
+      {
+        "raw_LF": 52617,
+        "text": "2026-11-10 13:00:35,033 INFO engine.av_trace: avtrace {\"stage\":\"fanout_drop\",\"mono_ns\":3018436792468577,\"rtp_pts\":5679000}"
+      },
+      {
+        "raw_LF": 52630,
+        "text": "2026-11-10 13:00:35,045 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018436803668948,\"lag_ms\":108}"
+      },
+      {
+        "raw_LF": 52706,
+        "text": "2026-11-10 13:00:35,754 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018437512846292,\"age_ms\":173,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\",\"media.py:371:recv\"]}"
+      },
+      {
+        "raw_LF": 52719,
+        "text": "2026-11-10 13:00:35,772 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018437531556553,\"lag_ms\":174}"
+      },
+      {
+        "raw_LF": 52876,
+        "text": "2026-11-10 13:00:37,168 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018438926945004,\"age_ms\":201,\"stack\":[\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\",\"media.py:1343:recv\",\"media.py:1255:_tick\",\"media.py:1216:_play_unique_idle\",\"media.py:1138:_draw\",\"media.py:463:_decode\",\"Image.py:986:convert\",\"ImageFile.py:390:load\"]}"
+      },
+      {
+        "raw_LF": 52889,
+        "text": "2026-11-10 13:00:37,191 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018438950071539,\"lag_ms\":178}"
+      },
+      {
+        "raw_LF": 52906,
+        "text": "2026-11-10 13:00:37,346 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018439105525138,\"lag_ms\":105}"
+      }
+    ],
+    "scope": "Instantaneous stack samples and loop lag are retained observations, not a unique causal explanation of multi-second holds."
+  }
+}

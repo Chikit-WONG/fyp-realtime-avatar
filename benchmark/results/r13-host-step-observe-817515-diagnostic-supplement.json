@@ -1,0 +1,786 @@
+{
+  "job": "817515",
+  "recorded_utc": "2026-11-10T05:32:10.681221+00:00",
+  "AX_exchange": {
+    "worker": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-001-AX\\private-diagnostics\\liveact.log",
+      "sha256": "7bd281ac3876ceb73748cc48fc10824e3caa4007da9af08925590a70d60647ad",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 5384,
+          "text": "[FypBackendBoundary] {\"version\":1,\"side\":\"client\",\"identity\":{\"trace_id\":\"3193473:590\",\"pid\":3193473,\"run\":\"v-20261110-123022-845ac64c\",\"worker_generation\":3,\"source_generation\":null,\"stage\":575,\"first_frame\":4697,\"last_frame\":4704,\"frames\":8,\"producer_id\":139652792066656},\"observer_pid\":3193473,\"observer_thread\":139652701877952,\"marks\":[{\"name\":\"request_pickle_start\",\"perf_ns\":3016994286286507},{\"name\":\"request_pickle_done\",\"perf_ns\":3016994286437290},{\"name\":\"connect_start\",\"perf_ns\":3016994286469556},{\"name\":\"connect_done\",\"perf_ns\":3016994286493354},{\"name\":\"request_send_done\",\"perf_ns\":3016994286575971},{\"name\":\"first_response_received\",\"perf_ns\":3016995722381491},{\"name\":\"final_response_received\",\"perf_ns\":3016995722386757},{\"name\":\"socket_closed\",\"perf_ns\":3016995722421322}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        },
+        {
+          "raw_LF": 5385,
+          "text": "[FypDecodePhase] {\"trace_id\":\"3193473:590\",\"pid\":3193473,\"run\":\"v-20261110-123022-845ac64c\",\"worker_generation\":3,\"source_generation\":null,\"stage\":575,\"first_frame\":4697,\"last_frame\":4704,\"frames\":8,\"producer_id\":139652792066656,\"archive\":false,\"marks\":[{\"name\":\"submitted_before_original_gate_set\",\"perf\":3016994.285767933,\"thread\":139652318099136},{\"name\":\"task_started\",\"perf\":3016994.28599395,\"thread\":139652701877952},{\"name\":\"latent_host_copy_done\",\"perf\":3016994.286219334,\"thread\":139652701877952},{\"name\":\"exchange_start\",\"perf\":3016994.286223201,\"thread\":139652701877952},{\"name\":\"final_response_received\",\"perf\":3016995.722596405,\"thread\":139652701877952},{\"name\":\"response_and_first_frame_processing_done\",\"perf\":3016995.722714829,\"thread\":139652701877952},{\"name\":\"rgb_dump_done_or_disabled\",\"perf\":3016995.722734113,\"thread\":139652701877952},{\"name\":\"remainder_publish_start\",\"perf\":3016995.722744025,\"thread\":139652701877952},{\"name\":\"remainder_publish_returned\",\"perf\":3016995.722872277,\"thread\":139652701877952},{\"name\":\"hls_write_done_or_disabled\",\"perf\":3016995.722874926,\"thread\":139652701877952},{\"name\":\"archive_write_done_or_disabled\",\"perf\":3016995.72287722,\"thread\":139652701877952},{\"name\":\"task_body_end\",\"perf\":3016995.736420159,\"thread\":139652701877952},{\"name\":\"future_callback_after_original_gate_clear\",\"perf\":3016995.736465174,\"thread\":139652701877952}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        },
+        {
+          "raw_LF": 5386,
+          "text": "[FypBackendBoundary] {\"version\":1,\"side\":\"client\",\"identity\":{\"trace_id\":\"3193473:591\",\"pid\":3193473,\"run\":\"v-20261110-123022-845ac64c\",\"worker_generation\":3,\"source_generation\":null,\"stage\":576,\"first_frame\":4705,\"last_frame\":4712,\"frames\":8,\"producer_id\":139652792066656},\"observer_pid\":3193473,\"observer_thread\":139652701877952,\"marks\":[{\"name\":\"request_pickle_start\",\"perf_ns\":3016995736866868},{\"name\":\"request_pickle_done\",\"perf_ns\":3016995737010947},{\"name\":\"connect_start\",\"perf_ns\":3016995737032489},{\"name\":\"connect_done\",\"perf_ns\":3016995737056748},{\"name\":\"request_send_done\",\"perf_ns\":3016995737135718},{\"name\":\"first_response_received\",\"perf_ns\":3016995825936230},{\"name\":\"final_response_received\",\"perf_ns\":3016995825938553},{\"name\":\"socket_closed\",\"perf_ns\":3016995825968406}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        },
+        {
+          "raw_LF": 5387,
+          "text": "[FypDecodePhase] {\"trace_id\":\"3193473:591\",\"pid\":3193473,\"run\":\"v-20261110-123022-845ac64c\",\"worker_generation\":3,\"source_generation\":null,\"stage\":576,\"first_frame\":4705,\"last_frame\":4712,\"frames\":8,\"producer_id\":139652792066656,\"archive\":false,\"marks\":[{\"name\":\"submitted_before_original_gate_set\",\"perf\":3016994.577719559,\"thread\":139652318099136},{\"name\":\"task_started\",\"perf\":3016995.736602689,\"thread\":139652701877952},{\"name\":\"latent_host_copy_done\",\"perf\":3016995.736815014,\"thread\":139652701877952},{\"name\":\"exchange_start\",\"perf\":3016995.736816636,\"thread\":139652701877952},{\"name\":\"final_response_received\",\"perf\":3016995.826102265,\"thread\":139652701877952},{\"name\":\"response_and_first_frame_processing_done\",\"perf\":3016995.826178572,\"thread\":139652701877952},{\"name\":\"rgb_dump_done_or_disabled\",\"perf\":3016995.826191941,\"thread\":139652701877952},{\"name\":\"remainder_publish_start\",\"perf\":3016995.826200898,\"thread\":139652701877952},{\"name\":\"remainder_publish_returned\",\"perf\":3016995.826289168,\"thread\":139652701877952},{\"name\":\"hls_write_done_or_disabled\",\"perf\":3016995.826291239,\"thread\":139652701877952},{\"name\":\"archive_write_done_or_disabled\",\"perf\":3016995.826292149,\"thread\":139652701877952},{\"name\":\"task_body_end\",\"perf\":3016995.841133232,\"thread\":139652701877952},{\"name\":\"future_callback_after_original_gate_clear\",\"perf\":3016995.841171176,\"thread\":139652701877952}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        },
+        {
+          "raw_LF": 5389,
+          "text": "[FypProducerPhase] {\"index\": 577, \"frames\": 8, \"device\": \"cuda:1\", \"journal_capture_ms\": 16.36737212538719, \"configure_enqueue_ms\": 0.044372864067554474, \"decoder_gate_wait_ms\": 1313.319660257548, \"model_and_existing_sync_ms\": 202.54859467968345, \"total_ms\": 1532.2799999266863, \"pid\": 3193473, \"producer_id\": 139652792066656, \"producer_thread\": 139652086355648, \"gate_start_perf\": 3016994.42805149, \"gate_end_perf\": 3016995.74137115}"
+        }
+      ]
+    },
+    "backend": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-001-AX\\private-diagnostics\\runs\\pipeline-vae.log",
+      "sha256": "e2da6cf1ecfa4188c4b8a2c51ee3f699d25b08ff43b7e55d15f18aabf17b4177",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 624,
+          "text": "[FypBackendBoundary] {\"version\":1,\"side\":\"backend\",\"identity\":{\"trace_id\":\"3193473:590\",\"pid\":3193473,\"run\":\"v-20261110-123022-845ac64c\",\"worker_generation\":3,\"source_generation\":null,\"stage\":575,\"first_frame\":4697,\"last_frame\":4704,\"frames\":8,\"producer_id\":139652792066656},\"observer_pid\":3587491,\"observer_thread\":140304942352192,\"marks\":[{\"name\":\"accepted\",\"perf_ns\":3016994286625813},{\"name\":\"request_received\",\"perf_ns\":3016994286962536},{\"name\":\"latent_transfer_start\",\"perf_ns\":3016994287008981},{\"name\":\"latent_transfer_host_return\",\"perf_ns\":3016994287234304},{\"name\":\"decode_body_start\",\"perf_ns\":3016994287235471},{\"name\":\"decode_original_sync_start\",\"perf_ns\":3016994305221706},{\"name\":\"decode_original_sync_end\",\"perf_ns\":3016994324253728},{\"name\":\"final_finish_start\",\"perf_ns\":3016994324259920},{\"name\":\"final_colour_start\",\"perf_ns\":3016994324394251},{\"name\":\"final_colour_end\",\"perf_ns\":3016995715047196},{\"name\":\"final_colour_sr_original_sync_start\",\"perf_ns\":3016995715120784},{\"name\":\"final_colour_sr_original_sync_end\",\"perf_ns\":3016995715230703},{\"name\":\"final_pixel_pack_host_copy_start\",\"perf_ns\":3016995715234397},{\"name\":\"final_pixel_pack_host_copy_end\",\"perf_ns\":3016995717717137},{\"name\":\"final_pickle_start\",\"perf_ns\":3016995717748234},{\"name\":\"final_pickle_done\",\"perf_ns\":3016995719529009},{\"name\":\"final_send_done\",\"perf_ns\":3016995720327101},{\"name\":\"connection_scope_end\",\"perf_ns\":3016995720359141}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        }
+      ]
+    },
+    "bound_source": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-host-step-observe-20261110-r1\\revisions\\AX\\pipeline_vae_worker.py",
+      "sha256": "08df5ffe57daa2234138be64dedeb28f3df2769a1af896a05f07df43249cb59b",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 75,
+          "text": "            feat_cache=model._feat_map,"
+        },
+        {
+          "raw_LF": 76,
+          "text": "            feat_idx=model._conv_idx,"
+        },
+        {
+          "raw_LF": 77,
+          "text": "        )"
+        },
+        {
+          "raw_LF": 78,
+          "text": "        yield out.clamp_(-1, 1)"
+        },
+        {
+          "raw_LF": 79,
+          "text": ""
+        },
+        {
+          "raw_LF": 80,
+          "text": ""
+        },
+        {
+          "raw_LF": 81,
+          "text": "def _finish_videos(videos, upscaler, bg_lock, sr_blend, _fyp_trace=None, _fyp_part=\"final\"):"
+        },
+        {
+          "raw_LF": 82,
+          "text": "    \"\"\"Colour-lock, super-resolve and pack uint8 RGB. ``videos`` is (1, 3, T, H, W).\"\"\""
+        },
+        {
+          "raw_LF": 83,
+          "text": "    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_finish_start\")"
+        },
+        {
+          "raw_LF": 84,
+          "text": "    sr_ms = 0.0"
+        },
+        {
+          "raw_LF": 85,
+          "text": "    if upscaler is not None or bg_lock is not None:"
+        },
+        {
+          "raw_LF": 86,
+          "text": "        sr_started = time.perf_counter()"
+        },
+        {
+          "raw_LF": 87,
+          "text": "        frames = ((videos.squeeze(0).permute(1, 0, 2, 3) + 1.0) * 0.5).clamp_(0, 1)"
+        },
+        {
+          "raw_LF": 88,
+          "text": "        if bg_lock is not None:"
+        },
+        {
+          "raw_LF": 89,
+          "text": "            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_start\")"
+        },
+        {
+          "raw_LF": 90,
+          "text": "            frames = bg_lock(frames)"
+        },
+        {
+          "raw_LF": 91,
+          "text": "            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_end\")"
+        },
+        {
+          "raw_LF": 92,
+          "text": "        if upscaler is not None:"
+        },
+        {
+          "raw_LF": 93,
+          "text": "            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_sr_start\")"
+        },
+        {
+          "raw_LF": 94,
+          "text": "            sharp = upscaler(frames, signed=False)"
+        },
+        {
+          "raw_LF": 95,
+          "text": "            if sr_blend < 1.0:"
+        },
+        {
+          "raw_LF": 96,
+          "text": "                bilinear = F.interpolate("
+        },
+        {
+          "raw_LF": 97,
+          "text": "                    frames.float().contiguous(),"
+        },
+        {
+          "raw_LF": 98,
+          "text": "                    size=sharp.shape[-2:],"
+        },
+        {
+          "raw_LF": 99,
+          "text": "                    mode='bilinear',"
+        },
+        {
+          "raw_LF": 100,
+          "text": "                    align_corners=False,"
+        },
+        {
+          "raw_LF": 101,
+          "text": "                )"
+        },
+        {
+          "raw_LF": 102,
+          "text": "                frames = ("
+        },
+        {
+          "raw_LF": 103,
+          "text": "                    sr_blend * sharp.float().contiguous()"
+        },
+        {
+          "raw_LF": 104,
+          "text": "                    + (1.0 - sr_blend) * bilinear"
+        },
+        {
+          "raw_LF": 105,
+          "text": "                ).clamp_(0, 1)"
+        },
+        {
+          "raw_LF": 106,
+          "text": "            else:"
+        },
+        {
+          "raw_LF": 107,
+          "text": "                frames = sharp"
+        },
+        {
+          "raw_LF": 108,
+          "text": "        if upscaler is not None:"
+        },
+        {
+          "raw_LF": 109,
+          "text": "            _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_sr_end\")"
+        },
+        {
+          "raw_LF": 110,
+          "text": "        videos = (frames * 2.0 - 1.0).permute(1, 0, 2, 3).unsqueeze(0)"
+        },
+        {
+          "raw_LF": 111,
+          "text": "        _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_sr_original_sync_start\")"
+        },
+        {
+          "raw_LF": 112,
+          "text": "        torch.cuda.synchronize(videos.device)"
+        },
+        {
+          "raw_LF": 113,
+          "text": "        _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_colour_sr_original_sync_end\")"
+        },
+        {
+          "raw_LF": 114,
+          "text": "        sr_ms = (time.perf_counter() - sr_started) * 1000"
+        },
+        {
+          "raw_LF": 115,
+          "text": "    _fyp_boundary.mark(_fyp_trace, _fyp_part+\"_pixel_pack_host_copy_start\")"
+        },
+        {
+          "raw_LF": 116,
+          "text": "    rgb = ("
+        },
+        {
+          "raw_LF": 117,
+          "text": "        ((videos.squeeze(0).permute(1, 2, 3, 0).float() + 1.0) * 127.5)"
+        },
+        {
+          "raw_LF": 118,
+          "text": "        .clamp(0, 255).to(torch.uint8).contiguous().cpu().numpy()"
+        }
+      ]
+    },
+    "identity": {
+      "run": "v-20261110-123022-845ac64c",
+      "worker_generation": 3,
+      "trace": "3193473:590",
+      "stage": 575,
+      "first_frame": 4697,
+      "last_frame": 4704
+    },
+    "exchange_ms": 1436.373203993,
+    "colour_host_ms": 1390.652945,
+    "decode_with_original_sync_ms": 37.018257,
+    "post_final_ms": 13.823754154,
+    "guard_ms": 1450.697240885,
+    "following_queue_ms": 1158.88313,
+    "producer_gate_ms": 1313.31966,
+    "interpretation": "The exact backend colour/bg_lock host interval dominates this exchange. Original operations and synchronization may include queued device/host work; this is not pure colour/DiT/kernel time. Following queue and producer gate overlap and are not added. Same-source AX formal3 4696→4697 browser gap500ms, not a1.436s displayed freeze."
+  },
+  "AY_exchange": {
+    "worker": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-002-AY\\private-diagnostics\\liveact.log",
+      "sha256": "e6cb44f3b3c378836444ca6c039fb2e37893c7c16fa19e85b453dcc6842d32b2",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 9794,
+          "text": "[FypBackendBoundary] {\"version\":1,\"side\":\"client\",\"identity\":{\"trace_id\":\"4000320:1035\",\"pid\":4000320,\"run\":\"v-20261110-125137-4ec45cd8\",\"worker_generation\":14,\"source_generation\":null,\"stage\":989,\"first_frame\":8121,\"last_frame\":8128,\"frames\":8,\"producer_id\":140285993749856},\"observer_pid\":4000320,\"observer_thread\":140285065553600,\"marks\":[{\"name\":\"request_pickle_start\",\"perf_ns\":3018432429931955},{\"name\":\"request_pickle_done\",\"perf_ns\":3018432456536022},{\"name\":\"connect_start\",\"perf_ns\":3018432490316703},{\"name\":\"connect_done\",\"perf_ns\":3018432490495529},{\"name\":\"request_send_done\",\"perf_ns\":3018432490635101},{\"name\":\"first_response_received\",\"perf_ns\":3018433012826124},{\"name\":\"final_response_received\",\"perf_ns\":3018433012829090},{\"name\":\"socket_closed\",\"perf_ns\":3018433012856005}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        },
+        {
+          "raw_LF": 9795,
+          "text": "[FypDecodePhase] {\"trace_id\":\"4000320:1035\",\"pid\":4000320,\"run\":\"v-20261110-125137-4ec45cd8\",\"worker_generation\":14,\"source_generation\":null,\"stage\":989,\"first_frame\":8121,\"last_frame\":8128,\"frames\":8,\"producer_id\":140285993749856,\"archive\":false,\"marks\":[{\"name\":\"submitted_before_original_gate_set\",\"perf\":3018432.400049189,\"thread\":140285308827328},{\"name\":\"task_started\",\"perf\":3018432.400253436,\"thread\":140285065553600},{\"name\":\"latent_host_copy_done\",\"perf\":3018432.429869423,\"thread\":140285065553600},{\"name\":\"exchange_start\",\"perf\":3018432.429874445,\"thread\":140285065553600},{\"name\":\"final_response_received\",\"perf\":3018433.012962635,\"thread\":140285065553600},{\"name\":\"response_and_first_frame_processing_done\",\"perf\":3018433.013047976,\"thread\":140285065553600},{\"name\":\"rgb_dump_done_or_disabled\",\"perf\":3018433.013056044,\"thread\":140285065553600},{\"name\":\"remainder_publish_start\",\"perf\":3018433.013063417,\"thread\":140285065553600},{\"name\":\"remainder_publish_returned\",\"perf\":3018433.01314125,\"thread\":140285065553600},{\"name\":\"hls_write_done_or_disabled\",\"perf\":3018433.013143234,\"thread\":140285065553600},{\"name\":\"archive_write_done_or_disabled\",\"perf\":3018433.013144191,\"thread\":140285065553600},{\"name\":\"task_body_end\",\"perf\":3018433.072848507,\"thread\":140285065553600},{\"name\":\"future_callback_after_original_gate_clear\",\"perf\":3018433.07288534,\"thread\":140285065553600}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        }
+      ]
+    },
+    "backend": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-002-AY\\private-diagnostics\\runs\\pipeline-vae.log",
+      "sha256": "814cbab6a9f893610805fc0acd7cf96162c626a4f84e855a919aa83f3219b4af",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 1069,
+          "text": "[FypBackendBoundary] {\"version\":1,\"side\":\"backend\",\"identity\":{\"trace_id\":\"4000320:1035\",\"pid\":4000320,\"run\":\"v-20261110-125137-4ec45cd8\",\"worker_generation\":14,\"source_generation\":null,\"stage\":989,\"first_frame\":8121,\"last_frame\":8128,\"frames\":8,\"producer_id\":140285993749856},\"observer_pid\":4063514,\"observer_thread\":140358983788352,\"marks\":[{\"name\":\"accepted\",\"perf_ns\":3018432490482290},{\"name\":\"request_received\",\"perf_ns\":3018432490844323},{\"name\":\"latent_transfer_start\",\"perf_ns\":3018432490878207},{\"name\":\"latent_transfer_host_return\",\"perf_ns\":3018432491567493},{\"name\":\"decode_body_start\",\"perf_ns\":3018432491568791},{\"name\":\"decode_original_sync_start\",\"perf_ns\":3018432988121145},{\"name\":\"decode_original_sync_end\",\"perf_ns\":3018433008335612},{\"name\":\"final_finish_start\",\"perf_ns\":3018433008341622},{\"name\":\"final_colour_start\",\"perf_ns\":3018433008619288},{\"name\":\"final_colour_end\",\"perf_ns\":3018433009237125},{\"name\":\"final_colour_sr_original_sync_start\",\"perf_ns\":3018433009273662},{\"name\":\"final_colour_sr_original_sync_end\",\"perf_ns\":3018433009298895},{\"name\":\"final_pixel_pack_host_copy_start\",\"perf_ns\":3018433009300485},{\"name\":\"final_pixel_pack_host_copy_end\",\"perf_ns\":3018433009821679},{\"name\":\"final_pickle_start\",\"perf_ns\":3018433009838815},{\"name\":\"final_pickle_done\",\"perf_ns\":3018433010678296},{\"name\":\"final_send_done\",\"perf_ns\":3018433011513943},{\"name\":\"connection_scope_end\",\"perf_ns\":3018433011537775}],\"dropped_marks\":0,\"outcome\":\"complete\",\"error\":null}"
+        }
+      ]
+    },
+    "identity": {
+      "run": "v-20261110-125137-4ec45cd8",
+      "worker_generation": 14,
+      "trace": "4000320:1035",
+      "stage": 989,
+      "first_frame": 8121,
+      "last_frame": 8128
+    },
+    "exchange_ms": 583.08819,
+    "decode_with_original_sync_ms": 516.766821,
+    "interpretation": "Distinct from the earlier8095→unknown callback gap; missing identities forbid forced linkage."
+  },
+  "AY_late_loop": {
+    "raw": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-002-AY\\private-diagnostics\\engine.log",
+      "sha256": "e34b4217593459f79c6eaa03db87720ac3af3cbd8caa50df8d4802ef7d2c201a",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 52109,
+          "text": "2026-11-10 13:00:30,595 INFO engine.av_trace: avtrace {\"stage\":\"fanout_drop\",\"mono_ns\":3018432354167355,\"rtp_pts\":5279400}"
+        },
+        {
+          "raw_LF": 52110,
+          "text": "2026-11-10 13:00:30,596 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018432354903142,\"lag_ms\":1545}"
+        },
+        {
+          "raw_LF": 52139,
+          "text": "2026-11-10 13:00:30,934 INFO engine.av_trace: avtrace {\"stage\":\"loop_lag\",\"mono_ns\":3018432692937683,\"lag_ms\":288}"
+        },
+        {
+          "raw_LF": 52142,
+          "text": "2026-11-10 13:00:30,953 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018432711677204,\"age_ms\":266,\"stack\":[\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\",\"media.py:366:recv\",\"av_trace.py:30:event\",\"__init__.py:1477:info\",\"__init__.py:1624:_log\",\"__init__.py:1634:handle\",\"__init__.py:1696:callHandlers\",\"__init__.py:968:handle\",\"__init__.py:1103:emit\"]}"
+        },
+        {
+          "raw_LF": 52383,
+          "text": "2026-11-10 13:00:32,978 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018434736804260,\"age_ms\":232,\"stack\":[\"runpy.py:196:_run_module_as_main\",\"runpy.py:86:_run_code\",\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\"]}"
+        },
+        {
+          "raw_LF": 52540,
+          "text": "2026-11-10 13:00:34,472 INFO engine.av_trace: avtrace {\"stage\":\"loop_stack\",\"mono_ns\":3018436230900617,\"age_ms\":225,\"stack\":[\"__main__.py:4:<module>\",\"core.py:1631:__call__\",\"core.py:1552:main\",\"core.py:1415:invoke\",\"core.py:910:invoke\",\"main.py:440:main\",\"main.py:621:run\",\"server.py:77:run\",\"_compat.py:60:asyncio_run\",\"fanout.py:69:pump\",\"media.py:1343:recv\",\"media.py:1255:_tick\",\"media.py:1216:_play_unique_idle\",\"media.py:1138:_draw\",\"media.py:463:_decode\",\"Image.py:986:convert\",\"ImageFile.py:335:load\",\"ImageFile.py:416:load_prepare\"]}"
+        }
+      ]
+    },
+    "callback_gap_ms": 1849.9,
+    "unknown_callbacks": 5,
+    "terminal_no_callback_ms": 1138.7,
+    "rtc_flat_ms": 1000,
+    "interpretation": "1545ms loop_lag and nearby fanout/JPEG/logging stacks are observations, not a unique cause. Raw loop_lag underscore pattern correction and previous empty derived report are retained in raw-loop-search-before-r2."
+  },
+  "AY_speculative_ordinary": {
+    "raw": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-host-step-observe-20261110-r1\\job-817515\\step-002-AY\\private-diagnostics\\engine.log",
+      "sha256": "e34b4217593459f79c6eaa03db87720ac3af3cbd8caa50df8d4802ef7d2c201a",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 20815,
+          "text": "2026-11-10 12:56:36,069 INFO engine.av_trace: avtrace {\"stage\":\"ordinary_user_opening\",\"mono_ns\":3018197827779695}"
+        },
+        {
+          "raw_LF": 21385,
+          "text": "2026-11-10 12:56:40,025 INFO engine.playback_rewind: [6a92d23a] opening rewind skipped: gain=0.800 reserve=21 remaining=20"
+        },
+        {
+          "raw_LF": 21389,
+          "text": "2026-11-10 12:56:40,054 INFO server.avatar.live: [6a92d23a] truncated audio (idle-tail-exact): dropped 0.40s keep 176.45s"
+        },
+        {
+          "raw_LF": 21390,
+          "text": "2026-11-10 12:56:40,054 INFO server.avatar.live: [6a92d23a] speech splice: video=176.050 kept=176.450 ahead=0.400"
+        },
+        {
+          "raw_LF": 21391,
+          "text": "2026-11-10 12:56:40,054 INFO server.session: [6a92d23a] stage0 1-latent elapsed 277.3 ms"
+        },
+        {
+          "raw_LF": 21392,
+          "text": "2026-11-10 12:56:40,054 INFO engine.av_trace: avtrace {\"stage\":\"playback_open\",\"mono_ns\":3018201813269779,\"turn\":\"a04f6f258f27:4\",\"run\":\"v-20261110-125137-4ec45cd8\",\"offset_ms\":176450.0,\"lookahead_ms\":300.0}"
+        },
+        {
+          "raw_LF": 21404,
+          "text": "2026-11-10 12:56:40,102 INFO engine.spec_open: [6a92d23a] spec_open opened: pause=1120ms window=600ms bytes=35220 stage=2 watermark=0.800s"
+        },
+        {
+          "raw_LF": 21405,
+          "text": "2026-11-10 12:56:40,102 INFO engine.av_trace: avtrace {\"stage\":\"spec_prefeed\",\"mono_ns\":3018201861606924,\"bytes\":35220,\"cached_bytes\":167040,\"minimum_ms\":400.0}"
+        },
+        {
+          "raw_LF": 21457,
+          "text": "2026-11-10 12:56:40,449 INFO engine.av_trace: avtrace {\"stage\":\"pcm_first_received\",\"mono_ns\":3018202207950661,\"turn\":\"a04f6f258f27:4\",\"samples\":5990,\"sample_rate\":24000}"
+        },
+        {
+          "raw_LF": 21624,
+          "text": "2026-11-10 12:56:41,564 INFO engine.av_trace: avtrace {\"stage\":\"pcm_release\",\"mono_ns\":3018203322650222,\"turn\":\"a04f6f258f27:4\",\"forced\":false,\"offset_ms\":176450.0,\"held_ms\":3480.0,\"wait_ms\":1509.3871988356113,\"handoff_wait_ms\":957.2849022224545,\"lead_ms\":250.0}"
+        }
+      ]
+    },
+    "source": {
+      "path": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-host-step-observe-20261110-r1\\revisions\\AY\\spec_open.py",
+      "sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+      "line_convention": "Original bytes separated only by LF",
+      "lines": [
+        {
+          "raw_LF": 533,
+          "text": "    async def _maybe_open(self) -> None:"
+        },
+        {
+          "raw_LF": 534,
+          "text": "        # Ordinary listening retains the original speculative opening. After"
+        },
+        {
+          "raw_LF": 535,
+          "text": "        # interruption, overlap mouth generation with the remaining turn floor"
+        },
+        {
+          "raw_LF": 536,
+          "text": "        # only once the old splice is confirmed and genuine idle can cover it."
+        },
+        {
+          "raw_LF": 537,
+          "text": "        if getattr(self.session, \"_semantic_feedback_active\", False):"
+        },
+        {
+          "raw_LF": 538,
+          "text": "            return"
+        },
+        {
+          "raw_LF": 539,
+          "text": "        if (self.session._closed or self.session.metrics.t_commit"
+        },
+        {
+          "raw_LF": 540,
+          "text": "                or not self.live.alive):"
+        },
+        {
+          "raw_LF": 541,
+          "text": "            return"
+        },
+        {
+          "raw_LF": 542,
+          "text": "        turn = self.live.turn"
+        },
+        {
+          "raw_LF": 543,
+          "text": "        if turn is not None and not turn.ended:"
+        },
+        {
+          "raw_LF": 544,
+          "text": "            return"
+        },
+        {
+          "raw_LF": 545,
+          "text": "        spec = getattr(self.session, \"_spec\", None)"
+        },
+        {
+          "raw_LF": 546,
+          "text": "        if not self._usable_spec(spec):"
+        },
+        {
+          "raw_LF": 547,
+          "text": "            return"
+        },
+        {
+          "raw_LF": 548,
+          "text": "        prefix = self._prefix(spec)"
+        },
+        {
+          "raw_LF": 549,
+          "text": "        if not prefix:"
+        },
+        {
+          "raw_LF": 550,
+          "text": "            return"
+        },
+        {
+          "raw_LF": 551,
+          "text": "        if not self._pause_ready():"
+        },
+        {
+          "raw_LF": 552,
+          "text": "            return"
+        },
+        {
+          "raw_LF": 553,
+          "text": "        async with self._lock:"
+        },
+        {
+          "raw_LF": 554,
+          "text": "            if ("
+        },
+        {
+          "raw_LF": 570,
+          "text": "                    on_timing=self.session._on_live_timing,"
+        },
+        {
+          "raw_LF": 571,
+          "text": "                )"
+        },
+        {
+          "raw_LF": 572,
+          "text": "            try:"
+        },
+        {
+          "raw_LF": 573,
+          "text": "                self._opening = True"
+        },
+        {
+          "raw_LF": 574,
+          "text": "                opened = await self.live.begin_turn(queue)"
+        },
+        {
+          "raw_LF": 575,
+          "text": "            except Exception as exc:  # noqa: BLE001"
+        },
+        {
+          "raw_LF": 576,
+          "text": "                _trace(\"open_failed\", error=repr(exc))"
+        },
+        {
+          "raw_LF": 577,
+          "text": "                return"
+        },
+        {
+          "raw_LF": 578,
+          "text": "            finally:"
+        },
+        {
+          "raw_LF": 579,
+          "text": "                self._opening = False"
+        },
+        {
+          "raw_LF": 596,
+          "text": "            prefix = self._prefix(spec) or prefix"
+        },
+        {
+          "raw_LF": 597,
+          "text": "            self._early = (opened, queue)"
+        },
+        {
+          "raw_LF": 598,
+          "text": "            self._opened_spec = spec"
+        },
+        {
+          "raw_LF": 599,
+          "text": "            self._prefed = prefix"
+        },
+        {
+          "raw_LF": 600,
+          "text": "            self._matched = 0"
+        },
+        {
+          "raw_LF": 601,
+          "text": "            current = getattr(self.session, \"turn\", None)"
+        },
+        {
+          "raw_LF": 602,
+          "text": "            stages = self._note_open(current)"
+        },
+        {
+          "raw_LF": 603,
+          "text": "            pause_ms = round(getattr(current, \"silence_ms\", 0) or 0)"
+        },
+        {
+          "raw_LF": 604,
+          "text": "            window_ms = round(self._open_window_ms(current))"
+        },
+        {
+          "raw_LF": 605,
+          "text": "            # Feed *inside* the lock: once `_early` is set the session may"
+        },
+        {
+          "raw_LF": 606,
+          "text": "            # promote at any moment, and a promotion lets `feed_live` start"
+        },
+        {
+          "raw_LF": 607,
+          "text": "            # feeding. Interleaving the pre-feed with those bytes would write"
+        },
+        {
+          "raw_LF": 608,
+          "text": "            # the prefix twice and shift the de-duplication for the rest."
+        },
+        {
+          "raw_LF": 609,
+          "text": "            try:"
+        },
+        {
+          "raw_LF": 610,
+          "text": "                await self.live.feed(prefix)"
+        },
+        {
+          "raw_LF": 611,
+          "text": "            except Exception as exc:  # noqa: BLE001"
+        },
+        {
+          "raw_LF": 612,
+          "text": "                log.warning(\"[%s] spec_open pre-feed failed: %s\", self.session.sid, exc)"
+        },
+        {
+          "raw_LF": 613,
+          "text": "                # A partial/failed write is not a cached prefix. Discard the"
+        },
+        {
+          "raw_LF": 614,
+          "text": "                # speculative turn before normal playback can promote it."
+        },
+        {
+          "raw_LF": 615,
+          "text": "                self._clear_locked()"
+        },
+        {
+          "raw_LF": 616,
+          "text": "                await self.live.interrupt()"
+        },
+        {
+          "raw_LF": 617,
+          "text": "                return"
+        },
+        {
+          "raw_LF": 618,
+          "text": "        log.info(\"[%s] spec_open opened: pause=%dms window=%dms bytes=%d stage=%d watermark=%.3fs\","
+        },
+        {
+          "raw_LF": 619,
+          "text": "                 self.session.sid, pause_ms, window_ms, len(prefix), stages,"
+        },
+        {
+          "raw_LF": 620,
+          "text": "                 float(getattr(self._pacer(), \"watermark\", 0.0) or 0.0))"
+        },
+        {
+          "raw_LF": 621,
+          "text": "        if av_trace.enabled():"
+        },
+        {
+          "raw_LF": 622,
+          "text": "            av_trace.event(\"spec_prefeed\", bytes=len(prefix),"
+        },
+        {
+          "raw_LF": 623,
+          "text": "                           cached_bytes=sum(len(c) - len(c) % 2 for c in spec.pcm_chunks),"
+        },
+        {
+          "raw_LF": 624,
+          "text": "                           minimum_ms=opening_real_min_sec(self.live) * 1000)"
+        },
+        {
+          "raw_LF": 625,
+          "text": "        _trace(\"opened\", bytes=len(prefix),"
+        },
+        {
+          "raw_LF": 651,
+          "text": "    def _fyp_defer_unpromoted(self) -> bool:"
+        },
+        {
+          "raw_LF": 652,
+          "text": "        if self._defer_opening():"
+        },
+        {
+          "raw_LF": 653,
+          "text": "            return True"
+        },
+        {
+          "raw_LF": 654,
+          "text": "        if not _flag(\"DH_ORDINARY_PCM_DEFER\"):"
+        },
+        {
+          "raw_LF": 655,
+          "text": "            return False"
+        },
+        {
+          "raw_LF": 656,
+          "text": "        if self._deferred is None:"
+        },
+        {
+          "raw_LF": 657,
+          "text": "            raise RuntimeError(\"ordinary PCM deferral requires original pacing\")"
+        },
+        {
+          "raw_LF": 658,
+          "text": "        return True"
+        },
+        {
+          "raw_LF": 659,
+          "text": ""
+        },
+        {
+          "raw_LF": 660,
+          "text": "    async def begin_turn(self, play_q: asyncio.Queue):"
+        },
+        {
+          "raw_LF": 661,
+          "text": "        \"\"\"Promote the early turn, or open normally when the hit did not happen.\"\"\""
+        },
+        {
+          "raw_LF": 662,
+          "text": "        async with self._lock:"
+        },
+        {
+          "raw_LF": 663,
+          "text": "            early = self._early"
+        },
+        {
+          "raw_LF": 664,
+          "text": "            if early is None:"
+        },
+        {
+          "raw_LF": 665,
+          "text": "                return await (self._deferred if self._fyp_defer_unpromoted() else self.live).begin_turn(play_q)"
+        },
+        {
+          "raw_LF": 666,
+          "text": "            turn, queue = early"
+        },
+        {
+          "raw_LF": 667,
+          "text": "            hit = bool(getattr(self.session.metrics, \"speculative_hit\", False))"
+        },
+        {
+          "raw_LF": 668,
+          "text": "            if not hit:"
+        },
+        {
+          "raw_LF": 669,
+          "text": "                # Roll back under the lock, otherwise the watcher could open a"
+        },
+        {
+          "raw_LF": 670,
+          "text": "                # fresh early turn for the same stale speculation first and the"
+        },
+        {
+          "raw_LF": 671,
+          "text": "                # interrupt below would kill that one instead."
+        },
+        {
+          "raw_LF": 672,
+          "text": "                self._clear_locked()"
+        },
+        {
+          "raw_LF": 673,
+          "text": "                _trace(\"miss_rollback\", reason=\"speculative_hit=false\")"
+        },
+        {
+          "raw_LF": 674,
+          "text": "                try:"
+        },
+        {
+          "raw_LF": 675,
+          "text": "                    await self.live.interrupt()"
+        },
+        {
+          "raw_LF": 676,
+          "text": "                except Exception as exc:  # noqa: BLE001"
+        },
+        {
+          "raw_LF": 677,
+          "text": "                    log.warning(\"[%s] spec_open miss rollback failed: %s\","
+        },
+        {
+          "raw_LF": 678,
+          "text": "                                self.session.sid, exc)"
+        },
+        {
+          "raw_LF": 679,
+          "text": "                return await (self._deferred if self._fyp_defer_unpromoted() else self.live).begin_turn(play_q)"
+        },
+        {
+          "raw_LF": 680,
+          "text": "            self._early = None"
+        },
+        {
+          "raw_LF": 681,
+          "text": "            if self._pump is None or self._pump.done():"
+        },
+        {
+          "raw_LF": 682,
+          "text": "                self._pump = asyncio.create_task(self._forward(play_q, queue))"
+        },
+        {
+          "raw_LF": 683,
+          "text": "            if self._playback_pending is turn:"
+        },
+        {
+          "raw_LF": 684,
+          "text": "                self._playback_pending = None"
+        },
+        {
+          "raw_LF": 685,
+          "text": "                await self._start_playback(turn)"
+        },
+        {
+          "raw_LF": 686,
+          "text": "        _trace(\"promoted\", prefed=len(self._prefed))"
+        },
+        {
+          "raw_LF": 687,
+          "text": "        return turn"
+        },
+        {
+          "raw_LF": 688,
+          "text": ""
+        },
+        {
+          "raw_LF": 689,
+          "text": "    @staticmethod"
+        },
+        {
+          "raw_LF": 690,
+          "text": "    async def _forward(source: asyncio.Queue, sink: asyncio.Queue) -> None:"
+        }
+      ]
+    },
+    "interpretation": "AY formal2 fourth ordinary directly enters retained speculative live begin/promote.35220 prefed bytes are not GPU content proof and are outside _FypOrdinaryDeferred wait/admit coverage."
+  },
+  "scope": "All references are original byte LF; complete raw logs and derived independent session/generation associations retained. No nested intervals summed, no missing source generation guessed."
+}

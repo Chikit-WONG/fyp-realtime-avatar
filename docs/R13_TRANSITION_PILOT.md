@@ -652,3 +652,8 @@ Next independent observation: [816064 AW/AX backend phases and reserve progress]
 
 
 Next independent observation: [817515 AX/AY main-worker host phases](R13_HOST_STEP_OBSERVE.md). Fresh CPU admission passed; GPU results are pending. 816064 remains unaccepted.
+
+
+## 817515
+
+[817515: new complete interruption demo, unresolved holds and host-step scope failure](R13_HOST_STEP_OBSERVE.md)

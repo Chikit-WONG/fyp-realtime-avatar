@@ -1,5 +1,5 @@
 {
-  "state": "PENDING",
+  "state": "COMPLETED_REVIEWED_NOT_ACCEPTED",
   "job": {
     "job": "817515",
     "reservation": "r-9a4204828678423793b46594f3a0df55",
@@ -8,12 +8,12 @@
   "baseline": "AX",
   "candidate": "AY",
   "CPU_qualified": true,
-  "GPU_diagnostic_results": 0,
+  "GPU_diagnostic_results": 1,
   "accepted": false,
   "main_worker_only": true,
   "producer_observer": false,
   "optimization_implemented": false,
-  "worst_case_cny": "443.756675",
+  "worst_case_cny": "436.492675",
   "previous_result_job": "816064",
   "previous_result_commit": "8739591be1ffa1c4e321a1b1592e656936fb47ad",
   "source_bytes": [
@@ -590,5 +590,25 @@
       "sha256": "9f621dc5bff2c2f34de3e98ff17921d4a1382469920edfc3e5bc5c55092fa98d"
     }
   ],
-  "epoch": 1794274122.6201744
+  "epoch": 1794274122.6201744,
+  "active_gpu_job": null,
+  "active_reservation": null,
+  "review_complete": true,
+  "GPU_effect_proven": false,
+  "settled_cny": "396.892675",
+  "all_reserved_cny": "39.600000",
+  "verdict": "results/r13-host-step-observe-817515-verdict.json",
+  "latest_demo": "assets/demos/r13-host-step-observe-AY-stress-early-full.mp4",
+  "next": {
+    "local_next": "Read exact host_step_launch fallback parser against original scheduler receipt (Nodes=1) without inferring step; prepare independent scope negatives. Read bg_lock/colour source and raw AX1.390653s backend span plus AY event-loop evidence. Decide next bounded observation from measured gaps only, keeping original synchronization/gate/outputs/thresholds.",
+    "DiT_material_bottleneck_proven": false,
+    "PreSTP_gate_satisfied": false,
+    "PreSTP_GPU_captures": 0,
+    "pruning_implemented": false,
+    "pixel_benefit_isolated": false,
+    "new_GPU_job": null,
+    "new_reservation": null,
+    "whole_r13_task_complete": false
+  },
+  "updated_utc": "2026-11-10T05:39:10.414600+00:00"
 }

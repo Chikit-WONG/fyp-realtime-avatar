@@ -652,3 +652,8 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 下一项独立观察：[817515 AX/AY主worker分段诊断](R13_HOST_STEP_OBSERVE.zh-CN.md)。新CPU资格已通过，GPU结果待取得；816064未验收结论保留。
+
+
+## 817515
+
+[817515：新完整打断demo，停顿及host-step身份缺口保留](R13_HOST_STEP_OBSERVE.zh-CN.md)

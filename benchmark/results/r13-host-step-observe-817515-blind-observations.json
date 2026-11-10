@@ -1,0 +1,48 @@
+{
+  "job": "817515",
+  "before_unblinding": true,
+  "reviewer": "Codex visual inspection of actually displayed image cards",
+  "files_viewed": [
+    "masked-pair-1-spoken_interruption.jpg",
+    "masked-pair-1-replacement_reply.jpg",
+    "masked-pair-1-normal_answer_end.jpg",
+    "masked-full-pair-1-P-page01.jpg",
+    "masked-full-pair-1-Q-page01.jpg",
+    "masked-full-pair-2-P-page01.jpg",
+    "masked-full-pair-2-Q-page01.jpg",
+    "masked-full-pair-3-P-page01.jpg",
+    "masked-full-pair-3-Q-page01.jpg",
+    "masked-full-stress-early-P-page01.jpg",
+    "masked-full-stress-early-Q-page01.jpg",
+    "masked-full-stress-late-P-page01.jpg",
+    "masked-full-stress-late-Q-page01.jpg",
+    "masked-full-tail-pair-1.jpg",
+    "masked-full-tail-pair-2.jpg",
+    "masked-full-tail-pair-3.jpg",
+    "masked-full-tail-stress-early.jpg",
+    "masked-full-tail-stress-late.jpg",
+    "masked-quiet-pair-1.jpg",
+    "masked-quiet-pair-2.jpg",
+    "masked-quiet-pair-3.jpg",
+    "masked-quiet-stress-early.jpg",
+    "masked-quiet-stress-late.jpg"
+  ],
+  "images_viewed": 23,
+  "scope": "Static sampled image review only. Full interruption-to-recovery windows sampled at 0.25s; complete 15s tail windows sampled at 0.5s, plus adjacent-change quiet cards and three pair-1 anchor cards. Not full original-speed human audiovisual playback or physical acceptance.",
+  "observations": {
+    "pair-1": "P brings finger to chin around interruption, lowers hand by approximately +1.5s, then waits and resumes mouth movement. Q has no sustained chin pose at interruption; a later brief hand movement is visible around +6.25s. Both show head/mouth changes across the samples.",
+    "pair-2": "P has chin-touch through about +1.25s and hand down by +1.75s. Q has no chin pose in this window and later brings a forearm across the lower image around +5.5s. Exact unseen boundary continuity is unverified.",
+    "pair-3": "P chin-touch changes to hand down by about +1.5s. Q lowers hand around +0.5s; several adjacent samples around +0.75 to +1.25s look repeated and need timing audit.",
+    "stress-early": "Both show ongoing face/hand task movement after interruption anchor. P uses palm/cheek support, not clearly the requested finger-under-chin shape, and lowers by about +2.25s. Q raises finger beside mouth, lowers around +1.75s, then waits before later mouth movement. Neither sampled sequence alone establishes speech cancellation.",
+    "stress-late": "Both P and Q have hand by cheek/chin before interruption, lower it, and later resume mouth movement. Samples from about +0.5 to +1.25s look held/repeated, requiring whole-call timing and raw generation checks. Q visibly has hand down from +1.5s; P from about +1.5s.",
+    "full_15s_tails": "Across all five phases, both anonymous arms show blinking, small head movement and repeated open/closed mouth changes; occasional hand-to-hair/face movement around 2–5s or near 15s. No near-black sample or gross identity collapse was seen. Audio quietness and exact native tail ends require separate measurement; replacement-tail movement is not automatically attributable to natural-tail logic."
+  },
+  "unverified": [
+    "exact native end-1 on each action/tail",
+    "all intermediate video frames",
+    "physical playback AV synchrony",
+    "semantic completion and stopping old spoken answer",
+    "pure DiT bottleneck"
+  ],
+  "acceptance_claim": false
+}

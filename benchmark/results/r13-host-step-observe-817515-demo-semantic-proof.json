@@ -1,0 +1,390 @@
+[
+  {
+    "arm": "AX",
+    "phase": "stress-early",
+    "capture": "20261110043725573.json",
+    "capture_sha256": "52179e07d76c3c05ab7a0ed12152fd2c488f0ce6b2d79cd5d347a7bcaeae52ef",
+    "turns": [
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 6585.199999809265,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 97,
+        "generated_text": "\n就是让机器像人一样去思考和处理问题，不过现在感觉它们好像比人还聪明了。",
+        "llm_start_ms": 6590.39999961853,
+        "llm_end_ms": 6632.199999809265
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 38099.39999961853,
+          "text": "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+        },
+        "log_occurrence_1based": 456,
+        "generated_text": "\n首先分工得明确，别最后全堆到一个人身上。\n其次大家沟通得勤快点，有啥问题及时说，别憋到最后才发现不对劲。\n最后就是进度得盯紧，别等到截止日期前才开始赶工。",
+        "llm_start_ms": 38099.89999961853,
+        "llm_end_ms": 38488.09999990463
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 47137.699999809265,
+          "text": "等一下把手放下来只用一句话推荐一种早餐"
+        },
+        "log_occurrence_1based": 685,
+        "generated_text": "\n要不试试热腾腾的包子配豆浆，吃完胃里特别暖和。",
+        "llm_start_ms": 47138.699999809265,
+        "llm_end_ms": 47175.2999997139
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 73542.59999990463,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 984,
+        "generated_text": "\n就是让机器学着像人一样去思考和办事，不过感觉现在它们学得比人还快。",
+        "llm_start_ms": 73543.59999990463,
+        "llm_end_ms": 73577.89999961853
+      }
+    ],
+    "barge": {
+      "scheduled_start_ms": 40075.199999809265,
+      "old_trace_turn": "22e99bc3ef5f:2",
+      "interrupt_message_ms": 40665.59999990463,
+      "trigger_after_old_sound_s": 0.55,
+      "scheduled_to_interrupt_notice_s": 0.59,
+      "scheduled_to_last_old_decoded_estimate_s": 0.69,
+      "scheduled_to_last_matched_old_picture_s": 0.609,
+      "unmatched_after_last_old_picture": 0,
+      "confirmed_splice_source_delta_ms": -2400,
+      "estimated_spoken_start_ms": 40225.199999809265,
+      "spoken_to_interrupt_notice_s": 0.44,
+      "spoken_to_last_old_decoded_estimate_s": 0.54,
+      "spoken_to_last_matched_old_picture_s": 0.459,
+      "spoken_to_next_distinct_picture_s": 0.525
+    },
+    "input_complete": true,
+    "duplex": {
+      "inputs": [
+        {
+          "id": "p02",
+          "correlation": 1.0,
+          "alignment_offset_s": 0.0249
+        },
+        {
+          "id": "p11",
+          "correlation": 0.966,
+          "alignment_offset_s": 0.0319
+        },
+        {
+          "id": "p12",
+          "correlation": 0.947,
+          "alignment_offset_s": 0.0272
+        },
+        {
+          "id": "p02",
+          "correlation": 0.999,
+          "alignment_offset_s": 0.0293
+        }
+      ],
+      "answer_only_non_silent_blocks": 552,
+      "answer_only_checked_blocks": 589,
+      "passed": true
+    },
+    "scope": "LLM text is generated content, not proof every word was spoken. Draft speculative TTS logs are excluded. Decoded old-voice measurements are not physical speaker/microphone measurements. Hand lowering must be checked on actual video samples."
+  },
+  {
+    "arm": "AX",
+    "phase": "stress-late",
+    "capture": "20261110043850230.json",
+    "capture_sha256": "692beb00ca563032769905ac39f007ba3d2b1f2c79e4f67b0b9a19b4fed2ff1b",
+    "turns": [
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 6491.800000190735,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 96,
+        "generated_text": "\n就是让机器学着像人一样去思考和干活。",
+        "llm_start_ms": 6493,
+        "llm_end_ms": 6493.5
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 34329.300000190735,
+          "text": "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+        },
+        "log_occurrence_1based": 410,
+        "generated_text": "\n首先得把分工定清楚，别最后全堆到一个人身上。然后大家沟通得勤快点，有问题直接说，别憋着。最后就是按进度走，别等到截止日期前才发现没做完。",
+        "llm_start_ms": 34329.699999809265,
+        "llm_end_ms": 34673.5
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 45694.5,
+          "text": "等一下把手放下来只用一句话推荐一种早餐"
+        },
+        "log_occurrence_1based": 661,
+        "generated_text": "\n要是赶时间的话，来份热乎的肠粉或者包子挺不错的。",
+        "llm_start_ms": 45694.59999990463,
+        "llm_end_ms": 45729.699999809265
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 71767.69999980927,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 952,
+        "generated_text": "\n就是让机器学着像人一样去思考和干活。",
+        "llm_start_ms": 71768.69999980927,
+        "llm_end_ms": 71769.30000019073
+      }
+    ],
+    "barge": {
+      "scheduled_start_ms": 38558,
+      "old_trace_turn": "420d4f560c53:2",
+      "interrupt_message_ms": 39129.90000009537,
+      "trigger_after_old_sound_s": 2.05,
+      "scheduled_to_interrupt_notice_s": 0.572,
+      "scheduled_to_last_old_decoded_estimate_s": 0.67,
+      "scheduled_to_last_matched_old_picture_s": 0.585,
+      "unmatched_after_last_old_picture": 0,
+      "confirmed_splice_source_delta_ms": -3600,
+      "estimated_spoken_start_ms": 38708.0,
+      "spoken_to_interrupt_notice_s": 0.422,
+      "spoken_to_last_old_decoded_estimate_s": 0.52,
+      "spoken_to_last_matched_old_picture_s": 0.435,
+      "spoken_to_next_distinct_picture_s": 0.485
+    },
+    "input_complete": true,
+    "duplex": {
+      "inputs": [
+        {
+          "id": "p02",
+          "correlation": 0.947,
+          "alignment_offset_s": 0.0206
+        },
+        {
+          "id": "p11",
+          "correlation": 0.997,
+          "alignment_offset_s": 0.0239
+        },
+        {
+          "id": "p12",
+          "correlation": 0.967,
+          "alignment_offset_s": 0.026
+        },
+        {
+          "id": "p02",
+          "correlation": 0.947,
+          "alignment_offset_s": 0.0187
+        }
+      ],
+      "answer_only_non_silent_blocks": 373,
+      "answer_only_checked_blocks": 414,
+      "passed": true
+    },
+    "scope": "LLM text is generated content, not proof every word was spoken. Draft speculative TTS logs are excluded. Decoded old-voice measurements are not physical speaker/microphone measurements. Hand lowering must be checked on actual video samples."
+  },
+  {
+    "arm": "AY",
+    "phase": "stress-early",
+    "capture": "20261110045804095.json",
+    "capture_sha256": "f57f2ce17a96033ad526e10d69925629239e8194f41694330bd4da999333fb58",
+    "turns": [
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 6511.799999713898,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 94,
+        "generated_text": "\n大概就是让机器变得像人一样，能自己思考、学东西，还能解决问题吧。",
+        "llm_start_ms": 6512.199999809265,
+        "llm_end_ms": 6545.199999809265
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 38069.199999809265,
+          "text": "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+        },
+        "log_occurrence_1based": 452,
+        "generated_text": "\n首先得把任务分清楚，别最后都堆到一个人身上。然后大家沟通得勤快点，有问题直接说，别憋着。最后就是定好截止时间，按时交差。",
+        "llm_start_ms": 38111.699999809265,
+        "llm_end_ms": 38392.199999809265
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 48105.199999809265,
+          "text": "等一下把手放下来只用一句话推荐一种早餐"
+        },
+        "log_occurrence_1based": 680,
+        "generated_text": "\n要不试试热腾腾的包子，吃完胃里暖和，还有劲儿干活。",
+        "llm_start_ms": 48106.09999990463,
+        "llm_end_ms": 48152.699999809265
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 75632.19999980927,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 995,
+        "generated_text": "\n就是让机器也变得像人一样，能学东西、会思考，还能帮着解决问题。",
+        "llm_start_ms": 75637.09999990463,
+        "llm_end_ms": 75690.5
+      }
+    ],
+    "barge": {
+      "scheduled_start_ms": 41052.89999961853,
+      "old_trace_turn": "3532da7fe629:2",
+      "interrupt_message_ms": 41632.39999961853,
+      "trigger_after_old_sound_s": 0.55,
+      "scheduled_to_interrupt_notice_s": 0.58,
+      "scheduled_to_last_old_decoded_estimate_s": 0.69,
+      "scheduled_to_last_matched_old_picture_s": 0.631,
+      "unmatched_after_last_old_picture": 0,
+      "confirmed_splice_source_delta_ms": -2800,
+      "estimated_spoken_start_ms": 41202.89999961853,
+      "spoken_to_interrupt_notice_s": 0.429,
+      "spoken_to_last_old_decoded_estimate_s": 0.54,
+      "spoken_to_last_matched_old_picture_s": 0.481,
+      "spoken_to_next_distinct_picture_s": 0.531
+    },
+    "input_complete": true,
+    "duplex": {
+      "inputs": [
+        {
+          "id": "p02",
+          "correlation": 1.0,
+          "alignment_offset_s": 0.0266
+        },
+        {
+          "id": "p11",
+          "correlation": 0.965,
+          "alignment_offset_s": 0.0191
+        },
+        {
+          "id": "p12",
+          "correlation": 0.966,
+          "alignment_offset_s": 0.02
+        },
+        {
+          "id": "p02",
+          "correlation": 0.945,
+          "alignment_offset_s": 0.023
+        }
+      ],
+      "answer_only_non_silent_blocks": 503,
+      "answer_only_checked_blocks": 542,
+      "passed": true
+    },
+    "scope": "LLM text is generated content, not proof every word was spoken. Draft speculative TTS logs are excluded. Decoded old-voice measurements are not physical speaker/microphone measurements. Hand lowering must be checked on actual video samples."
+  },
+  {
+    "arm": "AY",
+    "phase": "stress-late",
+    "capture": "20261110045931130.json",
+    "capture_sha256": "07787641299b378cf7626d52fec0cdafbaeeaa4ba12f27037b25eb3d21c5cba4",
+    "turns": [
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 6412.700000286102,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 96,
+        "generated_text": "\n就是让机器像人一样去思考和处理问题，不过现在感觉它们学得比人还快。",
+        "llm_start_ms": 6414.200000286102,
+        "llm_end_ms": 6459
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 36741,
+          "text": "请你用手指托着下巴慢慢说三句话介绍怎样做好小组项目"
+        },
+        "log_occurrence_1based": 442,
+        "generated_text": "\n首先得把分工定死，别到时候谁都觉得是别人的事。然后大家沟通得勤快点，有问题赶紧说，别憋到最后才发现不对。最后就是按时交东西，别最后关头才开始赶进度。",
+        "llm_start_ms": 36741.5,
+        "llm_end_ms": 37116.40000009537
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 48413.40000009537,
+          "text": "等一下把手放下来只用一句话推荐一种早餐"
+        },
+        "log_occurrence_1based": 690,
+        "generated_text": "\n要是想省事，来份热腾腾的肠粉挺不错的。",
+        "llm_start_ms": 48415.300000190735,
+        "llm_end_ms": 48453.40000009537
+      },
+      {
+        "asr": {
+          "type": "asr_final",
+          "t_ms": 74418.5,
+          "text": "请用一句话解释什么是人工智能"
+        },
+        "log_occurrence_1based": 970,
+        "generated_text": "\n其实就是让电脑模拟人的脑子，去学习和处理各种事儿。",
+        "llm_start_ms": 76090.40000009537,
+        "llm_end_ms": 76142.10000038147
+      }
+    ],
+    "barge": {
+      "scheduled_start_ms": 41300.40000009537,
+      "old_trace_turn": "7ba27c97cfc8:2",
+      "interrupt_message_ms": 41862.40000009537,
+      "trigger_after_old_sound_s": 1.99,
+      "scheduled_to_interrupt_notice_s": 0.562,
+      "scheduled_to_last_old_decoded_estimate_s": 0.709,
+      "scheduled_to_last_matched_old_picture_s": 0.621,
+      "unmatched_after_last_old_picture": 0,
+      "confirmed_splice_source_delta_ms": -4000,
+      "estimated_spoken_start_ms": 41450.40000009537,
+      "spoken_to_interrupt_notice_s": 0.412,
+      "spoken_to_last_old_decoded_estimate_s": 0.559,
+      "spoken_to_last_matched_old_picture_s": 0.471,
+      "spoken_to_next_distinct_picture_s": 0.538
+    },
+    "input_complete": true,
+    "duplex": {
+      "inputs": [
+        {
+          "id": "p02",
+          "correlation": 0.947,
+          "alignment_offset_s": 0.0221
+        },
+        {
+          "id": "p11",
+          "correlation": 0.966,
+          "alignment_offset_s": 0.0181
+        },
+        {
+          "id": "p12",
+          "correlation": 0.926,
+          "alignment_offset_s": 0.0184
+        },
+        {
+          "id": "p02",
+          "correlation": 1.0,
+          "alignment_offset_s": 0.0177
+        }
+      ],
+      "answer_only_non_silent_blocks": 486,
+      "answer_only_checked_blocks": 522,
+      "passed": true
+    },
+    "scope": "LLM text is generated content, not proof every word was spoken. Draft speculative TTS logs are excluded. Decoded old-voice measurements are not physical speaker/microphone measurements. Hand lowering must be checked on actual video samples."
+  }
+]

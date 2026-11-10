@@ -164,4 +164,4 @@ FYP 贡献是自己的设计、实现、受控实验和分析。上游功能、�
 816064 AW／AX后端观察已审查，**连续性仍未验收**。12通完整、3对正式，但AW仍停5.933秒。AX有1085对后端trace，AW稀有4.597秒交换仍缺后端细分。[完整审查](docs/R13_BACKEND_OBSERVE.zh-CN.md) · [原速对照](assets/demos/r13-backend-observe-AW-AX-full.mp4) · [完整AW反例](assets/demos/r13-backend-observe-AW-pair-1-full.mp4)。GPU释放，仅结算6.84元，103导出SHA通过；已结算加全部剩余预留429.356675元，硬限500元。无新GPU预留或优化结论，814404及更早失败保留。
 
 
-下一项独立观察：[817515 AX/AY主worker分段诊断](docs/R13_HOST_STEP_OBSERVE.zh-CN.md)。新CPU资格已通过，GPU结果待取得；816064未验收结论保留。
+817515 AX／AY审查完成，**连续性仍未验收**。[最新完整动作打断demo：AY，2026年11月10日，85.45秒](assets/demos/r13-host-step-observe-AY-stress-early-full.mp4)保留双方声音、托下巴任务中途打断、早餐新回答、全部等待及0.9秒停顿。这是本轮选片，不证明总体最优。[完整审查](docs/R13_HOST_STEP_OBSERVE.zh-CN.md)。12通完整，25个整通事件；AY主步骤缺确切Slurm step仍未验证。AX1.436秒交换中colour主机跨度1.391秒，不是纯内核时间。GPU释放，仅结算7.136元，105SHA核验；累计加全部预留436.492675元／500元，无新GPU预留。
