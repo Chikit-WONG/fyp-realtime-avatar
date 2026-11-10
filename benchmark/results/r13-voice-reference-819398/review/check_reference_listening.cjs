@@ -1,0 +1,32 @@
+const fs=require('fs'),path=require('path'),assert=require('assert'),{spawn}=require('child_process'),{pathToFileURL}=require('url');
+const P='D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project',D=path.join(P,'output/r13-voice-audition-20261110-r2/job-819398/review'),R=path.join(D,'browser-check-r1');fs.mkdirSync(R);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let browser,ws;const checks=[],decoded=[],errors=[];
+(async()=>{
+let id=0,pending=new Map();const send=(method,params={},sessionId)=>new Promise((resolve,reject)=>{const n=++id,t=setTimeout(()=>{pending.delete(n);reject(Error(method+' timeout'));},20000);pending.set(n,{resolve,reject,t});ws.send(JSON.stringify({id:n,method,params,...(sessionId?{sessionId}:{})}));});
+try{
+const profile=path.join(R,'chrome-profile'),log=fs.openSync(path.join(R,'chrome.log'),'w');browser=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+profile,'--mute-audio','--autoplay-policy=no-user-gesture-required','about:blank'],{windowsHide:true,stdio:['ignore',log,log]});
+const portFile=path.join(profile,'DevToolsActivePort');for(let n=0;n<100&&!fs.existsSync(portFile);n++)await wait(100);assert(fs.existsSync(portFile));const [port,ep]=fs.readFileSync(portFile,'utf8').trim().split(/\r?\n/);ws=new WebSocket('ws://127.0.0.1:'+port+ep);await new Promise((res,rej)=>{ws.addEventListener('open',res,{once:true});ws.addEventListener('error',rej,{once:true});});
+ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.t);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params);});
+const {targetId}=await send('Target.createTarget',{url:'about:blank'}),{sessionId}=await send('Target.attachToTarget',{targetId,flatten:true}),c=(m,p)=>send(m,p,sessionId);await c('Runtime.enable');await c('Page.enable');
+const ev=async expression=>{const r=await c('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+const until=async expr=>{for(let n=0;n<160;n++){if(await ev(expr))return;await wait(50);}throw Error('timeout '+expr);};
+await c('Page.navigate',{url:pathToFileURL(path.join(D,'listen.html')).href});await until("document.querySelectorAll('audio').length===6 && [...document.querySelectorAll('audio')].every(a=>a.readyState>=1)");
+assert(await ev("[...document.querySelectorAll('.intent')].every(x=>x.hidden)"));checks.push('Six originals load; design intent hidden initially');
+const manifest=JSON.parse(fs.readFileSync(path.join(D,'samples.json'),'utf8'));
+for(let i=0;i<6;i++){
+ await ev(`(()=>{const a=document.querySelectorAll('audio')[${i}];a.muted=true;a.currentTime=0;a.playbackRate=1;return a.play()})()`);
+ await until(`document.querySelectorAll('audio')[${i}].ended`);
+ const a=await ev(`(()=>{const a=document.querySelectorAll('audio')[${i}];return {id:'S${i+1}',duration:a.duration,currentTime:a.currentTime,ended:a.ended,ready:a.readyState,decodedBytes:a.webkitAudioDecodedByteCount,error:a.error?.code??null,rate:a.playbackRate}})()`);
+ assert(a.ended&&a.rate===1&&a.error===null&&a.decodedBytes>0&&Math.abs(a.duration-manifest.samples[i].measurement.seconds)<1e-6);decoded.push(a);checks.push('Original S'+(i+1)+' full duration at 1x, decoded, ended');
+}
+await ev("document.querySelectorAll('audio')[0].currentTime=0;document.querySelectorAll('audio')[0].play()");await until("!document.querySelectorAll('audio')[0].paused");await ev("document.querySelectorAll('audio')[1].currentTime=0;document.querySelectorAll('audio')[1].play()");assert(await ev("document.querySelectorAll('audio')[0].paused && !document.querySelectorAll('audio')[1].paused"));await ev("document.querySelectorAll('audio').forEach(a=>a.pause())");checks.push('Starting a different original pauses the previous one');
+await ev("document.querySelector('#reveal').click()");assert(await ev("[...document.querySelectorAll('.intent')].every(x=>!x.hidden)"));checks.push('Design intentions revealed only on request');
+await ev("document.querySelectorAll('.prefer')[1].checked=true;document.querySelectorAll('.prefer')[4].checked=true;document.querySelector('#notes').value='浏览器功能验证，非真实听感。';document.querySelector('#make').click()");const summary=await ev("document.querySelector('#summary').value");assert(summary.includes('S2、S5')&&summary.includes('非真实听感'));checks.push('Feedback builds selected sample IDs without registration or deployment');
+await ev("document.querySelector('#notes').value='';document.querySelectorAll('.prefer').forEach(x=>x.checked=false);document.querySelector('#summary').value='';document.querySelector('#feedback-status').textContent='';document.querySelector('#reveal').click()");
+for(const size of [{width:390,height:844,mobile:true},{width:1280,height:920,mobile:false}]){
+await c('Emulation.setDeviceMetricsOverride',{...size,deviceScaleFactor:1});assert(await ev('document.documentElement.scrollWidth<=innerWidth'));checks.push('No horizontal overflow at '+size.width);const png=await c('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(R,'page-'+size.width+'.png'),Buffer.from(png.data,'base64'));
+}
+assert.deepEqual(errors,[]);await send('Browser.close');ws.close();for(let n=0;n<100&&browser.exitCode===null;n++)await wait(50);assert(browser.exitCode!==null);
+const proof={passed:true,checks,decoded,JS_errors:errors,chrome_pid:browser.pid,chrome_exit:browser.exitCode,full_original_audio:true,test_audio_substitution:false,muted_browser:true,agent_heard_audio:false,physical_listening:false,feedback_is_test_fixture:true,scope:'Real local Chrome decoded and played all six original complete WAV files at 1x while muted. This verifies playback, not pronunciation, gender or naturalness.'};fs.writeFileSync(path.join(R,'proof.json'),JSON.stringify(proof,null,2));console.log(JSON.stringify({passed:true,checks:checks.length,full_wav_files:decoded.length,chrome_exit:browser.exitCode}));
+}catch(e){fs.writeFileSync(path.join(R,'failure.json'),JSON.stringify({error:String(e),stack:e.stack,checks,decoded,errors},null,2));throw e;}finally{try{ws?.close();}catch{}if(browser&&browser.exitCode===null)browser.kill();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

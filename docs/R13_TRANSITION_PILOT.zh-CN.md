@@ -667,4 +667,4 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 [818315：AZ启动失败；六通AY完整证据保留，下一优先男女声试听](R13_COLOUR_OBSERVE.zh-CN.md)
 
 
-当前声音需求：[六次男女声参考生成，作业819398](R13_VOICE_AUDITION.zh-CN.md)。独立CPU资格通过，最多2.40元；实际听审、正式试听与完整动作打断仍待完成。
+当前声音需求：[819398六段原声与S1反馈](R13_VOICE_REFERENCE_RESULTS.zh-CN.md)。已结算0.472元；用户选S1为女声方向，播音腔及开头不稳/磁音感待改善，后续使用双手放身前的女性原图。尚未登记或完成完整数字人验收。

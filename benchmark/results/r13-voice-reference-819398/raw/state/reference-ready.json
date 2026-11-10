@@ -1,0 +1,40 @@
+{
+  "binding": {
+    "job": "819398",
+    "reservation": "r-376851b4cb3a452aa12be4151016a779",
+    "payload_sha256": "c24d4cbc7d02955dc118fe92309d0c673c9369e8b4481b4e85508c3aba255ad6",
+    "qualification_sha256": "4c3ccce17d2e359500b6e5de1fe93103bc5ca1c12d44555b37785448be1e6a4f"
+  },
+  "phase": "references",
+  "scope": {
+    "job": "819398",
+    "node": "ACD1-23",
+    "slurm_step": "batch",
+    "scope_verified": true,
+    "source": "actual_scontrol_batch_step",
+    "query_exit": 0,
+    "reason": null,
+    "schema": "host-step-scope-v2",
+    "query_stdout_sha256": "075c6c2a33d1419bb29ffad21d715ff77fc54e5e0f8b171a6b9c726349336c70",
+    "identity_field_counts": {
+      "StepId": 1,
+      "NodeList": 1,
+      "Nodes": 1,
+      "State": 1
+    },
+    "scheduler_fields": {
+      "StepId": "819398.batch",
+      "NodeList": "ACD1-23",
+      "Nodes": "1",
+      "State": "RUNNING"
+    }
+  },
+  "service_ready": true,
+  "owned_gpu_admission": true,
+  "gpu_uuid": "GPU-d7e1646d-28d1-faed-0fa6-b7665268fa80",
+  "omni_url": "http://127.0.0.1:18506",
+  "deadline_epoch": 1794318109.0,
+  "output": "state/819398/references",
+  "configuration": "state/819398/tts-configuration.json",
+  "configuration_sha256": "7eb1d5e90bedcd7022fc10ee277bef22d49a59a0e4003ed460ddf0f2c96c0c99"
+}

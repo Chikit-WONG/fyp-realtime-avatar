@@ -1,0 +1,77 @@
+{
+  "user_request": "之后可不可以换一个reference image，用之前那个双手放在身前的那个女的？demo之后我想就用更像真人的声音以及那个双手放在身前的那个女的作为reference image",
+  "requested_at_epoch": 1794317360.4216502,
+  "resolved_reference_id": "official_neutral",
+  "path": "deployment/liveact-g-continuity-20261024-r6b/assets/references/official_neutral.png",
+  "sha256": "7f9c1d2567ca391200b1a76b2e07442111d4472493411b59195f80872d078550",
+  "bytes": 1936257,
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "visual_inspection": "Original view_image inspected: front-facing woman in black dress, both hands visible in front near waist, dusk city background. Existing meeting-demo provenance explicitly maps the prior hands-in-front demo to official_neutral.",
+  "prior_demo_provenance": "output/meeting-demo-selected-20261028-r1/provenance-and-verification.json",
+  "source_provenance": {
+    "id": "official_neutral",
+    "packaged_path": "official_neutral.png",
+    "original_path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/temp/SoulX-LiveAct-work/examples/image/2.png",
+    "bytes": 1936257,
+    "dimensions": {
+      "width": 1024,
+      "height": 1536
+    },
+    "sha256": "7f9c1d2567ca391200b1a76b2e07442111d4472493411b59195f80872d078550",
+    "source": {
+      "type": "tracked official repository example in existing local checkout",
+      "repository": "https://github.com/Soul-AILab/SoulX-LiveAct",
+      "local_head": "ac8579b907756f228e975922a5159765c93c6a34",
+      "repository_relative_path": "examples/image/2.png",
+      "evidence": [
+        {
+          "path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/temp/SoulX-LiveAct-work/.git/config",
+          "detail": "origin points to Soul-AILab/SoulX-LiveAct.git; git ls-files lists the image"
+        },
+        {
+          "path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/temp/SoulX-LiveAct-work/examples/example.json",
+          "line": 9,
+          "detail": "cond_image references examples/image/2.png as a speaking example"
+        }
+      ]
+    },
+    "license_evidence": {
+      "status": "separate image license not identified",
+      "detail": "Local official checkout has no tracked LICENSE file and README supplies no explicit image license."
+    },
+    "visual_review": {
+      "inspected_with_view_image": true,
+      "pose": "Front-facing woman in black dress, both hands visible near waist, no face occlusion.",
+      "suitability": "Best first candidate: neutral posture and unobstructed face, with less hand/head pose difference than original. A reference change alone does not guarantee continuous arbitrary gestures.",
+      "aspect_ratio_compatibility": "Exact same 1024x1536 input geometry as original; simplest controlled comparison."
+    },
+    "renderer_sizing": {
+      "configured_output": [
+        320,
+        544
+      ],
+      "operation": "aspect-preserving cover resize, then centered crop; no geometric stretching",
+      "scaled_input_size": [
+        363,
+        544
+      ],
+      "scaled_crop_box": [
+        21,
+        0,
+        341,
+        544
+      ]
+    }
+  },
+  "status": "REQUEST_RECORDED_ORIGINAL_BYTES_RESOLVED_NEXT_INDEPENDENT_AVATAR_CANDIDATE",
+  "production_changed": false,
+  "frozen_payload_changed": false,
+  "existing_delivered_demo_replaced": false,
+  "voice_preference": "当前女参考图优先女声，S1方向优先；男声留待男参考图；先改善播音腔和早上好处声音不稳、磁音感，再试听确定",
+  "required_next_demo": "New complete ongoing p11/p12 old answer/action interruption, old task stop, complete new answer, recovery and natural tail; both sides of speech, original speed, all waits and failures. New image/voice is not itself proof of improvement.",
+  "latest_user_feedback": "deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\user-feedback.json",
+  "latest_listening_clarification": "或者说，不能说是杂音，而是声音有点不稳，有点磁音这种感觉。"
+}

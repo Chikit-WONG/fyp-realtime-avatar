@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "state": "PREPARED_NOT_QUALIFIED_NOT_SUBMITTED",
+  "trigger_feedback": "deployment\\r13-voice-selection-study-20261110-r1\\s1-feedback-study-20261110-r1\\user-feedback.json",
+  "reference_image": "deployment/liveact-g-continuity-20261024-r6b/assets/references/official_neutral.png",
+  "focus": "female only for current female avatar; male references preserved and deferred",
+  "old_comparison": {
+    "sample": "S1",
+    "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+    "altered": false
+  },
+  "attempts": [
+    {
+      "id": "baseline-cold",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "baseline-repeat",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman, a warm clear voice, speaking conversational Mandarin at a relaxed everyday pace)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "chat-a-1001",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman speaking Mandarin to one friend nearby, an understated everyday speaking voice, light natural pauses and relaxed conversational intonation)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "chat-a-1002",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman speaking Mandarin to one friend nearby, an understated everyday speaking voice, light natural pauses and relaxed conversational intonation)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    },
+    {
+      "id": "chat-b-1001",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman having an informal Mandarin conversation, calm and casual delivery, gentle varied intonation and ordinary speaking volume)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "chat-b-1002",
+      "request": {
+        "model": "voxcpm2",
+        "input": "(An adult woman having an informal Mandarin conversation, calm and casual delivery, gentle varied intonation and ordinary speaking volume)早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    }
+  ],
+  "repetitions_scope": "The two predeclared baseline requests are separate controlled observations, not automatic retries. Equal seeds or byte differences do not establish timbre identity or six distinct voices.",
+  "controls": [
+    "Same spoken sentence, original model/configuration/sampling; preserve raw HTTP response and full WAV including opening and tail.",
+    "Compare original S1, both newly generated baseline requests and four conversational-description attempts; preserve all six outcomes and failures.",
+    "Do not trim, denoise, fade, adjust gain/speed or remove the reported opening to claim a repair.",
+    "No registered/public voice or live avatar in reference-only phase; descriptions never enter ordinary continuous responses.",
+    "Cold/warm HTTP timing is not itself a cause or a voice-quality metric. Check listening, exact text, unwanted description reading and cutoff independently.",
+    "Use latest user clarification about vocal stability/buzzy timbre. Signal measurements do not diagnose a noise source or prove a perceptual fix."
+  ],
+  "requirements": [
+    "New independent deployment/controller binding, whole-module compile and actual import smoke.",
+    "Complete CPU/HTTP/WebRTC/entry/source/model/allocator/TTS qualification and independent final audit; freeze new payload.",
+    "Original budget guard with current real ledger, no reused spent reservation or buffer authorization.",
+    "1 H100, 12 CPUs, 240G, 3540s soft / 3600s hard at most 2.40 CNY; no renewal or automatic retry.",
+    "Actual scope/GPU UUID/empty process admission/service-ready/config and sampling SHA; final cleanup/settlement/export SHA once.",
+    "Real listening to complete candidates before approval; afterward qualify registration/ready and five plain same-text auditions.",
+    "Full female-image p11/p12 avatar demo only after separate complete qualification and live budget gate; original sounds/waits/failures retained."
+  ],
+  "budget_current": {
+    "settled_cny": "402.330675",
+    "all_reserved_cny": "39.600000",
+    "commitment_cny": "441.930675",
+    "compute_available_cny": "8.069325",
+    "noncompute_buffer_cny": "50.000000"
+  },
+  "potential_reference_reservation_cny": "2.400000",
+  "potential_commitment_cny": "444.330675",
+  "reservation_created": false,
+  "full_avatar_budget_note": "A separate 3-GPU 120-minute maximum reservation is 14.40 CNY and does not currently fit the 450 compute policy. Complete reviewable preparation and re-read actual budget before any necessary user decision. The expired 818315 exception is not reusable.",
+  "tests_run": 0,
+  "full_qualification": false,
+  "model_loaded": false,
+  "GPU_submitted": false,
+  "naturalness_improved": null,
+  "noise_fixed": null,
+  "epoch": 1794318000.6045198,
+  "listener_focus": [
+    "Reduce announcer-like delivery",
+    "Improve perceived steadiness and buzzy/magnetic vocal timbre during 早上好; user clarified this is not background noise"
+  ]
+}

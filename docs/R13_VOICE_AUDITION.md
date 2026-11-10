@@ -1,3 +1,5 @@
+> Latest result: 819398 completed and six originals are available. The user prefers the S1 female direction; announcer-like delivery and unsteady/buzzy opening remain unresolved. [Current results](R13_VOICE_REFERENCE_RESULTS.md). Submission status below is historical.
+
 # Voice reference generation — job 819398
 
 The user asked for both male and female voices, with listening before selection, because the current speech sounds too synthetic. This independent job generates six complete reference attempts: two described voice profiles with three seeds each, using the same Mandarin sentence. A profile or seed does not prove the perceived gender or naturalness. All original responses and failures are retained. Nothing is registered or added to the public voice list in this phase.

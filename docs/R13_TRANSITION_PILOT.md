@@ -667,4 +667,4 @@ Next independent observation: [818315 AY/AZ colour phases and strict scope](R13_
 [818315: AZ startup failure; six complete AY recordings retained; voice auditions next](R13_COLOUR_OBSERVE.md)
 
 
-Current voice request: [six designed voice references, job 819398](R13_VOICE_AUDITION.md). Independent CPU qualification passed, maximum 2.40 CNY; listening, same-text auditions and full action interruption remain pending.
+Current voice request: [819398 originals and S1 feedback](R13_VOICE_REFERENCE_RESULTS.md). Settled at 0.472 CNY; the user prefers S1 for the hands-in-front female image, with announcer-like delivery and unsteady/buzzy opening still to improve. Registration and complete avatar validation remain pending.

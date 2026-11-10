@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "user_quote": "我目前比较喜欢S1。之后要用那位女的图片，我感觉还是用女的声音好一些。如果后面要用男的reference image再说。不过我感觉S1有点播音腔的那个味。然后那个“早上好”，感觉有点杂音的感觉。",
+  "source": "User reply to request_user_input_async call_20d250d9e295452cb817e152fe09883f, item 0",
+  "sample": "S1",
+  "reference_job": "819398",
+  "original_path": "output/r13-voice-audition-20261110-r2/job-819398/state/references/female-1001/reference.wav",
+  "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+  "preference": "S1 direction preferred; female voice for requested female image; male voice work deferred until a male reference image is desired",
+  "final_voice_approved": false,
+  "reference_registration_approved": false,
+  "issues": [
+    {
+      "kind": "prosody",
+      "report": "有点播音腔",
+      "status": "user_reported_unresolved"
+    },
+    {
+      "kind": "opening_timbre_stability",
+      "report": "声音有点不稳，有点磁音",
+      "status": "user_reported_unresolved",
+      "supersedes": "Earlier 杂音 wording",
+      "exact_time_range": null,
+      "cause": null
+    }
+  ],
+  "all_six_complete_listening_review_confirmed": false,
+  "agent_heard_audio": false,
+  "full_transcript_verified": false,
+  "all_cutoff_or_prompt_readout_absent_verified": false,
+  "next": "Preserve S1 as the original comparison. Prepare a separate qualified female reference comparison to reduce announcer-like delivery and improve perceived vocal steadiness/buzzy timbre in the complete opening. Do not classify this as background noise. No registration or final voice selection yet.",
+  "epoch": 1794318000.549728,
+  "clarification": {
+    "user_quote": "或者说，不能说是杂音，而是声音有点不稳，有点磁音这种感觉。",
+    "source": "Subsequent direct user correction in the same chat",
+    "epoch": 1794318135.3256626
+  }
+}
