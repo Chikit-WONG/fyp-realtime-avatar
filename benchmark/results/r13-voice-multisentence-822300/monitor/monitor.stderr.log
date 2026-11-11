@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-multisentence-20261111-r1\monitor.py", line 50, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-multisentence-20261111-r1\monitor.py", line 48, in main
+    finish_terminal(op,binding,exporter.main,note)
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-multisentence-20261111-r1\monitor.py", line 21, in finish_terminal
+    exporter()
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-multisentence-20261111-r1\export.py", line 23, in main
+    subprocess.run(['scp','-q',*ssh[2:-1],ssh[-1]+':'+r['archive'],str(dest)],check=True,timeout=500)
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\environments\liveact-validation\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['scp', '-q', '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes', '-o', 'ClearAllForwardings=yes', '-o', 'ConnectTimeout=15', '-o', 'HostName=10.120.81.30', '-o', 'HostKeyAlias=hpc3login.hpc.hkust-gz.edu.cn', 'ckwong627_hpc3login.hpc.hkust-gz.edu.cn:/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/logs/reference-export-822300.tar.gz', 'D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-voice-multisentence-20261111-r1\\job-822300\\export-final.tar.gz']' returned non-zero exit status 255.

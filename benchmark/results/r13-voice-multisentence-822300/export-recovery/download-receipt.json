@@ -1,0 +1,27 @@
+{
+  "command": [
+    "scp",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ClearAllForwardings=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "HostName=10.120.81.30",
+    "-o",
+    "HostKeyAlias=hpc3login.hpc.hkust-gz.edu.cn",
+    "ckwong627_hpc3login.hpc.hkust-gz.edu.cn:/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/logs/reference-export-822300.tar.gz",
+    "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\output\\r13-voice-multisentence-20261111-r1\\job-822300\\export-recovered-20261111-0530.tar.gz"
+  ],
+  "exit": 0,
+  "start_epoch": 1794375027.1431835,
+  "end_epoch": 1794375033.671614,
+  "bytes": 27472397,
+  "sha256": "db34eba6a8538145899901de94e881252cb3c9420c37fdcb689d2fac4e739346",
+  "remote_export_called": false,
+  "monitor_restarted": false,
+  "settle_called": false
+}

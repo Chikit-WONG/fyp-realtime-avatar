@@ -1,0 +1,262 @@
+{
+  "environment": {
+    "CUDA_VISIBLE_DEVICES": "GPU-415baaf8-4bbc-94fa-583a-62791157674a",
+    "VOXCPM_OMNI_VENV": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni",
+    "VOXCPM_OMNI_MODEL": "/data/models/VoxCPM2",
+    "VOXCPM_OMNI_PORT": "18506",
+    "VOXCPM_STEPS": "10",
+    "VOXCPM_CFG": "2.0",
+    "VOXCPM_OMNI_GPU_MEMORY_UTILIZATION": "0.30",
+    "VOXCPM_OMNI_MAX_NUM_SEQS": "1",
+    "SPEAKER_MAX_UPLOADED": "10000",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "TORCH_HOME": "/runtime-cache/voxcpm-omni/torch",
+    "CUDA_HOME": "/opt/fyp-cuda-link",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONUNBUFFERED": "1",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONPATH": "/app",
+    "PATH": "/opt/fyp-cuda-link/bin:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/bin:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/media-tools-v2/bin:/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin",
+    "LD_LIBRARY_PATH": "/opt/fyp-cuda-libs/lib64:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/multimedia/root/usr/lib/x86_64-linux-gnu:/usr/local/cuda/lib64:/.singularity.d/libs",
+    "VOXCPM_OMNI_HOST": "127.0.0.1",
+    "VOXCPM_OMNI_CACHE": "/runtime-cache/voxcpm-omni",
+    "VOXCPM_OMNI_SPEAKER_DIR": "/runtime-cache/voxcpm-omni/speakers",
+    "LIBRARY_PATH": "/opt/fyp-cuda-libs/lib64:/opt/fyp-cuda-libs/lib64/stubs",
+    "FLASHINFER_WORKSPACE_BASE": "/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/compile-cache/voxcpm",
+    "FLASHINFER_CUDA_ARCH_LIST": "9.0a",
+    "MAX_JOBS": "2",
+    "SLURM_JOB_ID": "822300",
+    "SLURMD_NODENAME": "ACD1-33",
+    "SLURM_STEP_ID": "batch",
+    "DH_RESERVATION": "r-fdec2064a7e2401aad5d84ad1f48830c",
+    "DH_PAYLOAD_SHA256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+    "DH_QUALIFICATION_SHA256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+  },
+  "entrypoint": "/app/deploy/entrypoints/voxcpm-omni.sh",
+  "sampling_artifact": "/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/compile-cache/voxcpm/.cache/flashinfer/0.6.18.post1/90a/cached_ops/sampling/sampling.so",
+  "sampling_sha256": "6bc924c6ee2a2ea6014f3c4a38739be8b5f3567b6ff9477f20b916be9f98638e",
+  "external_sources": [
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/deploy/entrypoints/voxcpm-omni.sh",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/deploy/entrypoints/voxcpm-omni.sh",
+      "bytes": 4900,
+      "sha256": "2081a16ad481ba258284cdcab2355fe6a48ea00594287197b8c8a5f9b86597d6",
+      "snapshot": "00-voxcpm-omni.sh"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/upstream-default-services.json",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/upstream-default-services.json",
+      "bytes": 18489,
+      "sha256": "264f311e99a170ebe6eed503a19af99ba6d2d45b658cf2b5a80782267de91b56",
+      "snapshot": "01-upstream-default-services.json"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/ops-r7/runtime_controller.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/ops-r7/runtime_controller.py",
+      "bytes": 20900,
+      "sha256": "9cc77988b8c7f474461e5057ca1d79625accaaad6bc0cc12f8c04b84daf22f1a",
+      "snapshot": "02-runtime_controller.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/deploy/voxcpm2.yaml",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/deploy/voxcpm2.yaml",
+      "bytes": 2107,
+      "sha256": "e265f570b0846bdfbb254399093b81aba4a499e8abbbeb9591bda461b32e6105",
+      "snapshot": "03-voxcpm2.yaml"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/transformers_utils/configs/voxcpm2.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/transformers_utils/configs/voxcpm2.py",
+      "bytes": 6375,
+      "sha256": "378f0e344b9762ebe08a5564884fe78fad6f2a254a223496d63e2cfd72f587f6",
+      "snapshot": "04-voxcpm2.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/minicpm4_hf_compat.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/minicpm4_hf_compat.py",
+      "bytes": 4323,
+      "sha256": "ac562c31f766d43c1247b18932ec2a980a258335849dc41900708d934007f085",
+      "snapshot": "05-minicpm4_hf_compat.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/scheduler.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/scheduler.py",
+      "bytes": 1736,
+      "sha256": "6aa9271512295d6fb67ee417ac3c3ec438298b7e5aecbd09719d1d8ed7537f3f",
+      "snapshot": "06-scheduler.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/minicpm4_paged.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/minicpm4_paged.py",
+      "bytes": 16706,
+      "sha256": "d2c0cd88cf1cc52138a1670f84a70e675c2ecfdf2a244035ed8928e9bf3ff138",
+      "snapshot": "07-minicpm4_paged.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/pipeline.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/pipeline.py",
+      "bytes": 1223,
+      "sha256": "40222b728a24208af7183fc20f2109d5adf7d62674ed0b05598a5dda0980f531",
+      "snapshot": "08-pipeline.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/runtime_config.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/runtime_config.py",
+      "bytes": 5910,
+      "sha256": "3a09464101eb5cc4a637e9349803fae0dfe10d2ef8de9e857e812d28bc9ae906",
+      "snapshot": "09-runtime_config.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/__init__.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/__init__.py",
+      "bytes": 420,
+      "sha256": "3e4c738916491fc2a8658668319bfe927621989a0bf93a768fd25ae4fe4eebd4",
+      "snapshot": "10-__init__.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/lora.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/lora.py",
+      "bytes": 4537,
+      "sha256": "86b3b4355e23232ff45327cba1d78793d2488ec9dea857a73f0a074453aa88bd",
+      "snapshot": "11-lora.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/voxcpm2_import_utils.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/voxcpm2_import_utils.py",
+      "bytes": 2782,
+      "sha256": "d1413c760458d085d4ccffa4b63f7ebd76428a001de24f2ad3f2af918f0430ff",
+      "snapshot": "12-voxcpm2_import_utils.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/voxcpm2_talker.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/voxcpm2_talker.py",
+      "bytes": 148920,
+      "sha256": "35fecd86200b5c91fde7032bcf282b8cfb0680ce29e7666e5fb444f74edb6403",
+      "snapshot": "13-voxcpm2_talker.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/serving_speech_stream.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/serving_speech_stream.py",
+      "bytes": 22397,
+      "sha256": "e7547ac1618b943b0d2e2cead1135768942f44d50b07a5384aaed2c01a0a41a3",
+      "snapshot": "14-serving_speech_stream.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/serving_speech.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/serving_speech.py",
+      "bytes": 131953,
+      "sha256": "7d72600796525065804a8087f83e847f9f7b1adf0cde860086de12885c234941",
+      "snapshot": "15-serving_speech.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/tts_adapters/voxcpm2.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/tts_adapters/voxcpm2.py",
+      "bytes": 8241,
+      "sha256": "08296597164db14eeb245d189ac79cc6b9b0ad5671d4bd42c8e18f668a5faf7d",
+      "snapshot": "16-voxcpm2.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/app.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/app.py",
+      "bytes": 50092,
+      "sha256": "54e5b75f6cd2b229f627c4fccd4e5f7ba18dcbef6a9932fae8bdb9ae3a48e310",
+      "snapshot": "voice-validation/source-read/app/engine/app.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/platform_assets.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/platform_assets.py",
+      "bytes": 37881,
+      "sha256": "03b44ff7deadc470a98b0cf6e8af61171a468bf1c8d9a8568f98c488f1d164bd",
+      "snapshot": "voice-validation/source-read/app/engine/platform_assets.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/platform_info.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/platform_info.py",
+      "bytes": 12719,
+      "sha256": "ccb6bce1f150acc92f4be2c9e8fc05e679a026de1f5890d197a0e8e40dfaf1b3",
+      "snapshot": "voice-validation/source-read/app/engine/platform_info.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/web/index.html",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/web/index.html",
+      "bytes": 988,
+      "sha256": "8127cd69d5e6c23ed69c1c334adb4254e8ce81d46f2bb942664a6b7331c12364",
+      "snapshot": "voice-validation/source-read/app/engine/web/index.html"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/web/app.js",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/web/app.js",
+      "bytes": 8532,
+      "sha256": "32cb80377ded133898a768af6160c04c54348d2003746407d2d1250b8ac0e2ba",
+      "snapshot": "voice-validation/source-read/app/engine/web/app.js"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/web/style.css",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/web/style.css",
+      "bytes": 3494,
+      "sha256": "6c2078450c96fc893547ae756c3664debd24e152a03861603f9395b2371c76c6",
+      "snapshot": "voice-validation/source-read/app/engine/web/style.css"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/scripts/voxcpm_omni_proxy.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/scripts/voxcpm_omni_proxy.py",
+      "bytes": 19505,
+      "sha256": "491c7aef9062cb75081de2c8c808c267881b528903d6c15627af670a589f94bf",
+      "snapshot": "voice-validation/source-read/app/scripts/voxcpm_omni_proxy.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/scripts/voxcpm_server.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/scripts/voxcpm_server.py",
+      "bytes": 14379,
+      "sha256": "6654bcfb171e932aac76335e47f17f7fed30c7effdc843f9cd25044b2f25ea14",
+      "snapshot": "voice-validation/source-read/app/scripts/voxcpm_server.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/scripts/chatterbox_voices.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/scripts/chatterbox_voices.py",
+      "bytes": 3954,
+      "sha256": "46967ad858e005ad314b52ad96f6953201e2cc38f82c267dd29eb8c8cdbbb2ea",
+      "snapshot": "voice-validation/source-read/app/scripts/chatterbox_voices.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/tts_emotion.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/engine/tts_emotion.py",
+      "bytes": 29879,
+      "sha256": "e021bfedc126809439a89ad249abb63d0d0507971629d0ae93ee7f26c9d45d0a",
+      "snapshot": "voice-validation/source-read/app/engine/tts_emotion.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/server/session.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/server/session.py",
+      "bytes": 160120,
+      "sha256": "63d5c5ed387a769cfede1e0e183bde60587fb77f91f9523c5969ecc3ae69edda",
+      "snapshot": "voice-validation/source-read/app/server/session.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/server/tts/cosyvoice_client.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app/server/tts/cosyvoice_client.py",
+      "bytes": 4064,
+      "sha256": "827060a4dddbb9d5a49f96529b6efdf1f3390ffaa7b5538a4df75d553e0cc774",
+      "snapshot": "voice-validation/source-read/app/server/tts/cosyvoice_client.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/protocol/audio.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/protocol/audio.py",
+      "bytes": 25864,
+      "sha256": "d71e86e4632fed6d20f04596739a0aa8e190d9866c871f27cb0a5aef1045bd3b",
+      "snapshot": "native-source-read/entrypoints/openai/protocol/audio.py"
+    },
+    {
+      "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/tts_adapters/base.py",
+      "resolved": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/tts_adapters/base.py",
+      "bytes": 15007,
+      "sha256": "b97bf27bbfcd6084f6025bff83d6620c442cb4e3cfe66e5a77d4d17c4a8a17cd",
+      "snapshot": "native-source-read/entrypoints/openai/tts_adapters/base.py"
+    }
+  ],
+  "new_job_cache": "/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/state/822300/runtime-cache",
+  "model_parameters_modified": false
+}

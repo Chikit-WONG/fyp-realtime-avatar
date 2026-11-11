@@ -670,7 +670,7 @@ Next independent observation: [818315 AY/AZ colour phases and strict scope](R13_
 Historical voice result: [819398 originals and S1 feedback](R13_VOICE_REFERENCE_RESULTS.md). Settled at 0.472 CNY; the user prefers S1 for the hands-in-front female image, with announcer-like delivery and unsteady/buzzy opening still to improve. Registration and complete avatar validation remain pending.
 
 
-Current voice request: [819892 completed; full S1 and R1–R6 comparison](R13_VOICE_REFINEMENT_RESULTS.md). Cost 0.532 CNY; R1/R2 are byte-identical. Improvement awaits user listening; no registration or avatar replacement.
+Historical voice comparison: [819892 completed; full S1 and R1–R6 comparison](R13_VOICE_REFINEMENT_RESULTS.md). Cost 0.532 CNY; R1/R2 are byte-identical. Improvement awaits user listening; no registration or avatar replacement.
 
 
-Current voice test: [S1/R5 opening stability across six texts, job 822300](R13_VOICE_MULTISENTENCE.md). 24 private complete requests, full independent CPU qualification, maximum 2.40 CNY; no final selection, registration or avatar voice replacement.
+Current voice test: [822300 completed; 24 full six-text comparisons](R13_VOICE_MULTISENTENCE_RESULTS.md). Cost 0.489334 CNY; technical checks complete. Audible stability and pacing await listening; no selection or registration.

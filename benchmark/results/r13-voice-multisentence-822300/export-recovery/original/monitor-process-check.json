@@ -1,0 +1,33 @@
+{
+  "binding": {
+    "job": "822300",
+    "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+    "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+    "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+  },
+  "actual": [
+    {
+      "ProcessId": 58500,
+      "ParentProcessId": 76732,
+      "ExecutablePath": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe",
+      "CommandLine": "D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\environments\\liveact-validation\\python.exe -X utf8 -I -B D:\\Users\\chikitwong\\Desktop\\Class\\AIAA4490-Final_Year_Capstone_Project\\deployment\\r13-voice-multisentence-20261111-r1\\monitor.py"
+    }
+  ],
+  "query": "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $rows = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^pythonw?\\.exe$' -and $_.CommandLine -match 'r13-voice-multisentence-20261111-r1[\\\\/]monitor\\.py' } | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine); ConvertTo-Json -InputObject $rows -Depth 3 -Compress",
+  "monitor_current": {
+    "stage": "observing",
+    "binding": {
+      "job": "822300",
+      "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+      "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+      "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+    },
+    "pid": 58500,
+    "checked_epoch": 1794372723.3170066,
+    "state": "PENDING",
+    "reason": "Priority",
+    "service_ready": false
+  },
+  "stderr_bytes": 0,
+  "epoch": 1794372724.7479193
+}

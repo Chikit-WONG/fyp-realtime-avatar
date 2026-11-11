@@ -1,0 +1,49 @@
+{
+  "binding": {
+    "job": "822300",
+    "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+    "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+    "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+  },
+  "state": "TECHNICAL_REVIEW_COMPLETE_MULTISENTENCE_LISTENING_REQUIRED",
+  "technical_review_complete": true,
+  "review_complete": false,
+  "accepted": false,
+  "overall_r13_accepted": false,
+  "actual_generation_attempts": 24,
+  "complete_http_wav_outputs": 24,
+  "unique_wav_hashes": 24,
+  "design_requests": 12,
+  "inline_reference_requests": 12,
+  "full_scale_samples": 0,
+  "actual_heard_or_transcribed_text": null,
+  "listening_review_complete": false,
+  "audible_gender_verified": false,
+  "voice_naturalness_improved": null,
+  "voice_stability_improved": null,
+  "magnetic_opening_cause": null,
+  "registration_performed": false,
+  "public_voice_catalog_changed": false,
+  "full_avatar_tested": false,
+  "original_S1_R5_bytes_preserved": true,
+  "monitor_exit": "After successful once-only settlement and remote export, in-process export SCP returned 255 and left 2916352 local bytes; cause unknown. Thirteen originals including partial archive retained by SHA. Downloaded the existing complete remote archive only; no re-export, settlement or monitor restart.",
+  "monitor_recovery": "deployment/r13-voice-multisentence-20261111-r1/export-recovery-20261111-0530",
+  "warnings": "runtime-log-proof.json",
+  "warning_error_lines": 31,
+  "budget": {
+    "settled_cny": "403.352009",
+    "all_reserved_cny": "39.600000",
+    "commitment_cny": "442.952009",
+    "compute_available_cny": "7.047991",
+    "noncompute_buffer_cny": "50.00",
+    "cap_cny": "500.00"
+  },
+  "limitations": [
+    "No agent audio input: byte/file/browser checks do not certify speech, buzzing, cutoff, voice identity or naturalness.",
+    "Six texts, two directions, two modes, one fixed seed: no statistical prevalence or isolated causal claim.",
+    "Descriptions plus changed text do not guarantee voice identity; fixed reference can reproduce original flaws.",
+    "Registered preview and full avatar p11/p12 remain untested and need actual voice approval plus fresh qualification/budget."
+  ],
+  "next": "Listen to the full six-text comparisons, especially T2 replacement greeting, T3 without greeting and T4 greeting moved into the sentence. Record opening stability and pacing by sample ID; no automatic registration or production change.",
+  "epoch": 1794375216.4254904
+}

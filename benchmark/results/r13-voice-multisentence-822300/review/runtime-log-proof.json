@@ -1,0 +1,561 @@
+{
+  "source": "state/voxcpm-omni.log",
+  "sha256": "067f80f2c9600015b766143ab18885a845d71a11fcf036e74979971071fcec42",
+  "raw_LF_count": 1383,
+  "original_bytes_preserved": true,
+  "warnings_and_errors": [
+    {
+      "raw_LF": 14,
+      "text": "(APIServer pid=3965195) ERROR 11-11 13:17:27 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+    },
+    {
+      "raw_LF": 15,
+      "text": "(APIServer pid=3965195) ERROR 11-11 13:17:29 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+    },
+    {
+      "raw_LF": 20,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:17:29 [utils.py:250] Dropping unknown OmniEngineArgs field 'enable_broadcast_weight_load' (not declared on the dataclass)"
+    },
+    {
+      "raw_LF": 21,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:17:29 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_OMNI_SPEAKER_REGISTRATION_POLICY"
+    },
+    {
+      "raw_LF": 23,
+      "text": "(APIServer pid=3965195) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:1036: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime."
+    },
+    {
+      "raw_LF": 26,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:18:27 [model.py:2364] Casting bfloat16 to torch.bfloat16."
+    },
+    {
+      "raw_LF": 29,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:18:27 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+    },
+    {
+      "raw_LF": 30,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:18:27 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+    },
+    {
+      "raw_LF": 35,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:18:27 [stage_runtime.py:1040] [stage_init] Stage-0 replica 0 physical devices 'GPU-415baaf8-4bbc-94fa-583a-62791157674a' are not integer GPU ids; all serial LLM replicas will share one init group"
+    },
+    {
+      "raw_LF": 44,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:18:59 [base.py:183] [LLM Worker 0] Sleep Mode DISABLED."
+    },
+    {
+      "raw_LF": 45,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:18:59 [base.py:183] [LLM Worker 0] Sleep Mode DISABLED."
+    },
+    {
+      "raw_LF": 50,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`."
+    },
+    {
+      "raw_LF": 68,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:20:43 [base.py:183] [LLM Worker 0] Sleep Mode DISABLED."
+    },
+    {
+      "raw_LF": 78,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:21:24 [torch_utils.py:275] OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling."
+    },
+    {
+      "raw_LF": 80,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) ERROR 11-11 13:21:24 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+    },
+    {
+      "raw_LF": 81,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) ERROR 11-11 13:21:26 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+    },
+    {
+      "raw_LF": 82,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:21:27 [scheduler.py:224] Using custom scheduler class vllm_omni.model_executor.models.voxcpm2.scheduler.VoxCPM2OmniARAsyncScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled."
+    },
+    {
+      "raw_LF": 83,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:21:27 [omni_scheduler_mixin.py:138] OMNI scheduler forces v1 model runner for omni hooks."
+    },
+    {
+      "raw_LF": 85,
+      "text": "WARNING 11-11 13:21:27 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+    },
+    {
+      "raw_LF": 86,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:21:27 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+    },
+    {
+      "raw_LF": 91,
+      "text": "(APIServer pid=3965195) ERROR 11-11 13:21:27 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2"
+    },
+    {
+      "raw_LF": 92,
+      "text": "(APIServer pid=3965195) ERROR 11-11 13:21:29 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json."
+    },
+    {
+      "raw_LF": 104,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:21:33 [capabilities.py:63] Failed to load codec frame rate from speech tokenizer config: /data/models/VoxCPM2 does not appear to have a file named speech_tokenizer/config.json. Checkout 'https://huggingface.co//data/models/VoxCPM2/tree/main' for available files."
+    },
+    {
+      "raw_LF": 266,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 362,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 505,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 743,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 886,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 1029,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 1266,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)"
+    },
+    {
+      "raw_LF": 1381,
+      "text": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/multiprocessing/resource_tracker.py:255: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown"
+    }
+  ],
+  "model_compile_warmup_lines": [
+    {
+      "raw_LF": 29,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:18:27 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+    },
+    {
+      "raw_LF": 30,
+      "text": "(APIServer pid=3965195) WARNING 11-11 13:18:27 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+    },
+    {
+      "raw_LF": 33,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:18:27 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant"
+    },
+    {
+      "raw_LF": 40,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:18:46 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/data/models/VoxCPM2', speculative_config=None, tokenizer='/data/models/VoxCPM2', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=voxcpm2, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)"
+    },
+    {
+      "raw_LF": 54,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) Loading model from safetensors: /data/models/VoxCPM2/model.safetensors"
+    },
+    {
+      "raw_LF": 64,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:19:09 [default_loader.py:430] Loading weights took 0.75 seconds"
+    },
+    {
+      "raw_LF": 65,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:19:10 [gpu_model_runner.py:5416] Model loading took 4.86 GiB memory and 9.661411 seconds"
+    },
+    {
+      "raw_LF": 69,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:20:44 [kernel_warmup.py:172] JIT kernel warmup starting."
+    },
+    {
+      "raw_LF": 70,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) \rJIT kernel warmup (25 compile keys):   0%|          | 0/5 [00:00<?, ?kernel/s]\rJIT kernel warmup (25 compile keys):  20%|██        | 1/5 [00:06<00:25,  6.43s/kernel, _DecoratedTritonJitKernel (4 keys)]\rJIT kernel warmup (25 compile keys):  40%|████      | 2/5 [00:07<00:09,  3.15s/kernel, _DecoratedTritonJitKernel (4 keys)]\rJIT kernel warmup (25 compile keys):  60%|██████    | 3/5 [00:12<00:07,  3.99s/kernel, _DecoratedTritonJitKernel (12 keys)]\rJIT kernel warmup (25 compile keys):  80%|████████  | 4/5 [00:14<00:03,  3.22s/kernel, _DecoratedTritonJitKernel (4 keys)] \rJIT kernel warmup (25 compile keys): 100%|██████████| 5/5 [00:14<00:00,  2.15s/kernel, ComputeSlotMappingKernel (1 keys)] \rJIT kernel warmup (25 compile keys): 100%|██████████| 5/5 [00:14<00:00,  2.91s/kernel, ComputeSlotMappingKernel (1 keys)]"
+    },
+    {
+      "raw_LF": 71,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:20:59 [kernel_warmup.py:185] JIT kernel warmup finished in 14.57s."
+    },
+    {
+      "raw_LF": 72,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:21:08 [kernel_warmup.py:438] Using FlashInfer autotune cache file: /runtime-cache/voxcpm-omni/vllm/flashinfer_autotune_cache/0.6.18.post1/90a/fd0eb85450e019df69bf053435601b062faf4b7ab2ac3bc2a2cd14f65d220148/autotune_configs.json"
+    },
+    {
+      "raw_LF": 74,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:21:08 [kernel_warmup.py:359] Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096)."
+    },
+    {
+      "raw_LF": 77,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:21:23 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn."
+    },
+    {
+      "raw_LF": 79,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:21:24 [core.py:379] init engine (profile, create kv cache, warmup model) took 134.12 s"
+    },
+    {
+      "raw_LF": 85,
+      "text": "WARNING 11-11 13:21:27 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none"
+    },
+    {
+      "raw_LF": 86,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) WARNING 11-11 13:21:27 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored."
+    },
+    {
+      "raw_LF": 89,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:21:27 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant"
+    },
+    {
+      "raw_LF": 106,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:21:33 [voxcpm2.py:149] Running warmup speech request for model_type=voxcpm2"
+    },
+    {
+      "raw_LF": 108,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:21:33 [serving_speech.py:2004] TTS speech request speech-warmup: model=voxcpm2"
+    },
+    {
+      "raw_LF": 111,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:21:34 [voxcpm2_talker.py:1417] VoxCPM2: torch.compile applied to: LocDiT (reduce-overhead serving + lazy no-cg unified capture), feat_encoder (reduce-overhead serving + lazy no-cg unified capture), AudioVAE, scaffold+residual (CUDA Graph, skipping compile), projections"
+    },
+    {
+      "raw_LF": 112,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) INFO 11-11 13:23:31 [voxcpm2_talker.py:1823] CUDA Graph captured for unified decode (batch_size=1, captures=1)"
+    },
+    {
+      "raw_LF": 127,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:11 [stats.py:925] [RequestE2EStats [request_id=speech-warmup-88cc69cc]]\r"
+    },
+    {
+      "raw_LF": 134,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:11 [stats.py:966] [OmniTiming] req=speech-warmup-88cc69cc total=157.40s preprocess=0.07s engine=157.33s stages=[0:157.40s]"
+    },
+    {
+      "raw_LF": 136,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:11 [stats.py:1009] [StageRequestStats [request_id=speech-warmup-88cc69cc]]\r"
+    },
+    {
+      "raw_LF": 157,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:11 [voxcpm2.py:168] Speech warmup complete in 158.2s"
+    },
+    {
+      "raw_LF": 601,
+      "text": "(StageEngineCoreProc_stage0_replica0 pid=4025418) [rank0]:W1111 13:24:47.296000 4025418 site-packages/torch/_inductor/cudagraph_utils.py:516] [__cudagraphs] CUDAGraph supports dynamic shapes by recording a new graph for each distinct input size. Recording too many CUDAGraphs may lead to extra overhead. We have observed 9 distinct sizes. Please consider the following options for better performance: a) padding inputs to a few fixed number of shapes; or b) set torch._inductor.config.triton.cudagraph_skip_dynamic_graphs=True. Set torch._inductor.config.triton.cudagraph_dynamic_shape_warn_limit=None to silence this warning."
+    }
+  ],
+  "request_starts": [
+    {
+      "raw_LF": 218,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:24 [serving_speech.py:2004] TTS speech request speech-8cecb4564c95e789: model=voxcpm2",
+      "request_id": "speech-8cecb4564c95e789"
+    },
+    {
+      "raw_LF": 265,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:42 [serving_speech.py:2004] TTS speech request speech-bb9be8e18e92d267: model=voxcpm2",
+      "request_id": "speech-bb9be8e18e92d267"
+    },
+    {
+      "raw_LF": 314,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:43 [serving_speech.py:2004] TTS speech request speech-a129c4d939b76a42: model=voxcpm2",
+      "request_id": "speech-a129c4d939b76a42"
+    },
+    {
+      "raw_LF": 361,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:44 [serving_speech.py:2004] TTS speech request speech-a8a763074059377e: model=voxcpm2",
+      "request_id": "speech-a8a763074059377e"
+    },
+    {
+      "raw_LF": 410,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:44 [serving_speech.py:2004] TTS speech request speech-831f56b7cec44102: model=voxcpm2",
+      "request_id": "speech-831f56b7cec44102"
+    },
+    {
+      "raw_LF": 457,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:45 [serving_speech.py:2004] TTS speech request speech-aa8a3d985de2b227: model=voxcpm2",
+      "request_id": "speech-aa8a3d985de2b227"
+    },
+    {
+      "raw_LF": 504,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:46 [serving_speech.py:2004] TTS speech request speech-afbdf83b69b230fa: model=voxcpm2",
+      "request_id": "speech-afbdf83b69b230fa"
+    },
+    {
+      "raw_LF": 553,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:46 [serving_speech.py:2004] TTS speech request speech-be51e17ef0bd7c83: model=voxcpm2",
+      "request_id": "speech-be51e17ef0bd7c83"
+    },
+    {
+      "raw_LF": 600,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:47 [serving_speech.py:2004] TTS speech request speech-b1fc32728d57a0b1: model=voxcpm2",
+      "request_id": "speech-b1fc32728d57a0b1"
+    },
+    {
+      "raw_LF": 648,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:47 [serving_speech.py:2004] TTS speech request speech-99a0402a80f2a8f9: model=voxcpm2",
+      "request_id": "speech-99a0402a80f2a8f9"
+    },
+    {
+      "raw_LF": 695,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:48 [serving_speech.py:2004] TTS speech request speech-8824ff1e1e9ffc46: model=voxcpm2",
+      "request_id": "speech-8824ff1e1e9ffc46"
+    },
+    {
+      "raw_LF": 742,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:48 [serving_speech.py:2004] TTS speech request speech-8b520618a166a136: model=voxcpm2",
+      "request_id": "speech-8b520618a166a136"
+    },
+    {
+      "raw_LF": 791,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:49 [serving_speech.py:2004] TTS speech request speech-bf8bc03ab129a039: model=voxcpm2",
+      "request_id": "speech-bf8bc03ab129a039"
+    },
+    {
+      "raw_LF": 838,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:50 [serving_speech.py:2004] TTS speech request speech-b5a10b363aeb1c59: model=voxcpm2",
+      "request_id": "speech-b5a10b363aeb1c59"
+    },
+    {
+      "raw_LF": 885,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:50 [serving_speech.py:2004] TTS speech request speech-8dd9a8d26e630411: model=voxcpm2",
+      "request_id": "speech-8dd9a8d26e630411"
+    },
+    {
+      "raw_LF": 934,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:51 [serving_speech.py:2004] TTS speech request speech-a22554a6eaead273: model=voxcpm2",
+      "request_id": "speech-a22554a6eaead273"
+    },
+    {
+      "raw_LF": 981,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:51 [serving_speech.py:2004] TTS speech request speech-a1f170be94129e3b: model=voxcpm2",
+      "request_id": "speech-a1f170be94129e3b"
+    },
+    {
+      "raw_LF": 1028,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:52 [serving_speech.py:2004] TTS speech request speech-ac346ba50cc17739: model=voxcpm2",
+      "request_id": "speech-ac346ba50cc17739"
+    },
+    {
+      "raw_LF": 1077,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:53 [serving_speech.py:2004] TTS speech request speech-ac827b6efaeffb2e: model=voxcpm2",
+      "request_id": "speech-ac827b6efaeffb2e"
+    },
+    {
+      "raw_LF": 1124,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:53 [serving_speech.py:2004] TTS speech request speech-87da95a93d846f86: model=voxcpm2",
+      "request_id": "speech-87da95a93d846f86"
+    },
+    {
+      "raw_LF": 1171,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:54 [serving_speech.py:2004] TTS speech request speech-b9be469580aa6e35: model=voxcpm2",
+      "request_id": "speech-b9be469580aa6e35"
+    },
+    {
+      "raw_LF": 1218,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:54 [serving_speech.py:2004] TTS speech request speech-b9541980387709d9: model=voxcpm2",
+      "request_id": "speech-b9541980387709d9"
+    },
+    {
+      "raw_LF": 1265,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:55 [serving_speech.py:2004] TTS speech request speech-815f85444e542a74: model=voxcpm2",
+      "request_id": "speech-815f85444e542a74"
+    },
+    {
+      "raw_LF": 1314,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:56 [serving_speech.py:2004] TTS speech request speech-bae417be871da89c: model=voxcpm2",
+      "request_id": "speech-bae417be871da89c"
+    }
+  ],
+  "request_ends": [
+    {
+      "raw_LF": 263,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:41 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8cecb4564c95e789 stream=false status=ok total_ms=17397.97 response_bytes=553004",
+      "request_id": "speech-8cecb4564c95e789",
+      "status": "ok",
+      "total_ms": 17397.97,
+      "response_bytes": 553004
+    },
+    {
+      "raw_LF": 312,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bb9be8e18e92d267 stream=false status=ok total_ms=1254.47 response_bytes=506924",
+      "request_id": "speech-bb9be8e18e92d267",
+      "status": "ok",
+      "total_ms": 1254.47,
+      "response_bytes": 506924
+    },
+    {
+      "raw_LF": 359,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a129c4d939b76a42 stream=false status=ok total_ms=463.38 response_bytes=506924",
+      "request_id": "speech-a129c4d939b76a42",
+      "status": "ok",
+      "total_ms": 463.38,
+      "response_bytes": 506924
+    },
+    {
+      "raw_LF": 408,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a8a763074059377e stream=false status=ok total_ms=667.02 response_bytes=568364",
+      "request_id": "speech-a8a763074059377e",
+      "status": "ok",
+      "total_ms": 667.02,
+      "response_bytes": 568364
+    },
+    {
+      "raw_LF": 455,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-831f56b7cec44102 stream=false status=ok total_ms=585.39 response_bytes=568364",
+      "request_id": "speech-831f56b7cec44102",
+      "status": "ok",
+      "total_ms": 585.39,
+      "response_bytes": 568364
+    },
+    {
+      "raw_LF": 502,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-aa8a3d985de2b227 stream=false status=ok total_ms=547.78 response_bytes=583724",
+      "request_id": "speech-aa8a3d985de2b227",
+      "status": "ok",
+      "total_ms": 547.78,
+      "response_bytes": 583724
+    },
+    {
+      "raw_LF": 551,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:46 [serving_speech.py:2659] [SpeechE2E] request_id=speech-afbdf83b69b230fa stream=false status=ok total_ms=535.70 response_bytes=553004",
+      "request_id": "speech-afbdf83b69b230fa",
+      "status": "ok",
+      "total_ms": 535.7,
+      "response_bytes": 553004
+    },
+    {
+      "raw_LF": 598,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:47 [serving_speech.py:2659] [SpeechE2E] request_id=speech-be51e17ef0bd7c83 stream=false status=ok total_ms=490.57 response_bytes=568364",
+      "request_id": "speech-be51e17ef0bd7c83",
+      "status": "ok",
+      "total_ms": 490.57,
+      "response_bytes": 568364
+    },
+    {
+      "raw_LF": 646,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:47 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b1fc32728d57a0b1 stream=false status=ok total_ms=402.02 response_bytes=460844",
+      "request_id": "speech-b1fc32728d57a0b1",
+      "status": "ok",
+      "total_ms": 402.02,
+      "response_bytes": 460844
+    },
+    {
+      "raw_LF": 693,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:48 [serving_speech.py:2659] [SpeechE2E] request_id=speech-99a0402a80f2a8f9 stream=false status=ok total_ms=525.23 response_bytes=491564",
+      "request_id": "speech-99a0402a80f2a8f9",
+      "status": "ok",
+      "total_ms": 525.23,
+      "response_bytes": 491564
+    },
+    {
+      "raw_LF": 740,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:48 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8824ff1e1e9ffc46 stream=false status=ok total_ms=412.91 response_bytes=460844",
+      "request_id": "speech-8824ff1e1e9ffc46",
+      "status": "ok",
+      "total_ms": 412.91,
+      "response_bytes": 460844
+    },
+    {
+      "raw_LF": 789,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:49 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8b520618a166a136 stream=false status=ok total_ms=424.58 response_bytes=414764",
+      "request_id": "speech-8b520618a166a136",
+      "status": "ok",
+      "total_ms": 424.58,
+      "response_bytes": 414764
+    },
+    {
+      "raw_LF": 836,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:49 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bf8bc03ab129a039 stream=false status=ok total_ms=562.26 response_bytes=568364",
+      "request_id": "speech-bf8bc03ab129a039",
+      "status": "ok",
+      "total_ms": 562.26,
+      "response_bytes": 568364
+    },
+    {
+      "raw_LF": 883,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:50 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b5a10b363aeb1c59 stream=false status=ok total_ms=548.65 response_bytes=629804",
+      "request_id": "speech-b5a10b363aeb1c59",
+      "status": "ok",
+      "total_ms": 548.65,
+      "response_bytes": 629804
+    },
+    {
+      "raw_LF": 932,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:51 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8dd9a8d26e630411 stream=false status=ok total_ms=485.39 response_bytes=506924",
+      "request_id": "speech-8dd9a8d26e630411",
+      "status": "ok",
+      "total_ms": 485.39,
+      "response_bytes": 506924
+    },
+    {
+      "raw_LF": 979,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:51 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a22554a6eaead273 stream=false status=ok total_ms=537.91 response_bytes=629804",
+      "request_id": "speech-a22554a6eaead273",
+      "status": "ok",
+      "total_ms": 537.91,
+      "response_bytes": 629804
+    },
+    {
+      "raw_LF": 1026,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:52 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a1f170be94129e3b stream=false status=ok total_ms=509.42 response_bytes=568364",
+      "request_id": "speech-a1f170be94129e3b",
+      "status": "ok",
+      "total_ms": 509.42,
+      "response_bytes": 568364
+    },
+    {
+      "raw_LF": 1075,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:53 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ac346ba50cc17739 stream=false status=ok total_ms=482.70 response_bytes=430124",
+      "request_id": "speech-ac346ba50cc17739",
+      "status": "ok",
+      "total_ms": 482.7,
+      "response_bytes": 430124
+    },
+    {
+      "raw_LF": 1122,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:53 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ac827b6efaeffb2e stream=false status=ok total_ms=465.65 response_bytes=522284",
+      "request_id": "speech-ac827b6efaeffb2e",
+      "status": "ok",
+      "total_ms": 465.65,
+      "response_bytes": 522284
+    },
+    {
+      "raw_LF": 1169,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:54 [serving_speech.py:2659] [SpeechE2E] request_id=speech-87da95a93d846f86 stream=false status=ok total_ms=532.44 response_bytes=553004",
+      "request_id": "speech-87da95a93d846f86",
+      "status": "ok",
+      "total_ms": 532.44,
+      "response_bytes": 553004
+    },
+    {
+      "raw_LF": 1216,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:54 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b9be469580aa6e35 stream=false status=ok total_ms=542.32 response_bytes=522284",
+      "request_id": "speech-b9be469580aa6e35",
+      "status": "ok",
+      "total_ms": 542.32,
+      "response_bytes": 522284
+    },
+    {
+      "raw_LF": 1263,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:55 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b9541980387709d9 stream=false status=ok total_ms=576.64 response_bytes=660524",
+      "request_id": "speech-b9541980387709d9",
+      "status": "ok",
+      "total_ms": 576.64,
+      "response_bytes": 660524
+    },
+    {
+      "raw_LF": 1312,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:56 [serving_speech.py:2659] [SpeechE2E] request_id=speech-815f85444e542a74 stream=false status=ok total_ms=653.07 response_bytes=675884",
+      "request_id": "speech-815f85444e542a74",
+      "status": "ok",
+      "total_ms": 653.07,
+      "response_bytes": 675884
+    },
+    {
+      "raw_LF": 1359,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:24:56 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bae417be871da89c stream=false status=ok total_ms=493.00 response_bytes=583724",
+      "request_id": "speech-bae417be871da89c",
+      "status": "ok",
+      "total_ms": 493.0,
+      "response_bytes": 583724
+    }
+  ],
+  "warmup": [
+    {
+      "raw_LF": 108,
+      "text": "(APIServer pid=3965195) INFO 11-11 13:21:33 [serving_speech.py:2004] TTS speech request speech-warmup: model=voxcpm2",
+      "request_id": "speech-warmup"
+    }
+  ]
+}

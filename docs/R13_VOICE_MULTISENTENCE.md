@@ -1,3 +1,5 @@
+> 822300 completed. All 24 full originals are ready; technical review is complete and hearing remains pending. [Latest results](R13_VOICE_MULTISENTENCE_RESULTS.md). Submission details below are historical.
+
 # Voice opening stability across six texts — job 822300
 
 The user has not selected a final voice. They hear S1/R1/R2 as similar, generally acceptable except for an unstable, buzzy opening. R3 sometimes sounds drawn out, R4/R6 rushed, and R5 is also promising but has the same concern on “早上好”. Perceived similarity does not establish byte identity: only the earlier R1/R2 pair was byte-identical. The user's request is to test more sentences before deciding whether the issue is specific to this sentence.

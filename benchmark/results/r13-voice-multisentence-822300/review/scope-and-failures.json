@@ -1,0 +1,32 @@
+{
+  "actual_user_feedback": {
+    "schema": 1,
+    "source": "deployment/r13-voice-multisentence-study-20261111-r1/user-message-source.json",
+    "source_sha256": "e3b4100ffd5cfdd748ff6fbb470fef3c677f56d7f0d1863ba6c995a46e740ac8",
+    "verbatim": "S1女声对照819892：更喜欢 尚未选定。\n听感：S1 R1 R2我感觉是一样的，除了开头不稳、带点磁音，其他都还好，或许你可以多测试几句话，看看这是普遍情况还是就只是这句话刚刚好有问题。\n\nR3我感觉声音有时候太拖了，R4和R6又感觉说话很急。\n\nR5的话，我感觉也不错，就是开头的“早上好”也是和之前的S1 R1 R2一样，带点磁音。\n这是试听偏好，尚未自动注册或替换数字人声音。\n",
+    "preference_selected": null,
+    "final_voice_approved": false,
+    "reference_registration_approved": false,
+    "test_requested": true,
+    "test_scope": "Private additional-sentence listening comparison of S1 and R5 directions; no registered voice, catalog activation or avatar replacement.",
+    "observations": {
+      "S1_R1_R2": "User perceives these as alike; opening unsteady/buzzy, otherwise acceptable.",
+      "R3": "Sometimes too drawn out.",
+      "R4_R6": "Speech feels rushed.",
+      "R5": "Also promising; 早上好 has the same buzzy opening concern."
+    },
+    "limitations": [
+      "User-perceived similarity is not a byte-identity claim: only R1/R2 were byte-identical.",
+      "This feedback is not a complete transcript/clipping/gender certification and does not approve registration.",
+      "No background-noise or cold-start cause has been diagnosed."
+    ],
+    "epoch": 1794371105.5206084
+  },
+  "avatar_full_call_owned_tail_suites": "Not applicable: this job ran only voice synthesis; no inheritance from old avatar tests.",
+  "frozen_import_failure_history_preserved": true,
+  "failed_synthesis_requests": 0,
+  "monitor_download_failure_preserved": true,
+  "hearing_required": true,
+  "registration_approved": false,
+  "exploratory_failures": "exploration-failures.json"
+}

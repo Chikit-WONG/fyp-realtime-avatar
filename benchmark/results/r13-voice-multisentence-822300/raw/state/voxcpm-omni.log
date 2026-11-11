@@ -1,0 +1,1382 @@
+models ok: tts (4.6G under /data/models)
+vLLM-Omni VoxCPM2: model=/data/models/VoxCPM2 port=18506 steps=10 cfg=2.0 venv=/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni
+INFO 11-11 13:16:48 [patch.py:253] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+INFO 11-11 13:16:50 [patch.py:565] inductor factorable-divisibility patch: installed.
+INFO 11-11 13:16:50 [patch.py:630] [cumem-cuda] CuMemAllocator._python_free_callback patched: asleep guard extended to all platforms.
+INFO 11-11 13:17:26 [main.py:33] Delegating entrypoint handling to vllm-omni
+INFO 11-11 13:17:27 [logo.py:52]        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+INFO 11-11 13:17:27 [logo.py:52]  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+INFO 11-11 13:17:27 [logo.py:52]   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+INFO 11-11 13:17:27 [logo.py:52]    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+INFO 11-11 13:17:27 [logo.py:52] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:27 [api_utils.py:347] vLLM server version 0.30.0, serving model /data/models/VoxCPM2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:27 [api_utils.py:286] non-default args: {'model_tag': '/data/models/VoxCPM2', 'host': '127.0.0.1', 'port': 18506, 'model': '/data/models/VoxCPM2', 'trust_remote_code': True, 'enforce_eager': True, 'served_model_name': ['voxcpm2'], 'gpu_memory_utilization': 0.3, 'max_num_seqs': 1}
+[0;36m(APIServer pid=3965195)[0;0m ERROR 11-11 13:17:27 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2
+[0;36m(APIServer pid=3965195)[0;0m ERROR 11-11 13:17:29 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:29 [omni_base.py:208] [AsyncOmni] Initializing with model /data/models/VoxCPM2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:29 [omni_engine_base.py:163] [OmniEngine] Initializing with model /data/models/VoxCPM2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:29 [omni_engine_base.py:312] [OmniEngine] Launching Orchestrator thread with 1 stages
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:29 [initialization.py:434] Loaded OmniTransferConfig with 0 connector configurations
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:17:29 [utils.py:250] Dropping unknown OmniEngineArgs field 'enable_broadcast_weight_load' (not declared on the dataclass)
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:17:29 [envs.py:2248] Unknown vLLM environment variable detected: VLLM_OMNI_SPEAKER_REGISTRATION_POLICY
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:17:29 [arg_utils.py:310] Patched empty HF config with model_type=voxcpm2 at /tmp/omni_hf_config_txyx1jg7
+[0;36m(APIServer pid=3965195)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/transformers/modeling_rope_utils.py:1036: FutureWarning: `rope_config_validation` is deprecated and has been removed. Its functionality has been moved to RotaryEmbeddingConfigMixin.validate_rope method. PreTrainedConfig inherits this class, so please call self.validate_rope() instead. Also, make sure to use the new rope_parameters syntax. You can call self.standardize_rope_params() in the meantime.
+[0;36m(APIServer pid=3965195)[0;0m   warnings.warn(
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [model.py:692] Resolved architecture: VoxCPM2TalkerForConditionalGeneration
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:18:27 [model.py:2364] Casting bfloat16 to torch.bfloat16.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [model.py:2030] Using max model len 4096
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [scheduler.py:288] Chunked prefill is enabled with max_num_batched_tokens=4096.
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:18:27 [vllm.py:1547] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:18:27 [vllm.py:1570] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [vllm.py:1780] Cudagraph is disabled under eager mode
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [compilation.py:336] Enabled custom fusions: norm_quant, act_quant
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->GPU-415baaf8-4bbc-94fa-583a-62791157674a
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:18:27 [stage_runtime.py:1040] [stage_init] Stage-0 replica 0 physical devices 'GPU-415baaf8-4bbc-94fa-583a-62791157674a' are not integer GPU ids; all serial LLM replicas will share one init group
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:18:27 [stage_utils.py:178] Stage 0 logical-to-physical device mapping: 0->GPU-415baaf8-4bbc-94fa-583a-62791157674a
+[32mINFO[0m [90m11-11 13:18:43[0m [90m[patch.py:253][0m NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+[32mINFO[0m [90m11-11 13:18:43[0m [90m[patch.py:565][0m inductor factorable-divisibility patch: installed.
+[32mINFO[0m [90m11-11 13:18:43[0m [90m[patch.py:630][0m [cumem-cuda] CuMemAllocator._python_free_callback patched: asleep guard extended to all platforms.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:18:46[0m [90m[core.py:123][0m Initializing a V1 LLM engine (v0.30.0) with config: model='/data/models/VoxCPM2', speculative_config=None, tokenizer='/data/models/VoxCPM2', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=voxcpm2, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [4096], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:18:51[0m [90m[parallel_state.py:1827][0m world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_c71e53e6063744b09d50dafca2badf4a backend=nccl
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:18:51[0m [90m[parallel_state.py:2267][0m rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:18:59[0m [90m[topk_topp_sampler.py:78][0m Using FlashInfer for top-p & top-k sampling.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:18:59[0m [90m[base.py:183][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:18:59[0m [90m[base.py:183][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:18:59[0m [90m[gpu_model_runner.py:5317][0m Starting to load model /data/models/VoxCPM2...
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:00[0m [90m[cuda.py:538][0m Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:00[0m [90m[flash_attn.py:1116][0m Using FlashAttention version 3
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m voxcpm_model_path: /data/models/VoxCPM2, zipenhancer_model_path: None, enable_denoiser: False
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   WeightNorm.apply(module, name, dim)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Loading AudioVAE from pytorch: /data/models/VoxCPM2/audiovae.pth
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Running on device: cuda, dtype: bfloat16
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Loading model from safetensors: /data/models/VoxCPM2/model.safetensors
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Loaded VoxCPM2Model
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:06[0m [90m[speaker_cache.py:239][0m Speaker cache ready (max_bytes=536870912)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:08[0m [90m[weight_utils.py:895][0m Filesystem type for checkpoints: DPC. Checkpoint size: 4.27 GiB. Available RAM: 1879.42 GiB.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:08[0m [90m[weight_utils.py:918][0m Auto-prefetch is disabled because the filesystem (DPC) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.99it/s]
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.99it/s]
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m 
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:09[0m [90m[voxcpm2_talker.py:3407][0m Loaded VoxCPM2 (patch=4, feat_dim=64, dtype=torch.bfloat16)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:09[0m [90m[default_loader.py:430][0m Loading weights took 0.75 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:10[0m [90m[gpu_model_runner.py:5416][0m Model loading took 4.86 GiB memory and 9.661411 seconds
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:19:10[0m [90m[utils.py:320][0m Using LBNHC KV cache layout.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:20:43[0m [90m[kv_cache_utils.py:2395][0m GPU KV cache size: 174,752 tokens, Maximum concurrency for 4,096 tokens per request: 42.66x
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:20:43[0m [90m[base.py:183][0m [LLM Worker 0] Sleep Mode DISABLED.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:20:44[0m [90m[kernel_warmup.py:172][0m JIT kernel warmup starting.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m JIT kernel warmup (25 compile keys):   0%|          | 0/5 [00:00<?, ?kernel/s]JIT kernel warmup (25 compile keys):  20%|██        | 1/5 [00:06<00:25,  6.43s/kernel, _DecoratedTritonJitKernel (4 keys)]JIT kernel warmup (25 compile keys):  40%|████      | 2/5 [00:07<00:09,  3.15s/kernel, _DecoratedTritonJitKernel (4 keys)]JIT kernel warmup (25 compile keys):  60%|██████    | 3/5 [00:12<00:07,  3.99s/kernel, _DecoratedTritonJitKernel (12 keys)]JIT kernel warmup (25 compile keys):  80%|████████  | 4/5 [00:14<00:03,  3.22s/kernel, _DecoratedTritonJitKernel (4 keys)] JIT kernel warmup (25 compile keys): 100%|██████████| 5/5 [00:14<00:00,  2.15s/kernel, ComputeSlotMappingKernel (1 keys)] JIT kernel warmup (25 compile keys): 100%|██████████| 5/5 [00:14<00:00,  2.91s/kernel, ComputeSlotMappingKernel (1 keys)]
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:20:59[0m [90m[kernel_warmup.py:185][0m JIT kernel warmup finished in 14.57s.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:08[0m [90m[kernel_warmup.py:438][0m Using FlashInfer autotune cache file: /runtime-cache/voxcpm-omni/vllm/flashinfer_autotune_cache/0.6.18.post1/90a/fd0eb85450e019df69bf053435601b062faf4b7ab2ac3bc2a2cd14f65d220148/autotune_configs.json
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m 2026-11-11 13:21:08,160 - INFO - autotuner.py:972 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:08[0m [90m[kernel_warmup.py:359][0m Running FlashInfer autotune with 4096 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096).
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m 2026-11-11 13:21:08,240 - INFO - autotuner.py:995 - flashinfer.jit: [Autotuner]: Autotuning process ends
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m 2026-11-11 13:21:10,912 - INFO - autotuner.py:2652 - flashinfer.jit: [Autotuner]: Saved 0 configs to /runtime-cache/voxcpm-omni/vllm/flashinfer_autotune_cache/0.6.18.post1/90a/fd0eb85450e019df69bf053435601b062faf4b7ab2ac3bc2a2cd14f65d220148/autotune_configs.json (0 new, 0 from previous config)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:23[0m [90m[jit_monitor.py:85][0m Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:21:24[0m [90m[torch_utils.py:275][0m OMP_NUM_THREADS=4 is set; leaving Torch threads at 4 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:24[0m [90m[core.py:379][0m init engine (profile, create kv cache, warmup model) took 134.12 s
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [31mERROR[0m [90m11-11 13:21:24[0m [90m[repo_utils.py:119][0m Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [31mERROR[0m [90m11-11 13:21:26[0m [90m[repo_utils.py:117][0m Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:21:27[0m [90m[scheduler.py:224][0m Using custom scheduler class vllm_omni.model_executor.models.voxcpm2.scheduler.VoxCPM2OmniARAsyncScheduler. This scheduler interface is not public and compatibility may not be maintained. If you have subclassed Scheduler instead of AsyncScheduler, you will see degraded performance due to async scheduling being disabled.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:21:27[0m [90m[omni_scheduler_mixin.py:138][0m OMNI scheduler forces v1 model runner for omni hooks.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:27 [stage_engine_core_client.py:164] [StageEngineCoreClient] stage-0 [rep-0] initializing EngineCore
+[33mWARNING[0m [90m11-11 13:21:27[0m [90m[vllm.py:1547][0m Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [33mWARNING[0m [90m11-11 13:21:27[0m [90m[vllm.py:1570][0m Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:27[0m [90m[kernel.py:416][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:27[0m [90m[vllm.py:1780][0m Cudagraph is disabled under eager mode
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:27[0m [90m[compilation.py:336][0m Enabled custom fusions: norm_quant, act_quant
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:27 [stage_engine_core_client.py:221] [StageEngineCoreClient] stage-0 [rep-0] EngineCore running
+[0;36m(APIServer pid=3965195)[0;0m ERROR 11-11 13:21:27 [repo_utils.py:119] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json., retrying 1 of 2
+[0;36m(APIServer pid=3965195)[0;0m ERROR 11-11 13:21:29 [repo_utils.py:117] Error parsing config for /data/models/VoxCPM2: Unrecognized model in /data/models/VoxCPM2. Should have a `model_type` key in its config.json.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:31 [orchestrator.py:432] [Orchestrator] Starting event loop
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:31 [omni_engine_base.py:344] [OmniEngine] Orchestrator ready with 1 stages
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:31 [omni_base.py:227] [AsyncOmni] AsyncOmniEngine initialized in 242.33 seconds
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:31 [omni_base.py:246] [AsyncOmni] Initialized with 1 stages for model /data/models/VoxCPM2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:32 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:32 [api_server.py:880] Supported tasks: {'generate', 'speech'}
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [hf.py:642] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [speaker_cache.py:239] Speaker cache ready (max_bytes=536870912)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [serving_speech.py:270] Speaker storage: dir=/runtime-cache/voxcpm-omni/speakers, max_speakers=10000, restored=0
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [serving_speech.py:414] Resolved TTS serving adapter: VoxCPM2Adapter
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [base.py:326] Default speaker for CustomVoice task: default
+[0;36m(APIServer pid=3965195)[0;0m WARNING 11-11 13:21:33 [capabilities.py:63] Failed to load codec frame rate from speech tokenizer config: /data/models/VoxCPM2 does not appear to have a file named speech_tokenizer/config.json. Checkout 'https://huggingface.co//data/models/VoxCPM2/tree/main' for available files.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [serving_speech.py:421] Loaded 1 supported speakers: ['default']
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [voxcpm2.py:149] Running warmup speech request for model_type=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [voxcpm2.py:51] VoxCPM2 serving: built multichar split map (19789 entries)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:21:33 [serving_speech.py:2004] TTS speech request speech-warmup: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:33[0m [90m[voxcpm2_talker.py:3136][0m VoxCPM2: built multichar Chinese split map (19789 entries)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:34[0m [90m[voxcpm2_talker.py:1271][0m VoxCPM2: eager optimizations applied to: LocDiT fused-qkv attention (12 layers), LocDiT fused gate-up MLP (12 layers), LocDiT zero-dt embedding cache
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:21:34[0m [90m[voxcpm2_talker.py:1417][0m VoxCPM2: torch.compile applied to: LocDiT (reduce-overhead serving + lazy no-cg unified capture), feat_encoder (reduce-overhead serving + lazy no-cg unified capture), AudioVAE, scaffold+residual (CUDA Graph, skipping compile), projections
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [32mINFO[0m [90m11-11 13:23:31[0m [90m[voxcpm2_talker.py:1823][0m CUDA Graph captured for unified decode (batch_size=1, captures=1)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] +-----------------------------+-------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | Field                       |       Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] +-----------------------------+-------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | e2e_requests                |           1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | e2e_wall_time_ms            | 157,977.337 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | e2e_total_tokens            |          10 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | e2e_avg_time_per_request_ms | 157,977.337 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | e2e_avg_tokens_per_s        |       0.063 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | input_preprocess_time_ms    |      65.641 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] | e2e_stage_0_wall_time_ms    | 157,399.389 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:899] +-----------------------------+-------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] [RequestE2EStats [request_id=speech-warmup-88cc69cc]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] +------------------+-------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] | Field            |       Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] +------------------+-------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] | e2e_total_ms     | 157,399.389 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] | e2e_total_tokens |          10 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:925] +------------------+-------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:966] [OmniTiming] req=speech-warmup-88cc69cc total=157.40s preprocess=0.07s engine=157.33s stages=[0:157.40s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] [StageRequestStats [request_id=speech-warmup-88cc69cc]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] +---------------------------------+------------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | Field                           |                0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] +---------------------------------+------------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | audio_duration_s                |            0.960 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | audio_generated_frames          |           46,080 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | audio_sample_rate               |           48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | batch_id                        |                1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | batch_size                      |                1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | inter_output_latencies_ms       |                  |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | num_tokens_in                   |                4 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | num_tokens_out                  |                6 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | output_unit_count               |           46,080 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | output_unit_type                |            audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | serving_time_to_first_output_ms |      157,975.639 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | stage_gen_time_ms               |      157,397.773 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | vllm_itl_ms                     |       19,173.883 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | vllm_itls_ms                    | 19,173.883 (n=5) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | vllm_tpot_ms                    |       19,173.883 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] | vllm_ttft_ms                    |       62,106.958 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [stats.py:1009] +---------------------------------+------------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [voxcpm2.py:168] Speech warmup complete in 158.2s
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [serving.py:45] OpenAIServingRealtime initialized for task: realtime
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [serving_video.py:170] Video response frame conversion pool configured: workers=8
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [api_server.py:388] Starting vLLM API server 0 on http://127.0.0.1:18506
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:61] Available routes are:
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /load, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /version, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /metrics, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /tokenize, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /detokenize, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /ping, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /ping, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /invocations, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/responses, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/completions, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/messages, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /generative_scoring, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/audio/speech, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/audio/speech/batch, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/audio/generate, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/audio/voices, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/audio/voices, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/audio/voices/{name}, Methods: DELETE
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/realtime/sessions, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /health, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/models, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/images/generations, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/images/edits, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/videos, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/videos/sync, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/videos, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/videos/{video_id}, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/videos/{video_id}, Methods: DELETE
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/videos/{video_id}/content, Methods: GET
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/omni/sleep, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:70] Route: /v1/omni/wakeup, Methods: POST
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:81] Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:81] Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:81] Route: /v1/realtime/video, Endpoint: streaming_video_output
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:81] Route: /v1/realtime, Endpoint: realtime_websocket
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:81] Route: /v1/duplex, Endpoint: duplex_websocket
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:11 [launcher.py:81] Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+[0;36m(APIServer pid=3965195)[0;0m INFO:     Started server process [3965195]
+[0;36m(APIServer pid=3965195)[0;0m INFO:     Waiting for application startup.
+[0;36m(APIServer pid=3965195)[0;0m INFO:     Application startup complete.
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:64180 - "GET /v1/models HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:24 [serving_speech.py:2004] TTS speech request speech-8cecb4564c95e789: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] +-----------------------------+------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | Field                       |      Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] +-----------------------------+------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | e2e_requests                |          1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | e2e_wall_time_ms            | 17,037.956 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | e2e_total_tokens            |         89 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | e2e_avg_time_per_request_ms | 17,037.956 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | e2e_avg_tokens_per_s        |      5.224 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | input_preprocess_time_ms    |      0.231 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] | e2e_stage_0_wall_time_ms    | 17,034.461 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:899] +-----------------------------+------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] [RequestE2EStats [request_id=speech-8cecb4564c95e789-8b949a05]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] +------------------+------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] | Field            |      Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] +------------------+------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] | e2e_total_ms     | 17,034.461 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] | e2e_total_tokens |         89 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:925] +------------------+------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:966] [OmniTiming] req=speech-8cecb4564c95e789-8b949a05 total=17.03s preprocess=0.00s engine=17.03s stages=[0:17.03s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] [StageRequestStats [request_id=speech-8cecb4564c95e789-8b949a05]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | audio_duration_s                |         5.760 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | audio_generated_frames          |       276,480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | batch_id                        |             2 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | num_tokens_in                   |            53 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | num_tokens_out                  |            36 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | output_unit_count               |       276,480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | serving_time_to_first_output_ms |    17,036.544 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | stage_gen_time_ms               |    17,032.935 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | vllm_itl_ms                     |        12.437 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | vllm_itls_ms                    | 12.437 (n=35) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | vllm_tpot_ms                    |        12.437 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] | vllm_ttft_ms                    |    16,599.511 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:41 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8cecb4564c95e789 stream=false status=ok total_ms=17397.97 response_bytes=553004
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:42 [serving_speech.py:2004] TTS speech request speech-bb9be8e18e92d267: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] +-----------------------------+-----------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | Field                       |     Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] +-----------------------------+-----------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_requests                |         1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_wall_time_ms            | 1,251.714 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_total_tokens            |       101 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_avg_time_per_request_ms | 1,251.714 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_avg_tokens_per_s        |    80.689 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | input_preprocess_time_ms    |     0.113 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_stage_0_wall_time_ms    | 1,237.507 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] +-----------------------------+-----------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] [RequestE2EStats [request_id=speech-bb9be8e18e92d267-bdf4efb4]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] +------------------+-----------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] | Field            |     Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] +------------------+-----------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] | e2e_total_ms     | 1,237.507 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] | e2e_total_tokens |       101 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] +------------------+-----------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:966] [OmniTiming] req=speech-bb9be8e18e92d267-bdf4efb4 total=1.24s preprocess=0.00s engine=1.24s stages=[0:1.24s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] [StageRequestStats [request_id=speech-bb9be8e18e92d267-bdf4efb4]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | audio_duration_s                |         5.280 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | audio_generated_frames          |       253,440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | batch_id                        |             3 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | num_tokens_in                   |            68 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | num_tokens_out                  |            33 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | output_unit_count               |       253,440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | serving_time_to_first_output_ms |     1,250.466 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | stage_gen_time_ms               |     1,236.268 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_itl_ms                     |        12.486 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_itls_ms                    | 12.486 (n=32) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_tpot_ms                    |        12.486 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_ttft_ms                    |       849.466 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bb9be8e18e92d267 stream=false status=ok total_ms=1254.47 response_bytes=506924
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [serving_speech.py:2004] TTS speech request speech-a129c4d939b76a42: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_wall_time_ms            | 459.660 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_total_tokens            |      91 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_avg_time_per_request_ms | 459.660 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_avg_tokens_per_s        | 197.972 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | input_preprocess_time_ms    |   0.097 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] | e2e_stage_0_wall_time_ms    | 458.006 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] [RequestE2EStats [request_id=speech-a129c4d939b76a42-a0a2abc5]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] | e2e_total_ms     | 458.006 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] | e2e_total_tokens |      91 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:966] [OmniTiming] req=speech-a129c4d939b76a42-a0a2abc5 total=0.46s preprocess=0.00s engine=0.46s stages=[0:0.46s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] [StageRequestStats [request_id=speech-a129c4d939b76a42-a0a2abc5]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | audio_duration_s                |         5.280 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | audio_generated_frames          |       253,440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | batch_id                        |             4 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | num_tokens_in                   |            58 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | num_tokens_out                  |            33 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | output_unit_count               |       253,440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | serving_time_to_first_output_ms |       458.967 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | stage_gen_time_ms               |       455.715 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_itl_ms                     |        11.975 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_itls_ms                    | 11.975 (n=32) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_tpot_ms                    |        11.975 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] | vllm_ttft_ms                    |        75.289 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a129c4d939b76a42 stream=false status=ok total_ms=463.38 response_bytes=506924
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [serving_speech.py:2004] TTS speech request speech-a8a763074059377e: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | e2e_wall_time_ms            | 664.601 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | e2e_total_tokens            |     108 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | e2e_avg_time_per_request_ms | 664.601 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | e2e_avg_tokens_per_s        | 162.503 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | input_preprocess_time_ms    |   0.081 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] | e2e_stage_0_wall_time_ms    | 650.079 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] [RequestE2EStats [request_id=speech-a8a763074059377e-ad8eb98f]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] | e2e_total_ms     | 650.079 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] | e2e_total_tokens |     108 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:966] [OmniTiming] req=speech-a8a763074059377e-ad8eb98f total=0.65s preprocess=0.00s engine=0.65s stages=[0:0.65s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] [StageRequestStats [request_id=speech-a8a763074059377e-ad8eb98f]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | audio_duration_s                |         5.920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | audio_generated_frames          |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | batch_id                        |             5 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | num_tokens_in                   |            71 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | num_tokens_out                  |            37 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | output_unit_count               |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | serving_time_to_first_output_ms |       663.756 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | stage_gen_time_ms               |       649.238 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | vllm_itl_ms                     |        12.978 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | vllm_itls_ms                    | 12.978 (n=36) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | vllm_tpot_ms                    |        12.978 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] | vllm_ttft_ms                    |       195.754 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a8a763074059377e stream=false status=ok total_ms=667.02 response_bytes=568364
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:44 [serving_speech.py:2004] TTS speech request speech-831f56b7cec44102: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_wall_time_ms            | 582.359 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_total_tokens            |     104 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_avg_time_per_request_ms | 582.359 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_avg_tokens_per_s        | 178.584 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | input_preprocess_time_ms    |   0.077 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_stage_0_wall_time_ms    | 573.742 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] [RequestE2EStats [request_id=speech-831f56b7cec44102-9af8a97a]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] | e2e_total_ms     | 573.742 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] | e2e_total_tokens |     104 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:966] [OmniTiming] req=speech-831f56b7cec44102-9af8a97a total=0.57s preprocess=0.00s engine=0.57s stages=[0:0.57s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] [StageRequestStats [request_id=speech-831f56b7cec44102-9af8a97a]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | audio_duration_s                |         5.920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | audio_generated_frames          |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | batch_id                        |             6 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | num_tokens_in                   |            67 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | num_tokens_out                  |            37 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | output_unit_count               |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | serving_time_to_first_output_ms |       581.283 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | stage_gen_time_ms               |       570.948 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_itl_ms                     |        12.890 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_itls_ms                    | 12.890 (n=36) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_tpot_ms                    |        12.890 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_ttft_ms                    |       116.689 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-831f56b7cec44102 stream=false status=ok total_ms=585.39 response_bytes=568364
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [serving_speech.py:2004] TTS speech request speech-aa8a3d985de2b227: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_wall_time_ms            | 543.821 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_total_tokens            |      95 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_avg_time_per_request_ms | 543.821 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_avg_tokens_per_s        | 174.690 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | input_preprocess_time_ms    |   0.071 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] | e2e_stage_0_wall_time_ms    | 542.452 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] [RequestE2EStats [request_id=speech-aa8a3d985de2b227-91cb240e]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] | e2e_total_ms     | 542.452 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] | e2e_total_tokens |      95 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:966] [OmniTiming] req=speech-aa8a3d985de2b227-91cb240e total=0.54s preprocess=0.00s engine=0.54s stages=[0:0.54s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] [StageRequestStats [request_id=speech-aa8a3d985de2b227-91cb240e]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | audio_duration_s                |         6.080 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | audio_generated_frames          |       291,840 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | batch_id                        |             7 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | num_tokens_in                   |            57 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | num_tokens_out                  |            38 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | output_unit_count               |       291,840 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | serving_time_to_first_output_ms |       543.363 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | stage_gen_time_ms               |       540.127 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_itl_ms                     |        13.034 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_itls_ms                    | 13.034 (n=37) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_tpot_ms                    |        13.034 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] | vllm_ttft_ms                    |        59.438 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-aa8a3d985de2b227 stream=false status=ok total_ms=547.78 response_bytes=583724
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [serving_speech.py:2004] TTS speech request speech-afbdf83b69b230fa: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | e2e_wall_time_ms            | 532.906 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | e2e_total_tokens            |     106 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | e2e_avg_time_per_request_ms | 532.906 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | e2e_avg_tokens_per_s        | 198.909 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | input_preprocess_time_ms    |   0.074 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] | e2e_stage_0_wall_time_ms    | 525.434 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] [RequestE2EStats [request_id=speech-afbdf83b69b230fa-b4a83ee4]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] | e2e_total_ms     | 525.434 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] | e2e_total_tokens |     106 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:966] [OmniTiming] req=speech-afbdf83b69b230fa-b4a83ee4 total=0.53s preprocess=0.00s engine=0.53s stages=[0:0.53s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] [StageRequestStats [request_id=speech-afbdf83b69b230fa-b4a83ee4]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | audio_duration_s                |         5.760 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | audio_generated_frames          |       276,480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | batch_id                        |             8 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | num_tokens_in                   |            70 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | num_tokens_out                  |            36 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | output_unit_count               |       276,480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | serving_time_to_first_output_ms |       532.515 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | stage_gen_time_ms               |       525.013 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | vllm_itl_ms                     |        12.069 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | vllm_itls_ms                    | 12.069 (n=35) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | vllm_tpot_ms                    |        12.069 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] | vllm_ttft_ms                    |       110.861 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [serving_speech.py:2659] [SpeechE2E] request_id=speech-afbdf83b69b230fa stream=false status=ok total_ms=535.70 response_bytes=553004
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:46 [serving_speech.py:2004] TTS speech request speech-be51e17ef0bd7c83: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_wall_time_ms            | 485.169 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_total_tokens            |      89 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_avg_time_per_request_ms | 485.169 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_avg_tokens_per_s        | 183.441 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | input_preprocess_time_ms    |   0.074 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_stage_0_wall_time_ms    | 483.764 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] [RequestE2EStats [request_id=speech-be51e17ef0bd7c83-bb3ad5cf]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] | e2e_total_ms     | 483.764 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] | e2e_total_tokens |      89 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:966] [OmniTiming] req=speech-be51e17ef0bd7c83-bb3ad5cf total=0.48s preprocess=0.00s engine=0.48s stages=[0:0.48s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] [StageRequestStats [request_id=speech-be51e17ef0bd7c83-bb3ad5cf]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | audio_duration_s                |         5.920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | audio_generated_frames          |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | batch_id                        |             9 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | num_tokens_in                   |            52 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | num_tokens_out                  |            37 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | output_unit_count               |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | serving_time_to_first_output_ms |       484.775 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | stage_gen_time_ms               |       481.651 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_itl_ms                     |        11.857 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_itls_ms                    | 11.857 (n=36) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_tpot_ms                    |        11.857 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_ttft_ms                    |        58.187 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [serving_speech.py:2659] [SpeechE2E] request_id=speech-be51e17ef0bd7c83 stream=false status=ok total_ms=490.57 response_bytes=568364
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [serving_speech.py:2004] TTS speech request speech-b1fc32728d57a0b1: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m [rank0]:W1111 13:24:47.296000 4025418 site-packages/torch/_inductor/cudagraph_utils.py:516] [__cudagraphs] CUDAGraph supports dynamic shapes by recording a new graph for each distinct input size. Recording too many CUDAGraphs may lead to extra overhead. We have observed 9 distinct sizes. Please consider the following options for better performance: a) padding inputs to a few fixed number of shapes; or b) set torch._inductor.config.triton.cudagraph_skip_dynamic_graphs=True. Set torch._inductor.config.triton.cudagraph_dynamic_shape_warn_limit=None to silence this warning.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_wall_time_ms            | 398.217 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_total_tokens            |      84 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_avg_time_per_request_ms | 398.217 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_avg_tokens_per_s        | 210.940 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | input_preprocess_time_ms    |   0.066 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] | e2e_stage_0_wall_time_ms    | 396.995 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] [RequestE2EStats [request_id=speech-b1fc32728d57a0b1-8994ebd0]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] | e2e_total_ms     | 396.995 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] | e2e_total_tokens |      84 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:966] [OmniTiming] req=speech-b1fc32728d57a0b1-8994ebd0 total=0.40s preprocess=0.00s engine=0.40s stages=[0:0.40s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] [StageRequestStats [request_id=speech-b1fc32728d57a0b1-8994ebd0]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | audio_duration_s                |         4.800 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | audio_generated_frames          |       230,400 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | batch_id                        |            10 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | num_tokens_in                   |            54 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | num_tokens_out                  |            30 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | output_unit_count               |       230,400 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | serving_time_to_first_output_ms |       397.842 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | stage_gen_time_ms               |       396.598 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_itl_ms                     |        11.838 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_itls_ms                    | 11.838 (n=29) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_tpot_ms                    |        11.838 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] | vllm_ttft_ms                    |        52.974 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b1fc32728d57a0b1 stream=false status=ok total_ms=402.02 response_bytes=460844
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:47 [serving_speech.py:2004] TTS speech request speech-99a0402a80f2a8f9: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_wall_time_ms            | 520.262 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_total_tokens            |      99 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_avg_time_per_request_ms | 520.262 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_avg_tokens_per_s        | 190.289 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | input_preprocess_time_ms    |   0.068 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_stage_0_wall_time_ms    | 513.294 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] [RequestE2EStats [request_id=speech-99a0402a80f2a8f9-898ddcf2]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] | e2e_total_ms     | 513.294 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] | e2e_total_tokens |      99 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:966] [OmniTiming] req=speech-99a0402a80f2a8f9-898ddcf2 total=0.51s preprocess=0.00s engine=0.51s stages=[0:0.51s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] [StageRequestStats [request_id=speech-99a0402a80f2a8f9-898ddcf2]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | audio_duration_s                |         5.120 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | audio_generated_frames          |       245,760 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | batch_id                        |            11 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | num_tokens_in                   |            67 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | num_tokens_out                  |            32 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | output_unit_count               |       245,760 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | serving_time_to_first_output_ms |       519.023 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | stage_gen_time_ms               |       512.083 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_itl_ms                     |        13.227 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_itls_ms                    | 13.227 (n=31) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_tpot_ms                    |        13.227 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_ttft_ms                    |       107.197 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [serving_speech.py:2659] [SpeechE2E] request_id=speech-99a0402a80f2a8f9 stream=false status=ok total_ms=525.23 response_bytes=491564
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [serving_speech.py:2004] TTS speech request speech-8824ff1e1e9ffc46: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_wall_time_ms            | 409.040 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_total_tokens            |      79 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_avg_time_per_request_ms | 409.040 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_avg_tokens_per_s        | 193.135 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | input_preprocess_time_ms    |   0.077 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] | e2e_stage_0_wall_time_ms    | 407.616 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] [RequestE2EStats [request_id=speech-8824ff1e1e9ffc46-b0a0e84e]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] | e2e_total_ms     | 407.616 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] | e2e_total_tokens |      79 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:966] [OmniTiming] req=speech-8824ff1e1e9ffc46-b0a0e84e total=0.41s preprocess=0.00s engine=0.41s stages=[0:0.41s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] [StageRequestStats [request_id=speech-8824ff1e1e9ffc46-b0a0e84e]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | audio_duration_s                |         4.800 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | audio_generated_frames          |       230,400 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | batch_id                        |            12 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | num_tokens_in                   |            49 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | num_tokens_out                  |            30 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | output_unit_count               |       230,400 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | serving_time_to_first_output_ms |       408.637 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | stage_gen_time_ms               |       405.425 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_itl_ms                     |        11.857 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_itls_ms                    | 11.857 (n=29) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_tpot_ms                    |        11.857 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] | vllm_ttft_ms                    |        63.314 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8824ff1e1e9ffc46 stream=false status=ok total_ms=412.91 response_bytes=460844
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:48 [serving_speech.py:2004] TTS speech request speech-8b520618a166a136: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_wall_time_ms            | 422.312 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_total_tokens            |      91 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_avg_time_per_request_ms | 422.312 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_avg_tokens_per_s        | 215.480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | input_preprocess_time_ms    |   0.083 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_stage_0_wall_time_ms    | 415.543 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] [RequestE2EStats [request_id=speech-8b520618a166a136-adb475a0]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] | e2e_total_ms     | 415.543 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] | e2e_total_tokens |      91 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:966] [OmniTiming] req=speech-8b520618a166a136-adb475a0 total=0.42s preprocess=0.00s engine=0.42s stages=[0:0.42s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] [StageRequestStats [request_id=speech-8b520618a166a136-adb475a0]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | audio_duration_s                |         4.320 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | audio_generated_frames          |       207,360 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | batch_id                        |            13 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | num_tokens_in                   |            64 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | num_tokens_out                  |            27 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | output_unit_count               |       207,360 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | serving_time_to_first_output_ms |       421.810 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | stage_gen_time_ms               |       415.017 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_itl_ms                     |        11.910 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_itls_ms                    | 11.910 (n=26) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_tpot_ms                    |        11.910 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_ttft_ms                    |       110.620 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8b520618a166a136 stream=false status=ok total_ms=424.58 response_bytes=414764
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [serving_speech.py:2004] TTS speech request speech-bf8bc03ab129a039: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_wall_time_ms            | 559.413 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_total_tokens            |     107 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_avg_time_per_request_ms | 559.413 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_avg_tokens_per_s        | 191.272 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | input_preprocess_time_ms    |   0.089 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] | e2e_stage_0_wall_time_ms    | 545.194 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] [RequestE2EStats [request_id=speech-bf8bc03ab129a039-a0a56c39]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] | e2e_total_ms     | 545.194 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] | e2e_total_tokens |     107 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:966] [OmniTiming] req=speech-bf8bc03ab129a039-a0a56c39 total=0.55s preprocess=0.00s engine=0.55s stages=[0:0.54s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] [StageRequestStats [request_id=speech-bf8bc03ab129a039-a0a56c39]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | audio_duration_s                |         5.920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | audio_generated_frames          |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | batch_id                        |            14 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | num_tokens_in                   |            70 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | num_tokens_out                  |            37 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | output_unit_count               |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | serving_time_to_first_output_ms |       558.594 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | stage_gen_time_ms               |       543.022 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_itl_ms                     |        12.145 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_itls_ms                    | 12.145 (n=36) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_tpot_ms                    |        12.145 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] | vllm_ttft_ms                    |       119.623 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:49 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bf8bc03ab129a039 stream=false status=ok total_ms=562.26 response_bytes=568364
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [serving_speech.py:2004] TTS speech request speech-b5a10b363aeb1c59: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | e2e_wall_time_ms            | 544.369 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | e2e_total_tokens            |      93 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | e2e_avg_time_per_request_ms | 544.369 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | e2e_avg_tokens_per_s        | 170.840 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | input_preprocess_time_ms    |   0.073 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] | e2e_stage_0_wall_time_ms    | 543.019 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] [RequestE2EStats [request_id=speech-b5a10b363aeb1c59-ae1952e0]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] | e2e_total_ms     | 543.019 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] | e2e_total_tokens |      93 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:966] [OmniTiming] req=speech-b5a10b363aeb1c59-ae1952e0 total=0.54s preprocess=0.00s engine=0.54s stages=[0:0.54s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] [StageRequestStats [request_id=speech-b5a10b363aeb1c59-ae1952e0]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | audio_duration_s                |         6.560 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | audio_generated_frames          |       314,880 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | batch_id                        |            15 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | num_tokens_in                   |            52 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | num_tokens_out                  |            41 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | output_unit_count               |       314,880 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | serving_time_to_first_output_ms |       543.721 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | stage_gen_time_ms               |       540.385 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | vllm_itl_ms                     |        11.997 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | vllm_itls_ms                    | 11.997 (n=40) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | vllm_tpot_ms                    |        11.997 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] | vllm_ttft_ms                    |        64.396 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b5a10b363aeb1c59 stream=false status=ok total_ms=548.65 response_bytes=629804
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:50 [serving_speech.py:2004] TTS speech request speech-8dd9a8d26e630411: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_wall_time_ms            | 482.976 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_total_tokens            |     100 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_avg_time_per_request_ms | 482.976 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_avg_tokens_per_s        | 207.050 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | input_preprocess_time_ms    |   0.073 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_stage_0_wall_time_ms    | 476.559 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] [RequestE2EStats [request_id=speech-8dd9a8d26e630411-b38fac30]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] | e2e_total_ms     | 476.559 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] | e2e_total_tokens |     100 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:966] [OmniTiming] req=speech-8dd9a8d26e630411-b38fac30 total=0.48s preprocess=0.00s engine=0.48s stages=[0:0.48s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] [StageRequestStats [request_id=speech-8dd9a8d26e630411-b38fac30]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | audio_duration_s                |         5.280 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | audio_generated_frames          |       253,440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | batch_id                        |            16 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | num_tokens_in                   |            67 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | num_tokens_out                  |            33 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | output_unit_count               |       253,440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | serving_time_to_first_output_ms |       481.967 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | stage_gen_time_ms               |       475.528 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_itl_ms                     |        11.892 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_itls_ms                    | 11.892 (n=32) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_tpot_ms                    |        11.892 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_ttft_ms                    |       101.977 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8dd9a8d26e630411 stream=false status=ok total_ms=485.39 response_bytes=506924
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [serving_speech.py:2004] TTS speech request speech-a22554a6eaead273: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_wall_time_ms            | 533.665 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_total_tokens            |      98 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_avg_time_per_request_ms | 533.665 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_avg_tokens_per_s        | 183.636 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | input_preprocess_time_ms    |   0.074 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] | e2e_stage_0_wall_time_ms    | 532.349 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] [RequestE2EStats [request_id=speech-a22554a6eaead273-81aa9944]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] | e2e_total_ms     | 532.349 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] | e2e_total_tokens |      98 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:966] [OmniTiming] req=speech-a22554a6eaead273-81aa9944 total=0.53s preprocess=0.00s engine=0.53s stages=[0:0.53s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] [StageRequestStats [request_id=speech-a22554a6eaead273-81aa9944]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | audio_duration_s                |         6.560 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | audio_generated_frames          |       314,880 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | batch_id                        |            17 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | num_tokens_in                   |            57 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | num_tokens_out                  |            41 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | output_unit_count               |       314,880 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | serving_time_to_first_output_ms |       533.216 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | stage_gen_time_ms               |       530.372 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_itl_ms                     |        11.860 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_itls_ms                    | 11.860 (n=40) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_tpot_ms                    |        11.860 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] | vllm_ttft_ms                    |        58.420 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a22554a6eaead273 stream=false status=ok total_ms=537.91 response_bytes=629804
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:51 [serving_speech.py:2004] TTS speech request speech-a1f170be94129e3b: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | e2e_wall_time_ms            | 504.407 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | e2e_total_tokens            |      91 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | e2e_avg_time_per_request_ms | 504.407 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | e2e_avg_tokens_per_s        | 180.410 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | input_preprocess_time_ms    |   0.071 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] | e2e_stage_0_wall_time_ms    | 503.080 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] [RequestE2EStats [request_id=speech-a1f170be94129e3b-9ff75a58]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] | e2e_total_ms     | 503.080 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] | e2e_total_tokens |      91 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:966] [OmniTiming] req=speech-a1f170be94129e3b-9ff75a58 total=0.50s preprocess=0.00s engine=0.50s stages=[0:0.50s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] [StageRequestStats [request_id=speech-a1f170be94129e3b-9ff75a58]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | audio_duration_s                |         5.920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | audio_generated_frames          |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | batch_id                        |            18 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | num_tokens_in                   |            54 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | num_tokens_out                  |            37 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | output_unit_count               |       284,160 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | serving_time_to_first_output_ms |       503.998 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | stage_gen_time_ms               |       502.647 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | vllm_itl_ms                     |        12.452 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | vllm_itls_ms                    | 12.452 (n=36) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | vllm_tpot_ms                    |        12.452 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] | vllm_ttft_ms                    |        54.004 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a1f170be94129e3b stream=false status=ok total_ms=509.42 response_bytes=568364
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:52 [serving_speech.py:2004] TTS speech request speech-ac346ba50cc17739: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_wall_time_ms            | 480.477 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_total_tokens            |      97 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_avg_time_per_request_ms | 480.477 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_avg_tokens_per_s        | 201.883 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | input_preprocess_time_ms    |   0.073 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_stage_0_wall_time_ms    | 473.793 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] [RequestE2EStats [request_id=speech-ac346ba50cc17739-9e3b1d01]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] | e2e_total_ms     | 473.793 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] | e2e_total_tokens |      97 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:966] [OmniTiming] req=speech-ac346ba50cc17739-9e3b1d01 total=0.47s preprocess=0.00s engine=0.47s stages=[0:0.47s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] [StageRequestStats [request_id=speech-ac346ba50cc17739-9e3b1d01]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | audio_duration_s                |         4.480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | audio_generated_frames          |       215,040 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | batch_id                        |            19 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | num_tokens_in                   |            69 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | num_tokens_out                  |            28 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | output_unit_count               |       215,040 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | serving_time_to_first_output_ms |       479.783 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | stage_gen_time_ms               |       473.072 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_itl_ms                     |        12.225 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_itls_ms                    | 12.225 (n=27) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_tpot_ms                    |        12.225 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_ttft_ms                    |       148.005 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ac346ba50cc17739 stream=false status=ok total_ms=482.70 response_bytes=430124
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [serving_speech.py:2004] TTS speech request speech-ac827b6efaeffb2e: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_wall_time_ms            | 461.360 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_total_tokens            |      93 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_avg_time_per_request_ms | 461.360 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_avg_tokens_per_s        | 201.578 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | input_preprocess_time_ms    |   0.073 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] | e2e_stage_0_wall_time_ms    | 460.036 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] [RequestE2EStats [request_id=speech-ac827b6efaeffb2e-b4b2e1f6]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] | e2e_total_ms     | 460.036 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] | e2e_total_tokens |      93 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:966] [OmniTiming] req=speech-ac827b6efaeffb2e-b4b2e1f6 total=0.46s preprocess=0.00s engine=0.46s stages=[0:0.46s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] [StageRequestStats [request_id=speech-ac827b6efaeffb2e-b4b2e1f6]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | audio_duration_s                |         5.440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | audio_generated_frames          |       261,120 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | batch_id                        |            20 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | num_tokens_in                   |            59 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | num_tokens_out                  |            34 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | output_unit_count               |       261,120 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | serving_time_to_first_output_ms |       460.967 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | stage_gen_time_ms               |       458.062 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_itl_ms                     |        12.098 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_itls_ms                    | 12.098 (n=33) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_tpot_ms                    |        12.098 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] | vllm_ttft_ms                    |        61.055 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ac827b6efaeffb2e stream=false status=ok total_ms=465.65 response_bytes=522284
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:53 [serving_speech.py:2004] TTS speech request speech-87da95a93d846f86: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_wall_time_ms            | 529.507 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_total_tokens            |     108 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_avg_time_per_request_ms | 529.507 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_avg_tokens_per_s        | 203.963 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | input_preprocess_time_ms    |   0.072 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_stage_0_wall_time_ms    | 522.186 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] [RequestE2EStats [request_id=speech-87da95a93d846f86-9e500a99]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] | e2e_total_ms     | 522.186 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] | e2e_total_tokens |     108 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:966] [OmniTiming] req=speech-87da95a93d846f86-9e500a99 total=0.52s preprocess=0.00s engine=0.52s stages=[0:0.52s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] [StageRequestStats [request_id=speech-87da95a93d846f86-9e500a99]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | audio_duration_s                |         5.760 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | audio_generated_frames          |       276,480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | batch_id                        |            21 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | num_tokens_in                   |            72 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | num_tokens_out                  |            36 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | output_unit_count               |       276,480 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | serving_time_to_first_output_ms |       528.855 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | stage_gen_time_ms               |       521.503 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_itl_ms                     |        11.979 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_itls_ms                    | 11.979 (n=35) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_tpot_ms                    |        11.979 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_ttft_ms                    |       108.183 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [serving_speech.py:2659] [SpeechE2E] request_id=speech-87da95a93d846f86 stream=false status=ok total_ms=532.44 response_bytes=553004
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [serving_speech.py:2004] TTS speech request speech-b9be469580aa6e35: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_wall_time_ms            | 539.455 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_total_tokens            |     103 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_avg_time_per_request_ms | 539.455 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_avg_tokens_per_s        | 190.933 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | input_preprocess_time_ms    |   0.076 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] | e2e_stage_0_wall_time_ms    | 531.366 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] [RequestE2EStats [request_id=speech-b9be469580aa6e35-a35800f9]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] | e2e_total_ms     | 531.366 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] | e2e_total_tokens |     103 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:966] [OmniTiming] req=speech-b9be469580aa6e35-a35800f9 total=0.53s preprocess=0.00s engine=0.53s stages=[0:0.53s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] [StageRequestStats [request_id=speech-b9be469580aa6e35-a35800f9]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | audio_duration_s                |         5.440 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | audio_generated_frames          |       261,120 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | batch_id                        |            22 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | num_tokens_in                   |            69 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | num_tokens_out                  |            34 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | output_unit_count               |       261,120 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | serving_time_to_first_output_ms |       539.039 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | stage_gen_time_ms               |       529.232 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_itl_ms                     |        12.139 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_itls_ms                    | 12.139 (n=33) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_tpot_ms                    |        12.139 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] | vllm_ttft_ms                    |       139.249 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b9be469580aa6e35 stream=false status=ok total_ms=542.32 response_bytes=522284
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:54 [serving_speech.py:2004] TTS speech request speech-b9541980387709d9: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | e2e_wall_time_ms            | 571.155 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | e2e_total_tokens            |     102 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | e2e_avg_time_per_request_ms | 571.155 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | e2e_avg_tokens_per_s        | 178.585 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | input_preprocess_time_ms    |   0.076 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] | e2e_stage_0_wall_time_ms    | 569.703 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] [RequestE2EStats [request_id=speech-b9541980387709d9-83ada90e]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] | e2e_total_ms     | 569.703 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] | e2e_total_tokens |     102 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:966] [OmniTiming] req=speech-b9541980387709d9-83ada90e total=0.57s preprocess=0.00s engine=0.57s stages=[0:0.57s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] [StageRequestStats [request_id=speech-b9541980387709d9-83ada90e]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | audio_duration_s                |         6.880 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | audio_generated_frames          |       330,240 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | batch_id                        |            23 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | num_tokens_in                   |            59 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | num_tokens_out                  |            43 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | output_unit_count               |       330,240 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | serving_time_to_first_output_ms |       570.607 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | stage_gen_time_ms               |       565.264 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | vllm_itl_ms                     |        11.937 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | vllm_itls_ms                    | 11.937 (n=42) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | vllm_tpot_ms                    |        11.937 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] | vllm_ttft_ms                    |        68.379 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b9541980387709d9 stream=false status=ok total_ms=576.64 response_bytes=660524
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:55 [serving_speech.py:2004] TTS speech request speech-815f85444e542a74: model=voxcpm2
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/torch/backends/mkldnn/__init__.py:96: UserWarning: TF32 acceleration on top of oneDNN is available for Intel GPUs. The current Torch version does not have Intel GPU Support. (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:265.)
+[0;36m(StageEngineCoreProc_stage0_replica0 pid=4025418)[0;0m   torch._C._set_onednn_allow_tf32(_allow_tf32)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_wall_time_ms            | 649.720 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_total_tokens            |     116 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_avg_time_per_request_ms | 649.720 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_avg_tokens_per_s        | 178.538 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | input_preprocess_time_ms    |   0.079 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_stage_0_wall_time_ms    | 642.253 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] [RequestE2EStats [request_id=speech-815f85444e542a74-90fa3853]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] | e2e_total_ms     | 642.253 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] | e2e_total_tokens |     116 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:966] [OmniTiming] req=speech-815f85444e542a74-90fa3853 total=0.64s preprocess=0.00s engine=0.64s stages=[0:0.64s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] [StageRequestStats [request_id=speech-815f85444e542a74-90fa3853]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | audio_duration_s                |         7.040 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | audio_generated_frames          |       337,920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | batch_id                        |            24 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | num_tokens_in                   |            72 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | num_tokens_out                  |            44 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | output_unit_count               |       337,920 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | serving_time_to_first_output_ms |       649.053 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | stage_gen_time_ms               |       641.595 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_itl_ms                     |        12.484 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_itls_ms                    | 12.484 (n=43) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_tpot_ms                    |        12.484 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_ttft_ms                    |       111.359 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [serving_speech.py:2659] [SpeechE2E] request_id=speech-815f85444e542a74 stream=false status=ok total_ms=653.07 response_bytes=675884
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [serving_speech.py:2004] TTS speech request speech-bae417be871da89c: model=voxcpm2
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] [Overall Summary]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | Field                       |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_requests                |       1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_wall_time_ms            | 488.645 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_total_tokens            |      92 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_avg_time_per_request_ms | 488.645 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_avg_tokens_per_s        | 188.276 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | input_preprocess_time_ms    |   0.075 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] | e2e_stage_0_wall_time_ms    | 487.300 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:899] +-----------------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] [RequestE2EStats [request_id=speech-bae417be871da89c-bfa21df2]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] | Field            |   Value |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] | e2e_total_ms     | 487.300 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] | e2e_total_tokens |      92 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:925] +------------------+---------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:966] [OmniTiming] req=speech-bae417be871da89c-bfa21df2 total=0.49s preprocess=0.00s engine=0.49s stages=[0:0.48s]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] 
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] [StageRequestStats [request_id=speech-bae417be871da89c-bfa21df2]]
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | Field                           |             0 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | audio_duration_s                |         6.080 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | audio_generated_frames          |       291,840 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | audio_sample_rate               |        48,000 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | batch_id                        |            25 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | batch_size                      |             1 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | inter_output_latencies_ms       |               |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | num_tokens_in                   |            54 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | num_tokens_out                  |            38 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | output_unit_count               |       291,840 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | output_unit_type                |         audio |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | serving_time_to_first_output_ms |       487.918 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | stage_gen_time_ms               |       484.897 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_itl_ms                     |        11.915 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_itls_ms                    | 11.915 (n=37) |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_tpot_ms                    |        11.915 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] | vllm_ttft_ms                    |        45.397 |
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [stats.py:1009] +---------------------------------+---------------+
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:56 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bae417be871da89c stream=false status=ok total_ms=493.00 response_bytes=583724
+[0;36m(APIServer pid=3965195)[0;0m INFO:     127.0.0.1:15186 - "POST /v1/audio/speech HTTP/1.1" 200 OK
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [launcher.py:129] [shutdown] API server: shutdown triggered
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [omni_base.py:771] [AsyncOmni] Shutting down
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [omni_engine_base.py:1151] [OmniEngine] Shutting down Orchestrator
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [orchestrator.py:524] [Orchestrator] Received shutdown signal
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [orchestrator.py:2775] [Orchestrator] Shutting down all 1 client(s)
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [core_client.py:744] [shutdown] MPClient: start timeout=default
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [core_client.py:746] [shutdown] MPClient: stopping engine manager
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:57 [utils.py:632] [shutdown] Process manager: send sigterm to process StageEngineCoreProc_stage0_replica0
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [core_client.py:748] [shutdown] MPClient: engine manager stopped
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [core_client.py:749] [shutdown] MPClient: cleaning up background resources
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [core_client.py:751] [shutdown] MPClient: complete
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [stage_pool.py:1373] [StagePool] Stage 0 replica 0 shut down
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [launcher.py:154] [shutdown] API server: engine client stopped
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server
+[0;36m(APIServer pid=3965195)[0;0m INFO:     Shutting down
+[0;36m(APIServer pid=3965195)[0;0m INFO:     Waiting for application shutdown.
+[0;36m(APIServer pid=3965195)[0;0m INFO:     Application shutdown complete.
+[0;36m(APIServer pid=3965195)[0;0m INFO 11-11 13:24:58 [omni_base.py:771] [AsyncOmni] Shutting down
+/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/multiprocessing/resource_tracker.py:255: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
