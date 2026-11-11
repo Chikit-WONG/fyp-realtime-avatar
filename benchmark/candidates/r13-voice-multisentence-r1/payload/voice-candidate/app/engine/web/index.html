@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <title>数字人</title>
+  <link rel="stylesheet" href="/static/style.css?v=voice1">
+</head>
+<body>
+  <main class="stage">
+    <video id="avatar" autoplay playsinline></video>
+    <img id="poster" src="/assets/avatar.jpeg?v=8adb5532" alt="数字人">
+    <div class="shade"></div>
+    <section id="voice-panel" class="voice-panel" aria-label="选择声音" hidden>
+      <label for="voice-select">对话声音</label>
+      <div class="voice-row">
+        <select id="voice-select" aria-describedby="voice-hint" disabled></select>
+        <button id="voice-preview" type="button" aria-pressed="false" disabled>试听</button>
+        <button id="voice-retry" type="button" hidden>重试</button>
+      </div>
+      <p id="voice-hint" role="status" aria-live="polite">正在加载声音…</p>
+      <audio id="voice-audio" preload="none"></audio>
+    </section>
+    <section class="status-panel" aria-live="polite">
+      <span id="status" class="status" hidden></span>
+      <p id="subtitle" class="subtitle">允许麦克风权限后，直接和数字人说话</p>
+    </section>
+    <nav class="controls">
+      <button id="start" class="primary" aria-pressed="false">开始对话</button>
+      <button id="end" class="secondary danger" disabled>结束</button>
+    </nav>
+  </main>
+  <script type="module" src="/static/app.js?v=voice1"></script>
+</body>
+</html>

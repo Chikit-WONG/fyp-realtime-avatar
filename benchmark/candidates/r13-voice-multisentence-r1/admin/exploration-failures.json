@@ -1,0 +1,17 @@
+{
+  "failures": [
+    {
+      "operation": "readonly Git worktree query under default sandbox",
+      "error": "fatal: this operation must be run in a work tree",
+      "resolution": "Same exact read-only repository query under approved workspace access: clean worktree and expected HEAD; no git mutation."
+    },
+    {
+      "operation": "readonly metadata print d.get(files,[])[:2]",
+      "error": "TypeError: unhashable type: 'slice'",
+      "resolution": "Observed files is a dict; read list(d[files].items())[:2]. Original history and qualification unchanged."
+    }
+  ],
+  "GPU_actions": 0,
+  "qualification_failures": 0,
+  "epoch": 1794372643.2768936
+}

@@ -1,0 +1,59 @@
+{
+  "binding": {
+    "job": "822300",
+    "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+    "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+    "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+  },
+  "script_sha256": "fc5f2d9a3f289fd6dbcb4e10718d2aeef3fdba3b0a29bfa19bf132a16246f69f",
+  "receipts": {
+    "submission-intent.json": {
+      "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+      "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+      "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48",
+      "epoch": 1794372666.799448
+    },
+    "submission-result.json": {
+      "command": [
+        "sbatch",
+        "--account=ckwong627",
+        "--partition=acd_u",
+        "--parsable",
+        "--hold",
+        "--chdir=/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1",
+        "--comment=r-fdec2064a7e2401aad5d84ad1f48830c:edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+        "--export=ALL,DH_RESERVATION=r-fdec2064a7e2401aad5d84ad1f48830c,DH_PAYLOAD_SHA256=edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1,DH_QUALIFICATION_SHA256=cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48",
+        "--output=/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/logs/slurm-%j.out",
+        "--error=/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/logs/slurm-%j.err",
+        "/data/user/ckwong627/workdir/fyp-r13-voice-multisentence-20261111-r1/payload/reference.sbatch"
+      ],
+      "exit": 0,
+      "stdout": "822300\n",
+      "stderr": "",
+      "epoch": 1794372667.9508321
+    },
+    "release-intent.json": {
+      "binding": {
+        "job": "822300",
+        "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+        "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+        "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+      },
+      "actual_submitted_script_sha256": "fc5f2d9a3f289fd6dbcb4e10718d2aeef3fdba3b0a29bfa19bf132a16246f69f",
+      "epoch": 1794372693.7792172
+    },
+    "release-result.json": {
+      "binding": {
+        "job": "822300",
+        "reservation": "r-fdec2064a7e2401aad5d84ad1f48830c",
+        "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
+        "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
+      },
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "actual_submitted_script_sha256": "fc5f2d9a3f289fd6dbcb4e10718d2aeef3fdba3b0a29bfa19bf132a16246f69f",
+      "epoch": 1794372693.7918897
+    }
+  }
+}

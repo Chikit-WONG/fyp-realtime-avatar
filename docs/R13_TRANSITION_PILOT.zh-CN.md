@@ -671,3 +671,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 当前声音需求：[819892已完成，原S1与R1–R6完整对照](R13_VOICE_REFINEMENT_RESULTS.zh-CN.md)。费用0.532元，R1/R2字节相同；听感改善待用户试听，未登记或替换数字人。
+
+
+当前声音测试：[S1/R5六句开头稳定性，作业822300](R13_VOICE_MULTISENTENCE.zh-CN.md)。24次私有完整请求，独立CPU资格通过、最多2.40元；尚未选定、登记或替换数字人声音。
