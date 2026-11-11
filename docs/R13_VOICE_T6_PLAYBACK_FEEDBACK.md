@@ -1,0 +1,13 @@
+# 822878: listening feedback and an Edge playback difference
+
+The user rated 15 of 16 originals as having an electrical-noise-like texture in Edge's listen.html page; control_T5-S1 was the only exception. They described the sensation as recurring on almost every word/character. For the same unchanged control_T5-R5 WAV in a system player, they then reported that it was no longer obvious. This is a one-sample playback-context observation, not approval of all outputs or authorization to select, register or replace a voice.
+
+All 16 saved WAVs exactly match their raw HTTP response bodies. Across jobs, both T5 request bodies including original references are identical, as are 31 installed source hashes and the main settings; the generated PCM differs. R5 duration changed from 4.48 to 5.28 seconds. Node, run order, caches and compiled sampling artifacts also differ, so these observations do not isolate a model, seed or ordering cause.
+
+The page uses native audio controls, 1x playback and mutual exclusion without Web Audio filters or gain processing. Access to the user's active Edge failed twice during desktop-tool initialization; that session was not inspected. A separate installed Edge with a fresh profile decoded five originals with matching sample rates and frame counts. Float samples were not exactly equal to int16/32768: maximum difference was about 0.000019789, less than one int16 unit. The initial strict equality assertion failure is preserved. Three native players subsequently decoded to ended, muted. This does not inspect the user's renderer, mixer, output device or physical hearing and is not a fix verification.
+
+An exploratory scan of 28 existing PCM files did not establish a common discontinuity grid. The 160/480ms grids are hypotheses, not proven model chunk timings or word alignment. Numerical checks cannot invalidate the user's hearing.
+
+Prioritize the playback path and use untouched originals in a system player for further targeted listening. No automatic browser/OS setting changes, new GPU run, synthesis, audio processing, voice registration or completed-job lifecycle repeats. This publication contains no media. Settled cost 403.747343 plus other reservations 39.600000 equals CNY 443.347343; the CNY 50 noncompute buffer remains intact. Voice selection and overall r13 acceptance remain incomplete.
+
+Evidence: [actual replies](../benchmark/results/r13-voice-t6-playback-feedback-822878/user-message-source.json), [assessment](../benchmark/results/r13-voice-t6-playback-feedback-822878/assessment.json), [isolated Edge proof](../benchmark/results/r13-voice-t6-playback-feedback-822878/edge-isolated-decode-r2/proof.json), [original listening page](../assets/demos/r13-voice-t6-diagnostic-822878/listen.html).

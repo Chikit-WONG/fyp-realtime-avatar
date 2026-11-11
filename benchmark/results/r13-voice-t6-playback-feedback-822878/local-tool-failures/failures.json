@@ -1,0 +1,27 @@
+{
+  "events": [
+    {
+      "tool_chunk": "5e8a3b",
+      "error": "CreateProcessW error 206: overlong initial thread archive command; no process ran",
+      "scope": "local archival command"
+    },
+    {
+      "tool_chunk": "409c42",
+      "error": "FileNotFoundError: local-process-check.json assumed at candidate root; actual location local-runtime-probes-r1/local-process-check.json",
+      "scope": "failed before remote check; r1 poll script preserved"
+    },
+    {
+      "tool_chunk": "b3f6ef",
+      "error": "rg external-source-manifest.json nonexistent; actual external_sources read from exported tts-configuration.json",
+      "scope": "readonly search"
+    },
+    {
+      "tool": "cua_repl.getState",
+      "attempts": 2,
+      "reset_between": true,
+      "error": "failed to write kernel assets: 系统找不到指定的路径。 (os error 3)",
+      "scope": "No user Edge page inspected; no UI input or settings changes"
+    }
+  ],
+  "historical_no_reply_snapshot_superseded": true
+}

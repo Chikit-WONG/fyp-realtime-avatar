@@ -1,0 +1,17 @@
+{
+  "scope": "Separate installed Edge headless fresh profile. OfflineAudioContext decoding of five original WAVs is compared numerically to normalized int16 PCM; actual differences are recorded without asserting acoustic equivalence. Three native players fully decode at 1x muted. This does not observe the user active Edge profile, native audio renderer PCM, mixer, device, enhancements or physical sound, and does not establish the cause or a fix.",
+  "offline_WAVs": 5,
+  "native_full_playback": 3,
+  "exact_float_PCM": false,
+  "sample_rate": 48000,
+  "all_frame_counts_match": true,
+  "maximum_absolute_error": 1.9788742065429688e-05,
+  "one_int16_unit": 3.0517578125e-05,
+  "physical_audio_output": false,
+  "agent_heard": false,
+  "user_Edge_session_observed": false,
+  "cause_identified": false,
+  "fix_verified": false,
+  "first_diagnostic_assertion_failure": "r1 required exact float equality before recording the computed result; raw failure and script retained. r2 records actual numerical differences; no acoustic pass is inferred.",
+  "proof": "edge-isolated-decode-r2/proof.json"
+}
