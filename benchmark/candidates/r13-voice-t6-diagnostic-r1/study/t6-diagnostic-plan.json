@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "state": "LOCAL_T6_DIAGNOSTIC_PLAN_ONLY_NOT_DEPLOYED",
+  "trigger": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/user-feedback.json",
+  "original_job_completed": "822300",
+  "original_job_mutable": false,
+  "objective": "Separate T6 phrase/context and seed sensitivity from the unresolved late-order confound; retain reported defects, not conceal them.",
+  "existing_samples_first": {
+    "T6_design": [
+      "T6-S1-design",
+      "T6-R5-design"
+    ],
+    "not_yet_rated": true,
+    "already_available": true,
+    "no_regeneration_needed": true,
+    "listen_page": "output/r13-voice-multisentence-20261111-r1/job-822300/review/listen.html#T6"
+  },
+  "references": {
+    "S1": {
+      "path": "output/r13-voice-audition-20261110-r2/job-819398/state/references/female-1001/reference.wav",
+      "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "bytes": 553004,
+      "original_full_48k_unchanged": true
+    },
+    "R5": {
+      "path": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1001/reference.wav",
+      "sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "bytes": 506924,
+      "original_full_48k_unchanged": true
+    }
+  },
+  "requests": [
+    {
+      "index": 1,
+      "id": "full_early-S1",
+      "condition": "full_early",
+      "direction": "S1",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 2,
+      "id": "full_early-R5",
+      "condition": "full_early",
+      "direction": "R5",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 3,
+      "id": "control_T5-R5",
+      "condition": "control_T5",
+      "direction": "R5",
+      "text": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 4,
+      "id": "control_T5-S1",
+      "condition": "control_T5",
+      "direction": "S1",
+      "text": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 5,
+      "id": "schedule_only-S1",
+      "condition": "schedule_only",
+      "direction": "S1",
+      "text": "明天下午三点半开会，记得提前十分钟到。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 6,
+      "id": "schedule_only-R5",
+      "condition": "schedule_only",
+      "direction": "R5",
+      "text": "明天下午三点半开会，记得提前十分钟到。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 7,
+      "id": "closing_only-R5",
+      "condition": "closing_only",
+      "direction": "R5",
+      "text": "今天辛苦了，先休息一下吧。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 8,
+      "id": "closing_only-S1",
+      "condition": "closing_only",
+      "direction": "S1",
+      "text": "今天辛苦了，先休息一下吧。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 9,
+      "id": "closing_first-S1",
+      "condition": "closing_first",
+      "direction": "S1",
+      "text": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 10,
+      "id": "closing_first-R5",
+      "condition": "closing_first",
+      "direction": "R5",
+      "text": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 11,
+      "id": "full_seed1002-R5",
+      "condition": "full_seed1002",
+      "direction": "R5",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1002,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 12,
+      "id": "full_seed1002-S1",
+      "condition": "full_seed1002",
+      "direction": "S1",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1002,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 13,
+      "id": "full_seed1003-S1",
+      "condition": "full_seed1003",
+      "direction": "S1",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1003,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 14,
+      "id": "full_seed1003-R5",
+      "condition": "full_seed1003",
+      "direction": "R5",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1003,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 15,
+      "id": "full_late-R5",
+      "condition": "full_late",
+      "direction": "R5",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "ref_text_omitted": true
+    },
+    {
+      "index": 16,
+      "id": "full_late-S1",
+      "condition": "full_late",
+      "direction": "S1",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "seed": 1001,
+      "mode": "native_inline_reference",
+      "reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "ref_text_omitted": true
+    }
+  ],
+  "request_count": 16,
+  "predeclared_repeats": "full_early and full_late are declared observations, never failure retries; same-seed equality is possible and must be reported.",
+  "text_handling": "schedule_only / closing_only / closing_first would be newly synthesized independent inputs. Never cut, hide or replace any old full T6 output.",
+  "ordering": "Directions alternate AB/BA across conditions. Full seed1001 repeats bookend the new run. This is bounded diagnostics, not sufficient randomization or a statistical estimate.",
+  "resources_if_independently_qualified": {
+    "gpus": 1,
+    "gpu_type": "H100",
+    "maximum_seconds": 3600,
+    "soft_seconds": 3540,
+    "maximum_reservation_cny": "2.400000",
+    "renewal": false
+  },
+  "budget_snapshot": {
+    "settled_cny": "403.352009",
+    "other_reserved_cny": "39.600000",
+    "current_new_reserved_cny": "0.000000",
+    "commitment_cny": "442.952009",
+    "available_compute_cny": "7.047991",
+    "hypothetical_commitment_with_2_40_cny": "445.352009",
+    "buffer_transfer_cny": "0.000000",
+    "reservation_created": false
+  },
+  "required_gates": [
+    "New independent deployment/controller/operator/monitor/settlement/export binding",
+    "New complete CPU/HTTP/WebRTC/entry/source/model/allocator/TTS qualification",
+    "Whole-module compile, actual import smoke and independent final audit",
+    "Freeze exact plan and source; actual live 450/50 budget gate before any reserve/submit",
+    "Actual GPU UUID/empty process/job-node-batch/source/library/sampling/service-ready proofs",
+    "Preserve every full response, failure and warning; no retries, extra requests, audio manipulation or renewal"
+  ],
+  "execution_allowed": false,
+  "controller_implemented": false,
+  "full_qualification": false,
+  "frozen": false,
+  "new_reservations": 0,
+  "new_GPU_jobs": 0,
+  "registration_approved": false,
+  "production_changed": false,
+  "limitations": [
+    "One user and these utterances do not identify physical electrical noise.",
+    "Two predeclared repeats do not estimate prevalence.",
+    "Same seed across different text does not guarantee identical speaker timbre.",
+    "A fixed reference can carry defects.",
+    "Sentence, seed, order and output differences must remain separately scoped."
+  ]
+}

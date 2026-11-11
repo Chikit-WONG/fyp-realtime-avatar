@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "payload_sha256": "d2d6bc6e464f57fd966c920fb73c8e6dea7051c3449e1e87be028c5f718c5b86",
+  "old_launcher_rejected": true,
+  "actual_new_controller_guard": true,
+  "entry": {
+    "root": "/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1",
+    "entry": "/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1/payload/window_controller.py",
+    "gpu_count": 3,
+    "hard_seconds": 7200
+  },
+  "CPU_unit_tests": 8,
+  "unit_stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.015s\n\nOK\n",
+  "actual_shell_exit": 1,
+  "actual_shell_stderr": "Loading apptainer/1.4.5\n  Loading requirement: go/1.25\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1/payload/window_controller.py\", line 273, in <module>\n    if __name__=='__main__':main()\n                            ~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1/payload/window_controller.py\", line 253, in main\n    w=Window();reason='Completed'\n  File \"/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1/payload/window_controller.py\", line 14, in __init__\n    self.job=os.environ['SLURM_JOB_ID']\n             ~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 717, in __getitem__\nKeyError: 'SLURM_JOB_ID'\n",
+  "slurm_environment_removed": true,
+  "children_started": false
+}

@@ -1,0 +1,13 @@
+{
+  "script_sha256": "a8425e18e28c04fb01623b82df578da8cbac34bfac890e3e364b65d0b54685b8",
+  "returncode": 1,
+  "stderr_sha256": "51c792d928519554be459f9532e447f14723a4c8a4cd43d0e2012d545609fac3",
+  "stderr_capture_scope": "Exact visible traceback text copied from exec_command result; not a redirected raw process-byte log.",
+  "phase": "Local handoff metadata writer, before any project write or process query.",
+  "cause": "The draft source manifest stores each value as a SHA string; initial writer assumed a nested sha256 object.",
+  "correction": "Read the actual manifest shape and compare the direct string; candidate source and 19 tests unchanged.",
+  "new_validation_failure": false,
+  "HPC_or_GPU_action": false,
+  "scope": "Preserved tooling failure; not a runtime or model synthesis failure.",
+  "epoch": 1794379987.3723574
+}

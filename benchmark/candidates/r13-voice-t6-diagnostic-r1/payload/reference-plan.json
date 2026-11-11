@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "phase": "references",
+  "attempts": [
+    {
+      "id": "full_early-S1",
+      "text_id": "full_early",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "full_early-R5",
+      "text_id": "full_early",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "control_T5-R5",
+      "text_id": "control_T5",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "control_T5-S1",
+      "text_id": "control_T5",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "schedule_only-S1",
+      "text_id": "schedule_only",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "schedule_only-R5",
+      "text_id": "schedule_only",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "closing_only-R5",
+      "text_id": "closing_only",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "closing_only-S1",
+      "text_id": "closing_only",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "closing_first-S1",
+      "text_id": "closing_first",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "closing_first-R5",
+      "text_id": "closing_first",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "full_seed1002-R5",
+      "text_id": "full_seed1002",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    },
+    {
+      "id": "full_seed1002-S1",
+      "text_id": "full_seed1002",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1002
+      }
+    },
+    {
+      "id": "full_seed1003-S1",
+      "text_id": "full_seed1003",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1003
+      }
+    },
+    {
+      "id": "full_seed1003-R5",
+      "text_id": "full_seed1003",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1003
+      }
+    },
+    {
+      "id": "full_late-R5",
+      "text_id": "full_late",
+      "direction": "R5",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    },
+    {
+      "id": "full_late-S1",
+      "text_id": "full_late",
+      "direction": "S1",
+      "mode": "reference",
+      "request": {
+        "model": "voxcpm2",
+        "input": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+        "voice": "default",
+        "response_format": "wav",
+        "stream": false,
+        "seed": 1001
+      }
+    }
+  ],
+  "sentences": {
+    "full_early": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+    "control_T5": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+    "schedule_only": "明天下午三点半开会，记得提前十分钟到。",
+    "closing_only": "今天辛苦了，先休息一下吧。",
+    "closing_first": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+    "full_seed1002": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+    "full_seed1003": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+    "full_late": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。"
+  },
+  "references": {
+    "S1": {
+      "path": "reference-inputs/S1.wav",
+      "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "original_path": "output/r13-voice-audition-20261110-r2/job-819398/state/references/female-1001/reference.wav",
+      "transformed": false,
+      "registration_approved": false
+    },
+    "R5": {
+      "path": "reference-inputs/R5.wav",
+      "sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "original_path": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1001/reference.wav",
+      "transformed": false,
+      "registration_approved": false
+    }
+  },
+  "old_S1_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+  "feedback_sha256": "618d887902b0503730363d84d2dece250548e77173031ab38c119d7b63749db0",
+  "comparison_plan_sha256": "78d3fa8372ba919079d8d7e476a6f22d1387d7e6409b08b6276397692c0947a4",
+  "registration_allowed": false,
+  "public_catalog_allowed": false,
+  "avatar_allowed": false,
+  "no_automatic_retries": true,
+  "no_audio_transforms": true,
+  "scope": "Sixteen private T6 observations only; no final voice or registration approval."
+}

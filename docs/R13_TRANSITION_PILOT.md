@@ -674,3 +674,6 @@ Historical voice comparison: [819892 completed; full S1 and R1–R6 comparison](
 
 
 Current voice test: [822300 completed; 24 full six-text comparisons](R13_VOICE_MULTISENTENCE_RESULTS.md). Cost 0.489334 CNY; technical checks complete. User feedback: both reference directions have no obvious buzz in T1–T5 and electrical-noise-like speech in T6; design samples remain unrated. Local T6 diagnosis preparation, no selection or registration.
+
+
+Current voice diagnostic: [the independent 16-request T6 phrase/order/seed candidate](R13_VOICE_T6_DIAGNOSTIC.md). Full CPU qualification passed; no reservation or GPU binding at source publication. No final selection, registration or voice replacement.

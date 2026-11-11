@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "query": "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $rows=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^pythonw?\\.exe$' -and ($_.CommandLine -match '(?:test_t6_candidate_local|build_t6_candidate|poll_t6_local_20261111_063113)\\.py' -or $_.CommandLine -match 'r13-voice-t6-diagnostic-20261111-r1[\\\\/](?:monitor|operator|export|payload[\\\\/]reference_(?:controller|entry))\\.py') } | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine); ConvertTo-Json -InputObject $rows -Depth 3 -Compress",
+  "returncode": 0,
+  "stdout": "[]\n",
+  "stderr": "",
+  "actual_full_commands": [],
+  "scope": "Read-only Windows full command lines for this draft builder/test/poll and candidate runtime processes.",
+  "all_fixture_HTTP_threads_exited": true,
+  "epoch": 1794379989.268938
+}

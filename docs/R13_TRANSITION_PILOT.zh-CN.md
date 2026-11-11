@@ -674,3 +674,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 当前声音测试：[822300完成，24段六句完整对照](R13_VOICE_MULTISENTENCE_RESULTS.zh-CN.md)。费用0.489334元，技术核验完成；用户已反馈：两参考方向T1–T5无明显磁音、T6有电流杂音感；描述对照尚未听审，T6本地诊断准备中，未选定或登记。
+
+
+当前声音诊断：[T6词句、顺序与seed的16请求独立候选](R13_VOICE_T6_DIAGNOSTIC.zh-CN.md)。完整CPU资格通过，尚无新预留或GPU绑定；未最终选声、登记或替换数字人声音。

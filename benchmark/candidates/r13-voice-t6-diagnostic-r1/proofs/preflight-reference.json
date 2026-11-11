@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "CUDA_initialized": false,
+  "payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
+  "state": "/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1/state/cpu-reference-1794380831161696041",
+  "external_sources": 31,
+  "models": 95,
+  "checks": [
+    {
+      "name": "reference-39",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_binding_extra_key (__main__.Contract) ... ok\ntest_crlf_batch_rejected (__main__.Contract) ... ok\ntest_cross_scope_and_resource (__main__.Contract) ... ok\ntest_current_fields_and_fqdn (__main__.Contract) ... ok\ntest_deadline (__main__.Contract) ... ok\ntest_duplicate_field (__main__.Contract) ... ok\ntest_gpu_admission_constraints (__main__.Contract) ... ok\ntest_gpu_identity (__main__.Contract) ... ok\ntest_gpu_ordinal (__main__.Contract) ... ok\ntest_gpu_wrong_mask (__main__.Contract) ... ok\ntest_launcher_rejects_full_avatar (__main__.Contract) ... ok\ntest_launcher_resources (__main__.Contract) ... ok\ntest_launcher_without_job_rejected (__main__.Contract) ... ok\ntest_literal_linux_paths_on_every_client_host (__main__.Contract) ... ok\ntest_missing_field (__main__.Contract) ... ok\ntest_multiple_records (__main__.Contract) ... ok\ntest_qualification_incomplete (__main__.Contract) ... ok\ntest_source_changed (__main__.Contract) ... ok\ntest_source_duplicate_json (__main__.Contract) ... ok\ntest_source_rejects_future_import_failure (__main__.Contract) ... ok\ntest_windows_separators_not_linux_identity (__main__.Contract) ... ok\ntest_actual_owned_group_cleanup (__main__.Ownership) ... ok\ntest_real_competing_process_lock (__main__.Ownership) ... ok\ntest_changed_config (__main__.Ready) ... ok\ntest_each_environment_missing (__main__.Ready) ... ok\ntest_expired (__main__.Ready) ... ok\ntest_live_ready_fixture (__main__.Ready) ... ok\ntest_nodes_count_not_node_name (__main__.Ready) ... ok\ntest_not_ready (__main__.Ready) ... ok\ntest_unverified_step (__main__.Ready) ... ok\ntest_wrong_output_scope (__main__.Ready) ... ok\ntest_16_actual_HTTP_requests_no_auth_registration (__main__.Transport) ... ok\ntest_deadline_no_HTTP (__main__.Transport) ... ok\ntest_no_arbitrary_input (__main__.Transport) ... ok\ntest_no_duplicate_phase_output (__main__.Transport) ... ok\ntest_no_redirect_following (__main__.Transport) ... ok\ntest_no_registration (__main__.Transport) ... ok\ntest_no_unreviewed_auditions (__main__.Transport) ... ok\ntest_partial200_all_fail_and_retained (__main__.Transport) ... ok\n\n----------------------------------------------------------------------\nRan 39 tests in 10.062s\n\nOK\n"
+    },
+    {
+      "name": "native-prompt",
+      "exit": 0,
+      "stdout": "WARNING 11-11 15:09:28 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError(\"No module named 'vllm._C'\")\nINFO 11-11 15:09:32 [patch.py:253] NVFP4 W4A4 weight_scale NaN-clamp: skipped \u2014 upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.\nINFO 11-11 15:09:32 [patch.py:565] inductor factorable-divisibility patch: installed.\n{\"passed\": true, \"requests\": 16, \"inline_reference_requests\": 16, \"actual_protocol_adapter_and_tokenizer\": true, \"reference_resolver_fixture\": true, \"engine_fixture\": true, \"CUDA_initialized\": false, \"model_loaded\": false, \"speech_synthesized\": false, \"listening_verified\": false, \"config_sha256\": \"405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c\"}\n",
+      "stderr": "W1111 15:09:24.290000 3875982 site-packages/torch/utils/cpp_extension.py:178] No CUDA runtime is found, using CUDA_HOME='/opt/fyp-cuda-link'\n"
+    },
+    {
+      "name": "pending",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_duplicate_field (__main__.Pending) ... ok\ntest_duplicate_record (__main__.Pending) ... ok\ntest_foreign_binding (__main__.Pending) ... ok\ntest_missing_fields (__main__.Pending) ... ok\ntest_negative_00 (__main__.Pending) ... ok\ntest_negative_01 (__main__.Pending) ... ok\ntest_negative_02 (__main__.Pending) ... ok\ntest_negative_03 (__main__.Pending) ... ok\ntest_negative_04 (__main__.Pending) ... ok\ntest_negative_05 (__main__.Pending) ... ok\ntest_negative_06 (__main__.Pending) ... ok\ntest_negative_07 (__main__.Pending) ... ok\ntest_negative_08 (__main__.Pending) ... ok\ntest_negative_09 (__main__.Pending) ... ok\ntest_negative_10 (__main__.Pending) ... ok\ntest_negative_11 (__main__.Pending) ... ok\ntest_negative_12 (__main__.Pending) ... ok\ntest_negative_13 (__main__.Pending) ... ok\ntest_negative_14 (__main__.Pending) ... ok\ntest_negative_15 (__main__.Pending) ... ok\ntest_negative_16 (__main__.Pending) ... ok\ntest_negative_17 (__main__.Pending) ... ok\ntest_negative_18 (__main__.Pending) ... ok\ntest_negative_19 (__main__.Pending) ... ok\ntest_negative_20 (__main__.Pending) ... ok\ntest_negative_21 (__main__.Pending) ... ok\ntest_negative_22 (__main__.Pending) ... ok\ntest_negative_23 (__main__.Pending) ... ok\ntest_negative_24 (__main__.Pending) ... ok\ntest_negative_25 (__main__.Pending) ... ok\ntest_negative_26 (__main__.Pending) ... ok\ntest_old_strict_validator_still_rejects_range (__main__.Pending) ... ok\ntest_plain_single_pending (__main__.Pending) ... ok\ntest_preserves_raw_pending_range (__main__.Pending) ... ok\ntest_range_not_running_identity (__main__.Pending) ... ok\ntest_running_single_still_strict (__main__.Pending) ... ok\n\n----------------------------------------------------------------------\nRan 36 tests in 0.004s\n\nOK\n"
+    },
+    {
+      "name": "scope-37",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_actual_817515_allowlist_is_insufficient (__main__.ScopeCases) ... ok\ntest_bad_explicit_step_not_replaced (__main__.ScopeCases) ... ok\ntest_comma_nodes (__main__.ScopeCases) ... ok\ntest_compact_host_range (__main__.ScopeCases) ... ok\ntest_cross_job (__main__.ScopeCases) ... ok\ntest_cross_node (__main__.ScopeCases) ... ok\ntest_cross_step (__main__.ScopeCases) ... ok\ntest_duplicate_conflicting_fields (__main__.ScopeCases) ... ok\ntest_duplicate_identical_fields (__main__.ScopeCases) ... ok\ntest_empty_identity_value (__main__.ScopeCases) ... ok\ntest_empty_output (__main__.ScopeCases) ... ok\ntest_environment_batch_and_extern (__main__.ScopeCases) ... ok\ntest_environment_step_bypasses_query (__main__.ScopeCases) ... ok\ntest_environment_unchanged (__main__.ScopeCases) ... ok\ntest_failed_query_never_uses_stdout (__main__.ScopeCases) ... ok\ntest_formatter_node_list_and_count (__main__.ScopeCases) ... ok\ntest_hostname_exception_never_breaks_startup (__main__.ScopeCases) ... ok\ntest_missing_bad_job_no_query (__main__.ScopeCases) ... ok\ntest_missing_count (__main__.ScopeCases) ... ok\ntest_missing_nodelist (__main__.ScopeCases) ... ok\ntest_missing_state (__main__.ScopeCases) ... ok\ntest_missing_step (__main__.ScopeCases) ... ok\ntest_multinode_count (__main__.ScopeCases) ... ok\ntest_nontext_output (__main__.ScopeCases) ... ok\ntest_null_in_output (__main__.ScopeCases) ... ok\ntest_old_fake_nodes_name_is_rejected (__main__.ScopeCases) ... ok\ntest_output_bound (__main__.ScopeCases) ... ok\ntest_oversized_identity_unknown (__main__.ScopeCases) ... ok\ntest_query_timeout_preserves_partial (__main__.ScopeCases) ... ok\ntest_short_name_matches_fqdn (__main__.ScopeCases) ... ok\ntest_substring_keys_cannot_fill_missing (__main__.ScopeCases) ... ok\ntest_terminal_newline (__main__.ScopeCases) ... ok\ntest_terminal_record_not_current (__main__.ScopeCases) ... ok\ntest_two_conflicting_fqdns_fail (__main__.ScopeCases) ... ok\ntest_two_records (__main__.ScopeCases) ... ok\ntest_unrelated_fields_not_logged (__main__.ScopeCases) ... ok\ntest_wrong_or_missing_node_no_query (__main__.ScopeCases) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "name": "original-runtime-40",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_all_listening_review_fields_required (__main__.PureTests) ... ok\ntest_compile_source_hash_and_path_binding (__main__.PureTests) ... ok\ntest_duplicate_json_rejected (__main__.PureTests) ... ok\ntest_endpoint_rejects_non_loopback_and_embedded_credentials (__main__.PureTests) ... ok\ntest_entry_refuses_missing_controller_before_any_requests (__main__.PureTests) ... ok\ntest_exact_planned_design_requests (__main__.PureTests) ... ok\ntest_factory_fails_closed_without_new_runtime_qualification (__main__.PureTests) ... ok\ntest_module_compile_rejects_future_import_regression (__main__.PureTests) ... ok\ntest_normalization_retains_complete_duration_and_source (__main__.PureTests) ... ok\ntest_original_preview_source_has_preempt_true (__main__.PureTests) ... ok\ntest_original_proxy_swallows_http_error_but_success_log_is_exclusive (__main__.PureTests) ... ok\ntest_reference_duration_and_full_scale_rejected (__main__.PureTests) ... ok\ntest_review_cannot_bind_another_recording_or_wrong_text (__main__.PureTests) ... ok\ntest_wav_header_and_content_completeness (__main__.PureTests) ... ok\ntest_audio_content_type_required (__main__.RuntimeTests) ... ok\ntest_builtin_control_uses_same_text_and_configuration (__main__.RuntimeTests) ... ok\ntest_concurrent_synthesis_is_failed (__main__.RuntimeTests) ... ok\ntest_credential_not_written_into_receipts (__main__.RuntimeTests) ... ok\ntest_duplicate_completion_is_failed (__main__.RuntimeTests) ... ok\ntest_existing_phase_not_overwritten (__main__.RuntimeTests) ... ok\ntest_existing_registration_never_reposted (__main__.RuntimeTests) ... ok\ntest_expired_deadline_sends_no_requests (__main__.RuntimeTests) ... ok\ntest_five_plain_text_previews_and_original_success_markers (__main__.RuntimeTests) ... ok\ntest_http200_upstream_abort_is_failed (__main__.RuntimeTests) ... ok\ntest_http_disconnect_partial_bytes_retained (__main__.RuntimeTests) ... ok\ntest_invalid_auth_rejected_without_ready_asset (__main__.RuntimeTests) ... ok\ntest_missing_completion_is_failed (__main__.RuntimeTests) ... ok\ntest_no_pcm_completion_is_failed (__main__.RuntimeTests) ... ok\ntest_non200_never_a_success (__main__.RuntimeTests) ... ok\ntest_normal_authenticated_registration_bound_to_ready_asset (__main__.RuntimeTests) ... ok\ntest_one_failed_attempt_retained_and_not_retried (__main__.RuntimeTests) ... ok\ntest_oversized_content_length_rejected (__main__.RuntimeTests) ... ok\ntest_partial_log_line_rejected_before_http (__main__.RuntimeTests) ... ok\ntest_redirect_not_followed (__main__.RuntimeTests) ... ok\ntest_replaced_ready_asset_is_failed_before_http (__main__.RuntimeTests) ... ok\ntest_six_exact_attempts_preserve_original_audio (__main__.RuntimeTests) ... ok\ntest_truncated_wav_not_success (__main__.RuntimeTests) ... ok\ntest_uncertain_registration_never_reposted (__main__.RuntimeTests) ... ok\ntest_unreviewed_reference_never_sent (__main__.RuntimeTests) ... ok\ntest_wrong_asset_fingerprint_not_accepted (__main__.RuntimeTests) ... ok\n\n----------------------------------------------------------------------\nRan 40 tests in 20.135s\n\nOK\n"
+    },
+    {
+      "name": "original-entry-19",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_actual_child_process_cannot_enter_held_lock_then_can (__main__.EntryTests) ... ok\ntest_changed_source_rejected (__main__.EntryTests) ... ok\ntest_cli_import_and_help_no_services_started (__main__.EntryTests) ... ok\ntest_cli_missing_receipt_never_creates_http_client (__main__.EntryTests) ... ok\ntest_cross_binding_manifest_rejected (__main__.EntryTests) ... ok\ntest_digest_binds_full_manifest_order_independently (__main__.EntryTests) ... ok\ntest_entry_dependency_not_listed_rejected (__main__.EntryTests) ... ok\ntest_entry_dependency_outside_root_rejected (__main__.EntryTests) ... ok\ntest_historical_future_import_shape_fails_whole_compile (__main__.EntryTests) ... ok\ntest_lock_content_retained_release_after_exception (__main__.EntryTests) ... ok\ntest_missing_owned_state_does_not_create_it (__main__.EntryTests) ... ok\ntest_partial_or_empty_transport_phase_is_not_success (__main__.EntryTests) ... ok\ntest_phase_rejects_expired_nan_bool_or_overlong_deadline (__main__.EntryTests) ... ok\ntest_phase_rejects_remote_equal_or_invalid_endpoints (__main__.EntryTests) ... ok\ntest_phase_valid_and_all_mutable_paths_job_bound (__main__.EntryTests) ... ok\ntest_relative_deployment_rejected (__main__.EntryTests) ... ok\ntest_schema_empty_and_incomplete_manifest_rejected (__main__.EntryTests) ... ok\ntest_unbound_manifest_digest_rejected (__main__.EntryTests) ... ok\ntest_unknown_phase_rejected (__main__.EntryTests) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 1.261s\n\nOK\n"
+    },
+    {
+      "name": "test_public_voices",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_catalog_size_bounded (__main__.PublicVoiceTests) ... ok\ntest_changed_audio_rejected (__main__.PublicVoiceTests) ... ok\ntest_default_preview_explicitly_missing (__main__.PublicVoiceTests) ... ok\ntest_default_without_catalog (__main__.PublicVoiceTests) ... ok\ntest_duplicate_ids_rejected (__main__.PublicVoiceTests) ... ok\ntest_duplicate_json_keys_rejected (__main__.PublicVoiceTests) ... ok\ntest_duplicate_query_rejected (__main__.PublicVoiceTests) ... ok\ntest_exact_preview_bytes_and_no_store (__main__.PublicVoiceTests) ... ok\ntest_internal_routes_not_added (__main__.PublicVoiceTests) ... ok\ntest_malformed_catalog_types_are_explicit (__main__.PublicVoiceTests) ... ok\ntest_missing_asset_is_explicit (__main__.PublicVoiceTests) ... ok\ntest_non_default_requires_revision (__main__.PublicVoiceTests) ... ok\ntest_not_ready_rejected_even_if_rehashed (__main__.PublicVoiceTests) ... ok\ntest_outdated_revision_rejected (__main__.PublicVoiceTests) ... ok\ntest_path_or_backend_id_rejected (__main__.PublicVoiceTests) ... ok\ntest_private_not_selectable (__main__.PublicVoiceTests) ... ok\ntest_ready_choices_and_no_private_metadata (__main__.PublicVoiceTests) ... ok\ntest_registered_voice_bound_to_session (__main__.PublicVoiceTests) ... ok\ntest_replaced_asset_rejected (__main__.PublicVoiceTests) ... ok\ntest_runtime_tts_configuration_mismatch (__main__.PublicVoiceTests) ... ok\ntest_truncated_wav_rejected_with_matching_hash (__main__.PublicVoiceTests) ... ok\ntest_unapproved_reference_rejected (__main__.PublicVoiceTests) ... ok\ntest_unreviewed_rejected (__main__.PublicVoiceTests) ... ok\ntest_wrong_language_not_selectable (__main__.PublicVoiceTests) ... ok\ntest_authentication_and_other_gateway_functions_unchanged (__main__.SourceTests) ... ok\ntest_frontend_voice_checked_before_microphone (__main__.SourceTests) ... ok\ntest_public_validation_precedes_allocation_and_offloads_io (__main__.SourceTests) ... ok\n\n----------------------------------------------------------------------\nRan 27 tests in 3.291s\n\nOK\n"
+    },
+    {
+      "name": "test_voice_wire",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_actual_cache_separates_style_and_preserves_punctuation (__main__.CacheTests) ... ok\ntest_actual_fragment_cache_separates_speakers (__main__.CacheTests) ... ok\ntest_empty_speech_does_not_synthesize (__main__.VoiceWireTests) ... Executing <Task pending name='Task-1' coro=<IsolatedAsyncioTestCase._asyncioLoopRunner() running at /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/lib/python3.10/unittest/async_case.py:95> wait_for=<Future pending cb=[Task.task_wakeup()] created at /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/lib/python3.10/asyncio/base_events.py:429> created at /data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/lib/python3.10/unittest/async_case.py:117> took 0.172 seconds\nok\ntest_normal_synthesis_uses_selected_voice (__main__.VoiceWireTests) ... ok\ntest_separate_sessions_do_not_fall_back_to_default (__main__.VoiceWireTests) ... ok\ntest_speculative_synthesis_preserves_selected_voice (__main__.VoiceWireTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.234s\n\nOK\n"
+    },
+    {
+      "name": "test_catalog_package",
+      "exit": 0,
+      "stdout": "",
+      "stderr": "test_changed_sample_cannot_be_published (__main__.PackageTests) ... ok\ntest_changed_tts_settings_rejected (__main__.PackageTests) ... ok\ntest_existing_output_never_overwritten (__main__.PackageTests) ... ok\ntest_matching_contract_preserves_audio (__main__.PackageTests) ... ok\ntest_missing_audition_review_rejected (__main__.PackageTests) ... ok\ntest_test_audio_receipt_cannot_be_published (__main__.PackageTests) ... ok\ntest_wrong_speaker_receipt_rejected (__main__.PackageTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 1.099s\n\nOK\n"
+    },
+    {
+      "name": "actual-reference-imports",
+      "exit": 0,
+      "stdout": "ALL_REAL_ENTRY_IMPORTS_OK CUDA=False\n",
+      "stderr": ""
+    },
+    {
+      "name": "actual-gateway-auth-12",
+      "exit": 0,
+      "stdout": "{\"passed\": true, \"checks\": 12, \"records\": [{\"case\": \"voice_no_auth\", \"status\": 401}, {\"case\": \"voice_bad_auth\", \"status\": 401}, {\"case\": \"voice_cpu_f\", \"status\": 200}, {\"case\": \"voice_cpu_f\", \"status\": 200}, {\"case\": \"voice_busy\", \"status\": 409}, {\"case\": \"preview_while_busy\", \"status\": 409}, {\"case\": \"voice_bad_audio\", \"status\": 400}, {\"case\": \"voice_bad_lang\", \"status\": 400}, {\"case\": \"actual_preview_plain_text_preempt_true\", \"status\": 200}, {\"case\": \"preview_rejected_400\", \"status\": 400}, {\"case\": \"preview_rejected_401\", \"status\": 401}, {\"case\": \"private_ready_voice_not_published\", \"status\": 200}], \"CUDA_initialized\": false, \"model_fixture\": true, \"audio_fixture\": true, \"full_service_qualification\": false, \"real_new_voice_samples\": 0, \"imports\": {\"engine.app\": {\"path\": \"/app/engine/app.py\", \"sha256\": \"bc6b5bade7e0e6f51a149c5e4ca592aa077740cfbe86fb6bcd2f5ab88c1558cf\"}, \"platform_assets\": {\"path\": \"/app/engine/platform_assets.py\", \"sha256\": \"03b44ff7deadc470a98b0cf6e8af61171a468bf1c8d9a8568f98c488f1d164bd\"}, \"public_voices\": {\"path\": \"/app/engine/public_voices.py\", \"sha256\": \"8fb8836e0c8c93ead556c3fe0136d29d96d9bd56534466a3a6eab740884db374\"}, \"server.main\": {\"path\": \"/app/server/main.py\", \"sha256\": \"9863627424cceaa5330fcd0a3636855357fdf6d01c6c2db89c1104af46f7c5bb\"}}}\n",
+      "stderr": "2026-11-11 15:10:36,645 INFO engine.liveact_feed: liveact burst applies to the opening chunk only\n2026-11-11 15:10:36,646 INFO engine.liveact_feed: liveact listen burst stops when the user pause is armed\n2026-11-11 15:10:36,646 INFO engine.listen_style: listen style on: rest pose + 4 cues, dwell 6.0-6.0s, stages 1; face cues False; host actions True, 4 cues, dwell 12.5-12.5s, stages 2\n2026-11-11 15:10:36,646 INFO engine.listen_prefetch: listening prefetch on: generate the listening tail before playback ends\n2026-11-11 15:10:36,646 INFO engine.listen_style: listen style on: rest pose + 4 cues, dwell 6.0-6.0s, stages 1; face cues False; host actions True, 4 cues, dwell 12.5-12.5s, stages 2\n2026-11-11 15:10:36,646 INFO engine.motion: motion policy off; the listening pose stays in place for speech\n2026-11-11 15:10:36,646 INFO engine.playback_lifecycle: playback lifecycle guard installed\n2026-11-11 15:10:36,646 INFO engine.avatar_actions: avatar actions on: mapped gestures + concise custom motion\n2026-11-11 15:10:36,652 INFO engine.tts_emotion: VoxCPM parenthesized emotion controls disabled; synthesis guard=True\n2026-11-11 15:10:36,662 INFO engine.draft_gate: draft gate installed (min pause 400ms, min interval 300ms)\n"
+    }
+  ],
+  "actual_gateway": {
+    "passed": true,
+    "checks": 12,
+    "records": [
+      {
+        "case": "voice_no_auth",
+        "status": 401
+      },
+      {
+        "case": "voice_bad_auth",
+        "status": 401
+      },
+      {
+        "case": "voice_cpu_f",
+        "status": 200
+      },
+      {
+        "case": "voice_cpu_f",
+        "status": 200
+      },
+      {
+        "case": "voice_busy",
+        "status": 409
+      },
+      {
+        "case": "preview_while_busy",
+        "status": 409
+      },
+      {
+        "case": "voice_bad_audio",
+        "status": 400
+      },
+      {
+        "case": "voice_bad_lang",
+        "status": 400
+      },
+      {
+        "case": "actual_preview_plain_text_preempt_true",
+        "status": 200
+      },
+      {
+        "case": "preview_rejected_400",
+        "status": 400
+      },
+      {
+        "case": "preview_rejected_401",
+        "status": 401
+      },
+      {
+        "case": "private_ready_voice_not_published",
+        "status": 200
+      }
+    ],
+    "CUDA_initialized": false,
+    "model_fixture": true,
+    "audio_fixture": true,
+    "full_service_qualification": false,
+    "real_new_voice_samples": 0,
+    "imports": {
+      "engine.app": {
+        "path": "/app/engine/app.py",
+        "sha256": "bc6b5bade7e0e6f51a149c5e4ca592aa077740cfbe86fb6bcd2f5ab88c1558cf"
+      },
+      "platform_assets": {
+        "path": "/app/engine/platform_assets.py",
+        "sha256": "03b44ff7deadc470a98b0cf6e8af61171a468bf1c8d9a8568f98c488f1d164bd"
+      },
+      "public_voices": {
+        "path": "/app/engine/public_voices.py",
+        "sha256": "8fb8836e0c8c93ead556c3fe0136d29d96d9bd56534466a3a6eab740884db374"
+      },
+      "server.main": {
+        "path": "/app/server/main.py",
+        "sha256": "9863627424cceaa5330fcd0a3636855357fdf6d01c6c2db89c1104af46f7c5bb"
+      }
+    }
+  },
+  "cpu_processes": [],
+  "scope": "Actual modules, HTTP routes, process cleanup and guards; PCM/model/Slurm identity fixtures explicitly substituted. No real gender/naturalness or H100 qualification."
+}
