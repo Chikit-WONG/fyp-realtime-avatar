@@ -1,0 +1,225 @@
+{
+  "passed": true,
+  "state": "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-driver-linux-ownership-1794403530451361230",
+  "output": "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-linux-ownership-1794403530471616550",
+  "result": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "launch_failure_after_1",
+        "owned_direct": 1,
+        "actual_descendants": 1,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "omni",
+              "pid": 2285855,
+              "exit": 0
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794403531.7543623
+        },
+        "seconds": 0.268643232062459,
+        "unrelated_sentinel_survived": true,
+        "escalation": false,
+        "controller_cleanup_called_once": true
+      },
+      {
+        "case": "launch_failure_after_2",
+        "owned_direct": 2,
+        "actual_descendants": 1,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "omni",
+              "pid": 2285953,
+              "exit": 0
+            },
+            {
+              "role": "proxy",
+              "pid": 2285961,
+              "exit": 0
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794403532.2107215
+        },
+        "seconds": 0.26801323401741683,
+        "unrelated_sentinel_survived": true,
+        "escalation": false,
+        "controller_cleanup_called_once": true
+      },
+      {
+        "case": "launch_failure_after_3",
+        "owned_direct": 3,
+        "actual_descendants": 1,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "omni",
+              "pid": 2286181,
+              "exit": 0
+            },
+            {
+              "role": "proxy",
+              "pid": 2286182,
+              "exit": 0
+            },
+            {
+              "role": "gateway",
+              "pid": 2286183,
+              "exit": 0
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794403532.697164
+        },
+        "seconds": 0.2759144559968263,
+        "unrelated_sentinel_survived": true,
+        "escalation": false,
+        "controller_cleanup_called_once": true
+      },
+      {
+        "case": "four_roles_TERM",
+        "owned_direct": 4,
+        "actual_descendants": 1,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "omni",
+              "pid": 2286241,
+              "exit": 0
+            },
+            {
+              "role": "proxy",
+              "pid": 2286242,
+              "exit": 0
+            },
+            {
+              "role": "gateway",
+              "pid": 2286243,
+              "exit": 0
+            },
+            {
+              "role": "client",
+              "pid": 2286244,
+              "exit": 0
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794403533.2332108
+        },
+        "seconds": 0.2766063360031694,
+        "unrelated_sentinel_survived": true,
+        "escalation": false,
+        "controller_cleanup_called_once": true
+      },
+      {
+        "case": "four_roles_KILL_escalation",
+        "owned_direct": 4,
+        "actual_descendants": 1,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "omni",
+              "pid": 2286472,
+              "exit": 0
+            },
+            {
+              "role": "proxy",
+              "pid": 2286485,
+              "exit": 0
+            },
+            {
+              "role": "gateway",
+              "pid": 2286499,
+              "exit": 0
+            },
+            {
+              "role": "client",
+              "pid": 2286510,
+              "exit": -9
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794403553.670134
+        },
+        "seconds": 20.17536403099075,
+        "unrelated_sentinel_survived": true,
+        "escalation": true,
+        "controller_cleanup_called_once": true
+      }
+    ],
+    "actual_linux_processes": true,
+    "controller_sha256": "304f8824fa8e21346928f00b9454a8e7638cae76d31418fa1821f15329c5bd92",
+    "script_sha256": "1c5c6cb1665e80fefc034befdb92c60283e91c785e1d0f84dc77fe7aa4b1b83e",
+    "service_roles_are_inert_helpers": true,
+    "actual_service_main_flow": false,
+    "HTTP_requests": 0,
+    "scheduler_calls": 0,
+    "models_loaded": 0,
+    "GPU_used": false,
+    "full_qualification": false
+  },
+  "exit": 0,
+  "timed_out": false,
+  "remaining_owned": [],
+  "command": [
+    "/data/apps/apptainer/1.4.5/bin/apptainer",
+    "exec",
+    "--cleanenv",
+    "--home",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-driver-linux-ownership-1794403530451361230/home:/home/ckwong627",
+    "--pwd",
+    "/app",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1:/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload:/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app:/app:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/models:/data/models:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-liveact-20260923/models:/data/user/ckwong627/workdir/fyp-liveact-20260923/models:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-driver-linux-ownership-1794403530451361230/model-cache:/data/models/.cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-driver-linux-ownership-1794403530451361230/cache:/cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-driver-linux-ownership-1794403530451361230/runtime-cache:/runtime-cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-driver-linux-ownership-1794403530451361230:/state",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/runtime/engine-alias:/opt/engine:ro",
+    "--bind",
+    "/data/apps/cuda/12.8:/usr/local/cuda:ro",
+    "--bind",
+    "/data/apps/cuda/13.0:/usr/local/cuda-13.0:ro",
+    "--bind",
+    "/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload/cuda-link-libs:/opt/fyp-cuda-libs:ro",
+    "/data/user/ckwong627/workdir/fyp-resona-hpc3-20260922/containers/python312-bookworm-dev.sif",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/bin/python",
+    "-I",
+    "-B",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload/registered_linux_ownership_probe.py",
+    "--output",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/cpu-linux-ownership-1794403530471616550"
+  ],
+  "elapsed": 23.591832876205444,
+  "GPU_used": false,
+  "payload_sha256": "8cbf445e2d85259344f867de4f6849e93fefa016177c19fc02abf4a76a559fa7",
+  "full_qualification": false
+}

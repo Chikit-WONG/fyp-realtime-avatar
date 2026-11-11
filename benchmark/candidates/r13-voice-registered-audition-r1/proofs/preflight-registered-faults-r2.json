@@ -1,0 +1,361 @@
+{
+  "passed": true,
+  "state": "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907",
+  "fixture_job_not_Slurm": "999907",
+  "exit": 0,
+  "timed_out": false,
+  "remaining_owned": [],
+  "command": [
+    "/data/apps/apptainer/1.4.5/bin/apptainer",
+    "exec",
+    "--cleanenv",
+    "--home",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907/home:/home/ckwong627",
+    "--pwd",
+    "/app",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1:/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload:/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app:/app:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/models:/data/models:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-liveact-20260923/models:/data/user/ckwong627/workdir/fyp-liveact-20260923/models:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907/model-cache:/data/models/.cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907/cache:/cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907/runtime-cache:/runtime-cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907:/state",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/runtime/engine-alias:/opt/engine:ro",
+    "--bind",
+    "/data/apps/cuda/12.8:/usr/local/cuda:ro",
+    "--bind",
+    "/data/apps/cuda/13.0:/usr/local/cuda-13.0:ro",
+    "--bind",
+    "/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload/cuda-link-libs:/opt/fyp-cuda-libs:ro",
+    "/data/user/ckwong627/workdir/fyp-resona-hpc3-20260922/containers/python312-bookworm-dev.sif",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/bin/python",
+    "-I",
+    "-B",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload/cpu_registered_fault_chain_r2.py"
+  ],
+  "result": {
+    "passed": true,
+    "mode": "faults",
+    "trial_expected_success": false,
+    "expected_failed_preview_indices": [
+      0,
+      1
+    ],
+    "remaining_previews_complete": 13,
+    "trial_passed": false,
+    "checks": [
+      {
+        "case": "missing_auth",
+        "status": 401
+      },
+      {
+        "case": "wrong_auth",
+        "status": 401
+      },
+      {
+        "case": "public_catalog_route_not_exposed",
+        "status": 404
+      }
+    ],
+    "gateway_registration_POSTs": 2,
+    "gateway_preview_POSTs": 15,
+    "gateway_unauthenticated_POSTs": 2,
+    "public_catalog_GETs": 1,
+    "gateway_audited_requests": 20,
+    "health_polling_separate": true,
+    "upstream_fixture_synthesis_requests": 15,
+    "reference_chain": [
+      {
+        "reference": "S1",
+        "original": {
+          "sample_rate": 48000,
+          "frames": 276480,
+          "seconds": 5.76,
+          "pcm_sha256": "a6545424933fda6b47939c7ee771de1f6269f9010e3b7cc2430487a5d9249b21",
+          "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+          "bytes": 553004
+        },
+        "registration_input": {
+          "sample_rate": 16000,
+          "frames": 92160,
+          "seconds": 5.76,
+          "pcm_sha256": "4bfdce2f0c96268518b19933e93ca037bfa516408b162eeb567da29eef9ce6eb",
+          "sha256": "70dee99207a6cc11605c4989c89bd18d285ea08380536c4392f371d194af33ae",
+          "bytes": 184398
+        },
+        "proxy_stored": {
+          "sample_rate": 24000,
+          "frames": 138240,
+          "seconds": 5.76,
+          "pcm_sha256": "9a313a3d86e8def1fd81e5c8a7085ec6085c67c88defe023a5c7c60ed8e9d02c",
+          "sha256": "374bb5da6744d9ec55848a6bd1be7f32ee9ca82d3a2b61c38cc8a07aa1c5a187",
+          "bytes": 276558
+        },
+        "upstream_exact_proxy_wav": true,
+        "full_duration": true,
+        "backend_prompt_text_omitted": true,
+        "quality_accepted": false
+      },
+      {
+        "reference": "R5",
+        "original": {
+          "sample_rate": 48000,
+          "frames": 253440,
+          "seconds": 5.28,
+          "pcm_sha256": "2698fa63807818c592875ed1908c939de12eac1bce34aba06c647d70fce3c62d",
+          "sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+          "bytes": 506924
+        },
+        "registration_input": {
+          "sample_rate": 16000,
+          "frames": 84480,
+          "seconds": 5.28,
+          "pcm_sha256": "6bad55354ae1a4ae18f30750dac5735d4714af1e00a2ba186b8b43211f395372",
+          "sha256": "6c211d6e5c77809defeb2010e6e7d8e3e0649b4eb6ea5c1e0655d3df3f611e22",
+          "bytes": 169038
+        },
+        "proxy_stored": {
+          "sample_rate": 24000,
+          "frames": 126720,
+          "seconds": 5.28,
+          "pcm_sha256": "4a89a53f24d01704684bb898d87a0e0caec43bdca838bdba0c860b3eee32fa83",
+          "sha256": "2646d00efa7b38abd54a417b4bbb6452552100dfee45d2ab77794f85ca6c37a7",
+          "bytes": 253518
+        },
+        "upstream_exact_proxy_wav": true,
+        "full_duration": true,
+        "backend_prompt_text_omitted": true,
+        "quality_accepted": false
+      }
+    ],
+    "actual_model": false,
+    "synthetic_PCM": true,
+    "normal_conversion_real": true,
+    "original_authenticated_routes": true,
+    "original_CosyVoiceClient": true,
+    "original_proxy": true,
+    "original_VoiceStore": true,
+    "full_qualification": false,
+    "actual_live_voice_registration": false,
+    "actual_new_voice_samples": 0,
+    "GPU_used": false,
+    "source": {
+      "engine.app": {
+        "path": "/app/engine/app.py",
+        "sha256": "54e5b75f6cd2b229f627c4fccd4e5f7ba18dcbef6a9932fae8bdb9ae3a48e310"
+      },
+      "engine.platform_assets": {
+        "path": "/app/engine/platform_assets.py",
+        "sha256": "03b44ff7deadc470a98b0cf6e8af61171a468bf1c8d9a8568f98c488f1d164bd"
+      },
+      "server.main": {
+        "path": "/app/server/main.py",
+        "sha256": "9863627424cceaa5330fcd0a3636855357fdf6d01c6c2db89c1104af46f7c5bb"
+      }
+    },
+    "proxy_info": {
+      "sample_rate": 24000,
+      "native_sample_rate": 48000,
+      "model": "VoxCPM2",
+      "engine": "vllm-omni",
+      "model_name": "voxcpm2",
+      "default_spk": "spk_bcec238c7c9543fe",
+      "streaming": true,
+      "clone": true,
+      "clone_requires_text": false,
+      "voices_dir": "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/state/999907/voice-cache"
+    },
+    "model_fixture": {
+      "voices": [
+        "spk_61bbffa6d56740ad",
+        "spk_98caeb92275b4007",
+        "spk_bcec238c7c9543fe"
+      ],
+      "registrations": [
+        {
+          "name": "spk_bcec238c7c9543fe",
+          "sha256": "ec4804f2c4a8d5df6e6c797dfca443ca8915aa5033c2cbfea9ecb9aa448a5360",
+          "bytes": 314506,
+          "ref_text_omitted": true
+        },
+        {
+          "name": "spk_98caeb92275b4007",
+          "sha256": "374bb5da6744d9ec55848a6bd1be7f32ee9ca82d3a2b61c38cc8a07aa1c5a187",
+          "bytes": 276558,
+          "ref_text_omitted": true
+        },
+        {
+          "name": "spk_61bbffa6d56740ad",
+          "sha256": "2646d00efa7b38abd54a417b4bbb6452552100dfee45d2ab77794f85ca6c37a7",
+          "bytes": 253518,
+          "ref_text_omitted": true
+        }
+      ],
+      "requests": [
+        {
+          "model": "voxcpm2",
+          "input": "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+          "voice": "spk_bcec238c7c9543fe",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "你想先喝杯水，还是先聊聊今天的安排？",
+          "voice": "spk_bcec238c7c9543fe",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "明天下午三点半开会，预算是二百三十八元五角，记得提前十分钟到。",
+          "voice": "spk_bcec238c7c9543fe",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "今天辛苦了。没做好也没关系，我们休息一下，再一起想办法。",
+          "voice": "spk_bcec238c7c9543fe",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "做好小组项目，可以先确定目标，再把任务分给合适的人，最后定期一起检查进度，遇到问题及时沟通。",
+          "voice": "spk_bcec238c7c9543fe",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+          "voice": "spk_98caeb92275b4007",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "你想先喝杯水，还是先聊聊今天的安排？",
+          "voice": "spk_98caeb92275b4007",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "明天下午三点半开会，预算是二百三十八元五角，记得提前十分钟到。",
+          "voice": "spk_98caeb92275b4007",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "今天辛苦了。没做好也没关系，我们休息一下，再一起想办法。",
+          "voice": "spk_98caeb92275b4007",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "做好小组项目，可以先确定目标，再把任务分给合适的人，最后定期一起检查进度，遇到问题及时沟通。",
+          "voice": "spk_98caeb92275b4007",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+          "voice": "spk_61bbffa6d56740ad",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "你想先喝杯水，还是先聊聊今天的安排？",
+          "voice": "spk_61bbffa6d56740ad",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "明天下午三点半开会，预算是二百三十八元五角，记得提前十分钟到。",
+          "voice": "spk_61bbffa6d56740ad",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "今天辛苦了。没做好也没关系，我们休息一下，再一起想办法。",
+          "voice": "spk_61bbffa6d56740ad",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        },
+        {
+          "model": "voxcpm2",
+          "input": "做好小组项目，可以先确定目标，再把任务分给合适的人，最后定期一起检查进度，遇到问题及时沟通。",
+          "voice": "spk_61bbffa6d56740ad",
+          "response_format": "pcm",
+          "stream": true,
+          "stream_format": "audio"
+        }
+      ]
+    },
+    "gateway_retry_configuration": {
+      "tts_empty_retries": 0,
+      "tts_guard_enabled": true,
+      "tts_trim_leading_ms": 0.0
+    },
+    "children": [
+      {
+        "role": "registered-gateway",
+        "pid": 3037372,
+        "exit": -15,
+        "reaped": true
+      },
+      {
+        "role": "voxcpm-proxy",
+        "pid": 3036162,
+        "exit": -15,
+        "reaped": true
+      }
+    ],
+    "fixture_server_thread_exited": true,
+    "epoch": 1794405677.6058319
+  },
+  "elapsed": 21.074957132339478,
+  "GPU_used": false,
+  "payload_sha256": "3fedf64451641dc76136346c45efffb42637958349590d4abb7aa2441d1499b8",
+  "full_qualification": false
+}

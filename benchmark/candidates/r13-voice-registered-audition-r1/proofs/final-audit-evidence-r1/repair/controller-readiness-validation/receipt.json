@@ -1,0 +1,247 @@
+{
+  "passed": true,
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "case_records": [
+    {
+      "mode": "good",
+      "error": null,
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway",
+        "registered-client"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway",
+          "registered-client"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ],
+        [
+          "launch",
+          "registered-client"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "retry_enabled",
+      "error": "ValueError: deadline or stop requested",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "guard_disabled",
+      "error": "ValueError: deadline or stop requested",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    }
+  ],
+  "source_sha256": "3293743851321d153e402bd5fcb0fb304726b86ff7efc14c7d7961320b38b406",
+  "actual_GPU": 0,
+  "actual_HTTP": 0,
+  "actual_subprocesses_launched": 0,
+  "source_scheduler_model_health_processes_explicit_fixtures": true,
+  "full_qualification": false
+}

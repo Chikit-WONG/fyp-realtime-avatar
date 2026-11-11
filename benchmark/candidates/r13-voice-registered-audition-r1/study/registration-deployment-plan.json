@@ -1,0 +1,119 @@
+{
+  "state": "DUAL_REFERENCE_CPU_CHECKS_COMPLETED_RETRY_FIX_LOCAL_AWAITING_TRANSFER_APPROVAL",
+  "authorization": "deployment/r13-voice-selection-study-20261110-r1/demo-resumption-20261111-r1/reference-authorization.json",
+  "reference_ids": [
+    "S1",
+    "R5"
+  ],
+  "original_references_regenerated": false,
+  "register_attempt_limit_per_reference": 1,
+  "registration_attempts_max": 2,
+  "voices_for_same_text": [
+    "voice_native_default",
+    "S1",
+    "R5"
+  ],
+  "sentences": [
+    "早上好。别着急，我们先把今天最重要的一件事做好，剩下的慢慢来。",
+    "你想先喝杯水，还是先聊聊今天的安排？",
+    "明天下午三点半开会，预算是二百三十八元五角，记得提前十分钟到。",
+    "今天辛苦了。没做好也没关系，我们休息一下，再一起想办法。",
+    "做好小组项目，可以先确定目标，再把任务分给合适的人，最后定期一起检查进度，遇到问题及时沟通。"
+  ],
+  "preview_attempts_max": 15,
+  "seed_controlled": false,
+  "descriptions_in_preview_input": false,
+  "no_automatic_retry": true,
+  "original_authentication_unchanged": true,
+  "public_catalog_activation": false,
+  "approved_trial_is_not_quality_acceptance": true,
+  "normalization": "Original full-length mono16k PCM16 registration conversion only, retain 48k originals and conversion hashes; no denoise/fade/crop/gain/speed treatment. Never fabricate a hearing pass for converted audio.",
+  "source_scope": "Only adapt new isolated copies; completed controller/qualifications/frozen payloads remain historical and immutable.",
+  "binding_required": [
+    "job",
+    "reservation",
+    "payload_sha256",
+    "qualification_sha256"
+  ],
+  "local_work": [
+    {
+      "order": 1,
+      "task": "Build new pure two-reference authorization/request adapter and strict four-field binding; original message and WAV hashes pinned.",
+      "done": true,
+      "evidence": "deployment/r13-voice-registered-audition-20261111-r1/local-preparation-complete.json"
+    },
+    {
+      "order": 2,
+      "task": "Prepare new isolated gateway/proxy/omni controller/operator/monitor/export with once-only registrations and 15 bounded previews. No reference-design endpoint exposed.",
+      "done": true,
+      "evidence": "deployment/r13-voice-registered-audition-20261111-r1/local-preparation-complete.json"
+    },
+    {
+      "order": 3,
+      "task": "New whole-module compile, real imports, full CPU HTTP/WebRTC/entry/source/models/allocator/TTS/VAD qualification and owned lifecycle faults; no inherited pass counts.",
+      "done": false,
+      "partial_evidence": "deployment/r13-voice-registered-audition-20261111-r1/cpu-integration-summary.json"
+    },
+    {
+      "order": 4,
+      "task": "Independent final audit, immutable freeze and current ledger gate before a new 1-H100 audition job.",
+      "done": false
+    },
+    {
+      "order": 5,
+      "task": "After authorized audition, release/settle/export only this new binding once, preserve original audio and failures and review actual evidence.",
+      "done": false
+    },
+    {
+      "order": 6,
+      "task": "Prepare both-voice full-image scenario candidate; only after concrete qualification/budget proposal resolve the full-demo budget decision.",
+      "done": false
+    }
+  ],
+  "new_controller_implemented": true,
+  "full_qualification": false,
+  "frozen": false,
+  "execution_allowed": false,
+  "new_reservation": null,
+  "new_GPU_job": null,
+  "proposed_audition_envelope": {
+    "GPUs": 1,
+    "CPUs": 12,
+    "memory_GB": 240,
+    "soft_seconds": 3540,
+    "hard_seconds": 3600,
+    "max_cost_cny": "2.400000",
+    "not_reserved": true
+  },
+  "full_demo_envelope": {
+    "GPUs": 3,
+    "max_minutes": 120,
+    "max_cost_cny": "14.400000",
+    "budget_eligible_now": false,
+    "no_buffer_transfer": true
+  },
+  "budget_snapshot": {
+    "settled_cny": "403.747343",
+    "reserved_cny": "39.600000",
+    "commitment_cny": "443.347343",
+    "available_compute_cny": "6.652657",
+    "buffer_cny": "50.00",
+    "proof": "deployment/r13-voice-selection-study-20261110-r1/demo-resumption-20261111-r1/full-qualification-local-20261111-r1/final-readonly/budget.json"
+  },
+  "candidate": "deployment/r13-voice-registered-audition-20261111-r1",
+  "revised_remote_transfer_pending": null,
+  "revised_remote_CPU_check": "deployment/r13-voice-registered-audition-20261111-r1/hpc-cpu-chain-r2/receipt.json",
+  "latest_local_lifecycle": "deployment/r13-voice-registered-audition-20261111-r1/controller-lifecycle-probes-r1/summary.json",
+  "latest_CPU_checks": "deployment/r13-voice-selection-study-20261110-r1/demo-resumption-20261111-r1/full-qualification-local-20261111-r1/completion/cpu-check-summary.json",
+  "pending_code_transfer": {
+    "repair_manifest": "deployment/r13-voice-selection-study-20261110-r1/demo-resumption-20261111-r1/full-qualification-local-20261111-r1/empty-retry-repair-r1/transfer-manifest.json",
+    "files": 6,
+    "bytes": 109514,
+    "manifest_sha256": "4c3bc0f54d9eb7aeab5450d27aa9d50d7b7700f916b05efafd4a3be11940eba0",
+    "staged": false,
+    "approval_required": true,
+    "reason": "Automatic review rejected new payload outside exact43-file authorization",
+    "current_controller_sha256": "304f8824fa8e21346928f00b9454a8e7638cae76d31418fa1821f15329c5bd92",
+    "proposed_controller_sha256": "3293743851321d153e402bd5fcb0fb304726b86ff7efc14c7d7961320b38b406"
+  }
+}

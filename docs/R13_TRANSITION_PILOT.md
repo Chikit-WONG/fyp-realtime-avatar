@@ -677,3 +677,6 @@ Previous voice test: [822300 completed; 24 full six-text comparisons](R13_VOICE_
 
 
 Current voice diagnostic: [822878 completed; 16 full T6 comparisons](R13_VOICE_T6_DIAGNOSTIC_RESULTS.md). Cost 0.395334 CNY, GPU released; technical review complete, awaiting new listening feedback. No selection or registration.
+
+
+Current voice task: [private S1/R5 registration and five-sentence auditions](R13_REGISTERED_AUDITION.md). Fresh CPU qualification and the empty-retry repair check passed. Real auditions and the specified-image action/interruption demos remain pending.

@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>HPC3 0.41 独立候选 / CPU连通校准音视频验收</title>
+<style>body{font:16px system-ui;background:#10141d;color:#eee;max-width:1100px;margin:24px auto}button,select{padding:10px;margin:5px}video{height:480px;background:#000}canvas{display:none}pre{white-space:pre-wrap;max-height:230px;overflow:auto;color:#bcd}small{color:#bcc}</style>
+<h1>HPC3 0.41 独立候选 / CPU连通校准 · 音视频验收</h1>
+<p>固定录音通过真实 WebRTC 音轨输入；不使用物理麦克风。本页是独立测量客户端，候选的计算精度与SDPA适配另有记录；CPU合成画面仅作连通校准。</p>
+<button id="fixtureCheck">检查固定录音</button><button id="connect">连接验收服务</button><button id="end" disabled>结束并保存录像</button>
+<select id="fixture"><option value="p01">一句话介绍自己</option><option value="p02">一句话解释人工智能</option><option value="p03">一句话推荐早餐</option><option value="p10">三句话介绍小组项目步骤</option></select>
+<button id="send" disabled>输入这段录音</button><button id="barge" disabled>长提问后自动语音打断</button>
+<p>录像会自动保存提问声音和数字人的回答声音；回答延迟指标仍只测数字人的返回音轨。</p><p id="state">未连接</p><p id="telemetry"></p><p id="rtcTelemetry"></p><p id="subtitle"></p><video id="avatar" autoplay playsinline></video><canvas id="capture" width="768" height="896"></canvas>
+<p><small>默认对话页面只有语音对话，不接收摄像头画面。保存内容用于浏览器解码声音、播放连续性和视频质量检查，不能冒充真人麦克风或物理扬声器实测。</small></p><pre id="events"></pre>
+<script src="/duplex-audio.js"></script><script src="/acceptance-input-r8.js"></script></html>

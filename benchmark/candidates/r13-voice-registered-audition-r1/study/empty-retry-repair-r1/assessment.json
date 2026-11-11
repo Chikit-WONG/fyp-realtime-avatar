@@ -1,0 +1,157 @@
+{
+  "upstream_requests": 16,
+  "client_preview_requests": 15,
+  "client_registration_requests": 2,
+  "actual_fault": "Original gateway engine.tts_emotion stream_guarded default empty_retries()==1 retries empty PCM once",
+  "original_proxy_retried": false,
+  "failed_assertion": {
+    "file": "payload/cpu_registered_fault_chain.py",
+    "LF": 111
+  },
+  "preview_results": [
+    {
+      "id": "default-T1",
+      "synthesis_complete": false,
+      "error_type": "ValueError"
+    },
+    {
+      "id": "default-T2",
+      "synthesis_complete": false,
+      "error_type": "ValueError"
+    },
+    {
+      "id": "default-T3",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "default-T4",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "default-T5",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "S1-T1",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "S1-T2",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "S1-T3",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "S1-T4",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "S1-T5",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "R5-T1",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "R5-T2",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "R5-T3",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "R5-T4",
+      "synthesis_complete": true,
+      "error_type": null
+    },
+    {
+      "id": "R5-T5",
+      "synthesis_complete": true,
+      "error_type": null
+    }
+  ],
+  "old_no_retries_claim_scope": "client HTTP only; cannot establish no upstream retry",
+  "proposed_settings": {
+    "DH_TTS_EMOTION_EMPTY_RETRIES": "0",
+    "DH_TTS_GUARD": "1",
+    "DH_TTS_TRIM_LEADING_MS": "0"
+  },
+  "old_source_paths_unchanged": true,
+  "model_parameters_changed": false,
+  "normal_authentication_changed": false,
+  "CPU_fixture_only": true,
+  "actual_voice_quality_conclusion": false,
+  "staged": false,
+  "tested": false,
+  "source_rows": [
+    {
+      "name": "reference_controller.py",
+      "before_sha256": "304f8824fa8e21346928f00b9454a8e7638cae76d31418fa1821f15329c5bd92",
+      "after_sha256": "3293743851321d153e402bd5fcb0fb304726b86ff7efc14c7d7961320b38b406",
+      "bytes": 16115
+    },
+    {
+      "name": "registered_gateway.py",
+      "before_sha256": "1cb773f3c7ed36ea04f158950351be678367d9d69b8d433162bcd16480400c82",
+      "after_sha256": "bb326528a5bd673361620b11ce19a07ab1ce76e5c104af16bfa44074e9817b44",
+      "bytes": 4538
+    },
+    {
+      "name": "registered_trial_client.py",
+      "before_sha256": "f058e39ae43686e647ea0e985d1ef9ed2eca1364e6e08bd7158b3db9169b7f29",
+      "after_sha256": "3329630fbbba708e7b4cf6cd71c021839205753352b0974599a2a64873bb1eca",
+      "bytes": 12644
+    }
+  ],
+  "epoch": 1794404145.4224384,
+  "registered-gateway.log": {
+    "sha256": "4e3941cf180f2adbfe754a519fba7d5d97b40f9ac9f96955ed64237b863fc07d",
+    "matches": [
+      {
+        "LF": 17,
+        "line": "2026-11-11 21:26:18,908 WARNING engine.tts_emotion: synthesis produced no usable PCM; retrying '你想先喝杯水，还是先聊聊今天的安排？'"
+      }
+    ]
+  },
+  "voxcpm-proxy.log": {
+    "sha256": "a48da0a0a44991933a3242add9223bb4daa29f77b485b2e15034efb05252a681",
+    "matches": [
+      {
+        "LF": 26,
+        "line": "2026-11-11 21:26:18,818 INFO voxcpm_omni_proxy: tts spk=spk_bcec238c7c9543fe aborted: RemoteProtocolError"
+      },
+      {
+        "LF": 30,
+        "line": "2026-11-11 21:26:18,908 INFO voxcpm_omni_proxy: tts spk=spk_bcec238c7c9543fe '你想先喝杯水，还是先聊聊今天的安排？': first_pcm=none total=1ms"
+      }
+    ]
+  },
+  "driver.stderr": {
+    "sha256": "fff1557c4538fc6d2e188c88ec5851ad126154000a2d5b682603d71f067d80b7",
+    "matches": [
+      {
+        "LF": 2,
+        "line": "  File \"/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261111-r1/payload/cpu_registered_fault_chain.py\", line 111, in <module>"
+      },
+      {
+        "LF": 4,
+        "line": "AssertionError"
+      }
+    ]
+  }
+}

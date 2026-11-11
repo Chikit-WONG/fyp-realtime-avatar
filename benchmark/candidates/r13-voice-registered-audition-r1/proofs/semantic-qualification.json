@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "phase": "registered_auditions",
+  "payload_sha256": "3fedf64451641dc76136346c45efffb42637958349590d4abb7aa2441d1499b8",
+  "cpu_capsule_sha256": "2f3bb209febe4d5b8ba194f91ea8a87a34133ea7fd89a5b80874ef23b648f950",
+  "original_CPU_snapshot_sha256": "b625846fbcc32280bedc7036296bd4b8c151106e25e88c57d894acf533d224a9",
+  "original_CPU_steps": 17,
+  "original_passed": 16,
+  "original_failed": [
+    "registered-faults"
+  ],
+  "revised_fault_check_passed": true,
+  "source_scope_bridge": "source-scope-bridge.json",
+  "revisions": {
+    "AX": {
+      "worker_passed": 510,
+      "worker_GPU_skipped": 19,
+      "gateway_passed": 162,
+      "digest": "10f054dc16487eb12190bcccf13168d3ba854009668e808b442fc0a5a83d2279",
+      "original_16_files_byte_exact": true
+    },
+    "AY": {
+      "worker_passed": 510,
+      "worker_GPU_skipped": 19,
+      "gateway_passed": 162,
+      "digest": "cafa9d861533dcf6535d219639dcfadc2a763ac4e66c9d8599eecc378b1b69f7",
+      "original_16_files_byte_exact": true
+    }
+  },
+  "source_files": 224,
+  "compiled_modules": 169,
+  "external_sources": 34,
+  "models": 95,
+  "model_gate_scope": "95 path/size entries and configured supplement SHA; not all weights rehashed",
+  "actual_imports_passed": true,
+  "native_protocol_cases": 15,
+  "native_negative_cases": 2,
+  "real_Linux_inert_process_cases": 5,
+  "controller_main_fixture_cases": 16,
+  "changed_readiness_fixture_cases": 3,
+  "extracted_retry_function_cases": 6,
+  "lifecycle_tests": 23,
+  "real_CPU_WebRTC_calls": 4,
+  "registration_max": 2,
+  "preview_max": 15,
+  "default_plus_S1_plus_R5": true,
+  "original_preview_preempt": true,
+  "automatic_empty_retries": 0,
+  "original_guard_enabled": true,
+  "trim_leading_ms": 0,
+  "raw_proofs": [
+    {
+      "name": "CPU other",
+      "files": 168,
+      "manifest_sha256": "03a6c490886cbfd39f32fa52fd70e5ae335633160fd898abbbd197178afe188b"
+    },
+    {
+      "name": "registered-fault-raw-r1",
+      "files": 104,
+      "manifest_sha256": "bb14a48d0e2a9077da84de38bc593374a7275be7ef539da5cb9c2a78573a261b"
+    },
+    {
+      "name": "registered-fault-raw-r2",
+      "files": 103,
+      "manifest_sha256": "c3e7325aba9ec95e6e581a82380ef14d6f1c97c3447216477813a9df056de753"
+    }
+  ],
+  "real_new_samples": 0,
+  "real_model_voice_registration": false,
+  "audible_quality_accepted": false,
+  "avatar_GPU_qualified": false,
+  "GPU_used": false,
+  "epoch": 1794406197.8147604
+}

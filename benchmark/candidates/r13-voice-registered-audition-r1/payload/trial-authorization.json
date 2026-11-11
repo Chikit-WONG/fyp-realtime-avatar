@@ -1,0 +1,45 @@
+{
+  "schema": "r13-two-reference-private-trial-authorization-v1",
+  "references": [
+    {
+      "id": "S1",
+      "source_job": "819398",
+      "path": "output/r13-voice-audition-20261110-r2/job-819398/state/references/female-1001/reference.wav",
+      "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "profile_intent": "female",
+      "approved_for_registration": true,
+      "authorization_scope": "private original-route registration and five-sentence audition; no final voice preference or production activation",
+      "bytes": 553004
+    },
+    {
+      "id": "R5",
+      "source_job": "819892",
+      "path": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1001/reference.wav",
+      "sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "profile_intent": "female",
+      "approved_for_registration": true,
+      "authorization_scope": "private original-route registration and five-sentence audition; no final voice preference or production activation",
+      "bytes": 506924
+    }
+  ],
+  "reference_ids": [
+    "S1",
+    "R5"
+  ],
+  "actual_user_message_id": "01a1ca48-91b3-78f2-a224-0cec03c9ea51",
+  "turn_id": "01a1ca44-b53d-7032-8a84-e6701a7e767e",
+  "source": "deployment/r13-voice-selection-study-20261110-r1/demo-resumption-20261111-r1/user-message-source.json",
+  "questionItemId": "[\"request_user_input_async\",\"call_9d0203a1929c4039ab5e695142be2c8e\",0]",
+  "verbatim_answer": "我感觉，S1和R5都试试，到时候看看效果。那就采用S1和R5做登记和五局试听吧。记得，要像之前一样，也去测试打断回复的能力。以及动作遵循的能力。我感觉直接问答、打断问答、动作遵循、动作遵循过程中打断、动作遵循过程中打断再问答，都可以加入demo中。如果你还想到什么场景，也可以加入demo中。",
+  "private_registration_authorized": true,
+  "five_sentence_audition_authorized": true,
+  "comparative_demo_requested": true,
+  "final_preferred_voice": null,
+  "production_activation_authorized": false,
+  "audible_quality_accepted": false,
+  "agent_heard_audio": false,
+  "budget_override": false,
+  "execution_allowed": false,
+  "authorization_is_not_qualification": true,
+  "epoch": 1794395466.3786
+}

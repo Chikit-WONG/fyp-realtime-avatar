@@ -1,0 +1,839 @@
+{
+  "passed": true,
+  "tests": 16,
+  "failures": 0,
+  "errors": 0,
+  "controller_cases": 16,
+  "case_records": [
+    {
+      "mode": "port_busy",
+      "error": "OSError: explicit occupied-port fixture",
+      "roles": [],
+      "cleanup_calls": [
+        []
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "spawn_1",
+      "error": "OSError: explicit child creation failure",
+      "roles": [],
+      "cleanup_calls": [
+        []
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "spawn_2",
+      "error": "OSError: explicit child creation failure",
+      "roles": [
+        "voxcpm-omni"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "spawn_3",
+      "error": "OSError: explicit child creation failure",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "spawn_4",
+      "error": "OSError: explicit child creation failure",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "identity_failure",
+      "error": "ValueError: explicit GPU identity failure fixture",
+      "roles": [],
+      "cleanup_calls": [
+        []
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "client_failure",
+      "error": "ValueError: one or more registered auditions failed; retain every attempt",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway",
+        "registered-client"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway",
+          "registered-client"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ],
+        [
+          "launch",
+          "registered-client"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "early_gateway",
+      "error": "ValueError: owned service exited before readiness",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "health_timeout",
+      "error": "ValueError: deadline or stop requested",
+      "roles": [
+        "voxcpm-omni"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "model_exception",
+      "error": "RuntimeError: explicit model file mismatch fixture",
+      "roles": [],
+      "cleanup_calls": [
+        []
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "model_count",
+      "error": "ValueError: model admission failed",
+      "roles": [],
+      "cleanup_calls": [
+        []
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "early_proxy",
+      "error": "ValueError: owned service exited before readiness",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "service_during_trial",
+      "error": "ValueError: service exited during trial",
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway",
+        "registered-client"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway",
+          "registered-client"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ],
+        [
+          "launch",
+          "registered-client"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "shared_failure",
+      "error": "ImportError: explicit shared controller import failure fixture",
+      "roles": [],
+      "cleanup_calls": [
+        []
+      ],
+      "events": [],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "stop_marker",
+      "error": "ValueError: owned stop requested",
+      "roles": [
+        "voxcpm-omni"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    },
+    {
+      "mode": "good",
+      "error": null,
+      "roles": [
+        "voxcpm-omni",
+        "voxcpm-proxy",
+        "registered-gateway",
+        "registered-client"
+      ],
+      "cleanup_calls": [
+        [
+          "voxcpm-omni",
+          "voxcpm-proxy",
+          "registered-gateway",
+          "registered-client"
+        ]
+      ],
+      "events": [
+        [
+          "model_check_fixture"
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18505
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18506
+          ]
+        ],
+        [
+          "bind",
+          [
+            "127.0.0.1",
+            18507
+          ]
+        ],
+        [
+          "GPU_identity_fixture"
+        ],
+        [
+          "launch",
+          "voxcpm-omni"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18506/v1/models"
+        ],
+        [
+          "launch",
+          "voxcpm-proxy"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18505/info"
+        ],
+        [
+          "launch",
+          "registered-gateway"
+        ],
+        [
+          "health",
+          "http://127.0.0.1:18507/health"
+        ],
+        [
+          "launch",
+          "registered-client"
+        ]
+      ],
+      "end_receipt": true,
+      "cleanup_receipt": true,
+      "all_ports_closed": true,
+      "scheduler_GPU_process_health_source_gates_are_fixtures": true
+    }
+  ],
+  "source_sha256": "304f8824fa8e21346928f00b9454a8e7638cae76d31418fa1821f15329c5bd92",
+  "contract_sha256": "ce7f54c7ebf8e69b01c7c9f61c4902a9761d687dde14eea0e09668453428844a",
+  "test_sha256": "2b07bcfc08b965eaf9743acc0860642bb6b4c8e973428dc53d92f01f281340ac",
+  "process_control_fixture": true,
+  "Linux_SIGKILL_9_is_explicit_fixture": true,
+  "scheduler_fixture": true,
+  "GPU_identity_fixture": true,
+  "HTTP_health_fixture": true,
+  "source_qualification_gates_fixture": true,
+  "model_fixture": true,
+  "actual_GPU": 0,
+  "actual_HTTP": 0,
+  "actual_subprocesses_launched": 0,
+  "real_four_process_HPC_lifecycle_qualified": false,
+  "full_qualification": false,
+  "execution_allowed": false,
+  "epoch": 1794400762.1598282
+}

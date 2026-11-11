@@ -677,3 +677,6 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 
 
 当前声音诊断：[822878完成，16段完整T6对照](R13_VOICE_T6_DIAGNOSTIC_RESULTS.zh-CN.md)。费用0.395334元，GPU释放；技术审查完成，等待本次实际听感，尚未选声或登记。
+
+
+当前声音任务：[S1/R5私有登记与五句试听](R13_REGISTERED_AUDITION.zh-CN.md)。新完整CPU资格与空输出重试修复复核通过；尚无真实试听或新demo，原指定女图的双声动作/打断demo继续准备。
