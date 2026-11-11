@@ -1,0 +1,184 @@
+{
+  "job": "822878",
+  "actual_messages": [
+    {
+      "message_id": "01a1c9a4-6894-7e73-a6d8-983ffb69b4ed",
+      "turn_id": "01a1c9a1-eb5f-7790-999e-1eec3c2beae0",
+      "question": "[822878：T6 的16段完整对照](D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/output/r13-voice-t6-diagnostic-20261111-r1/job-822878/review/listen.html)已就绪。请先听“完整 T6 · 开始/末尾”，以及“单说开会安排/单说休息关心”的 S1、R5：哪些仍有电流杂音感，明显出现在什么字或位置？用样本编号记录即可；这仍只是试听反馈，不代表最终选声或登记批准。",
+      "answer": "T6女声对照822878：\nfull_early-S1：仍有电流杂音感\nfull_early-R5：仍有电流杂音感\ncontrol_T5-S1：未听到明显杂音\ncontrol_T5-R5：仍有电流杂音感\nschedule_only-S1：仍有电流杂音感\nschedule_only-R5：仍有电流杂音感\nclosing_only-S1：仍有电流杂音感\nclosing_only-R5：仍有电流杂音感\nclosing_first-S1：仍有电流杂音感\nclosing_first-R5：仍有电流杂音感\nfull_seed1002-S1：仍有电流杂音感\nfull_seed1002-R5：仍有电流杂音感\nfull_seed1003-S1：仍有电流杂音感\nfull_seed1003-R5：仍有电流杂音感\nfull_late-S1：仍有电流杂音感\nfull_late-R5：仍有电流杂音感\n补充：好奇怪，为什么感觉这次大部分语音都有电流杂音，而且几乎是每说一个字就有一次电流杂音。\n这是试听反馈，尚未最终选声、注册或替换数字人声音。",
+      "questionItemId": "[\"request_user_input_async\",\"call_afa6ab7c6f65407fa4c8d73db41e0ae3\",0]"
+    },
+    {
+      "message_id": "01a1c9ab-e74a-74f0-b487-dc89d8d9bab0",
+      "turn_id": "01a1c9a1-eb5f-7790-999e-1eec3c2beae0",
+      "question": "为区分原文件与播放链路，请用系统播放器直接打开同一份原 WAV：[control_T5-R5](D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/control_T5-R5/reference.wav)。电流杂音感是否仍在？若方便，再标一个最明显的秒数或字词即可；不必重听全部样本。",
+      "answer": "换系统播放器后不明显",
+      "questionItemId": "[\"request_user_input_async\",\"call_534954fc6b3842e88a1ca928517a86c6\",0]"
+    },
+    {
+      "message_id": "01a1c9ac-cceb-72a1-b318-f8ca19dc7049",
+      "turn_id": "01a1c9a1-eb5f-7790-999e-1eec3c2beae0",
+      "question": "之前电流杂音明显时，你用的是哪个播放入口？这能确定该检查哪一段播放代码。",
+      "answer": "edge浏览器中打开那个html去试听",
+      "questionItemId": "[\"request_user_input_async\",\"call_ddb53894bf514f3ba7638a491e5950cc\",0]"
+    },
+    {
+      "message_id": "01a1ca39-a121-7e33-9b9f-4d3df1f8a4fe",
+      "turn_id": "01a1ca39-a0a2-7a33-92e9-16d3e1fb4d13",
+      "questionItemId": "[\"request_user_input_async\",\"call_65ca0b8008e841ca8913bc97d31e5f5e\",0]",
+      "question": "请在同一个 Edge 中新开标签页，按 Ctrl+O 直接打开这份 [control_T5-R5 原 WAV](D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/control_T5-R5/reference.wav)。保持同一耳机/扬声器、音量和1倍速，与原 listen.html 中这一段比较，电流杂音感如何？只需这一段，用来区分试听页与浏览器播放链路，不代表选声批准。",
+      "answer": "这次两种入口都不明显"
+    }
+  ],
+  "ratings": [
+    {
+      "id": "full_early-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_early-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "control_T5-S1",
+      "feedback": "未听到明显杂音",
+      "reported_electrical_noise": false
+    },
+    {
+      "id": "control_T5-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "schedule_only-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "schedule_only-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "closing_only-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "closing_only-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "closing_first-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "closing_first-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_seed1002-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_seed1002-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_seed1003-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_seed1003-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_late-S1",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    },
+    {
+      "id": "full_late-R5",
+      "feedback": "仍有电流杂音感",
+      "reported_electrical_noise": true
+    }
+  ],
+  "reported_noisy": 15,
+  "rated": 16,
+  "not_obvious": [
+    "control_T5-S1"
+  ],
+  "per_word_sensation": "几乎是每说一个字就有一次电流杂音",
+  "timed_localization": null,
+  "original_playback_surface": "Edge browser opening listen.html",
+  "system_player_followup": {
+    "sample": "control_T5-R5",
+    "answer": "换系统播放器后不明显",
+    "scope": "One original WAV only; not a re-rating of all sixteen and not proof of no artifact.",
+    "matched_volume_or_output_device_verified": false
+  },
+  "final_voice_approved": false,
+  "reference_registration_approved": false,
+  "voice_replacement_approved": false,
+  "agent_heard_audio": false,
+  "accepted": false,
+  "epoch": 1794385118.2097278,
+  "direct_Edge_recheck": {
+    "kind": "same_original_WAV_direct_Edge_versus_HTML_user_recheck",
+    "job": "822878",
+    "sample": "control_T5-R5",
+    "answer": "这次两种入口都不明显",
+    "thread_id": "01a13f97-ac02-7713-8014-cdfc72af42a5",
+    "turn_id": "01a1ca39-a0a2-7a33-92e9-16d3e1fb4d13",
+    "message_id": "01a1ca39-a121-7e33-9b9f-4d3df1f8a4fe",
+    "questionItemId": "[\"request_user_input_async\",\"call_65ca0b8008e841ca8913bc97d31e5f5e\",0]",
+    "question_record": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/direct-wav-comparison-question-20261111-093315.json",
+    "actual_source": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/direct-wav-recheck-20261111-r1/user-message-source.json",
+    "target_original": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/control_T5-R5/reference.wav",
+    "target_sha256": "6fa3b8a6373a0ae36eccfe8ac71b1858299d87deafaee527cfe81eb52cb8b254",
+    "target_bytes": 506924,
+    "direct_Edge_report": "不明显",
+    "HTML_Edge_report": "不明显",
+    "observed_by": "user_report",
+    "controls_requested": [
+      "same Edge profile",
+      "same output device",
+      "same volume",
+      "playback rate 1"
+    ],
+    "controls_individually_confirmed": false,
+    "controls_independently_verified": false,
+    "exact_physical_file_or_session_observed_by_agent": false,
+    "scope": "One original control_T5-R5 on this later replay. The earlier HTML/system-player difference was not reproduced in this comparison. This does not establish stable absence of the sensation, a cause, a fix, or results for other samples.",
+    "original_16_ratings_unchanged": true,
+    "prior_three_replies_unchanged": true,
+    "all_16_rerated": false,
+    "new_question_pending": false,
+    "do_not_repeat_question": true,
+    "final_voice_approved": false,
+    "registration_approved": false,
+    "cause_identified": false,
+    "fix_verified": false,
+    "agent_heard_audio": false,
+    "execution_allowed": false,
+    "new_GPU": 0,
+    "new_synthesis": 0,
+    "registration": 0,
+    "audio_processing": 0,
+    "settings_changes": 0,
+    "epoch": 1794394466.0758414
+  },
+  "all_four_questions_answered": true,
+  "pending_questions": [],
+  "original_ratings_scope": "Initial sixteen-sample Edge listen.html report; later single-sample replays are recorded separately.",
+  "updated_epoch": 1794394466.1690643
+}

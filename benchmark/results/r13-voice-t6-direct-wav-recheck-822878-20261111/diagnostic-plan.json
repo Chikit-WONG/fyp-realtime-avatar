@@ -1,0 +1,55 @@
+{
+  "state": "T6_FEEDBACK_RECORDED_EDGE_PLAYBACK_DIAGNOSIS",
+  "execution_allowed": false,
+  "new_GPU_allowed": false,
+  "registration_allowed": false,
+  "priority": "The single-sample entry comparison currently does not reproduce the earlier difference. Keep both observations and wait for new observable playback evidence before further diagnostics.",
+  "evidence": [
+    "15 of 16 outputs reported noisy in Edge html playback.",
+    "control_T5-R5 becomes not obvious in system player per actual user reply.",
+    "Same T5 request and reference bytes across jobs produce differing PCM; not a controlled cause comparison.",
+    "The subsequent direct Edge WAV versus listen.html user comparison of control_T5-R5 reports both entries not obvious; a single replay does not establish a stable fix."
+  ],
+  "next": [
+    "The direct-WAV comparison is answered: the user now reports control_T5-R5 is not obvious through both direct WAV and listen.html in Edge. Preserve the earlier 15/16 ratings and the one-sample system-player report as earlier observations. All four questions are answered; do not resend them or request the same sixteen ratings. No playback-path cause or fix is proved, and the other fifteen samples are not rerated. Retain unchanged originals and resume targeted playback diagnosis only if new observable evidence appears; no unchanged UI retries or completed tests/lifecycle repeats. No new GPU, synthesis, registration, processing or browser/OS settings changes. Final voice approval remains absent; separately qualified registration/ready/five-text audition and official_neutral p11/p12 remain later gates."
+  ],
+  "no_request_to_relisten_all_samples": true,
+  "all_existing_audio_preserved": true,
+  "question_replies_recorded": true,
+  "latest_execution_status": {
+    "independent_Edge_decode_and_native_DOM_check": "Completed previously; actual float differences and limitations in edge-diagnostic-summary.json. Do not repeat unchanged checks.",
+    "user_Edge_session": "Not observed. Earlier CUA initialization failed; this heartbeat direct @oai/sky initialization also failed before any window or input was obtained.",
+    "access_error": "failed to write kernel assets: 系统找不到指定的路径。 (os error 3)",
+    "access_proof": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/heartbeats/20261111-083314-r1/heartbeat-083314-thread-and-ui.json",
+    "settings_changes": false,
+    "new_GPU": 0,
+    "registration": 0
+  },
+  "pending_direct_WAV_comparison": {
+    "path": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/direct-wav-comparison-question-20261111-093315.json",
+    "sent": true,
+    "actual_answer_received": true,
+    "do_not_repeat": true,
+    "scope": "Only original control_T5-R5 in the same Edge: direct WAV versus existing listen.html. The prior system-player answer and all sixteen ratings remain intact.",
+    "answer": "这次两种入口都不明显",
+    "status": "ANSWERED",
+    "pending": false,
+    "answer_source": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/direct-wav-recheck-20261111-r1/user-message-source.json",
+    "message_id": "01a1ca39-a121-7e33-9b9f-4d3df1f8a4fe"
+  },
+  "all_four_questions_answered": true,
+  "latest_direct_WAV_recheck": {
+    "path": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/direct-wav-recheck-20261111-r1/comparison-result.json",
+    "actual_source": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/playback-feedback-822878-20261111-r1/direct-wav-recheck-20261111-r1/user-message-source.json",
+    "message_id": "01a1ca39-a121-7e33-9b9f-4d3df1f8a4fe",
+    "answer": "这次两种入口都不明显",
+    "sample": "control_T5-R5",
+    "question_answered": true,
+    "question_pending": false,
+    "do_not_repeat": true,
+    "all_16_rerated": false,
+    "cause_identified": false,
+    "fix_verified": false
+  },
+  "updated_epoch": 1794394466.1690643
+}

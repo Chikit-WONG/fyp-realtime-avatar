@@ -1,5 +1,9 @@
 # 822878: listening feedback and an Edge playback difference
 
+Latest single-sample recheck (2026-11-11): the user reported that the same original control_T5-R5 was not obvious through either direct WAV playback or listen.html in Edge on this replay. All four questions are answered. The previous 15/16 ratings and one-sample system-player observation remain unchanged; the other fifteen samples were not rerated. Matching device, volume and speed were requested but not independently verified. This does not identify a cause, verify a fix or approve a voice. No new synthesis, GPU, audio processing, registration or settings change was performed.
+
+New evidence: [actual fourth reply](../benchmark/results/r13-voice-t6-direct-wav-recheck-822878-20261111/user-message-source.json), [single-sample scope](../benchmark/results/r13-voice-t6-direct-wav-recheck-822878-20261111/comparison-result.json), [four recorded answers](../benchmark/results/r13-voice-t6-direct-wav-recheck-822878-20261111/user-feedback.json). The paragraphs below retain the earlier observations.
+
 The user rated 15 of 16 originals as having an electrical-noise-like texture in Edge's listen.html page; control_T5-S1 was the only exception. They described the sensation as recurring on almost every word/character. For the same unchanged control_T5-R5 WAV in a system player, they then reported that it was no longer obvious. This is a one-sample playback-context observation, not approval of all outputs or authorization to select, register or replace a voice.
 
 All 16 saved WAVs exactly match their raw HTTP response bodies. Across jobs, both T5 request bodies including original references are identical, as are 31 installed source hashes and the main settings; the generated PCM differs. R5 duration changed from 4.48 to 5.28 seconds. Node, run order, caches and compiled sampling artifacts also differ, so these observations do not isolate a model, seed or ordering cause.

@@ -1,0 +1,36 @@
+{
+  "state": "T6_FEEDBACK_RECORDED_EDGE_PLAYBACK_DIAGNOSIS",
+  "current_job_state": "COMPLETED",
+  "active_GPU": 0,
+  "line_reservation": 0,
+  "completed_monitors": 8,
+  "actual_monitor_processes": 0,
+  "OS_locks_held": 0,
+  "commitment_cny": "443.347343",
+  "available_compute_cny": "6.652657",
+  "actual_user_messages_observed": [
+    "01a1ca39-a121-7e33-9b9f-4d3df1f8a4fe"
+  ],
+  "new_actual_user_message_ids": [
+    "01a1ca39-a121-7e33-9b9f-4d3df1f8a4fe"
+  ],
+  "prior_computer_use_fallback": {
+    "occurred_in_heartbeat": "20261111-083314-r1",
+    "retried_this_heartbeat": false,
+    "api": "node_repl @oai/sky initialization",
+    "succeeded": false,
+    "error": "failed to write kernel assets: 系统找不到指定的路径。 (os error 3)",
+    "user_Edge_session_observed": false,
+    "input_actions": 0,
+    "settings_changed": false
+  },
+  "voice_approval": false,
+  "registration_approval": false,
+  "cause_identified": false,
+  "fix_verified": false,
+  "old_media_reuploaded": false,
+  "prior_unchanged_tests_reexecuted": false,
+  "automation_continues": true,
+  "next": "Continue local playback diagnosis only when new observable evidence is available; do not re-ask the three answered questions, repeat completed tests/lifecycle, or start GPU/registration.",
+  "epoch": 1794394334.9177904
+}
