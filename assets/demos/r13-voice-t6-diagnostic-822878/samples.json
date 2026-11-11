@@ -1,0 +1,536 @@
+{
+  "binding": {
+    "job": "822878",
+    "reservation": "r-d6054ef6699f464fad3a38647616c6ef",
+    "payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
+    "qualification_sha256": "9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb"
+  },
+  "sentences": {
+    "full_early": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+    "control_T5": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+    "schedule_only": "明天下午三点半开会，记得提前十分钟到。",
+    "closing_only": "今天辛苦了，先休息一下吧。",
+    "closing_first": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+    "full_seed1002": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+    "full_seed1003": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+    "full_late": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。"
+  },
+  "samples": [
+    {
+      "id": "full_early-S1",
+      "seed": 1001,
+      "text_id": "full_early",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_early-S1/reference.wav",
+      "sha256": "d368b9c5bfab043438fec7e6f974c4b769ab5add7a950b130e8ccb82b85208a4",
+      "bytes": 645164,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 322560,
+        "seconds": 6.72,
+        "pcm_sha256": "11c795fa7f57f762f406a46eb467f8289ca31fef8961c9921442131178afb820",
+        "peak": 0.78302001953125,
+        "rms": 0.09070462295759536,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 18.061240911483765,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_early-R5",
+      "seed": 1001,
+      "text_id": "full_early",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_early-R5/reference.wav",
+      "sha256": "4100ae2d4be95b21c0b3f63f6b7e97695798ee14166e6c45e5dfb28ffa8b1afc",
+      "bytes": 522284,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 261120,
+        "seconds": 5.44,
+        "pcm_sha256": "5c6957e0cd526bdc0dbfac86c7ab68b26796eb318215afcb24d9648033834ad7",
+        "peak": 0.64898681640625,
+        "rms": 0.0837146471791215,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.5952603816986084,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "control_T5-R5",
+      "seed": 1001,
+      "text_id": "control_T5",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/control_T5-R5/reference.wav",
+      "sha256": "6fa3b8a6373a0ae36eccfe8ac71b1858299d87deafaee527cfe81eb52cb8b254",
+      "bytes": 506924,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 253440,
+        "seconds": 5.28,
+        "pcm_sha256": "c30b849c7fca55984463163d7e04d7b1d8c164f5499c9ecd28516674d11615bc",
+        "peak": 0.54547119140625,
+        "rms": 0.073121290591069,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.5183463096618652,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "control_T5-S1",
+      "seed": 1001,
+      "text_id": "control_T5",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "你想先喝杯水，还是先聊聊今天的安排？我都可以，按你舒服的节奏来。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/control_T5-S1/reference.wav",
+      "sha256": "a9095f8cec5ac2612e92fdfbb6e8312bc9d6372b36785d5305afcc37ce312fb4",
+      "bytes": 553004,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 276480,
+        "seconds": 5.76,
+        "pcm_sha256": "efd15f26841f6a00e939d24bcc236d88bf94fef6e1f16822b78c059dc506e68b",
+        "peak": 0.414459228515625,
+        "rms": 0.07339387271029442,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.5555057525634766,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "schedule_only-S1",
+      "seed": 1001,
+      "text_id": "schedule_only",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/schedule_only-S1/reference.wav",
+      "sha256": "3f500216ad3f185020ec1ba695de0cf26b25fed9fa341f277ca43895e263aa95",
+      "bytes": 414764,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 207360,
+        "seconds": 4.32,
+        "pcm_sha256": "b12f4785103e74597de53e70f8cacfb4275efc52f7a30921c1eed80fca6dc208",
+        "peak": 0.6175537109375,
+        "rms": 0.08415188220716405,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.4721829891204834,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "schedule_only-R5",
+      "seed": 1001,
+      "text_id": "schedule_only",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/schedule_only-R5/reference.wav",
+      "sha256": "af7318b2d5d614812bfcb2eeccd4731958cf0b5e2f5d2e13703dcee0d56ac120",
+      "bytes": 337964,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 168960,
+        "seconds": 3.52,
+        "pcm_sha256": "2e2ec58fd7e1ae367dfceae7b542a528c001e10e94c8a681fb2452c8795d2e44",
+        "peak": 0.615875244140625,
+        "rms": 0.08627951025781326,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.4161229133605957,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "closing_only-R5",
+      "seed": 1001,
+      "text_id": "closing_only",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/closing_only-R5/reference.wav",
+      "sha256": "940ef21bde0345dcfbb44cb57f21733e7076f8cd5e828d7f593deb61c637c987",
+      "bytes": 245804,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 122880,
+        "seconds": 2.56,
+        "pcm_sha256": "3b4e472761e9fd87f95b60c892bf79ccf1740ea1bde5cc39292c11a2fae4f9ad",
+        "peak": 0.60552978515625,
+        "rms": 0.07512522315432782,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.32454562187194824,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "closing_only-S1",
+      "seed": 1001,
+      "text_id": "closing_only",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/closing_only-S1/reference.wav",
+      "sha256": "e8feb406cb3c0943881a33f2ef6801e377fa11dcac05ce7f46fe13d5a21ec50a",
+      "bytes": 276524,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 138240,
+        "seconds": 2.88,
+        "pcm_sha256": "c1a99352d14743df025538616a9d5c1ad1c587d46913ce2476dcb7497311daaa",
+        "peak": 0.823333740234375,
+        "rms": 0.1056510028461302,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.3448958396911621,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "closing_first-S1",
+      "seed": 1001,
+      "text_id": "closing_first",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/closing_first-S1/reference.wav",
+      "sha256": "485e1a9e5be488fd1628d55de0713d18e7076135859f71b2a1d734a749a8cc4c",
+      "bytes": 599084,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 299520,
+        "seconds": 6.24,
+        "pcm_sha256": "96027c64dfefc31665d7139ef7ccd173468f0c03589c1871ee755a33f964bcd5",
+        "peak": 0.792388916015625,
+        "rms": 0.10660483774790078,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.5815010070800781,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "closing_first-R5",
+      "seed": 1001,
+      "text_id": "closing_first",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "今天辛苦了，先休息一下吧。明天下午三点半开会，记得提前十分钟到。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/closing_first-R5/reference.wav",
+      "sha256": "ee62b131deec20715f9b025f64321b8a9c924dc32feaec65f44f3c1a83805072",
+      "bytes": 599084,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 299520,
+        "seconds": 6.24,
+        "pcm_sha256": "8c57a833db9bf5e9f91054086cf33451cf0d87522539451c1c84c85787843334",
+        "peak": 0.642364501953125,
+        "rms": 0.0870742766692656,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.5728294849395752,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_seed1002-R5",
+      "seed": 1002,
+      "text_id": "full_seed1002",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_seed1002-R5/reference.wav",
+      "sha256": "a56f149e1421ad36afb2906a516f679e34ec27aea2ba35b948bf722335adab55",
+      "bytes": 522284,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 261120,
+        "seconds": 5.44,
+        "pcm_sha256": "e86382c9da81792b639f5ef382dd68330a4f7fb27dae8640f62cc860dec29e85",
+        "peak": 0.706146240234375,
+        "rms": 0.07735953049531358,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.5174367427825928,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_seed1002-S1",
+      "seed": 1002,
+      "text_id": "full_seed1002",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_seed1002-S1/reference.wav",
+      "sha256": "34604bfeb86e10ca592f5bc14ebb84146cce04129709ef67670968414b2508c7",
+      "bytes": 583724,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 291840,
+        "seconds": 6.08,
+        "pcm_sha256": "55b256a60ce081f7b511074ef6392d23556995881a797648d4b20627e76aed53",
+        "peak": 0.81549072265625,
+        "rms": 0.06941583511707376,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.585498571395874,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_seed1003-S1",
+      "seed": 1003,
+      "text_id": "full_seed1003",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_seed1003-S1/reference.wav",
+      "sha256": "6c5cc5bbe25013cec8503c73df36f24e27f6da86ced99cbd33e2ce24cd505446",
+      "bytes": 675884,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 337920,
+        "seconds": 7.04,
+        "pcm_sha256": "2bf7465e071d473e5559c2934d357be5d135a9e60d5677650c47698bafb382ba",
+        "peak": 0.70159912109375,
+        "rms": 0.05886544450701563,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.6622006893157959,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_seed1003-R5",
+      "seed": 1003,
+      "text_id": "full_seed1003",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_seed1003-R5/reference.wav",
+      "sha256": "b261fcf930e9ce54edb5987fff2458ee1eafe10b48a61da8b4fc3a2bfd80800b",
+      "bytes": 506924,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 253440,
+        "seconds": 5.28,
+        "pcm_sha256": "8a17207a865d9bc623ef98c7b3c0abd4d063094d2c9e6412d0943d007afbe389",
+        "peak": 0.58331298828125,
+        "rms": 0.07722555345401255,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.514033317565918,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_late-R5",
+      "seed": 1001,
+      "text_id": "full_late",
+      "direction": "R5",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_late-R5/reference.wav",
+      "sha256": "4100ae2d4be95b21c0b3f63f6b7e97695798ee14166e6c45e5dfb28ffa8b1afc",
+      "bytes": 522284,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 261120,
+        "seconds": 5.44,
+        "pcm_sha256": "5c6957e0cd526bdc0dbfac86c7ab68b26796eb318215afcb24d9648033834ad7",
+        "peak": 0.64898681640625,
+        "rms": 0.0837146471791215,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "client_seconds": 0.5441052913665771,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    },
+    {
+      "id": "full_late-S1",
+      "seed": 1001,
+      "text_id": "full_late",
+      "direction": "S1",
+      "mode": "reference",
+      "text": "明天下午三点半开会，记得提前十分钟到。今天辛苦了，先休息一下吧。",
+      "original_wav": "output/r13-voice-t6-diagnostic-20261111-r1/job-822878/state/references/full_late-S1/reference.wav",
+      "sha256": "5f62de43ee229743b111655e04dd01ee99bdbb33425699d911bdaa7e1c4dd245",
+      "bytes": 660524,
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 330240,
+        "seconds": 6.88,
+        "pcm_sha256": "e4ad1f1ef3035774b861d7eb4a73d83ccaacfa5ad6ca974342f63c7f3580a184",
+        "peak": 0.744384765625,
+        "rms": 0.09248429363162575,
+        "full_scale_samples": 0
+      },
+      "inline_reference_sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "client_seconds": 0.6233129501342773,
+      "listened_by_agent": false,
+      "human_review": null,
+      "spoken_text_verified": false,
+      "naturalness_improved": null,
+      "voice_stability_improved": null
+    }
+  ],
+  "original_references": {
+    "S1": {
+      "path": "output/r13-voice-audition-20261110-r2/job-819398/state/references/female-1001/reference.wav",
+      "sha256": "d448a8f7fc3006d7f404f53ae9df511ae26671340d7d92b8822fc0aec3838978",
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 276480,
+        "seconds": 5.76,
+        "pcm_sha256": "a6545424933fda6b47939c7ee771de1f6269f9010e3b7cc2430487a5d9249b21",
+        "peak": 0.394439697265625,
+        "rms": 0.06999233615155565,
+        "full_scale_samples": 0
+      },
+      "transformed": false,
+      "registered": false
+    },
+    "R5": {
+      "path": "output/r13-voice-refinement-20261110-r1/job-819892/state/references/chat-b-1001/reference.wav",
+      "sha256": "72af53c4588b8203b0f41086599abba0c3e5277d40d1f6586c3989afd3966171",
+      "measurement": {
+        "sample_rate": 48000,
+        "frames": 253440,
+        "seconds": 5.28,
+        "pcm_sha256": "2698fa63807818c592875ed1908c939de12eac1bce34aba06c647d70fce3c62d",
+        "peak": 0.492218017578125,
+        "rms": 0.07933353187367183,
+        "full_scale_samples": 0
+      },
+      "transformed": false,
+      "registered": false
+    }
+  },
+  "wav_sha_groups": {
+    "d368b9c5bfab043438fec7e6f974c4b769ab5add7a950b130e8ccb82b85208a4": [
+      "full_early-S1"
+    ],
+    "4100ae2d4be95b21c0b3f63f6b7e97695798ee14166e6c45e5dfb28ffa8b1afc": [
+      "full_early-R5",
+      "full_late-R5"
+    ],
+    "6fa3b8a6373a0ae36eccfe8ac71b1858299d87deafaee527cfe81eb52cb8b254": [
+      "control_T5-R5"
+    ],
+    "a9095f8cec5ac2612e92fdfbb6e8312bc9d6372b36785d5305afcc37ce312fb4": [
+      "control_T5-S1"
+    ],
+    "3f500216ad3f185020ec1ba695de0cf26b25fed9fa341f277ca43895e263aa95": [
+      "schedule_only-S1"
+    ],
+    "af7318b2d5d614812bfcb2eeccd4731958cf0b5e2f5d2e13703dcee0d56ac120": [
+      "schedule_only-R5"
+    ],
+    "940ef21bde0345dcfbb44cb57f21733e7076f8cd5e828d7f593deb61c637c987": [
+      "closing_only-R5"
+    ],
+    "e8feb406cb3c0943881a33f2ef6801e377fa11dcac05ce7f46fe13d5a21ec50a": [
+      "closing_only-S1"
+    ],
+    "485e1a9e5be488fd1628d55de0713d18e7076135859f71b2a1d734a749a8cc4c": [
+      "closing_first-S1"
+    ],
+    "ee62b131deec20715f9b025f64321b8a9c924dc32feaec65f44f3c1a83805072": [
+      "closing_first-R5"
+    ],
+    "a56f149e1421ad36afb2906a516f679e34ec27aea2ba35b948bf722335adab55": [
+      "full_seed1002-R5"
+    ],
+    "34604bfeb86e10ca592f5bc14ebb84146cce04129709ef67670968414b2508c7": [
+      "full_seed1002-S1"
+    ],
+    "6c5cc5bbe25013cec8503c73df36f24e27f6da86ced99cbd33e2ce24cd505446": [
+      "full_seed1003-S1"
+    ],
+    "b261fcf930e9ce54edb5987fff2458ee1eafe10b48a61da8b4fc3a2bfd80800b": [
+      "full_seed1003-R5"
+    ],
+    "5f62de43ee229743b111655e04dd01ee99bdbb33425699d911bdaa7e1c4dd245": [
+      "full_late-S1"
+    ]
+  },
+  "unique_wav_hashes": 15,
+  "all_original_outputs_retained": true,
+  "registered_voices": 0,
+  "hearing_complete": false
+}

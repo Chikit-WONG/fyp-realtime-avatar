@@ -1,0 +1,54 @@
+{
+  "binding": {
+    "job": "822878",
+    "reservation": "r-d6054ef6699f464fad3a38647616c6ef",
+    "payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
+    "qualification_sha256": "9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb"
+  },
+  "pairs": [
+    {
+      "direction": "S1",
+      "early": "full_early-S1",
+      "late": "full_late-S1",
+      "request_bytes_equal": true,
+      "wav_bytes_equal": false,
+      "PCM_SHA_equal": false,
+      "early_sha256": "d368b9c5bfab043438fec7e6f974c4b769ab5add7a950b130e8ccb82b85208a4",
+      "late_sha256": "5f62de43ee229743b111655e04dd01ee99bdbb33425699d911bdaa7e1c4dd245"
+    },
+    {
+      "direction": "R5",
+      "early": "full_early-R5",
+      "late": "full_late-R5",
+      "request_bytes_equal": true,
+      "wav_bytes_equal": true,
+      "PCM_SHA_equal": true,
+      "early_sha256": "4100ae2d4be95b21c0b3f63f6b7e97695798ee14166e6c45e5dfb28ffa8b1afc",
+      "late_sha256": "4100ae2d4be95b21c0b3f63f6b7e97695798ee14166e6c45e5dfb28ffa8b1afc"
+    }
+  ],
+  "prior_T6_comparisons": [
+    {
+      "direction": "S1",
+      "old_job": "822300",
+      "old_id": "T6-S1-reference",
+      "new_id": "full_early-S1",
+      "old_sha256": "e8c33782aa0c5d020704781d06aef6a00403b34e3033934e600deb1b7bcbac17",
+      "new_sha256": "d368b9c5bfab043438fec7e6f974c4b769ab5add7a950b130e8ccb82b85208a4",
+      "WAV_bytes_equal": false,
+      "scope": "Cross-job byte comparison only; actual user ratings belong to old 822300 samples, not an assistant hearing claim or proof of a backend cause."
+    },
+    {
+      "direction": "R5",
+      "old_job": "822300",
+      "old_id": "T6-R5-reference",
+      "new_id": "full_early-R5",
+      "old_sha256": "8f44e049b11bc43306d1cff6048bcaea6f97eb04e7d7a36927814824edbc414c",
+      "new_sha256": "4100ae2d4be95b21c0b3f63f6b7e97695798ee14166e6c45e5dfb28ffa8b1afc",
+      "WAV_bytes_equal": false,
+      "scope": "Cross-job byte comparison only; actual user ratings belong to old 822300 samples, not an assistant hearing claim or proof of a backend cause."
+    }
+  ],
+  "predeclared_repeats_not_retries": true,
+  "cause_or_hearing_inferred": false
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\chikitwong\.codex\visualizations\2026\10\15\01a13f97-ac02-7713-8014-cdfc72af42a5\verify_t6_submit_automation.py", line 25, in <module>
+    b=op.binding();status=op.remote('status',b);budget=op.budget();scheduler=status['scheduler'] or {};state=scheduler.get('JobState') or (status['accounting'][1] if status['accounting'] else None)
+                          ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-t6-diagnostic-20261111-r1\operator.py", line 35, in remote
+    return json.loads(stage.transport().run('ROOT='+repr(c.ROOT.as_posix())+'\nACTION='+repr(action)+'\nARGS='+repr(args)+'\n'+code,timeout))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\dh-engine-upstream-20261025-r1\remote_transport.py", line 6, in run
+    if p.returncode:raise RuntimeError(p.stderr[-2000:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Connection closed by 10.120.81.30 port 22

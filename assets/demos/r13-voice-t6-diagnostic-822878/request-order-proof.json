@@ -1,0 +1,377 @@
+{
+  "binding": {
+    "job": "822878",
+    "reservation": "r-d6054ef6699f464fad3a38647616c6ef",
+    "payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
+    "qualification_sha256": "9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb"
+  },
+  "plan_sha256": "0e9935ae5ca5579b946f9b443e392b2c3c974d80b21857fda0750a1f99d3348d",
+  "strict_plan_count": 16,
+  "design_requests": 0,
+  "inline_reference_requests": 16,
+  "no_ref_text": true,
+  "all_inline_original_bytes_checked": true,
+  "extra_diagnostic_attempts": 0,
+  "server_warmup": [
+    {
+      "raw_LF": 108,
+      "text": "(APIServer pid=4012354) INFO 11-11 15:35:40 [serving_speech.py:2004] TTS speech request speech-warmup: model=voxcpm2",
+      "request_id": "speech-warmup"
+    }
+  ],
+  "warmup_scope": "Original service startup warmup occurs before the 16-request diagnostic; not a 17th diagnostic request or a listening sample.",
+  "requests": [
+    {
+      "attempt": "full_early-S1",
+      "index": 0,
+      "client_start": 1794382700.7007768,
+      "client_end": 1794382718.7620177,
+      "request_sha256": "69bcc98f09b75f6b6964aaf591f53c7f8db05bf258f533c7416ca6c58008c935",
+      "server_start": {
+        "raw_LF": 218,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:20 [serving_speech.py:2004] TTS speech request speech-90861cc421650456: model=voxcpm2",
+        "request_id": "speech-90861cc421650456"
+      },
+      "server_end": {
+        "raw_LF": 265,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:38 [serving_speech.py:2659] [SpeechE2E] request_id=speech-90861cc421650456 stream=false status=ok total_ms=18012.60 response_bytes=645164",
+        "request_id": "speech-90861cc421650456",
+        "status": "ok",
+        "total_ms": 18012.6,
+        "response_bytes": 645164
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_early-R5",
+      "index": 1,
+      "client_start": 1794382718.8626301,
+      "client_end": 1794382719.4578905,
+      "request_sha256": "cfed61f5ef84e7167853715ffe68c86d5fb530173b91ba48c0424876a3719e9b",
+      "server_start": {
+        "raw_LF": 267,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:38 [serving_speech.py:2004] TTS speech request speech-9fa5a9784e8725f9: model=voxcpm2",
+        "request_id": "speech-9fa5a9784e8725f9"
+      },
+      "server_end": {
+        "raw_LF": 314,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:39 [serving_speech.py:2659] [SpeechE2E] request_id=speech-9fa5a9784e8725f9 stream=false status=ok total_ms=574.22 response_bytes=522284",
+        "request_id": "speech-9fa5a9784e8725f9",
+        "status": "ok",
+        "total_ms": 574.22,
+        "response_bytes": 522284
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "control_T5-R5",
+      "index": 2,
+      "client_start": 1794382719.5386138,
+      "client_end": 1794382720.05696,
+      "request_sha256": "59fa9a70705b9f0e94328d14b5f2b88a6badb6086cbffcb88f289c382ce82675",
+      "server_start": {
+        "raw_LF": 316,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:39 [serving_speech.py:2004] TTS speech request speech-897f858ab8ac8235: model=voxcpm2",
+        "request_id": "speech-897f858ab8ac8235"
+      },
+      "server_end": {
+        "raw_LF": 363,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:40 [serving_speech.py:2659] [SpeechE2E] request_id=speech-897f858ab8ac8235 stream=false status=ok total_ms=497.65 response_bytes=506924",
+        "request_id": "speech-897f858ab8ac8235",
+        "status": "ok",
+        "total_ms": 497.65,
+        "response_bytes": 506924
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "control_T5-S1",
+      "index": 3,
+      "client_start": 1794382720.134607,
+      "client_end": 1794382720.6901128,
+      "request_sha256": "2ba6f5f0c3eabefae682896ecfc89cf2fad3c4f867c8dae2b39cdff7c3ce75c4",
+      "server_start": {
+        "raw_LF": 365,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:40 [serving_speech.py:2004] TTS speech request speech-842dc3a579073d6b: model=voxcpm2",
+        "request_id": "speech-842dc3a579073d6b"
+      },
+      "server_end": {
+        "raw_LF": 412,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:40 [serving_speech.py:2659] [SpeechE2E] request_id=speech-842dc3a579073d6b stream=false status=ok total_ms=533.22 response_bytes=553004",
+        "request_id": "speech-842dc3a579073d6b",
+        "status": "ok",
+        "total_ms": 533.22,
+        "response_bytes": 553004
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "schedule_only-S1",
+      "index": 4,
+      "client_start": 1794382720.7772648,
+      "client_end": 1794382721.2494478,
+      "request_sha256": "ee6c7b376b5d2c47745198376bbe8f9bd288ab689dfc38a8f19624390fe7faeb",
+      "server_start": {
+        "raw_LF": 414,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:40 [serving_speech.py:2004] TTS speech request speech-ba4fe5a0ea3f814c: model=voxcpm2",
+        "request_id": "speech-ba4fe5a0ea3f814c"
+      },
+      "server_end": {
+        "raw_LF": 461,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:41 [serving_speech.py:2659] [SpeechE2E] request_id=speech-ba4fe5a0ea3f814c stream=false status=ok total_ms=450.27 response_bytes=414764",
+        "request_id": "speech-ba4fe5a0ea3f814c",
+        "status": "ok",
+        "total_ms": 450.27,
+        "response_bytes": 414764
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "schedule_only-R5",
+      "index": 5,
+      "client_start": 1794382721.317384,
+      "client_end": 1794382721.733507,
+      "request_sha256": "1fcf13ce4eb1b767efe5c8be5bc3ea6332b080243bb200d7a176def08d2e9715",
+      "server_start": {
+        "raw_LF": 463,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:41 [serving_speech.py:2004] TTS speech request speech-92e7625db406c922: model=voxcpm2",
+        "request_id": "speech-92e7625db406c922"
+      },
+      "server_end": {
+        "raw_LF": 508,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:41 [serving_speech.py:2659] [SpeechE2E] request_id=speech-92e7625db406c922 stream=false status=ok total_ms=394.56 response_bytes=337964",
+        "request_id": "speech-92e7625db406c922",
+        "status": "ok",
+        "total_ms": 394.56,
+        "response_bytes": 337964
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "closing_only-R5",
+      "index": 6,
+      "client_start": 1794382721.789585,
+      "client_end": 1794382722.1141307,
+      "request_sha256": "09bc7a7b1aaa43c182685cbe73c6175075885d3bd670e80398edc1b1e442f7b3",
+      "server_start": {
+        "raw_LF": 510,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:41 [serving_speech.py:2004] TTS speech request speech-be4e5ba3a94e672c: model=voxcpm2",
+        "request_id": "speech-be4e5ba3a94e672c"
+      },
+      "server_end": {
+        "raw_LF": 557,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:42 [serving_speech.py:2659] [SpeechE2E] request_id=speech-be4e5ba3a94e672c stream=false status=ok total_ms=304.04 response_bytes=245804",
+        "request_id": "speech-be4e5ba3a94e672c",
+        "status": "ok",
+        "total_ms": 304.04,
+        "response_bytes": 245804
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "closing_only-S1",
+      "index": 7,
+      "client_start": 1794382722.1576247,
+      "client_end": 1794382722.5025206,
+      "request_sha256": "d9c992dd60605b0a871055873b2371c2f54e6a3dc1fa9bb84285bd0605e158b0",
+      "server_start": {
+        "raw_LF": 559,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:42 [serving_speech.py:2004] TTS speech request speech-8a632b8dcb070681: model=voxcpm2",
+        "request_id": "speech-8a632b8dcb070681"
+      },
+      "server_end": {
+        "raw_LF": 604,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:42 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8a632b8dcb070681 stream=false status=ok total_ms=322.00 response_bytes=276524",
+        "request_id": "speech-8a632b8dcb070681",
+        "status": "ok",
+        "total_ms": 322.0,
+        "response_bytes": 276524
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "closing_first-S1",
+      "index": 8,
+      "client_start": 1794382722.5495958,
+      "client_end": 1794382723.1310968,
+      "request_sha256": "5f25590e4cb4d9bfd0a49e0240bfee9248865c187d9ac143a2c1ed5f751a8c16",
+      "server_start": {
+        "raw_LF": 606,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:42 [serving_speech.py:2004] TTS speech request speech-8060c3dd2a72710e: model=voxcpm2",
+        "request_id": "speech-8060c3dd2a72710e"
+      },
+      "server_end": {
+        "raw_LF": 651,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8060c3dd2a72710e stream=false status=ok total_ms=559.35 response_bytes=599084",
+        "request_id": "speech-8060c3dd2a72710e",
+        "status": "ok",
+        "total_ms": 559.35,
+        "response_bytes": 599084
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "closing_first-R5",
+      "index": 9,
+      "client_start": 1794382723.2220414,
+      "client_end": 1794382723.7948709,
+      "request_sha256": "e4ee04df034dae07e0bfd1f1599473868c6712fabaf0606e76c085505f788fe2",
+      "server_start": {
+        "raw_LF": 653,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:43 [serving_speech.py:2004] TTS speech request speech-bbaffafa612c9fd6: model=voxcpm2",
+        "request_id": "speech-bbaffafa612c9fd6"
+      },
+      "server_end": {
+        "raw_LF": 698,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:43 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bbaffafa612c9fd6 stream=false status=ok total_ms=550.67 response_bytes=599084",
+        "request_id": "speech-bbaffafa612c9fd6",
+        "status": "ok",
+        "total_ms": 550.67,
+        "response_bytes": 599084
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_seed1002-R5",
+      "index": 10,
+      "client_start": 1794382723.886632,
+      "client_end": 1794382724.4040687,
+      "request_sha256": "c18d1bb7bc6d948bf53fd5b1cb01d290926e807094406b1a49ab6f8e13d27261",
+      "server_start": {
+        "raw_LF": 700,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:43 [serving_speech.py:2004] TTS speech request speech-a4f0f98a31a99eb0: model=voxcpm2",
+        "request_id": "speech-a4f0f98a31a99eb0"
+      },
+      "server_end": {
+        "raw_LF": 745,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:44 [serving_speech.py:2659] [SpeechE2E] request_id=speech-a4f0f98a31a99eb0 stream=false status=ok total_ms=490.78 response_bytes=522284",
+        "request_id": "speech-a4f0f98a31a99eb0",
+        "status": "ok",
+        "total_ms": 490.78,
+        "response_bytes": 522284
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_seed1002-S1",
+      "index": 11,
+      "client_start": 1794382724.4875784,
+      "client_end": 1794382725.073077,
+      "request_sha256": "5c5003af819923658c59bb28400a1505a0f5d5cb5c1a31500e026cabec6b5fd6",
+      "server_start": {
+        "raw_LF": 747,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:44 [serving_speech.py:2004] TTS speech request speech-bdded64d11e33acd: model=voxcpm2",
+        "request_id": "speech-bdded64d11e33acd"
+      },
+      "server_end": {
+        "raw_LF": 792,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-bdded64d11e33acd stream=false status=ok total_ms=563.65 response_bytes=583724",
+        "request_id": "speech-bdded64d11e33acd",
+        "status": "ok",
+        "total_ms": 563.65,
+        "response_bytes": 583724
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_seed1003-S1",
+      "index": 12,
+      "client_start": 1794382725.1642652,
+      "client_end": 1794382725.8264658,
+      "request_sha256": "2e28e89967a0b6ad8a5c05e1d891a370cea8004a8fe52d856a8658bdf97b1780",
+      "server_start": {
+        "raw_LF": 794,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:45 [serving_speech.py:2004] TTS speech request speech-aae1f3f9f7c9ddb3: model=voxcpm2",
+        "request_id": "speech-aae1f3f9f7c9ddb3"
+      },
+      "server_end": {
+        "raw_LF": 839,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:45 [serving_speech.py:2659] [SpeechE2E] request_id=speech-aae1f3f9f7c9ddb3 stream=false status=ok total_ms=633.60 response_bytes=675884",
+        "request_id": "speech-aae1f3f9f7c9ddb3",
+        "status": "ok",
+        "total_ms": 633.6,
+        "response_bytes": 675884
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_seed1003-R5",
+      "index": 13,
+      "client_start": 1794382725.9289637,
+      "client_end": 1794382726.442997,
+      "request_sha256": "d198163f80988ad43b32061006f9290567599aeb0c2ec7a89e2ff16cef8ac3eb",
+      "server_start": {
+        "raw_LF": 841,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:45 [serving_speech.py:2004] TTS speech request speech-8b4c2580d92099c0: model=voxcpm2",
+        "request_id": "speech-8b4c2580d92099c0"
+      },
+      "server_end": {
+        "raw_LF": 888,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:46 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8b4c2580d92099c0 stream=false status=ok total_ms=493.73 response_bytes=506924",
+        "request_id": "speech-8b4c2580d92099c0",
+        "status": "ok",
+        "total_ms": 493.73,
+        "response_bytes": 506924
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_late-R5",
+      "index": 14,
+      "client_start": 1794382726.5223382,
+      "client_end": 1794382727.0664434,
+      "request_sha256": "cfed61f5ef84e7167853715ffe68c86d5fb530173b91ba48c0424876a3719e9b",
+      "server_start": {
+        "raw_LF": 890,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:46 [serving_speech.py:2004] TTS speech request speech-b90a79e96fb4109e: model=voxcpm2",
+        "request_id": "speech-b90a79e96fb4109e"
+      },
+      "server_end": {
+        "raw_LF": 935,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:47 [serving_speech.py:2659] [SpeechE2E] request_id=speech-b90a79e96fb4109e stream=false status=ok total_ms=522.97 response_bytes=522284",
+        "request_id": "speech-b90a79e96fb4109e",
+        "status": "ok",
+        "total_ms": 522.97,
+        "response_bytes": 522284
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    },
+    {
+      "attempt": "full_late-S1",
+      "index": 15,
+      "client_start": 1794382727.1483076,
+      "client_end": 1794382727.7716205,
+      "request_sha256": "69bcc98f09b75f6b6964aaf591f53c7f8db05bf258f533c7416ca6c58008c935",
+      "server_start": {
+        "raw_LF": 937,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:47 [serving_speech.py:2004] TTS speech request speech-8d5572ddebfbd162: model=voxcpm2",
+        "request_id": "speech-8d5572ddebfbd162"
+      },
+      "server_end": {
+        "raw_LF": 982,
+        "text": "(APIServer pid=4012354) INFO 11-11 15:38:47 [serving_speech.py:2659] [SpeechE2E] request_id=speech-8d5572ddebfbd162 stream=false status=ok total_ms=602.63 response_bytes=660524",
+        "request_id": "speech-8d5572ddebfbd162",
+        "status": "ok",
+        "total_ms": 602.63,
+        "response_bytes": 660524
+      },
+      "response_bytes_compatible": true,
+      "scope": "Fixed 16-slot serial plan, nonoverlapping client receipts and alternating original-LF server start/end order. HTTP did not echo server ID; response size is only a consistency check, not a unique join key."
+    }
+  ]
+}

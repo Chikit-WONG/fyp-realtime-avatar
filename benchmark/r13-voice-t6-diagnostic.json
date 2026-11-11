@@ -1,15 +1,30 @@
 {
   "phase": "private_16_request_T6_diagnostic",
-  "state": "QUALIFIED_SOURCE_NO_JOB",
+  "state": "COMPLETED",
   "CPU_qualified": true,
   "GPU_quality_accepted": false,
-  "binding": null,
+  "binding": {
+    "job": "822878",
+    "reservation": "r-d6054ef6699f464fad3a38647616c6ef",
+    "payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
+    "qualification_sha256": "9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb"
+  },
   "reservations": 0,
   "registered_voices": 0,
   "new_media_files": 0,
-  "budget_commitment_cny": "442.952009",
+  "budget_commitment_cny": "443.347343",
   "source_payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
   "qualification_sha256": "9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb",
   "previous_commit": "87514f0fd24eccbf796f1f5de4e4fd54cd9c4f4e",
-  "epoch": 1794381905.0761337
+  "epoch": 1794383778.491787,
+  "job": "822878",
+  "technical_review_complete": true,
+  "review_complete": false,
+  "generated_samples": 16,
+  "unique_wav_hashes": 15,
+  "full_avatar_tested": false,
+  "actual_cost_cny": "0.395334",
+  "current_reserved_cny": "0",
+  "verdict": "benchmark/results/r13-voice-t6-diagnostic-822878/review/verdict.json",
+  "listen": "assets/demos/r13-voice-t6-diagnostic-822878/listen.html"
 }

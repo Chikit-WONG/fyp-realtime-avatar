@@ -1,0 +1,49 @@
+{
+  "binding": {
+    "job": "822878",
+    "reservation": "r-d6054ef6699f464fad3a38647616c6ef",
+    "payload_sha256": "851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b",
+    "qualification_sha256": "9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb"
+  },
+  "state": "TECHNICAL_REVIEW_COMPLETE_T6_LISTENING_REQUIRED",
+  "technical_review_complete": true,
+  "review_complete": false,
+  "accepted": false,
+  "overall_r13_accepted": false,
+  "actual_generation_attempts": 16,
+  "complete_http_wav_outputs": 16,
+  "unique_wav_hashes": 15,
+  "design_requests": 0,
+  "inline_reference_requests": 16,
+  "full_scale_samples": 0,
+  "actual_heard_or_transcribed_text": null,
+  "listening_review_complete": false,
+  "audible_gender_verified": false,
+  "voice_naturalness_improved": null,
+  "voice_stability_improved": null,
+  "magnetic_opening_cause": null,
+  "registration_performed": false,
+  "public_voice_catalog_changed": false,
+  "full_avatar_tested": false,
+  "original_S1_R5_bytes_preserved": true,
+  "monitor_exit": "After successful once-only settlement, the in-process exporter initial terminal query failed with SSH connection closed; cause unknown. Full monitor command absent and OS lock released; twelve originals SHA-archived. Fresh read-only evidence proved archive and receipt absent; performed only the first missing export, downloaded and verified all files. No repeated settlement, export or monitor restart.",
+  "monitor_recovery": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742",
+  "warnings": "runtime-log-proof.json",
+  "warning_error_lines": 31,
+  "budget": {
+    "settled_cny": "403.747343",
+    "all_reserved_cny": "39.600000",
+    "commitment_cny": "443.347343",
+    "compute_available_cny": "6.652657",
+    "noncompute_buffer_cny": "50.00",
+    "cap_cny": "500.00"
+  },
+  "limitations": [
+    "No agent audio input: byte/file/browser checks do not certify speech, buzzing, cutoff, voice identity or naturalness.",
+    "Eight paired phrase/order/seed conditions across S1/R5 references, with predeclared early/late repeats; no statistical prevalence, stable speaker identity or isolated causal claim.",
+    "Fixed reference and seed do not guarantee voice identity; complete original references can transfer original flaws. Existing 822300 design samples remain unrated, not regenerated.",
+    "Registered preview and full avatar p11/p12 remain untested and need actual voice approval plus fresh qualification/budget."
+  ],
+  "next": "Listen to full T6 early/late, separate schedule/closing, reversed sentence order, seed1002/1003 and T5 controls. Record electrical-noise-like texture by sample ID without assuming a cause; no final voice selection, registration or production change.",
+  "epoch": 1794383099.6752741
+}

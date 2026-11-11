@@ -1,3 +1,5 @@
+> 822878 completed; 16 full originals are ready. Technical review complete; hearing pending. [Latest results](R13_VOICE_T6_DIAGNOSTIC_RESULTS.md). Qualification/source publication below is historical.
+
 # T6 phrase, order and seed diagnostic — qualified source
 
 The user rated twelve native-reference samples from completed job 822300. Both S1 and R5 sounded free of obvious buzzing for T1–T5, while both T6 samples had an electrical-noise-like texture during speech. These are listening reports, not a diagnosis of electrical interference. The twelve design-mode samples remain unrated. T6 had no “早上好” greeting and occupied the final four synthesis positions, so text and order were confounded. No voice has been finally selected or approved for registration.

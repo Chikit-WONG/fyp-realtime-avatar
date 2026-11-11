@@ -1,0 +1,26 @@
+{
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ClearAllForwardings=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "HostName=10.120.81.30",
+    "-o",
+    "HostKeyAlias=hpc3login.hpc.hkust-gz.edu.cn",
+    "ckwong627_hpc3login.hpc.hkust-gz.edu.cn",
+    "python3 -I -B -"
+  ],
+  "program": "ROOT='/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1'\nB={'job': '822878', 'reservation': 'r-d6054ef6699f464fad3a38647616c6ef', 'payload_sha256': '851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b', 'qualification_sha256': '9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb'}\n\nfrom pathlib import Path\nimport hashlib,json,sys,time\nr=Path(ROOT);sys.path.insert(0,str(r/'payload'));import reference_ops as o\nterminal=o.terminal(B);a=r/'logs'/('reference-export-'+B['job']+'.tar.gz');f=r/'logs'/('reference-export-'+B['job']+'.json')\nresult=dict(archive_exists=a.is_file(),receipt_exists=f.is_file())\nif a.is_file():result.update(archive_bytes=a.stat().st_size,archive_sha256=hashlib.sha256(a.read_bytes()).hexdigest())\nif f.is_file():result.update(receipt=json.loads(f.read_bytes()),receipt_sha256=hashlib.sha256(f.read_bytes()).hexdigest())\nprint(json.dumps(dict(terminal=terminal,remote=result,epoch=time.time())))\n",
+  "exit": 0,
+  "started_epoch": 1794382952.4586077,
+  "ended_epoch": 1794382956.2008376,
+  "stdout_sha256": "b496886a5f00e1c4bb8297cb08d90c846f75c5e3058f2c9510139f8d455e5047",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

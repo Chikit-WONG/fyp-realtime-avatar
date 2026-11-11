@@ -1,0 +1,26 @@
+{
+  "command": [
+    "ssh",
+    "-T",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ClearAllForwardings=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "-o",
+    "HostName=10.120.81.30",
+    "-o",
+    "HostKeyAlias=hpc3login.hpc.hkust-gz.edu.cn",
+    "ckwong627_hpc3login.hpc.hkust-gz.edu.cn",
+    "python3 -I -B -"
+  ],
+  "program": "ROOT='/data/user/ckwong627/workdir/fyp-r13-voice-t6-diagnostic-20261111-r1'\nB={'job': '822878', 'reservation': 'r-d6054ef6699f464fad3a38647616c6ef', 'payload_sha256': '851d192d45e96c533caa493a67acb970e069c6b01953401d666a65c04da9ef9b', 'qualification_sha256': '9d8fcf59d5d5b8dd08a57abaa6f2a5df7e08c6c7095cd87b6165145e8e2c71bb'}\nimport sys,json\nsys.path.insert(0,ROOT+'/payload')\nimport reference_ops as o\nprint(json.dumps(o.export(B)))\n",
+  "exit": 0,
+  "started_epoch": 1794382969.013391,
+  "ended_epoch": 1794382980.4036536,
+  "stdout_sha256": "3d17b32570e8f35ec754b3e899184e4053893a16b738079f1d988a3055d431c1",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

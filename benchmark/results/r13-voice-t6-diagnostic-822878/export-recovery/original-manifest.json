@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/job.json",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/job.json",
+      "sha256": "8df3556ae4bf39c87e34de1b623d4ce2f874b6cc552c74be70bdec02085ea58a",
+      "bytes": 265
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor.py",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor.py",
+      "sha256": "e24566ab098f05ca694d72e8cda090328e667144bdbc5410613426da9690f1e8",
+      "bytes": 2787
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/operator.py",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/operator.py",
+      "sha256": "034b75d617c1991f3bb0e709de7ed7d7e8cb58d08a756b48d6880e4023722539",
+      "bytes": 4848
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/export.py",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/export.py",
+      "sha256": "c143e827c728acd3ea4bd5067c745597c6cf92cf2b21fcd9156b394b4c09e05f",
+      "bytes": 2473
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor-current.json",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor-current.json",
+      "sha256": "800df9e1ab657ee823f14ca734bab4cb5b3fd6395d6116151b67367ad5cf3ee9",
+      "bytes": 402
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor.stdout.log",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor.stdout.log",
+      "sha256": "efd7b04b0649c158a66552e18b69b797ed3abd4564609eec0cd62221fae37458",
+      "bytes": 329
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor.stderr.log",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor.stderr.log",
+      "sha256": "366caf47d8f0134ba5e1da388bbbf4c244ae68f05195a47bf40057d2187930e8",
+      "bytes": 1626
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor.jsonl",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor.jsonl",
+      "sha256": "efd7b04b0649c158a66552e18b69b797ed3abd4564609eec0cd62221fae37458",
+      "bytes": 329
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor-launch.json",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor-launch.json",
+      "sha256": "b7c161fb18452f615b781bd54a671d0a70250846b22b2a6df3369da31812da9a",
+      "bytes": 870
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor-process-check.json",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor-process-check.json",
+      "sha256": "45241a5968ab8ea7e8a41d867f0683820188c9761fe2d5b1ab85ecc8f0ca809d",
+      "bytes": 1759
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/monitor-lock-proof.json",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/monitor-lock-proof.json",
+      "sha256": "faca70c7e87b162eb1bd66bf2399bfdaf7abd3aed32f255b0410c6da0dcff8e7",
+      "bytes": 561
+    },
+    {
+      "source": "deployment/r13-voice-t6-diagnostic-20261111-r1/settlement.json",
+      "archive": "deployment/r13-voice-t6-diagnostic-20261111-r1/export-recovery-20261111-0742/original/settlement.json",
+      "sha256": "dd5e2932eb1979fa812515333f4bf313b10d3567751c3d58cb47b9a148f6d627",
+      "bytes": 39086
+    }
+  ],
+  "actual_monitor_processes": [],
+  "OS_lock_free": true,
+  "query": "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8; $rows=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^pythonw?\\.exe$' -and $_.CommandLine -match 'r13-voice-t6-diagnostic-20261111-r1[\\\\/]monitor\\.py' } | Select-Object ProcessId,ParentProcessId,ExecutablePath,CommandLine); ConvertTo-Json -InputObject $rows -Depth 3 -Compress",
+  "epoch": 1794382952.4540904
+}

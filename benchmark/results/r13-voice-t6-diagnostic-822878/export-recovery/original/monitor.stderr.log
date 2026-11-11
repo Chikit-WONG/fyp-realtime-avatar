@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-t6-diagnostic-20261111-r1\monitor.py", line 50, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-t6-diagnostic-20261111-r1\monitor.py", line 48, in main
+    finish_terminal(op,binding,exporter.main,note)
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-t6-diagnostic-20261111-r1\monitor.py", line 21, in finish_terminal
+    exporter()
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-t6-diagnostic-20261111-r1\export.py", line 17, in main
+    op.remote('terminal',b)
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-t6-diagnostic-20261111-r1\operator.py", line 35, in remote
+    return json.loads(stage.transport().run('ROOT='+repr(c.ROOT.as_posix())+'\nACTION='+repr(action)+'\nARGS='+repr(args)+'\n'+code,timeout))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\dh-engine-upstream-20261025-r1\remote_transport.py", line 6, in run
+    if p.returncode:raise RuntimeError(p.stderr[-2000:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Connection closed by 10.120.81.30 port 22
+
