@@ -5,7 +5,7 @@
     "payload_sha256": "edf303954696a4c7f9760686f03a6a6346bdf30b7eb7bc74b26e2826d22d54a1",
     "qualification_sha256": "cc2c9c445ebb32fd858827c028f349c60afe5aeba6cf42dd639a6cdc2229ca48"
   },
-  "state": "TECHNICAL_REVIEW_COMPLETE_MULTISENTENCE_LISTENING_REQUIRED",
+  "state": "TECHNICAL_REVIEW_COMPLETE_USER_REFERENCE_FEEDBACK_T6_UNRESOLVED",
   "technical_review_complete": true,
   "review_complete": false,
   "accepted": false,
@@ -44,6 +44,17 @@
     "Descriptions plus changed text do not guarantee voice identity; fixed reference can reproduce original flaws.",
     "Registered preview and full avatar p11/p12 remain untested and need actual voice approval plus fresh qualification/budget."
   ],
-  "next": "Listen to the full six-text comparisons, especially T2 replacement greeting, T3 without greeting and T4 greeting moved into the sentence. Record opening stability and pacing by sample ID; no automatic registration or production change.",
-  "epoch": 1794375216.4254904
+  "next": "Latest actual reply is recorded: both directions T1-T5 no obvious buzz, T6 electrical-noise-like during speech. Review remaining existing design samples only as actual feedback arrives; continue independent local T6 diagnosis preparation. No final voice/registration approval or automatic GPU.",
+  "epoch": 1794375216.4254904,
+  "user_listening_feedback_received": true,
+  "user_listening_feedback": "deployment/r13-voice-multisentence-study-20261111-r1/t6-feedback-study-20261111-r1/user-feedback.json",
+  "user_rated_reference_samples": 12,
+  "user_rated_design_samples": 0,
+  "user_reported_no_obvious_buzz_samples": 10,
+  "user_reported_buzzy_samples": [
+    "T6-S1-reference",
+    "T6-R5-reference"
+  ],
+  "reference_symptom_feedback_recorded": true,
+  "updated_epoch": 1794376366.1686573
 }

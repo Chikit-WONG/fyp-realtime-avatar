@@ -176,4 +176,4 @@ Historical voice result: [819398 originals and S1 feedback](docs/R13_VOICE_REFER
 Historical voice comparison: [819892 completed; full S1 and R1–R6 comparison](docs/R13_VOICE_REFINEMENT_RESULTS.md). Cost 0.532 CNY; R1/R2 are byte-identical. Improvement awaits user listening; no registration or avatar replacement.
 
 
-Current voice test: [822300 completed; 24 full six-text comparisons](docs/R13_VOICE_MULTISENTENCE_RESULTS.md). Cost 0.489334 CNY; technical checks complete. Audible stability and pacing await listening; no selection or registration.
+Current voice test: [822300 completed; 24 full six-text comparisons](docs/R13_VOICE_MULTISENTENCE_RESULTS.md). Cost 0.489334 CNY; technical checks complete. User feedback: both reference directions have no obvious buzz in T1–T5 and electrical-noise-like speech in T6; design samples remain unrated. Local T6 diagnosis preparation, no selection or registration.

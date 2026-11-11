@@ -673,4 +673,4 @@ AV仅普通非continuous开口等待、同live/pacer/video/owner/run、分别正
 历史声音对照：[819892已完成，原S1与R1–R6完整对照](R13_VOICE_REFINEMENT_RESULTS.zh-CN.md)。费用0.532元，R1/R2字节相同；听感改善待用户试听，未登记或替换数字人。
 
 
-当前声音测试：[822300完成，24段六句完整对照](R13_VOICE_MULTISENTENCE_RESULTS.zh-CN.md)。费用0.489334元，技术核验完成；磁音与语速待实际试听，未选定或登记。
+当前声音测试：[822300完成，24段六句完整对照](R13_VOICE_MULTISENTENCE_RESULTS.zh-CN.md)。费用0.489334元，技术核验完成；用户已反馈：两参考方向T1–T5无明显磁音、T6有电流杂音感；描述对照尚未听审，T6本地诊断准备中，未选定或登记。
