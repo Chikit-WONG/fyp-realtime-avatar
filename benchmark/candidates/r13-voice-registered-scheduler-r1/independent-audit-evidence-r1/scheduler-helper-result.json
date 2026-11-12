@@ -1,0 +1,224 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual_linux_dependencies",
+      "passed": true,
+      "binary_files": 9,
+      "readonly_mounts": 14
+    },
+    {
+      "name": "extra_key",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "bool_schema",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "write_mount",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "changed_target",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "reordered_mounts",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "extra_mount",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "copied_config_hash",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "empty_binary",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "empty_wrapper_hash",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "only_private_child_PATH_changes",
+      "passed": true
+    },
+    {
+      "name": "GPU_flag",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "not_clean",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "not_image",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "CUDA_mask",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "empty_PATH",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "duplicate_wrapper",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "changed_binary_sha",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "changed_wrapper_sha",
+      "passed": true,
+      "expected_rejection": true
+    },
+    {
+      "name": "actual_container_host_queries_match",
+      "passed": true,
+      "scope": "Completed and now purged job, not a RUNNING identity acceptance"
+    },
+    {
+      "name": "actual_gateway_main_rejects_closed_job",
+      "passed": true,
+      "model_loaded": false,
+      "CUDA_initialized": false,
+      "positive_running_case": false
+    }
+  ],
+  "count": 21,
+  "helper_actual_import": true,
+  "source": [
+    {
+      "path": "slurm_access.py",
+      "bytes": 4449,
+      "sha256": "d02c69e8798365e7d9358353f18cd7ca77ab27003052ec780bf11377f87c9714"
+    },
+    {
+      "path": "slurm_runtime_probe.py",
+      "bytes": 2147,
+      "sha256": "13ae2e20f7ac94e990a98472ee3a511635e7255ba8488ee34caa4950e5b8a7c4"
+    },
+    {
+      "path": "slurm-runtime-dependencies.json",
+      "bytes": 3853,
+      "sha256": "a090ffad91ea40483b8c8a986d027ac372d4d2b6a39b157672ebce822f0a8661"
+    },
+    {
+      "path": "slurm-client/scontrol",
+      "bytes": 497,
+      "sha256": "9caff87de9280a83d8c7151cb8c75dab6eba1a25104a3f42f9858490a6045474"
+    }
+  ],
+  "actual_container_queries": {
+    "scontrol_path": "/opt/fyp-slurm/bin/scontrol",
+    "ffmpeg_path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/media-tools-v2/bin/ffmpeg",
+    "cuda_visible_devices": "",
+    "commands": [
+      {
+        "command": [
+          "scontrol",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "slurm 23.11.11\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "scontrol",
+          "show",
+          "job",
+          "824775",
+          "--oneliner"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "slurm_load_jobs error: Invalid job id specified\n"
+      },
+      {
+        "command": [
+          "scontrol",
+          "show",
+          "step",
+          "824775.batch",
+          "--oneliner"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "scontrol: error: scontrol_print_step: slurm_get_job_steps(824775.batch) failed: Invalid job id specified\n"
+      }
+    ]
+  },
+  "host_queries": [
+    {
+      "command": [
+        "scontrol",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "slurm 23.11.11\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "scontrol",
+        "show",
+        "job",
+        "824775",
+        "--oneliner"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "slurm_load_jobs error: Invalid job id specified\n"
+    },
+    {
+      "command": [
+        "scontrol",
+        "show",
+        "step",
+        "824775.batch",
+        "--oneliner"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "scontrol: error: scontrol_print_step: slurm_get_job_steps(824775.batch) failed: Invalid job id specified\n"
+    }
+  ],
+  "owned_processes_remaining": [],
+  "all_direct_children_reaped": true,
+  "old_frozen_files_unchanged": 224,
+  "GPU_requested": false,
+  "model_synthesis_requests": 0,
+  "registrations": 0,
+  "preview_requests": 0,
+  "full_qualification": false,
+  "limitations": [
+    "No live RUNNING Slurm allocation was created or borrowed.",
+    "Actual gateway main was exercised only as an expired-job negative; positive gateway and client entry coverage still requires the next independent full CPU qualification.",
+    "No candidate controller, model or new full demo was run."
+  ]
+}

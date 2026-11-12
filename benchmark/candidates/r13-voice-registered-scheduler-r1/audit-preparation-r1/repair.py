@@ -1,0 +1,10 @@
+from pathlib import Path
+import hashlib,json
+H=Path('D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/deployment/r13-voice-registered-audition-20261112-r1');p=H/'audit_cpu_qualification.py';d=H/'audit-preparation-r1';original=(d/'initial-audit.py').read_bytes();assert p.read_bytes()==original
+s=p.read_text(encoding='utf8');old="assert helper['passed']\nassert c.sha(H/'payload/slurm_access.py')==c.sha(D/'proposed-repair-r1/slurm_access.py')=='d02c69e8798365e7d9358353f18cd7ca77ab27003052ec780bf11377f87c9714'"
+new="assert helper['passed'] and helper['count']==21 and not helper['owned_processes_remaining'] and helper['all_direct_children_reaped']\nfor row in helper['source']:\n    assert c.sha(H/'payload'/row['path'])==c.sha(D/'proposed-repair-r1/payload'/row['path'])==row['sha256']"
+assert s.count(old)==1;s=s.replace(old,new);compile(s,str(p),'exec',dont_inherit=True)
+with p.open('w',encoding='utf8',newline='\n') as f:f.write(s)
+(d/'receipt.json').write_text(json.dumps(dict(stage='before_any_audit_execution',reason='Proposal files are in payload. Draft lookup corrected and all four helper dependency sources checked.',initial_edit_failure='Tool chunk4b46b9: exact two-line string failed because original bytes contained CRLF; original/current SHA remained equal. No audit or candidate execution occurred.',line_endings='Original CRLF bytes retained as initial-audit.py; repaired local auditor is explicit LF text.',before_sha256=hashlib.sha256(original).hexdigest(),after_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),candidate_runtime_sources_changed=False,CPU_tests_repeated=False),indent=2)+'\n',encoding='utf8')
+(d/'initial-edit-failure.txt').write_text('Tool chunk4b46b9, exit1:\nTraceback (most recent call last):\n  File "<string>", line 6, in <module>\nAssertionError\n',encoding='utf8')
+print('Draft-only lookup corrected; initial bytes and failed text-match receipt retained')

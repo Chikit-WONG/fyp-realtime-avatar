@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "mounts": [
+    {
+      "source": "/usr/bin/scontrol",
+      "resolved": "/usr/bin/scontrol",
+      "target": "/opt/fyp-slurm/scontrol",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 1215456,
+      "sha256": "b47727e06a892bf6c5e16b2f340c1dada6d7e764357ea77c97c4b40c0a194eb6"
+    },
+    {
+      "source": "/usr/lib64/slurm/libslurmfull.so",
+      "resolved": "/usr/lib64/slurm/libslurmfull.so",
+      "target": "/opt/fyp-slurm/lib/libslurmfull.so",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 12616664,
+      "sha256": "e9f5885906e4fff756b14ce026eb0a722ef5d64e2484db4349d9a8a0d9864a55"
+    },
+    {
+      "source": "/lib64/libreadline.so.7",
+      "resolved": "/usr/lib64/libreadline.so.7.0",
+      "target": "/opt/fyp-slurm/lib/libreadline.so.7",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 324992,
+      "sha256": "b95cc835ad0348cc8dcb0fb21cfff5665740a7a774d5680cc5d4c6d06a185954"
+    },
+    {
+      "source": "/lib64/libhistory.so.7",
+      "resolved": "/usr/lib64/libhistory.so.7.0",
+      "target": "/opt/fyp-slurm/lib/libhistory.so.7",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 45568,
+      "sha256": "0f1d0b79078727537fc2692dd05fbc401ef9239e20e6be42cf6ee77ec9208991"
+    },
+    {
+      "source": "/usr/lib64/libmunge.so.2",
+      "resolved": "/usr/lib64/libmunge.so.2.0.0",
+      "target": "/opt/fyp-slurm/lib/libmunge.so.2",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 42432,
+      "sha256": "ae220f6e9d9c7c3cc2df88ab5d46bea7933cd104e173bf1d03990a71ba696802"
+    },
+    {
+      "source": "/usr/lib64/slurm/auth_munge.so",
+      "resolved": "/usr/lib64/slurm/auth_munge.so",
+      "target": "/usr/lib64/slurm/auth_munge.so",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 246976,
+      "sha256": "c69e3d8eed8c13c3305ce73e2f3a60d17bbbd3b3d7e695a21e3e1203bbbfeb4e"
+    },
+    {
+      "source": "/usr/lib64/slurm/cred_munge.so",
+      "resolved": "/usr/lib64/slurm/cred_munge.so",
+      "target": "/usr/lib64/slurm/cred_munge.so",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 328808,
+      "sha256": "a1b92af01dd3e4e0a7c99ea66eebd7cfe3aee56e7c17333628114cf292567076"
+    },
+    {
+      "source": "/etc/slurm/slurm.conf",
+      "resolved": "/share/etc/slurm/slurm.conf",
+      "target": "/opt/fyp-slurm/slurm.conf",
+      "read_only": true,
+      "is_socket": false
+    },
+    {
+      "source": "/run/munge/munge.socket.2",
+      "resolved": "/run/munge/munge.socket.2",
+      "target": "/run/munge/munge.socket.2",
+      "read_only": true,
+      "is_socket": true
+    },
+    {
+      "source": "/usr/lib64/slurm/hash_k12.so",
+      "resolved": "/usr/lib64/slurm/hash_k12.so",
+      "target": "/usr/lib64/slurm/hash_k12.so",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 815520,
+      "sha256": "7ea3955889571a765fb179f9e70376d4c110284ee8860be5340acf6c4451b74f"
+    },
+    {
+      "source": "/usr/lib64/slurm/accounting_storage_slurmdbd.so",
+      "resolved": "/usr/lib64/slurm/accounting_storage_slurmdbd.so",
+      "target": "/usr/lib64/slurm/accounting_storage_slurmdbd.so",
+      "read_only": true,
+      "is_socket": false,
+      "bytes": 667960,
+      "sha256": "c35525de1f49d529fefb1b70e2f04175e39c16b1aa81237ae8233958292543d1"
+    },
+    {
+      "source": "/etc/passwd",
+      "resolved": "/etc/passwd",
+      "target": "/etc/passwd",
+      "read_only": true,
+      "is_socket": false
+    },
+    {
+      "source": "/etc/group",
+      "resolved": "/etc/group",
+      "target": "/etc/group",
+      "read_only": true,
+      "is_socket": false
+    }
+  ],
+  "wrapper_sha256": "9caff87de9280a83d8c7151cb8c75dab6eba1a25104a3f42f9858490a6045474"
+}

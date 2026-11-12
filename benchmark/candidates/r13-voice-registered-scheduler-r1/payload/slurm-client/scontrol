@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+if [ "$#" -eq 1 ] && [ "$1" = "--version" ]; then
+  :
+elif [ "$#" -eq 4 ] && [ "$1" = "show" ] && [ "$4" = "--oneliner" ]; then
+  case "$2" in
+    job) case "$3" in ""|*[!0-9]*) exit 64;; esac ;;
+    step) case "$3" in *.batch) value=${3%.batch}; case "$value" in ""|*[!0-9]*) exit 64;; esac ;; *) exit 64;; esac ;;
+    *) exit 64 ;;
+  esac
+else
+  exit 64
+fi
+export SLURM_CONF=/opt/fyp-slurm/slurm.conf
+export LD_LIBRARY_PATH=/opt/fyp-slurm/lib
+exec /opt/fyp-slurm/scontrol "$@"
