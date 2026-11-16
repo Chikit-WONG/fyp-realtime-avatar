@@ -1,0 +1,17 @@
+{
+  "tool_chunk": "c8d6c2",
+  "exit": 1,
+  "tests": 11,
+  "failures": 1,
+  "errors": 0,
+  "failed_test": "test_evidence_shape_and_paths",
+  "assertion": "AssertionError: ValueError not raised",
+  "source_line_at_failure": 66,
+  "cause": "On Windows, Path('/absolute').is_absolute() is false for a drive-relative root; explicit portable slash-root rejection was missing.",
+  "correction": "Reject any proof path beginning with / on all hosts, in addition to existing absolute, traversal, colon and backslash checks.",
+  "GPU_calls": 0,
+  "SSH_calls": 0,
+  "qualification_not_yet_staged": true,
+  "original_tool_output_retained_in_chat": true,
+  "this_is_failure_metadata_not_original_process_stdout": true
+}

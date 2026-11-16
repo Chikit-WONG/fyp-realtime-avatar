@@ -1,0 +1,584 @@
+......................................................................F. [ 65%]
+....................EEEEEEEEEEE.......                                   [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_selected_image_bytes_and_speaker_reach_actual_session _
+
+client = <starlette.testclient.TestClient object at 0x7f740ce4ccd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740ce4d000>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_selected_image_bytes_and_0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,207 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,219 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,226 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,228 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+___ ERROR at setup of test_end_then_change_both_choices_then_restore_default ___
+
+client = <starlette.testclient.TestClient object at 0x7f740cd2d210>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740cd2c4c0>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_end_then_change_both_choi0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,239 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,251 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,260 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,262 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_catalog_upload_and_second_session_denied_while_active _
+
+client = <starlette.testclient.TestClient object at 0x7f740d6e9150>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d6e90c0>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_catalog_upload_and_second0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,272 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,282 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,292 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,296 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_stale_selection_rejected_before_preparation[image_revision] _
+
+client = <starlette.testclient.TestClient object at 0x7f740d6eb190>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d6e8b50>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_stale_selection_rejected_0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,304 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,313 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,320 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,322 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_stale_selection_rejected_before_preparation[voice_revision] _
+
+client = <starlette.testclient.TestClient object at 0x7f740d0e0550>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d0e08e0>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_stale_selection_rejected_1')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,331 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,342 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,374 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,376 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_revision_rechecked_after_lease_before_worker[public_images] _
+
+client = <starlette.testclient.TestClient object at 0x7f740d869750>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740da36980>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_revision_rechecked_after_0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,384 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,392 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,399 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,401 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_revision_rechecked_after_lease_before_worker[public_voices] _
+
+client = <starlette.testclient.TestClient object at 0x7f740c9daad0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740c9db1f0>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_revision_rechecked_after_1')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,408 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,418 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,428 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,430 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_disconnect_during_real_wait_image_ready_cancels_owned_preparation _
+
+client = <starlette.testclient.TestClient object at 0x7f740d6ea830>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d6ea680>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_disconnect_during_real_wa0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,439 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,449 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,457 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,458 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+_ ERROR at setup of test_timeout_does_not_attach_session_or_repeat_worker_cancel _
+
+client = <starlette.testclient.TestClient object at 0x7f740d32efb0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d32eaa0>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_timeout_does_not_attach_s0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,467 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,475 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,482 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,484 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+__ ERROR at setup of test_peer_failure_after_warmup_releases_prepared_worker ___
+
+client = <starlette.testclient.TestClient object at 0x7f740d32f0d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d32d420>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_peer_failure_after_warmup0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,492 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,502 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,510 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,512 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+______ ERROR at setup of test_unlisted_image_never_reaches_private_worker ______
+
+client = <starlette.testclient.TestClient object at 0x7f740d049360>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740d049420>
+tmp_path = PosixPath('/tmp/pytest-of-ckwong627/pytest-5/test_unlisted_image_never_reac0')
+
+    @pytest.fixture
+    def choices(client,monkeypatch,tmp_path):
+        assets=tmp_path/'assets';assets.mkdir()
+        voices=tmp_path/'voices';voices.mkdir()
+        monkeypatch.setenv('DH_PLATFORM_ASSETS',str(assets))
+        monkeypatch.setenv('DH_PUBLIC_IMAGES_DIR',str(tmp_path/'images'))
+        monkeypatch.setenv('DH_PUBLIC_VOICES_DIR',str(voices))
+        monkeypatch.setenv('DH_PUBLIC_VOICE_TTS_CONFIGURATION_SHA256','c'*64)
+        monkeypatch.setenv('DH_INTERNAL_API_KEY','CPU-image-test-only')
+        monkeypatch.setattr(gateway,'_current_image',None)
+        monkeypatch.setattr(gateway,'_current_image_revision',None)
+        rows=[]
+        b=io.BytesIO()
+        with wave.open(b,'wb') as f:
+            f.setnchannels(1);f.setsampwidth(2);f.setframerate(24000);f.writeframes(b'\x01\x00'*24000)
+        sound=b.getvalue()
+        for tag in ('a','b'):
+            identifier='voice_cpu_'+tag
+            meta=json.dumps(dict(spk_id='spk_cpu_'+tag,lang='zh',status='ready')).encode()
+            (assets/(identifier+'.json')).write_bytes(meta)
+            (voices/(identifier+'.wav')).write_bytes(sound)
+            rows.append(dict(id=identifier,name='CPU fixture '+tag,description='Fixed CPU test signal',lang='zh',preview_text='CPU signal',asset_sha256=hashlib.sha256(meta).hexdigest(),preview_sha256=hashlib.sha256(sound).hexdigest(),tts_configuration_sha256='c'*64,audition_reviewed=True,reference_use_authorized=True))
+        (voices/'catalog.json').write_text(json.dumps(dict(schema=1,voices=rows)))
+        uploads=[]
+        for color in ('blue','green'):
+            r=client.post('/api/images',files={'image':('cpu.png',png(color),'image/png')},data={'name':'CPU '+color},headers={'Authorization':'Bearer CPU-image-test-only'})
+            assert r.status_code==200,r.text
+            uploads.append(r.json()['image'])
+>       voice_rows={r['id']:r for r in client.get('/api/voices').json()['voices']}
+E       KeyError: 'voices'
+
+engine/tests/test_image_voice_session.py:51: KeyError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:17,520 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+2026-11-16 21:13:17,529 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,536 INFO httpx2: HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+2026-11-16 21:13:17,538 INFO httpx2: HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: POST http://testserver/api/images "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/api/voices "HTTP/1.1 503 Service Unavailable"
+=================================== FAILURES ===================================
+__________________ test_runtime_info_and_samples_require_auth __________________
+
+client = <starlette.testclient.TestClient object at 0x7f740d21c550>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f740ddbda80>
+
+    def test_runtime_info_and_samples_require_auth(client, monkeypatch):
+        monkeypatch.setenv("DH_INTERNAL_API_KEY", "secret")
+        monkeypatch.setenv("DH_ENGINE_VERSION", "test-version")
+        headers = {"Authorization": "Bearer secret"}
+        assert client.get("/internal/info").status_code == 401
+        response = client.get("/internal/info", headers=headers).json()
+        assert response["version"] == "test-version"
+        assert response["capabilities"]["languages"] == ["zh"]
+        assert "secret" not in str(response)
+        assert client.get("/internal/samples?lang=hi").status_code == 401
+        items = client.get("/internal/samples?lang=hi", headers=headers).json()["samples"]
+        # The whole reference sample set ships with the engine: 16 Hindi clips, each
+        # with the Chinese line so an operator who cannot read Devanagari can choose.
+>       assert len(items) == 16
+E       assert 0 == 16
+E        +  where 0 = len([])
+
+engine/tests/test_gateway.py:1286: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+2026-11-16 21:13:15,942 WARNING engine: voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+------------------------------ Captured log setup ------------------------------
+WARNING  engine:app.py:270 voice backend reconcile failed: 'types.SimpleNamespace' object has no attribute 'langs'
+----------------------------- Captured stderr call -----------------------------
+2026-11-16 21:13:15,944 INFO httpx2: HTTP Request: GET http://testserver/internal/info "HTTP/1.1 401 Unauthorized"
+2026-11-16 21:13:15,947 INFO httpx2: HTTP Request: GET http://testserver/internal/info "HTTP/1.1 200 OK"
+2026-11-16 21:13:15,948 INFO httpx2: HTTP Request: GET http://testserver/internal/samples?lang=hi "HTTP/1.1 401 Unauthorized"
+2026-11-16 21:13:15,950 INFO httpx2: HTTP Request: GET http://testserver/internal/samples?lang=hi "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/internal/info "HTTP/1.1 401 Unauthorized"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/internal/info "HTTP/1.1 200 OK"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/internal/samples?lang=hi "HTTP/1.1 401 Unauthorized"
+INFO     httpx2:_client.py:1085 HTTP Request: GET http://testserver/internal/samples?lang=hi "HTTP/1.1 200 OK"
+=========================== short test summary info ============================
+FAILED engine/tests/test_gateway.py::test_runtime_info_and_samples_require_auth
+ERROR engine/tests/test_image_voice_session.py::test_selected_image_bytes_and_speaker_reach_actual_session
+ERROR engine/tests/test_image_voice_session.py::test_end_then_change_both_choices_then_restore_default
+ERROR engine/tests/test_image_voice_session.py::test_catalog_upload_and_second_session_denied_while_active
+ERROR engine/tests/test_image_voice_session.py::test_stale_selection_rejected_before_preparation[image_revision]
+ERROR engine/tests/test_image_voice_session.py::test_stale_selection_rejected_before_preparation[voice_revision]
+ERROR engine/tests/test_image_voice_session.py::test_revision_rechecked_after_lease_before_worker[public_images]
+ERROR engine/tests/test_image_voice_session.py::test_revision_rechecked_after_lease_before_worker[public_voices]
+ERROR engine/tests/test_image_voice_session.py::test_disconnect_during_real_wait_image_ready_cancels_owned_preparation
+ERROR engine/tests/test_image_voice_session.py::test_timeout_does_not_attach_session_or_repeat_worker_cancel
+ERROR engine/tests/test_image_voice_session.py::test_peer_failure_after_warmup_releases_prepared_worker
+ERROR engine/tests/test_image_voice_session.py::test_unlisted_image_never_reaches_private_worker
+1 failed, 98 passed, 2 deselected, 11 errors in 7.19s
+ACTUAL_GATEWAY_CPU_CUDA_UNINITIALIZED

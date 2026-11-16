@@ -1,0 +1,104 @@
+:root { color-scheme: dark; font-family: Inter, "PingFang SC", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: grid; place-items: center; background: #000; color: white; overflow: hidden; }
+/* Phones fill the viewport; wider screens keep the 9:16 picture full height and
+   letterbox the sides, so the controls always float over the avatar itself. */
+.stage { position: relative; width: 100vw; height: 100dvh; overflow: hidden; background: #000; }
+@media (min-aspect-ratio: 9/16) { .stage { width: calc(100dvh * 9 / 16); } }
+video, #poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+video { z-index: 1; }
+#poster { z-index: 0; }
+.shade { position: absolute; z-index: 2; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.82)); pointer-events: none; }
+.status-panel { position: absolute; z-index: 3; left: 1.25rem; right: 1.25rem; bottom: calc(7.2rem + env(safe-area-inset-bottom)); text-align: center; text-shadow: 0 1px 12px #000; }
+.status { display: inline-block; padding: .4rem .75rem; border-radius: 999px; background: rgba(15,18,25,.7); font-size: .8rem; }
+.status[hidden] { display: none; }
+.status.live::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .4rem; border-radius: 50%; background: #45df8b; }
+.subtitle { min-height: 3.2rem; margin: .85rem auto 0; font-size: clamp(1rem, 3.2vw, 1.35rem); line-height: 1.55; font-weight: 600; }
+.controls { position: absolute; z-index: 3; left: 1rem; right: 1rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); display: flex; gap: .65rem; justify-content: center; }
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  min-height: 3rem;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px;
+  padding: 0 1.15rem;
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  outline: none;
+  background: rgba(255,255,255,.2);
+  background-color: rgba(255,255,255,.2);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+button:disabled { opacity: .38; cursor: default; }
+button:focus, button:focus-visible, button:hover, button:active { outline: none; }
+.primary {
+  flex: 1;
+  max-width: 11rem;
+  background: rgba(48, 209, 88, .38);
+  background-color: rgba(48, 209, 88, .38);
+  border-color: rgba(48, 209, 88, .42);
+}
+.primary:is(:hover, :focus, :focus-visible, :active) {
+  background: rgba(48, 209, 88, .5);
+  background-color: rgba(48, 209, 88, .5);
+}
+.primary.live {
+  background: rgba(255,255,255,.22);
+  background-color: rgba(255,255,255,.22);
+  border-color: rgba(255,255,255,.28);
+}
+.primary.live:is(:hover, :focus, :focus-visible, :active) {
+  background: rgba(255,255,255,.3);
+  background-color: rgba(255,255,255,.3);
+}
+.primary.muted {
+  background: rgba(255, 69, 58, .4);
+  background-color: rgba(255, 69, 58, .4);
+  border-color: rgba(255, 69, 58, .45);
+}
+.primary.muted:is(:hover, :focus, :focus-visible, :active) {
+  background: rgba(255, 69, 58, .52);
+  background-color: rgba(255, 69, 58, .52);
+}
+.secondary.danger {
+  background: rgba(255, 69, 58, .38);
+  background-color: rgba(255, 69, 58, .38);
+  border-color: rgba(255, 69, 58, .42);
+  color: #fff;
+}
+.secondary.danger:is(:hover, :focus, :focus-visible, :active) {
+  background: rgba(255, 69, 58, .5);
+  background-color: rgba(255, 69, 58, .5);
+}
+
+.setup-panel { position: absolute; z-index: 4; top: max(1rem, env(safe-area-inset-top)); left: 1rem; right: 1rem; padding: .85rem 1rem; max-height: 52dvh; overflow-y: auto; background: rgba(13,18,24,.9); border: 1px solid rgba(255,255,255,.2); border-radius: 1rem; backdrop-filter: blur(18px); }
+.setup-panel > summary { cursor: pointer; font-size: .95rem; font-weight: 650; }
+.setup-panel[open] > summary { margin-bottom: .85rem; }
+.voice-panel { padding-top: .85rem; border-top: 1px solid rgba(255,255,255,.18); margin-top: .85rem; }
+.voice-panel[hidden] { display: none; }
+.voice-panel label { display: block; font-size: .8rem; color: #cbd2dc; margin-bottom: .45rem; }
+.voice-row { display: flex; gap: .6rem; align-items: stretch; }
+.voice-row select { min-width: 0; flex: 1; min-height: 2.75rem; background: #222b36; color: white; border: 1px solid #6d7988; border-radius: .6rem; padding: .4rem .6rem; font: inherit; }
+.voice-row button { min-height: 2.75rem; padding: .4rem .8rem; font-size: .88rem; white-space: nowrap; }
+.voice-panel p { margin: .55rem 0 0; color: #d1d7e1; font-size: .78rem; line-height: 1.45; overflow-wrap: anywhere; }
+.voice-panel select:disabled { opacity: .65; }
+.voice-panel :is(button, select):focus-visible { outline: 2px solid #a5f2c1; outline-offset: 3px; }
+.image-panel[hidden] { display: none; }
+.image-panel label { display: block; margin: .55rem 0 .4rem; font-size: .8rem; color: #cbd2dc; }
+.image-panel p { margin: .55rem 0 0; font-size: .78rem; line-height: 1.45; color: #d1d7e1; }
+.image-row { display: flex; gap: .6rem; align-items: center; }
+.image-row select { min-width: 0; flex: 1; min-height: 2.75rem; padding: .4rem .6rem; border: 1px solid #6d7988; border-radius: .6rem; background: #222b36; color: white; font: inherit; }
+.image-preview { width: 3rem; height: 4rem; flex: none; object-fit: cover; border-radius: .4rem; }
+.upload-panel { margin-top: .7rem; font-size: .8rem; }
+.upload-panel summary { cursor: pointer; color: #c5e8d0; }
+.upload-panel input { display: block; max-width: 100%; width: 100%; min-height: 2.4rem; padding: .5rem; border: 1px solid #6d7988; border-radius: .5rem; background: #222b36; color: white; font: inherit; }
+.upload-panel button { margin-top: .7rem; min-height: 2.5rem; font-size: .85rem; }
+.setup-panel :is(button, select, input, summary):focus-visible { outline: 2px solid #a5f2c1; outline-offset: 3px; }
+@media (max-height: 650px) { .setup-panel { top: .5rem; left: .5rem; right: .5rem; padding: .5rem .7rem; max-height: 48dvh; } .voice-panel label { font-size: .72rem; margin-bottom: .3rem; } .voice-row select, .voice-row button { min-height: 2.35rem; font-size: .83rem; } .voice-panel p { font-size: .7rem; margin-top: .35rem; } }

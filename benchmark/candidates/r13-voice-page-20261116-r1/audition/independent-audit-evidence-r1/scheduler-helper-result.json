@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "tests": 13,
+  "checks": [
+    {
+      "name": "actual Linux helper import and fifteen readonly mounts",
+      "passed": true
+    },
+    {
+      "name": "missing NSS socket mapping rejected",
+      "passed": true
+    },
+    {
+      "name": "writable NSS socket rejected",
+      "passed": true
+    },
+    {
+      "name": "NSS socket content hash forbidden",
+      "passed": true
+    },
+    {
+      "name": "NSS target mutation rejected",
+      "passed": true
+    },
+    {
+      "name": "boolean schema rejected",
+      "passed": true
+    },
+    {
+      "name": "unexpected manifest key rejected",
+      "passed": true
+    },
+    {
+      "name": "GPU flag rejected",
+      "passed": true
+    },
+    {
+      "name": "CUDA mask rejected",
+      "passed": true
+    },
+    {
+      "name": "unclean environment rejected",
+      "passed": true
+    },
+    {
+      "name": "duplicate scheduler path rejected",
+      "passed": true
+    },
+    {
+      "name": "normal CPU prefix and NSS readonly bind",
+      "passed": true
+    },
+    {
+      "name": "actual clean CPU container names and installed scheduler",
+      "passed": true
+    }
+  ],
+  "container": {
+    "command": [
+      "/data/apps/apptainer/1.4.5/bin/apptainer",
+      "exec",
+      "--cleanenv",
+      "--home",
+      "/data/user/ckwong627/workdir/fyp-r13-voice-nss-helper-20261112-r1/home:/home/ckwong627",
+      "--pwd",
+      "/app",
+      "--bind",
+      "/data/user/ckwong627/workdir/fyp-r13-voice-nss-helper-20261112-r1:/data/user/ckwong627/workdir/fyp-r13-voice-nss-helper-20261112-r1:ro",
+      "--bind",
+      "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:ro",
+      "--bind",
+      "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app:/app:ro",
+      "--bind",
+      "/usr/bin/scontrol:/opt/fyp-slurm/scontrol:ro",
+      "--bind",
+      "/usr/lib64/slurm/libslurmfull.so:/opt/fyp-slurm/lib/libslurmfull.so:ro",
+      "--bind",
+      "/usr/lib64/libreadline.so.7.0:/opt/fyp-slurm/lib/libreadline.so.7:ro",
+      "--bind",
+      "/usr/lib64/libhistory.so.7.0:/opt/fyp-slurm/lib/libhistory.so.7:ro",
+      "--bind",
+      "/usr/lib64/libmunge.so.2.0.0:/opt/fyp-slurm/lib/libmunge.so.2:ro",
+      "--bind",
+      "/usr/lib64/slurm/auth_munge.so:/usr/lib64/slurm/auth_munge.so:ro",
+      "--bind",
+      "/usr/lib64/slurm/cred_munge.so:/usr/lib64/slurm/cred_munge.so:ro",
+      "--bind",
+      "/share/etc/slurm/slurm.conf:/opt/fyp-slurm/slurm.conf:ro",
+      "--bind",
+      "/run/munge/munge.socket.2:/run/munge/munge.socket.2:ro",
+      "--bind",
+      "/usr/lib64/slurm/hash_k12.so:/usr/lib64/slurm/hash_k12.so:ro",
+      "--bind",
+      "/usr/lib64/slurm/accounting_storage_slurmdbd.so:/usr/lib64/slurm/accounting_storage_slurmdbd.so:ro",
+      "--bind",
+      "/etc/passwd:/etc/passwd:ro",
+      "--bind",
+      "/etc/group:/etc/group:ro",
+      "--bind",
+      "/run/nscd/socket:/var/run/nscd/socket:ro",
+      "--bind",
+      "/data/user/ckwong627/workdir/fyp-r13-voice-nss-helper-20261112-r1/payload/slurm-client/scontrol:/opt/fyp-slurm/bin/scontrol:ro",
+      "/data/user/ckwong627/workdir/fyp-resona-hpc3-20260922/containers/python312-bookworm-dev.sif",
+      "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/engine/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "\nimport json,os,pwd,grp,subprocess\np=pwd.getpwuid(os.getuid());s=pwd.getpwnam('slurm');g=grp.getgrgid(os.getgid());v=subprocess.run(['scontrol','--version'],capture_output=True,text=True,timeout=15)\nassert p.pw_name=='ckwong627' and p.pw_uid==13355 and p.pw_gid==10034\nassert g.gr_name=='formal' and s.pw_uid==941 and v.returncode==0 and os.environ.get('CUDA_VISIBLE_DEVICES')==''\nprint(json.dumps(dict(own=dict(name=p.pw_name,uid=p.pw_uid,gid=p.pw_gid),slurm=dict(name=s.pw_name,uid=s.pw_uid),group=dict(name=g.gr_name,gid=g.gr_gid),scontrol=dict(command=v.args,exit=v.returncode,stdout=v.stdout,stderr=v.stderr),CUDA_visible='',model_loaded=False)))\n"
+    ],
+    "exit": 0,
+    "observation": {
+      "own": {
+        "name": "ckwong627",
+        "uid": 13355,
+        "gid": 10034
+      },
+      "slurm": {
+        "name": "slurm",
+        "uid": 941
+      },
+      "group": {
+        "name": "formal",
+        "gid": 10034
+      },
+      "scontrol": {
+        "command": [
+          "scontrol",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": "slurm 23.11.11\n",
+        "stderr": ""
+      },
+      "CUDA_visible": "",
+      "model_loaded": false
+    }
+  },
+  "source_sha256": {
+    "payload/slurm-runtime-dependencies.json": "8de99390bf79b778a295a97c76f3bb152474449d84d09885b576254ded454621",
+    "payload/slurm_access.py": "95d295183ce0c774c58a79071a817710090d6e574e68dcd4fc6d081b4c9c83bc",
+    "payload/slurm-client/scontrol": "9caff87de9280a83d8c7151cb8c75dab6eba1a25104a3f42f9858490a6045474"
+  },
+  "actual_RUNNING_positive": false,
+  "not_full_deployment_qualification": true,
+  "GPU_model_registration_preview": 0,
+  "no_system_auth_or_config_changes": true,
+  "normal_readonly_NSS": true,
+  "remaining_processes": [],
+  "epoch": 1794453126.6645188
+}

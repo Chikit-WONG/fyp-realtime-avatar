@@ -1,0 +1,19 @@
+{
+  "application_source_changed": false,
+  "source_snapshot": "validation/gateway-r1/source-manifest.json",
+  "prior_attempts_retained": [
+    "gateway-r1",
+    "gateway-r2"
+  ],
+  "corrected": [
+    "EXTRA_LANGS empty for mocked single-language components",
+    "demo_spk default expected by archival CPU tests",
+    "isolated explicit pytest-asyncio plugin"
+  ],
+  "deselected_tests": [
+    "test_network_topology_files_agree",
+    "test_compose_matches_gpu2_serving_flags"
+  ],
+  "deselection_reason": "Private GPU2 deployment env/compose files are outside the Git archival app and outside this HPC3 page candidate; do not retrieve credentials or claim topology qualification.",
+  "existing_Conda_modified": false
+}

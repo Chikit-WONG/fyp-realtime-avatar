@@ -1,0 +1,292 @@
+{
+  "passed": true,
+  "state": "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-driver-native-registered-1794833710010138022",
+  "output": "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-native-registered-1794833710023475768",
+  "result": {
+    "passed": true,
+    "source": {
+      "vllm_omni.entrypoints.openai.protocol.audio": {
+        "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/protocol/audio.py",
+        "sha256": "d71e86e4632fed6d20f04596739a0aa8e190d9866c871f27cb0a5aef1045bd3b"
+      },
+      "vllm_omni.entrypoints.openai.tts_adapters.voxcpm2": {
+        "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/tts_adapters/voxcpm2.py",
+        "sha256": "08296597164db14eeb245d189ac79cc6b9b0ad5671d4bd42c8e18f668a5faf7d"
+      },
+      "vllm_omni.entrypoints.openai.serving_speech": {
+        "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/entrypoints/openai/serving_speech.py",
+        "sha256": "7d72600796525065804a8087f83e847f9f7b1adf0cde860086de12885c234941"
+      },
+      "vllm_omni.model_executor.models.voxcpm2.voxcpm2_talker": {
+        "path": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/lib/python3.12/site-packages/vllm_omni/model_executor/models/voxcpm2/voxcpm2_talker.py",
+        "sha256": "35fecd86200b5c91fde7032bcf282b8cfb0680ce29e7666e5fb444f74edb6403"
+      }
+    },
+    "chain_sha256": "fd632dc808b051089a16273cca86a9b06bea2a671706c46375224d668eb2d19c",
+    "rows": [
+      {
+        "id": "default-T1",
+        "voice": "spk_bcec238c7c9543fe",
+        "source_request_sha256": "28f282472c363e2639a4a02467a366a7e21af8cc86adf6b6741d444de18e3232",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 76,
+        "text_tokens": 32,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "default-T2",
+        "voice": "spk_bcec238c7c9543fe",
+        "source_request_sha256": "e4b45b1abaf871811bf7841bfa24dab87959b53aa7bfe55a33f284085ac84b2d",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 63,
+        "text_tokens": 19,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "default-T3",
+        "voice": "spk_bcec238c7c9543fe",
+        "source_request_sha256": "819f4658b683f0bee6d09019ea047d86e97a730ddeaf39d4a29b7710e08b51b9",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 76,
+        "text_tokens": 32,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "default-T4",
+        "voice": "spk_bcec238c7c9543fe",
+        "source_request_sha256": "a45ff2fd7175f8fdfc681c495e53f6d42580b01e1d0c88f0e3106c4067390363",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 73,
+        "text_tokens": 29,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "default-T5",
+        "voice": "spk_bcec238c7c9543fe",
+        "source_request_sha256": "7ce5789a6c2b20e939e68c10fbd78d333ea5e97e6ba2d2ff9d17f5d00dc8af21",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 91,
+        "text_tokens": 47,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "S1-T1",
+        "voice": "spk_d9300aa54c7b4026",
+        "source_request_sha256": "5a03f29710db17ab124342014bbc48be8d1dcfd1798796e75ccf22d0664b7af5",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 71,
+        "text_tokens": 32,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "S1-T2",
+        "voice": "spk_d9300aa54c7b4026",
+        "source_request_sha256": "ffd2c9abe22b103bbad4c42b171cacb7b621891720b98fd51db459b4658a19c3",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 58,
+        "text_tokens": 19,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "S1-T3",
+        "voice": "spk_d9300aa54c7b4026",
+        "source_request_sha256": "010d08ab3ea625e6f6938e848dd2d89831f462ae0e48b208a6e92d51b42348ef",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 71,
+        "text_tokens": 32,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "S1-T4",
+        "voice": "spk_d9300aa54c7b4026",
+        "source_request_sha256": "d1b33e2d59fb9d027671af777e4cdb124efbcaa50dac4a163b29cd0937866116",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 68,
+        "text_tokens": 29,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "S1-T5",
+        "voice": "spk_d9300aa54c7b4026",
+        "source_request_sha256": "0d4b58af731002be95d8df51c250f4c4e43ca8ca417dc8cef983cf2431fc7639",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 86,
+        "text_tokens": 47,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "R5-T1",
+        "voice": "spk_c8dc424ce9c14f2f",
+        "source_request_sha256": "24454c1fccfb3d48f9af0e2bcef1e935914220834141114722c0373d6b7f2786",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 68,
+        "text_tokens": 32,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "R5-T2",
+        "voice": "spk_c8dc424ce9c14f2f",
+        "source_request_sha256": "12ddd239827fcfbd57c4ac2f1e90bcb3d32e05fb8c45bb8d2a2d05b45456a3a5",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 55,
+        "text_tokens": 19,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "R5-T3",
+        "voice": "spk_c8dc424ce9c14f2f",
+        "source_request_sha256": "e9afee86131046befe09f0d70e3521de33d60ad7c90571d98891362a691dc35b",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 68,
+        "text_tokens": 32,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "R5-T4",
+        "voice": "spk_c8dc424ce9c14f2f",
+        "source_request_sha256": "fc4983cfa896c60ccd06a429954f793fbaee022570af9336e08b00d04a0b5261",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 65,
+        "text_tokens": 29,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      },
+      {
+        "id": "R5-T5",
+        "voice": "spk_c8dc424ce9c14f2f",
+        "source_request_sha256": "f03059089452639b72949f8198b3adae58480c91886ed7527a4dd6eef0d0792e",
+        "full_proxy_waveform_exact": true,
+        "reference_sample_rate": 24000,
+        "prompt_tokens": 83,
+        "text_tokens": 47,
+        "registered_reference_branch": true,
+        "continuation_branch": false
+      }
+    ],
+    "registrations": [
+      {
+        "voice": "spk_bcec238c7c9543fe",
+        "original_proxy_upload_sha256": "ec4804f2c4a8d5df6e6c797dfca443ca8915aa5033c2cbfea9ecb9aa448a5360",
+        "frames": 157214,
+        "sample_rate": 24000,
+        "isolated_safetensors_fixture_sha256": "0f9524d548f226c0907bcb2e18a6a95a6e532b4e02e9d21e1d56c7a1a84aafc9",
+        "actual_endpoint_registration": false
+      },
+      {
+        "voice": "spk_d9300aa54c7b4026",
+        "original_proxy_upload_sha256": "374bb5da6744d9ec55848a6bd1be7f32ee9ca82d3a2b61c38cc8a07aa1c5a187",
+        "frames": 138240,
+        "sample_rate": 24000,
+        "isolated_safetensors_fixture_sha256": "564bd84fb8a1a5bc0c06a644aecdd72f1bb5ceff0c14f829d247b8c6e11ea249",
+        "actual_endpoint_registration": false
+      },
+      {
+        "voice": "spk_c8dc424ce9c14f2f",
+        "original_proxy_upload_sha256": "2646d00efa7b38abd54a417b4bbb6452552100dfee45d2ab77794f85ca6c37a7",
+        "frames": 126720,
+        "sample_rate": 24000,
+        "isolated_safetensors_fixture_sha256": "bba6eba2de6d5637a93bfc36b5bf52f5fc4bedea346e2d0dedbca246d530f4c7",
+        "actual_endpoint_registration": false
+      }
+    ],
+    "protocol_cases": 15,
+    "negative_cases": 2,
+    "actual_protocol_adapter_tokenizer_and_storage_loader": true,
+    "speaker_table_and_engine_are_fixtures": true,
+    "production_server_initialized": false,
+    "HTTP_requests": 0,
+    "new_synthesis_requests": 0,
+    "CUDA_initialized": false,
+    "model_loaded": false,
+    "real_model_voice_registration": false,
+    "listening_verified": false,
+    "full_qualification": false,
+    "execution_allowed": false,
+    "config_sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c",
+    "script_sha256": "ce21e0afd7faaa2b1a2bdda503ebfd86a1de9ba3d7a094f47da3b3a13d2709bc"
+  },
+  "exit": 0,
+  "timed_out": false,
+  "remaining_owned": [],
+  "command": [
+    "/data/apps/apptainer/1.4.5/bin/apptainer",
+    "exec",
+    "--cleanenv",
+    "--home",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-driver-native-registered-1794833710010138022/home:/home/ckwong627",
+    "--pwd",
+    "/app",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3:/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/payload:/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/payload:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1/full-runtime/app:/app:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/models:/data/models:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-liveact-20260923/models:/data/user/ckwong627/workdir/fyp-liveact-20260923/models:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-driver-native-registered-1794833710010138022/model-cache:/data/models/.cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-driver-native-registered-1794833710010138022/cache:/cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-driver-native-registered-1794833710010138022/runtime-cache:/runtime-cache",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-driver-native-registered-1794833710010138022:/state",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/runtime/engine-alias:/opt/engine:ro",
+    "--bind",
+    "/data/apps/cuda/12.8:/usr/local/cuda:ro",
+    "--bind",
+    "/data/apps/cuda/13.0:/usr/local/cuda-13.0:ro",
+    "--bind",
+    "/data/apps/cuda/12.8:/opt/fyp-cuda-link:ro",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/payload/cuda-link-libs:/opt/fyp-cuda-libs:ro",
+    "/data/user/ckwong627/workdir/fyp-resona-hpc3-20260922/containers/python312-bookworm-dev.sif",
+    "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/voxcpm-omni/bin/python",
+    "-I",
+    "-B",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/payload/native_registered_protocol_probe.py",
+    "--output",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261116-r3/state/cpu-native-registered-1794833710023475768",
+    "--chain-sha256",
+    "fd632dc808b051089a16273cca86a9b06bea2a671706c46375224d668eb2d19c"
+  ],
+  "elapsed": 260.8940939903259,
+  "GPU_used": false,
+  "payload_sha256": "42f36aa8f63b9c5097793f9e09326fbf23695ffd6ca6f9bd74457b0f7eb4fc4c",
+  "full_qualification": false
+}

@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "gpu_used": false,
+  "payload_sha256": "46972d5dea11ad7cc38d0b20a1f2f665a204d841272d94b3d2baab2c465818f0",
+  "arms": [
+    {
+      "label": "AX",
+      "proof": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1794834371.761805
+      },
+      "dispatch_passed": true,
+      "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8\", \"cuda_initialized\": false, \"epoch\": 1794834371.761805, \"passed\": true, \"pinned_num_register_threads\": 8, \"pinned_use_cuda_host_register\": true, \"torch_version\": \"2.8.0+cu128\"}\nWRAPPER_DISPATCH_OK\n",
+      "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+    },
+    {
+      "label": "AY",
+      "proof": {
+        "passed": true,
+        "torch_version": "2.8.0+cu128",
+        "configuration": "backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8",
+        "pinned_use_cuda_host_register": true,
+        "pinned_num_register_threads": 8,
+        "cuda_initialized": false,
+        "epoch": 1794834374.6183352
+      },
+      "dispatch_passed": true,
+      "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8\", \"cuda_initialized\": false, \"epoch\": 1794834374.6183352, \"passed\": true, \"pinned_num_register_threads\": 8, \"pinned_use_cuda_host_register\": true, \"torch_version\": \"2.8.0+cu128\"}\nWRAPPER_DISPATCH_OK\n",
+      "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "command": "environments/liveact-validation/python.exe -X utf8 -I -B deployment/r13-avatar-voice-interactive-20261116-r1/tests/test_public_images.py",
+  "tool_chunk_id": "db4ea7",
+  "exit": 1,
+  "phase": "test-module import before tests or HTTP requests",
+  "error": "RuntimeError: Form data requires python-multipart to be installed.",
+  "tests_executed": 0,
+  "GPU_or_model_started": false,
+  "resolution": "Created a separate validation-env with system site packages and installed python-multipart==0.0.20 there. Original environment unchanged. Subsequent 17 HTTP tests passed in validation/http-r1; original command failure is not counted as passed."
+}

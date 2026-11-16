@@ -1,0 +1,36 @@
+test_buffer_not_available_to_reserve (__main__.Budget.test_buffer_not_available_to_reserve) ... FAIL
+test_current_budget_in_memory_only (__main__.Budget.test_current_budget_in_memory_only) ... ok
+test_export_interruption_propagates_without_retry (__main__.InProcessExport.test_export_interruption_propagates_without_retry) ... ok
+test_settlement_failure_no_export (__main__.InProcessExport.test_settlement_failure_no_export) ... ok
+test_success_exact_order_no_child (__main__.InProcessExport.test_success_exact_order_no_child) ... ok
+test_terminal_failure_no_settlement_or_export (__main__.InProcessExport.test_terminal_failure_no_settlement_or_export) ... ok
+test_foreign_binding_no_control (__main__.Lifecycle.test_foreign_binding_no_control) ... ok
+test_other_line_job_blocks_release_proof (__main__.Lifecycle.test_other_line_job_blocks_release_proof) ... ok
+test_pending_not_terminal (__main__.Lifecycle.test_pending_not_terminal) ... ok
+test_preflight_binding_changed_no_submit (__main__.Lifecycle.test_preflight_binding_changed_no_submit) ... ok
+test_rejected_submit_cannot_retry (__main__.Lifecycle.test_rejected_submit_cannot_retry) ... ok
+test_released_exact_cleanup_accepted (__main__.Lifecycle.test_released_exact_cleanup_accepted) ... ok
+test_running_not_released (__main__.Lifecycle.test_running_not_released) ... ok
+test_submission_held_and_exact_script (__main__.Lifecycle.test_submission_held_and_exact_script) ... ok
+test_unknown_cleanup_cannot_settle (__main__.Lifecycle.test_unknown_cleanup_cannot_settle) ... ok
+test_ambiguous_submit_not_repeated (__main__.LocalSubmission.test_ambiguous_submit_not_repeated) ... ok
+test_existing_spent_reservation_cannot_be_adopted (__main__.LocalSubmission.test_existing_spent_reservation_cannot_be_adopted) ... ok
+test_fresh_reservation_once_then_submit_bind (__main__.LocalSubmission.test_fresh_reservation_once_then_submit_bind) ... ok
+test_preflight_failure_no_reservation (__main__.LocalSubmission.test_preflight_failure_no_reservation) ... ok
+test_status_parse_failure_keeps_successful_binding (__main__.LocalSubmission.test_status_parse_failure_keeps_successful_binding) ... ok
+test_local_missing_complete_qualification_blocks_remote_call (__main__.Transport.test_local_missing_complete_qualification_blocks_remote_call) ... ok
+test_local_missing_freeze_blocks_any_remote_call (__main__.Transport.test_local_missing_freeze_blocks_any_remote_call) ... ok
+test_platform_independent_root_matches_actual_deployment (__main__.Transport.test_platform_independent_root_matches_actual_deployment) ... ok
+
+======================================================================
+FAIL: test_buffer_not_available_to_reserve (__main__.Budget.test_buffer_not_available_to_reserve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Users\chikitwong\Desktop\Class\AIAA4490-Final_Year_Capstone_Project\deployment\r13-voice-registered-audition-20261116-r3\tests\test_lifecycle_local.py", line 121, in test_buffer_not_available_to_reserve
+    with self.assertRaises(Exception):op.guard.apply(data,SimpleNamespace(command='reserve',label='explicit-denied-budget-fixture',gpus='3',minutes='120',partition='acd_u'))
+AssertionError: Exception not raised
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.050s
+
+FAILED (failures=1)

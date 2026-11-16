@@ -1,0 +1,13 @@
+{
+  "scope": "Actual Edge rendering and real loopback HTTP/image routes. Microphone, signaling and preview playback are explicit CPU fixtures; no GPU/WebRTC peer or model quality verdict.",
+  "checks": [
+    "image and voice choices load; designated image selected; real image preview decoded",
+    "selected image/voice/revisions sent to signaling; preview stops and selectors lock; ending preparation closes socket and microphone fixture",
+    "second session carries new choices without stale selection; busy response restores editable controls",
+    "real HTTP401 shown; authorized upload saved and selected; credentials cleared and never stored",
+    "mobile390x844 controls fit without horizontal overflow; selectable panel collapses"
+  ],
+  "page_errors": [],
+  "passed": true,
+  "finished_utc": "2026-11-16T12:35:09.818Z"
+}
