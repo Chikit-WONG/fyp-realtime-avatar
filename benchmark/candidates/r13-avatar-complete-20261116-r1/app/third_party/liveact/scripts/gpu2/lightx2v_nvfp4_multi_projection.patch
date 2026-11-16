@@ -1,0 +1,188 @@
+--- a/csrc/common_extension.cc
++++ b/csrc/common_extension.cc
+@@ -50,6 +50,14 @@
+       &cutlass_scaled_nvfp4_mm_gate_residual_sm120);
+ 
+   m.def(
++      "cutlass_scaled_nvfp4_mm_per_col_alpha_sm120(Tensor! out, Tensor mat_a, Tensor mat_b, "
++      "Tensor scales_a, Tensor scales_b, Tensor alpha, Tensor bias) -> ()");
++  m.impl(
++      "cutlass_scaled_nvfp4_mm_per_col_alpha_sm120",
++      torch::kCUDA,
++      &cutlass_scaled_nvfp4_mm_per_col_alpha_sm120);
++
++  m.def(
+       "scaled_nvfp4_quant_sm120(Tensor! output, Tensor! input,"
+       "                 Tensor! output_scale, Tensor! input_scale) -> ()");
+   m.impl("scaled_nvfp4_quant_sm120", torch::kCUDA, &scaled_nvfp4_quant_sm120);
+--- a/include/lightx2v_kernel_ops.h
++++ b/include/lightx2v_kernel_ops.h
+@@ -120,6 +120,15 @@
+     c10::optional<torch::Tensor> const& bias,
+     torch::Tensor const& gate);
+ 
++void cutlass_scaled_nvfp4_mm_per_col_alpha_sm120(
++    torch::Tensor& D,
++    torch::Tensor const& A,
++    torch::Tensor const& B,
++    torch::Tensor const& A_sf,
++    torch::Tensor const& B_sf,
++    torch::Tensor const& alpha,
++    torch::Tensor const& bias);
++
+ void cutlass_scaled_mxfp4_mm_sm120(
+     torch::Tensor& D,
+     torch::Tensor const& A,
+--- a/python/lightx2v_kernel/gemm.py
++++ b/python/lightx2v_kernel/gemm.py
+@@ -38,6 +38,24 @@
+     return out
+ 
+ 
++def cutlass_scaled_nvfp4_mm_per_col_alpha(
++    mat_a, mat_b, scales_a, scales_b, alpha, bias
++):
++    """NVFP4 GEMM with FP32 per-column alpha and BF16 per-column bias."""
++    m, n = mat_a.shape[0], mat_b.shape[0]
++    out = torch.empty((m, n), dtype=torch.bfloat16, device=mat_a.device)
++    torch.ops.lightx2v_kernel.cutlass_scaled_nvfp4_mm_per_col_alpha_sm120.default(
++        out,
++        mat_a,
++        mat_b,
++        scales_a,
++        scales_b,
++        alpha.contiguous(),
++        bias.contiguous(),
++    )
++    return out
++
++
+ def scaled_nvfp4_quant(input: torch.Tensor, input_global_scale: torch.Tensor):
+     """
+     Quantize input tensor to FP4 and return quantized tensor and scale.
+--- a/csrc/gemm/nvfp4_scaled_mm_kernels_sm120.cu
++++ b/csrc/gemm/nvfp4_scaled_mm_kernels_sm120.cu
+@@ -553,3 +553,123 @@
+   runGemmNvfp4GateResidualSm120(
+       D, residual, A, B, A_sf, B_sf, alpha, bias, gate, m, n, k, stream);
+ }
++
++struct Fp4GemmPerColAlphaSm120 {
++  using ElementA = cutlass::nv_float4_t<cutlass::float_e2m1_t>;
++  using LayoutATag = cutlass::layout::RowMajor;
++  static constexpr int AlignmentA = 32;
++  using ElementB = cutlass::nv_float4_t<cutlass::float_e2m1_t>;
++  using LayoutBTag = cutlass::layout::ColumnMajor;
++  static constexpr int AlignmentB = 32;
++  using ElementD = cutlass::bfloat16_t;
++  using ElementC = cutlass::bfloat16_t;
++  using LayoutCTag = cutlass::layout::RowMajor;
++  using LayoutDTag = cutlass::layout::RowMajor;
++  static constexpr int AlignmentD = 128 / cutlass::sizeof_bits<ElementD>::value;
++  static constexpr int AlignmentC = 128 / cutlass::sizeof_bits<ElementC>::value;
++  using ElementAccumulator = float;
++  using ArchTag = cutlass::arch::Sm120;
++  using OperatorClass = cutlass::arch::OpClassBlockScaledTensorOp;
++  using ThreadBlockShape = Shape<_128,_128,_128>;
++  using ClusterShape = Shape<_1,_1,_1>;
++  using EVTOp = cutlass::epilogue::fusion::PerColLinCombPerColBiasEltAct<
++      cutlass::epilogue::thread::Identity,
++      ElementD, ElementAccumulator, ElementD, ElementC, ElementAccumulator>;
++  using CollectiveEpilogue = typename cutlass::epilogue::collective::CollectiveBuilder<
++      ArchTag, OperatorClass, ThreadBlockShape, ClusterShape,
++      cutlass::epilogue::collective::EpilogueTileAuto,
++      ElementAccumulator, ElementAccumulator,
++      ElementC, LayoutCTag, AlignmentC, ElementD, LayoutDTag, AlignmentD,
++      cutlass::epilogue::collective::EpilogueScheduleAuto, EVTOp>::CollectiveOp;
++  using CollectiveMainloop = typename cutlass::gemm::collective::CollectiveBuilder<
++      ArchTag, OperatorClass,
++      ElementA, LayoutATag, AlignmentA, ElementB, LayoutBTag, AlignmentB,
++      ElementAccumulator, ThreadBlockShape, ClusterShape,
++      cutlass::gemm::collective::StageCountAutoCarveout<
++          static_cast<int>(sizeof(typename CollectiveEpilogue::SharedStorage))>,
++      cutlass::gemm::collective::KernelScheduleAuto>::CollectiveOp;
++  using GemmKernel = cutlass::gemm::kernel::GemmUniversal<
++      Shape<int,int,int,int>, CollectiveMainloop, CollectiveEpilogue, void>;
++  using Gemm = cutlass::gemm::device::GemmUniversalAdapter<GemmKernel>;
++  using StrideA = typename GemmKernel::StrideA;
++  using LayoutSFA = typename GemmKernel::CollectiveMainloop::LayoutSFA;
++  using StrideB = typename GemmKernel::StrideB;
++  using LayoutSFB = typename GemmKernel::CollectiveMainloop::LayoutSFB;
++  using StrideC = typename GemmKernel::StrideC;
++  using StrideD = typename GemmKernel::StrideD;
++};
++
++void runGemmNvfp4PerColAlphaSm120(
++    at::Tensor& D, at::Tensor const& A, at::Tensor const& B,
++    at::Tensor const& A_sf, at::Tensor const& B_sf,
++    at::Tensor const& alpha, at::Tensor const& bias,
++    int64_t M, int64_t N, int64_t K, cudaStream_t stream) {
++  using GemmConfig = Fp4GemmPerColAlphaSm120;
++  using Config = typename GemmConfig::GemmKernel::CollectiveMainloop::Sm1xxBlkScaledConfig;
++  int m = static_cast<int>(M), n = static_cast<int>(N), k = static_cast<int>(K);
++  auto stride_A = cutlass::make_cute_packed_stride(GemmConfig::StrideA{}, {m,k,1});
++  auto stride_B = cutlass::make_cute_packed_stride(GemmConfig::StrideB{}, {n,k,1});
++  auto stride_C = cutlass::make_cute_packed_stride(GemmConfig::StrideC{}, {m,n,1});
++  auto stride_D = cutlass::make_cute_packed_stride(GemmConfig::StrideD{}, {m,n,1});
++  auto layout_SFA = Config::tile_atom_to_shape_SFA(cute::make_shape(m,n,k,1));
++  auto layout_SFB = Config::tile_atom_to_shape_SFB(cute::make_shape(m,n,k,1));
++  typename GemmConfig::Gemm::Arguments arguments{
++    cutlass::gemm::GemmUniversalMode::kGemm, {m,n,k,1},
++    {static_cast<typename GemmConfig::Gemm::ElementA const*>(A.data_ptr()), stride_A,
++     static_cast<typename GemmConfig::Gemm::ElementB const*>(B.data_ptr()), stride_B,
++     static_cast<cutlass::float_ue4m3_t const*>(A_sf.data_ptr()), layout_SFA,
++     static_cast<cutlass::float_ue4m3_t const*>(B_sf.data_ptr()), layout_SFB},
++    {{}, static_cast<GemmConfig::ElementC const*>(D.data_ptr()), stride_C,
++     static_cast<GemmConfig::ElementD*>(D.data_ptr()), stride_D}};
++  auto& fusion = arguments.epilogue.thread;
++  fusion.alpha_ptr = static_cast<float const*>(alpha.data_ptr());
++  fusion.bias_ptr = static_cast<GemmConfig::ElementD const*>(bias.data_ptr());
++  typename GemmConfig::Gemm gemm;
++  size_t workspace_size = GemmConfig::Gemm::get_workspace_size(arguments);
++  auto workspace = torch::empty(
++      workspace_size, torch::TensorOptions().dtype(torch::kUInt8).device(A.device()));
++  CUTLASS_CHECK(gemm.can_implement(arguments));
++  CUTLASS_CHECK(gemm.initialize(arguments, workspace.data_ptr(), stream));
++  CUTLASS_CHECK(gemm.run(arguments, workspace.data_ptr(), stream));
++}
++
++void cutlass_scaled_nvfp4_mm_per_col_alpha_sm120(
++    torch::Tensor& D, torch::Tensor const& A, torch::Tensor const& B,
++    torch::Tensor const& A_sf, torch::Tensor const& B_sf,
++    torch::Tensor const& alpha, torch::Tensor const& bias) {
++  CHECK_INPUT(D, at::ScalarType::BFloat16, "out");
++  CHECK_INPUT(A, FLOAT4_E2M1X2, "a");
++  CHECK_INPUT(B, FLOAT4_E2M1X2, "b");
++  CHECK_INPUT(A_sf, SF_DTYPE, "scale_a");
++  CHECK_INPUT(B_sf, SF_DTYPE, "scale_b");
++  CHECK_INPUT(alpha, at::ScalarType::Float, "alpha");
++  CHECK_INPUT(bias, at::ScalarType::BFloat16, "bias");
++  TORCH_CHECK(A.dim() == 2 && B.dim() == 2 && D.dim() == 2,
++              "a, b and out must be matrices");
++  TORCH_CHECK(A.sizes()[1] == B.sizes()[1], "packed-k dimensions must match");
++  auto const m = A.sizes()[0];
++  auto const n = B.sizes()[0];
++  auto const k = A.sizes()[1] * 2;
++  TORCH_CHECK(D.sizes()[0] == m && D.sizes()[1] == n, "out must have shape (m,n)");
++  TORCH_CHECK(alpha.dim() == 1 && alpha.numel() == n,
++              "alpha must be a per-column FP32 vector");
++  TORCH_CHECK(bias.dim() == 1 && bias.numel() == n,
++              "bias must be a per-column BF16 vector");
++  TORCH_CHECK(D.device() == A.device() && B.device() == A.device() &&
++              A_sf.device() == A.device() && B_sf.device() == A.device() &&
++              alpha.device() == A.device() && bias.device() == A.device(),
++              "all tensors must be on the same CUDA device");
++  TORCH_CHECK(k % 32 == 0 && n % 32 == 0, "k and n must be divisible by 32");
++  auto round_up = [](int64_t x, int64_t y) { return (x + y - 1) / y * y; };
++  int64_t rounded_m = round_up(m, 128);
++  int64_t rounded_n = round_up(n, 128);
++  int64_t rounded_k = round_up(k / 16, 4);
++  TORCH_CHECK(A_sf.sizes()[0] == rounded_m && A_sf.sizes()[1] == rounded_k,
++              "scale_a has an invalid shape");
++  TORCH_CHECK(B_sf.sizes()[0] == rounded_n && B_sf.sizes()[1] == rounded_k,
++              "scale_b has an invalid shape");
++  at::cuda::CUDAGuard device_guard{(char)A.get_device()};
++  auto stream = at::cuda::getCurrentCUDAStream(A.get_device());
++  runGemmNvfp4PerColAlphaSm120(
++      D, A, B, A_sf, B_sf, alpha, bias, m, n, k, stream);
++}

@@ -1,0 +1,27 @@
+{
+  "name": "controller-no-allocation",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full_controller.py"
+  ],
+  "exit": 1,
+  "expected_exit": 1,
+  "timed_out": false,
+  "seconds": 1.2018787860870361,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "controller-no-allocation",
+        "pid": 1657119,
+        "exit": 1
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794854792.329843
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full_controller.py\", line 344, in <module>\n    main()\n    ~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full_controller.py\", line 337, in main\n    c.need(bool(os.environ.get('SLURM_JOB_ID')), 'Slurm allocation required')\n    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/reference_contract.py\", line 23, in need\n    if not value: raise ValueError(message)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: Slurm allocation required\n"
+}

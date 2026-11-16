@@ -1,0 +1,27 @@
+{
+  "name": "owned-network-sockets",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/network_ports.py"
+  ],
+  "exit": 0,
+  "expected_exit": 0,
+  "timed_out": false,
+  "seconds": 1.1619727611541748,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "owned-network-sockets",
+        "pid": 1657275,
+        "exit": 0
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794854793.5098276
+  },
+  "stdout": "{\"passed\": true, \"two_simultaneous_isolated_allocations\": true, \"tcp_and_turn_udp_reservations_verified\": true, \"individual_release_verified\": true, \"gpu_used\": false}\n",
+  "stderr": ""
+}

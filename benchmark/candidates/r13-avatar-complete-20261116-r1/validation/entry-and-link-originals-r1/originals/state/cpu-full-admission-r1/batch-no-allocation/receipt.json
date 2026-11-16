@@ -1,0 +1,25 @@
+{
+  "name": "batch-no-allocation",
+  "command": [
+    "bash",
+    "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full.sbatch"
+  ],
+  "exit": 2,
+  "expected_exit": 2,
+  "timed_out": false,
+  "seconds": 1.0854556560516357,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "batch-no-allocation",
+        "pid": 1656789,
+        "exit": 2
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794854791.1178174
+  },
+  "stdout": "",
+  "stderr": ""
+}

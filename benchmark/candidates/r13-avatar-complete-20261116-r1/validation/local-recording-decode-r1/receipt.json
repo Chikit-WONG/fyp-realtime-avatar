@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "exit": 0,
+  "inputs": {
+    "0.webm": {
+      "source": "validation\\recording-browser-r1\\20261116151854394.webm",
+      "bytes": 883031,
+      "sha256": "c9ddabbc14c8c123e2b1d83f7ac86caf600ec02605701eb2ecce71d0445d9b8f"
+    },
+    "1.webm": {
+      "source": "validation\\page-measurement-r1\\a\\interaction.webm",
+      "bytes": 498389,
+      "sha256": "6fa168ac3f5878d021895ce7d87a66e312f5b95df38a02f0f82add39bd724199"
+    },
+    "2.webm": {
+      "source": "validation\\page-measurement-r1\\b\\interaction.webm",
+      "bytes": 589164,
+      "sha256": "e315d76310cb6c2f9e4575b2694d77f7d18317918259351d6497d1b98d73b231"
+    }
+  },
+  "command": [
+    "/data/apps/apptainer/1.4.5/bin/apptainer",
+    "exec",
+    "--cleanenv",
+    "--home",
+    "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-edge-recording-decode-r1/home:/home/ckwong627",
+    "--pwd",
+    "/app",
+    "--bind",
+    "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-edge-recording-decode-r1:/app:ro,/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-edge-recording-decode-r1:/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-edge-recording-decode-r1,/data/user/ckwong627/workdir/fyp-legacy-headless-recording-20261030-r1:/data/user/ckwong627/workdir/fyp-legacy-headless-recording-20261030-r1:ro",
+    "--env",
+    "CUDA_VISIBLE_DEVICES=,NVIDIA_VISIBLE_DEVICES=none,PYTHONDONTWRITEBYTECODE=1",
+    "/data/user/ckwong627/workdir/fyp-legacy-headless-recording-20261030-r1/playwright-1.64.1-noble.sif",
+    "/data/user/ckwong627/workdir/fyp-legacy-headless-recording-20261030-r1/env/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "import subprocess,json;from imageio_ffmpeg import get_ffmpeg_exe;from pathlib import Path;d=Path('/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-edge-recording-decode-r1');rows=[]\nfor name in ['0.webm', '1.webm', '2.webm']:\n p=subprocess.run([get_ffmpeg_exe(),'-v','error','-xerror','-i',str(d/name),'-map','0:v:0','-map','0:a:0','-f','null','-'],capture_output=True,timeout=65);(d/(name+'.stdout.raw')).write_bytes(p.stdout);(d/(name+'.stderr.raw')).write_bytes(p.stderr);rows.append(dict(name=name,exit=p.returncode))\nprint(json.dumps(rows));assert all(x['exit']==0 for x in rows)"
+  ],
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "decode",
+        "pid": 1243601,
+        "exit": 0
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794853758.090078
+  },
+  "GPU_used": false,
+  "models_loaded": false,
+  "epoch": 1794853758.104752
+}

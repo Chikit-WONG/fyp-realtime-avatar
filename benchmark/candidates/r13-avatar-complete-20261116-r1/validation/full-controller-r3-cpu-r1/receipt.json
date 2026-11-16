@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "name": "actual-full-main",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/test_full_controller.py"
+      ],
+      "exit": 0,
+      "timed_out": false,
+      "seconds": 1.6500043869018555,
+      "cleanup": {
+        "all_reaped": true,
+        "children": [
+          {
+            "role": "actual-full-main",
+            "pid": 1215642,
+            "exit": 0
+          }
+        ],
+        "remaining_owned_processes": [],
+        "epoch": 1794853691.2640357
+      },
+      "stdout": "",
+      "stderr": "test_actual_main_positive (__main__.ActualMain.test_actual_main_positive) ... ok\ntest_capture_failure_still_cleans_all_children (__main__.ActualMain.test_capture_failure_still_cleans_all_children) ... ok\ntest_container_nss_failure_before_gpu (__main__.ActualMain.test_container_nss_failure_before_gpu) ... ok\ntest_missing_execution_freeze_before_gpu (__main__.ActualMain.test_missing_execution_freeze_before_gpu) ... ok\ntest_no_re_registration_on_missing_persisted_voice (__main__.ActualMain.test_no_re_registration_on_missing_persisted_voice) ... ok\ntest_nss_missing_socket_lookup_before_gpu (__main__.ActualMain.test_nss_missing_socket_lookup_before_gpu) ... ok\ntest_nss_missing_user_before_gpu (__main__.ActualMain.test_nss_missing_user_before_gpu) ... ok\ntest_nss_numeric_name_before_gpu (__main__.ActualMain.test_nss_numeric_name_before_gpu) ... ok\ntest_nss_wrong_gid_before_gpu (__main__.ActualMain.test_nss_wrong_gid_before_gpu) ... ok\ntest_nss_wrong_uid_before_gpu (__main__.ActualMain.test_nss_wrong_uid_before_gpu) ... ok\ntest_pending_exact_single_node_range (__main__.Contracts.test_pending_exact_single_node_range) ... ok\ntest_qualification_scope_and_booleans (__main__.Contracts.test_qualification_scope_and_booleans) ... ok\ntest_reject_foreign_or_changed_resource (__main__.Contracts.test_reject_foreign_or_changed_resource) ... ok\ntest_reviewed_parameters (__main__.Contracts.test_reviewed_parameters) ... ok\ntest_running_named_owner (__main__.Contracts.test_running_named_owner) ... ok\ntest_three_gpu_batch (__main__.Contracts.test_three_gpu_batch) ... ok\ntest_uid_gid_fields_are_strict (__main__.Contracts.test_uid_gid_fields_are_strict) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.227s\n\nOK\n"
+    }
+  ],
+  "GPU_started": false,
+  "avatar_models_loaded": false,
+  "CPU_VAD_model_loaded": false,
+  "new_qualification": false,
+  "epoch": 1794853691.2902853
+}

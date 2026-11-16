@@ -1,0 +1,119 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "name": "scheduler-resource-test-only",
+      "command": [
+        "sbatch",
+        "--test-only",
+        "--account=ckwong627",
+        "--partition=acd_u",
+        "--chdir=/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full.sbatch"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "timed_out": false,
+      "seconds": 2.267122268676758,
+      "cleanup": {
+        "all_reaped": true,
+        "children": [
+          {
+            "role": "scheduler-resource-test-only",
+            "pid": 1704399,
+            "exit": 0
+          }
+        ],
+        "remaining_owned_processes": [],
+        "epoch": 1794854917.2739866
+      },
+      "stdout": "",
+      "stderr": "sbatch: Job 845602 to start at 2026-11-20T18:36:30 using 24 processors on nodes ACD1-31 in partition acd_u\n"
+    },
+    {
+      "name": "allocator-wrapper-dispatch",
+      "command": [
+        "/data/apps/apptainer/1.4.5/bin/apptainer",
+        "exec",
+        "--cleanenv",
+        "--home",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/home:/home/ckwong627",
+        "--pwd",
+        "/app",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1:/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload:/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/inputs:/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/inputs:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:/data/user/ckwong627/workdir/fyp-dh-engine-live041-fp8-20261026-r1:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/app:/app:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/models:/data/models:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-liveact-20260923/models:/data/user/ckwong627/workdir/fyp-liveact-20260923/models:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/model-cache:/data/models/.cache",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/cache:/cache",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/voice-cache:/cache/chatterbox-voices",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/runtime-cache:/runtime-cache",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full:/state",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/avatar_settings.json:/app/avatar_settings.json",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/uploads:/app/uploads",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/runtime/engine-alias:/opt/engine:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/app/third_party/liveact:/opt/liveact:ro",
+        "--bind",
+        "/data/apps/cuda/12.8:/usr/local/cuda:ro",
+        "--bind",
+        "/data/apps/cuda/13.0:/usr/local/cuda-13.0:ro",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/worker-uploads:/opt/liveact/uploads",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/worker-hls_output:/opt/liveact/hls_output",
+        "--bind",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/state/cpu-allocator-wrapper-dispatch-r1/full/worker-generated_videos:/opt/liveact/generated_videos",
+        "/data/user/ckwong627/workdir/fyp-resona-hpc3-20260922/containers/python312-bookworm-dev.sif",
+        "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import sys,runpy,json;from pathlib import Path;sys.path.insert(0,'/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload');import torch;assert not torch.cuda.is_initialized();calls=[];runpy.run_path=lambda path,run_name:calls.append(dict(path=path,run_name=run_name,argv0=sys.argv[0],module_root=sys.path[0]));exec(compile(Path('/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/allocator_worker.py').read_bytes(),'allocator_worker.py','exec'),{'__name__':'__main__'});assert calls==[dict(path='/opt/liveact/demo.py',run_name='__main__',argv0='/opt/liveact/demo.py',module_root='/opt/liveact')];assert not torch.cuda.is_initialized();print(json.dumps(dict(passed=True,actual_allocator_wrapper=True,actual_installed_allocator_settings=True,worker_entry_dispatch_is_fixture=True,model_loaded=False,cuda_initialized=False,calls=calls)))"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "timed_out": false,
+      "seconds": 44.48543858528137,
+      "cleanup": {
+        "all_reaped": true,
+        "children": [
+          {
+            "role": "allocator-wrapper-dispatch",
+            "pid": 1705926,
+            "exit": 0
+          }
+        ],
+        "remaining_owned_processes": [],
+        "epoch": 1794854962.2451777
+      },
+      "stdout": "[FypHostAllocator] {\"configuration\": \"backend:native,pinned_use_cuda_host_register:True,pinned_num_register_threads:8\", \"cuda_initialized\": false, \"epoch\": 1794854942.9434454, \"passed\": true, \"pinned_num_register_threads\": 8, \"pinned_use_cuda_host_register\": true, \"torch_version\": \"2.8.0+cu128\"}\n{\"passed\": true, \"actual_allocator_wrapper\": true, \"actual_installed_allocator_settings\": true, \"worker_entry_dispatch_is_fixture\": true, \"model_loaded\": false, \"cuda_initialized\": false, \"calls\": [{\"path\": \"/opt/liveact/demo.py\", \"run_name\": \"__main__\", \"argv0\": \"/opt/liveact/demo.py\", \"module_root\": \"/opt/liveact\"}]}\n",
+      "stderr": "/data/user/ckwong627/workdir/fyp-dh-engine-upstream-20261025-r1/conda/liveact/lib/python3.10/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.\n  import pynvml  # type: ignore[import]\n"
+    }
+  ],
+  "GPU_started": false,
+  "avatar_models_loaded": false,
+  "CPU_VAD_model_loaded": false,
+  "new_qualification": false,
+  "epoch": 1794854962.2698162
+}

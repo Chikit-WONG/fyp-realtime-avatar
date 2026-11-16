@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<title>RoadmapDemo · 实时语音对话</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262a33; --fg:#e6e6e6; --dim:#8a919e; --acc:#4f8cff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header .sub { color:var(--dim); font-size:12px; }
+  #conn.ok { color:#3ddc84; } #conn.bad { color:#ff5d5d; }
+  main { display:grid; grid-template-columns: 380px 1fr 420px; gap:12px; padding:12px 20px; height: calc(100vh - 58px); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; }
+  .panel h2 { font-size:12px; color:var(--dim); margin:0 0 8px; text-transform:uppercase; letter-spacing:.08em; }
+  .col { display:flex; flex-direction:column; gap:12px; min-height:0; }
+  button { background:#232833; color:var(--fg); border:1px solid #333a48; border-radius:6px; padding:8px 14px; cursor:pointer; }
+  button:hover { border-color:var(--acc); } button:disabled { opacity:.4; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .state { display:inline-block; padding:6px 14px; border-radius:6px; font-weight:700; letter-spacing:.06em; }
+  .state.listening { background:#173a2a; color:#3ddc84; } .state.armed { background:#3d3416; color:#ffcc4d; } .state.speaking { background:#1d2c4d; color:#7aa7ff; }
+  #reason { color:var(--dim); font-size:12px; }
+  .bar { height:10px; background:#232833; border-radius:5px; overflow:hidden; }
+  .bar > div { height:100%; background:linear-gradient(90deg,#3ddc84,#ffcc4d,#ff5d5d); width:0; transition:width .08s linear; }
+  .kv { display:grid; grid-template-columns: 1fr auto; gap:2px 12px; font-size:13px; }
+  .kv .k, #metrics .k { color:var(--dim); } #metrics div { display:flex; justify-content:space-between; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; }
+  .chip { font-size:11px; padding:2px 6px; border-radius:4px; background:#232833; color:var(--dim); }
+  .chip.commit { background:#173a2a; color:#3ddc84; } .chip.interrupt { background:#4a1c1c; color:#ff8080; }
+  .chip.speculative { background:#3d3416; color:#ffcc4d; } .chip.user_speech_start { background:#1d2c4d; color:#7aa7ff; }
+  #transcript { flex:1; min-height:200px; }
+  .msg { padding:8px 10px; border-radius:8px; margin:6px 0; white-space:pre-wrap; max-width:92%; }
+  .msg.user { background:#1d2c4d; margin-left:auto; } .msg.bot { background:#232833; } .msg.interrupted { opacity:.55; text-decoration: line-through; }
+  .msg .zh { display:block; font-size:12px; color:#9fb3d9; margin-top:5px; padding-top:4px; border-top:1px dashed #3a4356; }
+  .sample { display:flex; gap:8px; align-items:center; padding:6px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .sample .txt { flex:1; min-width:0; } .sample .txt .zh { display:block; font-size:12px; color:var(--dim); }
+  .sample button { padding:4px 8px; font-size:12px; } .sample.playing { background:#1a2236; }
+  #asrPartial { color:#ffcc4d; min-height:22px; font-style:italic; }
+  .avatar-wrap { position:relative; width:100%; max-width:396px; max-height:calc(100vh - 220px); aspect-ratio:256/416; margin:auto; background:#090a0d; overflow:hidden; border-radius:8px; }
+  .avatar-wrap video, .avatar-wrap img, .avatar-wrap canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+  .avatar-wrap canvas { display:none; }
+  #avatarStatus { color:var(--dim); font-size:12px; margin-top:6px; min-height:18px; }
+  #logs .line { font-size:12px; color:var(--fg); } #logs .dim { color:var(--dim); } #logs .warn { color:#ffcc4d; }
+  input[type=text], select { flex:1; background:#0f1115; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  input[type=file] { color:var(--dim); font-size:12px; max-width:180px; }
+  textarea { width:100%; background:#0f1115; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:inherit; resize:vertical; }
+  .persona-panel { border-color:var(--acc); box-shadow:0 0 0 1px rgba(79,140,255,.16); }
+  .persona-panel h2 { color:#8db3ff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RoadmapDemo · 实时语音对话闭环</h1>
+  <span class="sub">浏览器 16k PCM/80ms → VAD → Smart Turn / 文本 EOT → OpenTurn → 流式 ASR → Qwen3 → 流式 TTS</span>
+  <span style="flex:1"></span>
+  <a href="/api.html" style="color:var(--acc);text-decoration:none;font-size:12px">对外 API</a>
+  <span id="conn" class="bad">未连接</span>
+</header>
+<main>
+  <div class="col">
+    <div class="panel">
+      <h2>控制</h2>
+      <div class="row">
+        <button id="btnStart">开始对话</button>
+        <button id="btnStop" disabled>停止麦克风</button>
+        <button id="btnReset">重置会话</button>
+      </div>
+      <div class="row" style="margin-top:8px"><input id="textIn" type="text" placeholder="文本直接提问（调试）"/><button id="btnSend">发送</button></div>
+      <div id="components" style="margin-top:8px;color:var(--dim);font-size:12px"></div>
+      <div id="spkLock" style="margin-top:4px;color:var(--dim);font-size:12px"></div>
+    </div>
+    <div class="panel persona-panel">
+      <h2>当前人设 · 可直接修改</h2>
+      <div id="personaId" style="margin-bottom:8px;color:var(--dim);font-size:12px">人设 id：…</div>
+      <div class="row" style="margin-bottom:8px">
+        <label id="personaStyleLabel" for="personaStyle" style="color:var(--dim)">基础人物风格</label>
+        <select id="personaStyle"></select>
+      </div>
+      <textarea id="personaText" rows="6" placeholder="在这里输入数字人的角色、语气和回答要求。"></textarea>
+      <div id="personaZhWrap" hidden style="margin-top:8px">
+        <label for="personaZhText" style="display:block;color:var(--dim);margin-bottom:4px">人设中文对照（可编辑，仅供阅读，不参与回复）</label>
+        <textarea id="personaZhText" rows="7" placeholder="当前 Hindi 人设的中文翻译"></textarea>
+      </div>
+      <div class="row" style="margin-top:8px"><button id="personaApply">应用人设</button><button id="personaDefault">恢复默认</button></div>
+      <div id="personaStatus" style="margin-top:6px;color:var(--dim);font-size:12px">正在读取当前人设…</div>
+    </div>
+    <div class="panel" id="hiSamplesPanel" hidden>
+      <h2>印地语示例语音 · 点「发送」当作麦克风输入</h2>
+      <div id="hiSamples"></div>
+      <div style="margin-top:6px;color:var(--dim);font-size:12px">男声示例（Kokoro hm_omega），会按 80 ms 帧实时喂给服务端，走完整的 VAD → Whisper → LLM → TTS → 数字人链路。对话区会自动附中文翻译。</div>
+    </div>
+    <div class="panel">
+      <h2>音色克隆</h2>
+      <div class="row">
+        <select id="voiceSel"></select>
+        <button id="btnVoicePreview">试听</button>
+        <button id="btnVoiceDel">删除</button>
+      </div>
+      <div class="row" style="margin-top:8px"><input id="voiceName" type="text" placeholder="音色名称，如：我的声音"/></div>
+      <div class="row" style="margin-top:8px"><input id="voicePrompt" type="text" placeholder="参考音频里说的话（可留空，自动转写）"/></div>
+      <div class="row" style="margin-top:8px">
+        <input id="voiceFile" type="file" accept="audio/*"/>
+        <button id="btnVoiceRec">录音 5 秒</button>
+        <button id="btnVoiceClone">克隆</button>
+      </div>
+      <div id="voiceStatus" style="margin-top:6px;color:var(--dim);font-size:12px">对着麦克风立刻说话，录一句 3–6 秒的完整句子。点克隆后先试听，确认音色再对话。</div>
+    </div>
+    <div class="panel">
+      <h2>形象设置</h2>
+      <div class="row">
+        <img id="avatarThumb" alt="" style="width:56px;height:91px;object-fit:cover;border-radius:6px;background:#090a0d;border:1px solid var(--line)"/>
+        <input id="avatarFile" type="file" accept="image/*"/>
+        <button id="avatarUpload">上传并切换</button>
+      </div>
+      <div id="avatarImgStatus" style="margin-top:6px;color:var(--dim);font-size:12px">正在读取形象…</div>
+    </div>
+    <div class="panel">
+      <h2>OpenTurn 状态机</h2>
+      <div class="row"><span id="state" class="state listening">—</span><span id="reason"></span></div>
+      <div style="margin-top:10px">VAD <span id="vadVal" style="color:var(--dim)">0.00</span></div>
+      <div class="bar"><div id="vadBar"></div></div>
+      <div class="kv" style="margin-top:10px">
+        <span class="k">连续语音 ms</span><span id="speechMs">0</span>
+        <span class="k">连续静音 ms</span><span id="silenceMs">0</span>
+        <span class="k">音频 EOT (Smart Turn)</span><span id="audioEot">—</span>
+        <span class="k">文本 EOT</span><span id="textEot">—</span>
+        <span class="k">融合 EOT</span><span id="fusedEot">—</span>
+      </div>
+      <h2 style="margin-top:12px">动作流</h2>
+      <div id="actions" class="chips"></div>
+    </div>
+    <div class="panel">
+      <h2>延迟指标（最近一回合）</h2>
+      <div id="metrics" style="font-size:13px"></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="panel">
+      <h2>Avatar-Forever 数字人输出</h2>
+      <div class="avatar-wrap"><img id="avatarPoster" alt="avatar first frame"/><video id="avatarVideo" playsinline></video><canvas id="avatarCanvas" width="256" height="416"></canvas></div>
+      <div class="row" style="margin-top:8px"><button id="btnAvatarStop">打断数字人</button><span style="color:var(--dim);font-size:12px">点击左侧“开始对话”，直接用语音提问</span></div>
+      <div id="avatarStatus">等待语音对话</div>
+    </div>
+    <div class="panel" id="transcript"><h2>对话</h2></div>
+    <div class="panel" style="flex:0 0 auto"><h2>ASR partial</h2><div id="asrPartial"></div></div>
+  </div>
+  <div class="col">
+    <div class="panel" style="flex:1"><h2>日志</h2><div id="logs"></div></div>
+  </div>
+</main>
+<script async src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<script>
+  // The default player keeps the mouth timeline locked to WebAudio across
+  // delayed PCM packets. Keep the older GPU4 player available for comparison.
+  const gpu4Playback = new URLSearchParams(location.search).get('av') === 'gpu4';
+  const appScript = document.createElement('script');
+  appScript.src = gpu4Playback
+    ? '/static/app-gpu4.js?v=av-gpu4-20261001-realstage'
+    : '/static/app.js?v=av-sync-20261001-lipsfirst';
+  document.body.appendChild(appScript);
+</script>
+</body>
+</html>
