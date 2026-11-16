@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "test_only": true,
+  "actual_job_submitted": false,
+  "command": [
+    "sbatch",
+    "--test-only",
+    "--account=ckwong627",
+    "--partition=acd_u",
+    "--chdir=/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261112-r2",
+    "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261112-r2/payload/reference.sbatch"
+  ],
+  "exit": 0,
+  "stdout": "",
+  "stderr": "sbatch: Job 826665 to start at 2026-11-18T12:48:33 using 12 processors on nodes ACD1-24 in partition acd_u\n",
+  "accounting": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "existing_builtin_reference_copied_within_HPC_only": true,
+  "payload_sha256": "ee693c6007e3e474defc48367bce6f1505dda1b81fc8862c34d2b4aaf4c39d39",
+  "GPU_used": false,
+  "epoch": 1794454533.209878
+}

@@ -1,0 +1,43 @@
+{
+  "passed": false,
+  "mode": "good",
+  "errors": [
+    {
+      "type": "AssertionError",
+      "detail": "owned CPU service exited; retain raw logs"
+    }
+  ],
+  "actual_model": false,
+  "GPU_used": false,
+  "full_qualification": false,
+  "model_fixture": {
+    "voices": [
+      "spk_bcec238c7c9543fe"
+    ],
+    "registrations": [
+      {
+        "name": "spk_bcec238c7c9543fe",
+        "sha256": "ec4804f2c4a8d5df6e6c797dfca443ca8915aa5033c2cbfea9ecb9aa448a5360",
+        "bytes": 314506,
+        "ref_text_omitted": true
+      }
+    ],
+    "requests": []
+  },
+  "children": [
+    {
+      "role": "registered-gateway",
+      "pid": 1144609,
+      "exit": 1,
+      "reaped": true
+    },
+    {
+      "role": "voxcpm-proxy",
+      "pid": 1143643,
+      "exit": -15,
+      "reaped": true
+    }
+  ],
+  "fixture_server_thread_exited": true,
+  "epoch": 1794454635.360207
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261112-r2/payload/cpu_registered_startup_chain.py", line 92, in <module>
+    health=ready('http://127.0.0.1:18507/health',[proxy,gateway])
+  File "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261112-r2/payload/cpu_registered_startup_chain.py", line 77, in ready
+    assert all(p.poll() is None for p in processes),'owned CPU service exited; retain raw logs'
+AssertionError: owned CPU service exited; retain raw logs

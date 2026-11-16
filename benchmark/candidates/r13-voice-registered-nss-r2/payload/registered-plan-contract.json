@@ -1,0 +1,20 @@
+{
+  "phase": "registered_auditions",
+  "private_references": [
+    "S1",
+    "R5"
+  ],
+  "registration_requests_max": 2,
+  "preview_requests_max": 15,
+  "order": "register S1, register R5, then default/S1/R5 each five original texts",
+  "normal_proxy_builtin_warmup": "One unchanged startup request input 你好。, separate from 15 previews; preserve raw service log. Model startup warmup remains separate.",
+  "ordinary_preview_has_descriptions": false,
+  "automatic_retries": false,
+  "public_activation": false,
+  "avatar_recording": false,
+  "source_voice_ids_generated_by_backend": true,
+  "actual_backend_reference": "VoiceStore normal 24k PCM16 full reference, existing30sec cap; duration and SHA require actual runtime review.",
+  "authentication": "Original authenticated asset routes; fresh private job-scoped key provided in environment only, no production credential or auth changes.",
+  "whole_original_audio_preserved": true,
+  "full_qualification": false
+}

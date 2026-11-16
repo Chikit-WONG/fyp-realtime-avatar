@@ -1,0 +1,15 @@
+2026-11-12 11:37:14,384 INFO engine.liveact_feed: liveact burst applies to the opening chunk only
+2026-11-12 11:37:14,384 INFO engine.liveact_feed: liveact listen burst stops when the user pause is armed
+2026-11-12 11:37:14,384 INFO engine.liveact_feed: liveact continuous 1,2 uses a full-stage real PCM gate
+2026-11-12 11:37:14,384 INFO engine.listen_style: listen style on: rest pose + 4 cues, dwell 4.0-8.0s, stages 1; face cues False; host actions True, 4 cues, dwell 5.0-20.0s, stages 2
+2026-11-12 11:37:14,384 INFO engine.listen_prefetch: listening prefetch on: generate the listening tail before playback ends
+2026-11-12 11:37:14,384 INFO engine.listen_style: listen style on: rest pose + 4 cues, dwell 4.0-8.0s, stages 1; face cues False; host actions True, 4 cues, dwell 5.0-20.0s, stages 2
+2026-11-12 11:37:14,384 INFO engine.motion: motion policy off; the listening pose stays in place for speech
+2026-11-12 11:37:14,384 INFO engine.playback_lifecycle: playback lifecycle guard installed
+2026-11-12 11:37:14,384 INFO engine.avatar_actions: avatar actions on: mapped gestures + concise custom motion
+2026-11-12 11:37:14,389 INFO engine.tts_emotion: VoxCPM parenthesized emotion controls disabled; synthesis guard=True
+2026-11-12 11:37:14,398 INFO engine.draft_gate: draft gate installed (min pause 400ms, min interval 300ms)
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-voice-registered-audition-20261112-r2/payload/cpu_registered_gateway_server.py", line 13, in <module>
+    job=os.environ['R13_CPU_FIXTURE_JOB'];assert job in ('999913','999914')
+AssertionError
