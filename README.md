@@ -2,6 +2,8 @@
 
 English | [简体中文](README.zh-CN.md)
 
+[December 2026 team update: r13 recording source, matched reference images and evaluation results](docs/MIDTERM_PROGRESS.md)
+
 Real-time conversational avatars: speech, generated video, interruption and recovery.
 
 **The engineering mainline is dh-engine r13.** Keep r13 frozen and improve pose continuity, interruption recovery and voice naturalness in independently versioned candidates. LiveAct r6b and MuseTalk R8c remain historical comparisons. The public-source LiveAct / FlashHead Lite / MuseTalk track supports reproducibility and transfer tests.
