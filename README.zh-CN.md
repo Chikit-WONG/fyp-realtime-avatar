@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文
 
+[2026 年 12 月团队进展：r13 录制源码、同音频换图对照与实验结果](docs/MIDTERM_PROGRESS.md)
+
 实时交互数字人：语音、生成视频、打断及恢复。
 
 **当前以 dh-engine r13 为工程改进主线。** 保留 r13 原版，在独立新版中改进姿态连续性、打断恢复和声音自然度。LiveAct r6b、MuseTalk R8c 保留作历史对照；公开来源的 LiveAct／FlashHead Lite／MuseTalk 分支用于可复现比较和方法迁移。

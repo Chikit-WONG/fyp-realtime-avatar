@@ -1,0 +1,114 @@
+{
+  "reference_pair": {
+    "job": 857435,
+    "same_input": {
+      "id": "p02",
+      "text": "请用一句话解释什么是人工智能。",
+      "sha256": "e0c4ad322fcead3a125c2b730e18d88b541438ff05f9785a6acd8b039818fd99"
+    },
+    "recordings": [
+      {
+        "gallery_id": "857435-R5-direct_qa",
+        "voice": "R5",
+        "reference_image": "黑裙",
+        "duration_s": 26.919,
+        "webm_sha256": "f6e7b0bcff28dc64039d7a0e199b67c6f16c80c6a244d339a815da139448a584"
+      },
+      {
+        "gallery_id": "857435-R5-page",
+        "voice": "R5",
+        "reference_image": "白毛衣",
+        "duration_s": 33.494,
+        "webm_sha256": "7f156b607bee8f4eb53d3964d21e254522f698e19882d0403106079614307b5d"
+      }
+    ],
+    "interpretation": "Shared incoming WAV and voice. The black-dress trial used the standard path; the white-sweater trial used the page upload. Each answer was generated independently."
+  },
+  "meeting_demo": {
+    "job": 888495,
+    "voice": "R5",
+    "reference": "official_neutral.png",
+    "composition": "Prerecorded personal microphone takes drove a live WebRTC interaction. The presentation version attenuates microphone noise.",
+    "playback": {
+      "one_start_click": true,
+      "total_seconds": 241.958,
+      "ended_in_order": true,
+      "rate": 1,
+      "seeks": 0,
+      "speed_changes": 0
+    },
+    "scenes": [
+      {
+        "scene": "context",
+        "takes": [
+          1,
+          2
+        ],
+        "gallery_id": "888495-human-context",
+        "duration_s": 71.652,
+        "rate": 1,
+        "source_sha256": "edfc53e0903577963e0b167d0c991ebba23662833fbd1b406f02444fdf4322b1",
+        "webm_sha256_before_mic_denoise": "c7c82f6449aa265847d69182473aea8afa8bc1fd363191af4945731ced6155d0",
+        "webm_sha256_with_mic_denoise": "aabf18883cc3c1c5c0e95cdee6c4ea2288eca1bc0bb844ebb02a3c4cd8218398"
+      },
+      {
+        "scene": "barge",
+        "takes": [
+          3,
+          4
+        ],
+        "gallery_id": "888495-human-barge",
+        "duration_s": 44.192,
+        "rate": 1,
+        "source_sha256": "4d605c18cd78b74846b759bb6cf4e63893286b994922c2e91457cd50f092c192",
+        "webm_sha256_before_mic_denoise": "eb27e2cb7a5131ada2b8fc4e670d58ab576477eddfde299836e7c0a0cde1d715",
+        "webm_sha256_with_mic_denoise": "4de6f5c6fa89fe59a7ca0bf2e2a467da90598b993950ce0ed576dfd10a114b0a"
+      },
+      {
+        "scene": "gesture",
+        "takes": [
+          5,
+          6
+        ],
+        "gallery_id": "888495-human-gesture",
+        "duration_s": 49.364,
+        "rate": 1,
+        "source_sha256": "fe8ad30264d5e653d3f188c1a76c6f40c6eda5153866d69462e2da4f50bd63f6",
+        "webm_sha256_before_mic_denoise": "b2feeaccade36e429604556d04ba9c237343fd8176f475b0c7925c1b14333657",
+        "webm_sha256_with_mic_denoise": "4ac2052655544e01888ccebfca4984c47867aa521862afd58e325294e6995151"
+      },
+      {
+        "scene": "stop",
+        "takes": [
+          7,
+          8
+        ],
+        "gallery_id": "888495-human-stop",
+        "duration_s": 34.234,
+        "rate": 1,
+        "source_sha256": "90deb39e75b0ee821b445b2d3247c2df38c90e8fa893bed85b3bab33cb10280a",
+        "webm_sha256_before_mic_denoise": "cdecb80ff1b6e51b1d731d4cf9041b2e2e4e66b44eef1ca1fa38d8f790c5ab5d",
+        "webm_sha256_with_mic_denoise": "fbb8c264caf7d9db19bd7d88e0af60e693d0d3a00134f5b14ee283712c0dac17"
+      },
+      {
+        "scene": "change",
+        "takes": [
+          7,
+          9
+        ],
+        "gallery_id": "888495-human-change",
+        "duration_s": 42.516,
+        "rate": 1,
+        "source_sha256": "33b4744a00b05c92bcd2c69a0a242833b8303b2352e2e5f208b29296049a3e74",
+        "webm_sha256_before_mic_denoise": "41e0edd709ebe847054cd27ed69c1a02d0dfae692c118c1e845f2d51be5e31a3",
+        "webm_sha256_with_mic_denoise": "2d6ac9f100b1e270d6b9feb8d20c3dfd09bcf1a4e7ed85dca8a4359454f1441b"
+      }
+    ]
+  },
+  "private_project_locations": {
+    "player": "output/r13-demo-gallery/midterm-888495.html",
+    "gallery": "output/r13-demo-gallery/index.html",
+    "receipt": "output/r13-midterm-recording-20261126-r1/job-888495/meeting-validation/mic-denoise-r1/media-verification.json"
+  },
+  "files_included": "Metadata only. Audio, video and portraits stay in controlled project storage."
+}
