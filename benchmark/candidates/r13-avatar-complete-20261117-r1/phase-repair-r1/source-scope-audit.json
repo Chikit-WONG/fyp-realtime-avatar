@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "changed_beyond_ROOT_bindings": [
+    "payload/gpu_admission.py",
+    "payload/test_full_controller.py",
+    "payload/test_gpu_admission.py"
+  ],
+  "production_behavior_changed_files": [
+    "payload/gpu_admission.py"
+  ],
+  "gpu_helper_change": "Only PHASES adds the two exact full-controller stage labels; query command, empty-output predicate, failures and evidence writes unchanged.",
+  "helper_functions_AST_unchanged": true,
+  "full_controller_logic_unchanged": true,
+  "strict_owner_budget_deadline_source_gates_unchanged": true,
+  "parent_source_unchanged": true,
+  "new_inputs": 906,
+  "qualified": false,
+  "execution_allowed": false,
+  "epoch": 1794862902.10869
+}

@@ -1,0 +1,28 @@
+{
+  "name": "parent-phase-reproduction",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,importlib.util,unittest;from pathlib import Path;sys.path.insert(0,'/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload');spec=importlib.util.spec_from_file_location('gpu_admission','/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/phase-repair-r1/before/gpu_admission.py');gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate);sys.modules['gpu_admission']=gate;import test_full_controller as t;unittest.main(module=t,argv=['phase-reproduction','ActualMain.test_actual_main_positive'],verbosity=2)"
+  ],
+  "exit": 1,
+  "expected_exit": 1,
+  "timed_out": false,
+  "seconds": 1.6041169166564941,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "parent-phase-reproduction",
+        "pid": 693911,
+        "exit": 1
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794862995.5214918
+  },
+  "stdout": "",
+  "stderr": "test_actual_main_positive (test_full_controller.ActualMain.test_actual_main_positive) ... FAIL\n\n======================================================================\nFAIL: test_actual_main_positive (test_full_controller.ActualMain.test_actual_main_positive)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_full_controller.py\", line 148, in test_actual_main_positive\n    f.main();self.assertEqual(self.identities,[BIND['job']]);self.assertEqual(len(self.cleanups),1)\n    ~~~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py\", line 340, in main\n    FullRun(binding, runtime_base).run()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py\", line 319, in run\n    self.admit(); self.tts_admission(); self.backends(); self.avatar(); self.record()\n                                                         ~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py\", line 266, in avatar\n    gpu_admission.require_idle(device['uuid'], self.root, 'renderer-before-preflight')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/phase-repair-r1/before/gpu_admission.py\", line 35, in require_idle\n    assert UUID.fullmatch(uid) and phase in PHASES\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nFAILED (failures=1)\n"
+}

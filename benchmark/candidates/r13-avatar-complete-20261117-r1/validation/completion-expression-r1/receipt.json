@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "name": "completed-answer-with-decoded-sound-and-idle",
+      "passed": true
+    },
+    {
+      "name": "no-decoded-answer-audio-is-not-complete",
+      "passed": true
+    },
+    {
+      "name": "still-speaking-is-not-complete",
+      "passed": true
+    },
+    {
+      "name": "missing-ASR-is-not-complete",
+      "passed": true
+    },
+    {
+      "name": "old-answer-completion-is-not-new-answer",
+      "passed": true
+    },
+    {
+      "name": "stop-can-complete-without-a-new-spoken-answer",
+      "passed": true
+    },
+    {
+      "name": "natural-idle-does-not-prove-cancel",
+      "passed": true
+    },
+    {
+      "name": "old-cancel-does-not-prove-new-stop",
+      "passed": true
+    }
+  ],
+  "actual_production_expression": true,
+  "event_audio_clock_are_fixtures": true,
+  "full_browser_sha256": "a4ccc70c55265e2925c82639a5ad8e5191928b5a3d91f60b359bc53dedb63d4e"
+}

@@ -1,0 +1,83 @@
+{
+  "state": "SPECIFIED_NOT_RECORDED",
+  "reference_image": {
+    "path": "deployment/liveact-g-continuity-20261024-r6b/assets/references/official_neutral.png",
+    "sha256": "7f9c1d2567ca391200b1a76b2e07442111d4472493411b59195f80872d078550",
+    "description": "Black dress, both hands in front, original official_neutral"
+  },
+  "voices": [
+    "S1",
+    "R5"
+  ],
+  "cases": [
+    {
+      "id": "direct_qa",
+      "user_case": "直接问答",
+      "trigger": "Normal question with no interruption; retain complete answer and natural tail.",
+      "checks": [
+        "complete response",
+        "original-speed audio",
+        "natural return and silence"
+      ]
+    },
+    {
+      "id": "interrupt_qa",
+      "user_case": "打断问答",
+      "trigger": "A new spoken question begins while the old answer is audibly active.",
+      "checks": [
+        "old speech actually active at notification",
+        "old task stops",
+        "complete new answer",
+        "do not count prior natural stop as cancellation"
+      ]
+    },
+    {
+      "id": "follow_action",
+      "user_case": "动作遵循",
+      "trigger": "Ask for a visible action with speech; observe full requested action before natural completion.",
+      "checks": [
+        "image/action identity",
+        "instruction followed rather than static pose",
+        "complete speech/action and recovery"
+      ]
+    },
+    {
+      "id": "interrupt_action",
+      "user_case": "动作遵循过程中打断",
+      "trigger": "Stop instruction while the requested action is still underway.",
+      "checks": [
+        "old action really active",
+        "stop/put hands down follows instruction",
+        "old action does not resume without new request"
+      ]
+    },
+    {
+      "id": "interrupt_action_then_qa",
+      "user_case": "动作遵循过程中打断再问答",
+      "trigger": "Keep original p11 then p12: old chin-rest answer/action interrupted by hands-down plus a new breakfast question.",
+      "checks": [
+        "old speech and action active",
+        "stop old task",
+        "complete new answer",
+        "recovery and natural tail"
+      ]
+    }
+  ],
+  "additional_checks": [
+    "Check natural tail and silence after every scenario; residual mouth movement remains a failure.",
+    "Check that the canceled answer/action does not leak into the new task."
+  ],
+  "p11": "请你用手指托着下巴，慢慢说三句话，介绍怎样做好小组项目。",
+  "p12": "等一下，把手放下来。只用一句话推荐一种早餐。",
+  "full_both_sides_audio": true,
+  "speed": 1,
+  "retain_all_waits_stalls_failures": true,
+  "no_trim_for_demo": true,
+  "new_demo_recorded": false,
+  "existing_817515_demo_not_resent": true,
+  "full_deployment_qualification": false,
+  "full_3GPU_budget_eligible": true,
+  "scope": "A scene plan only. Exact complete capture sequence and budgets require independently prepared and qualified candidate; no old payload changed.",
+  "budget_scope": "600 total / 550 compute / 50 buffer; latest live check required",
+  "source_authorization_message": "01a1e448-5968-76c1-a838-e14a1095b10e"
+}

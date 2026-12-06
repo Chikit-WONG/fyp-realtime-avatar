@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09110f">
+  <title>SoulX LiveAct · 首帧加速实验台</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='experiment.css', v='20260901-matrix-cohort-v3') }}">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script defer src="{{ url_for('static', filename='experiment.js', v='20260901-matrix-cohort-v3') }}"></script>
+</head>
+<body>
+  <noscript>
+    <div class="noscript">此实验台需要启用 JavaScript 才能接收首帧与实时指标。</div>
+  </noscript>
+
+  <header class="topbar">
+    <a class="brand" href="#journey" aria-label="返回加速历程">
+      <span class="brand-mark" aria-hidden="true">SX</span>
+      <span>
+        <strong>SoulX · LiveAct Lab</strong>
+        <small>TTFF / ROI DENOISE RESEARCH</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="prototype-pill">研究原型</span>
+      <span class="server-pill" id="clockStatus" title="用于拆分服务端、网络与浏览器耗时">
+        <i class="status-dot" aria-hidden="true"></i>
+        时钟未同步
+      </span>
+      <span class="resolution-pill">{{ stream_resolution|default('416×720') }}</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="experiment-hero" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">FIRST-FRAME ACCELERATION STUDY / 2026</p>
+        <h1 id="pageTitle">把第一帧，从“等视频”变成“立即回应”。</h1>
+        <p class="hero-copy">在同一套素材上逐步比较首块 1 latent、少步推理、背景锁定与人物 ROI 计算。每个版本同时呈现速度和画质，失败的实验也会保留。</p>
+      </div>
+      <div class="target-card">
+        <div class="target-number"><span>≤</span> 600 <small>ms</small></div>
+        <p>热态 p95 · 点击运行 → Canvas 首帧绘制</p>
+        <div class="target-rule"><span></span></div>
+        <strong>头像准备耗时不计入 600ms</strong>
+        <small>上传、分割、人工修订和冷编译将单独展示，绝不隐藏。</small>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="实验台页面">
+      <button class="tab-button is-active" type="button" role="tab" aria-selected="true" aria-controls="journey" id="tab-journey" data-tab="journey">
+        <span>01</span> 加速历程
+      </button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="ablation" id="tab-ablation" data-tab="ablation">
+        <span>02</span> 消融矩阵
+      </button>
+      <button class="tab-button" type="button" role="tab" aria-selected="false" aria-controls="live" id="tab-live" data-tab="live">
+        <span>03</span> 现场实跑
+      </button>
+    </nav>
+
+    <section class="tab-panel is-active" id="journey" role="tabpanel" aria-labelledby="tab-journey">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">R → I / CONTROLLED EVOLUTION</p>
+          <h2>一步步看清，时间省在了哪里</h2>
+        </div>
+        <div class="legend" aria-label="徽标说明">
+          <span><i class="legend-dot good"></i> 达标</span>
+          <span><i class="legend-dot warn"></i> 待验证</span>
+          <span><i class="legend-dot bad"></i> 失败 / 退化</span>
+        </div>
+      </div>
+
+      <div class="journey-toolbar">
+        <div class="journey-resolution-control">
+          <span class="journey-control-label">统一分辨率</span>
+          <div class="journey-resolution-switch" id="journeyResolutionSwitch" role="group" aria-label="切换全部加速历程卡片的分辨率">
+            <button class="journey-resolution-button is-active" type="button" data-resolution="256x416" aria-pressed="true">256×416 px</button>
+            <button class="journey-resolution-button" type="button" data-resolution="416x720" aria-pressed="false">416×720 px</button>
+          </div>
+        </div>
+        <p class="journey-cohort-status" id="journeyCohortStatus" role="status">正在读取统一实验 cohort…</p>
+      </div>
+      <div class="metric-unit-legend" aria-label="指标单位、方向和统计口径">
+        <span><strong>ms</strong> = 毫秒</span>
+        <span><strong>倍</strong> = 相对速度比例</span>
+        <span><strong>%</strong> = 减少 / 增加比例</span>
+        <span><strong>nMAE</strong> = 归一化画面误差</span>
+        <span><strong>↓</strong> 越低越好</span>
+        <span><strong>↑</strong> 越高越好</span>
+        <span><strong>p95</strong> = 20 次测量的第 95 百分位，是统计口径，不是单位</span>
+      </div>
+
+      <div class="journey-line" aria-hidden="true"></div>
+      <div class="variant-grid" id="variantGrid">
+        <article class="variant-card reference" data-variant="R">
+          <header><span class="variant-code">R</span><span class="variant-phase">REFERENCE</span></header>
+          <h3>原生 LiveAct</h3>
+          <p>双卡 · BF16 KV · 首块 6 latent · 3-step</p>
+          <div class="variant-change">建立观感参考，不与单卡结果直接归因</div>
+          <div class="badges"><span class="badge resolution">416×720</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量参考</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="R 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card" data-variant="A">
+          <header><span class="variant-code">A</span><span class="variant-phase">CONTROL</span></header>
+          <h3>单卡公平基线</h3>
+          <p>FP8 KV · 首块 6 latent · 3-step · 全图</p>
+          <div class="variant-change">后续实验统一控制组</div>
+          <div class="badges"><span class="badge resolution">416×720</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量待评</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="A 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card accent-one" data-variant="B">
+          <header><span class="variant-code">B</span><span class="variant-phase">1 LATENT</span></header>
+          <h3>首帧立即解码</h3>
+          <p>1 + 5 latent · 3-step · 全图</p>
+          <div class="variant-change">只改变首块长度，隔离 1 latent 收益</div>
+          <div class="badges"><span class="badge resolution">416×720</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">边界待检</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="B 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card" data-variant="C">
+          <header><span class="variant-code">C</span><span class="variant-phase">2 STEP</span></header>
+          <h3>删除一步</h3>
+          <p>首块 6 latent · 2-step · 全图</p>
+          <div class="variant-change">只测步数变化，不混入首块优化</div>
+          <div class="badges"><span class="badge resolution">416×720</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量待评</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="C 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card accent-one" data-variant="D">
+          <header><span class="variant-code">D</span><span class="variant-phase">COMBINED</span></header>
+          <h3>低风险累计候选</h3>
+          <p>1 + 5 latent · 2-step · 全图</p>
+          <div class="variant-change">首块与少步推理组合</div>
+          <div class="badges"><span class="badge resolution">416×720</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量待评</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="D 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card risk" data-variant="E">
+          <header><span class="variant-code">E</span><span class="variant-phase">TRUE 1 STEP</span></header>
+          <h3>真正单步</h3>
+          <p>1 + 5 latent · 1-step · 音频开启</p>
+          <div class="variant-change">正面回答单步能否进入 600ms</div>
+          <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">高风险</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="E 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card accent-two" data-variant="F">
+          <header><span class="variant-code">F</span><span class="variant-phase">PRECOMPUTE</span></header>
+          <h3>在线仅一步</h3>
+          <p>1 + 5 latent · 2-step · 第一步预计算</p>
+          <div class="variant-change">准备期换取点击后的低等待</div>
+          <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量待评</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="F 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card accent-two" data-variant="G">
+          <header><span class="variant-code">G</span><span class="variant-phase">LOCK BG</span></header>
+          <h3>背景视觉锁定</h3>
+          <p>F + 全图计算后锁定背景</p>
+          <div class="variant-change">验证背景不动，不宣称模型加速</div>
+          <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">边缘待检</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="G 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card accent-three" data-variant="H">
+          <header><span class="variant-code">H</span><span class="variant-phase">ROI KV</span></header>
+          <h3>删除背景 KV</h3>
+          <p>F + 全 Q · 人物 ROI 紧凑 K/V</p>
+          <div class="variant-change">隔离 KV-only 的真实收益</div>
+          <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量待评</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="H 专项指标"></div></footer>
+        </article>
+
+        <article class="variant-card accent-three winner" data-variant="I">
+          <header><span class="variant-code">I</span><span class="variant-phase">FULL ROI</span></header>
+          <h3>人物区域完整计算</h3>
+          <p>F + ROI Q/K/V/FFN · 紧凑 KV</p>
+          <div class="variant-change">真正前景计算加速候选</div>
+          <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">质量待评</span></div>
+          <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="I 专项指标"></div></footer>
+        </article>
+      </div>
+
+      <section class="followup-experiments" aria-labelledby="followupExperimentTitle">
+        <div class="gallery-summary followup-heading">
+          <div>
+            <p class="section-kicker">FOLLOW-UP / SIX MICRO-CHUNKS + BACKGROUND V2</p>
+            <h3 id="followupExperimentTitle">追加实验：首块 6×1 与智能背景</h3>
+          </div>
+          <p>J/K/L 只改变首块调度并分别跑 1/2/3-step；M/N 将背景复用与真正 ROI 计算拆开。所有状态都来自当前分辨率的真实结果，未跑显示 N/A。</p>
+        </div>
+        <div class="variant-grid followup-grid">
+          <article class="variant-card followup" data-variant="J">
+            <header><span class="variant-code">J</span><span class="variant-phase">6×1 / 1 STEP</span></header>
+            <h3>六段单 latent · 单步</h3>
+            <p>1+1+1+1+1+1 latent · 1-step · 全图</p>
+            <div class="variant-change">与 E 的 1+5 / 1-step 严格配对</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">五处边界待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="J 专项指标"></div></footer>
+          </article>
+          <article class="variant-card followup" data-variant="K">
+            <header><span class="variant-code">K</span><span class="variant-phase">6×1 / 2 STEP</span></header>
+            <h3>六段单 latent · 两步</h3>
+            <p>1+1+1+1+1+1 latent · 2-step · 全图</p>
+            <div class="variant-change">与 D 的 1+5 / 2-step 严格配对</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">五处边界待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="K 专项指标"></div></footer>
+          </article>
+          <article class="variant-card followup" data-variant="L">
+            <header><span class="variant-code">L</span><span class="variant-phase">6×1 / 3 STEP</span></header>
+            <h3>六段单 latent · 三步</h3>
+            <p>1+1+1+1+1+1 latent · 3-step · 全图</p>
+            <div class="variant-change">与 B 的 1+5 / 3-step 严格配对</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">五处边界待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="L 专项指标"></div></footer>
+          </article>
+          <article class="variant-card followup accent-two" data-variant="M">
+            <header><span class="variant-code">M</span><span class="variant-phase">BACKGROUND V2</span></header>
+            <h3>智能背景锚定</h3>
+            <p>F + 静态参考视频 latent + 固定背景噪声</p>
+            <div class="variant-change">全图仍计算；先隔离背景质量收益</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">边界待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="M 专项指标"></div></footer>
+          </article>
+          <article class="variant-card followup accent-three" data-variant="N">
+            <header><span class="variant-code">N</span><span class="variant-phase">SMART ROI</span></header>
+            <h3>智能背景 ROI</h3>
+            <p>M + 独立宽高 bucket · ROI Q/K/V/FFN</p>
+            <div class="variant-change">可只删除顶部确定背景 token</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">泛化待测</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="N 专项指标"></div></footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="transition-experiments" aria-labelledby="transitionExperimentTitle">
+        <div class="gallery-summary transition-heading">
+          <div>
+            <p class="section-kicker">TRANSITION / INDEPENDENT A · F · K · N · O COHORT</p>
+            <h3 id="transitionExperimentTitle">首帧保真、后续紧凑：全图 → 人物 ROI</h3>
+          </div>
+          <p>O 不沿用冻结的 J–N 报告；A/F/K/N/O 会在同一 clean Git、模型、头像、音频、mask 与 seed 下独立重跑。首帧仍做全图计算，发布后才迁移原始 K/V 与 FP8 scale，后续五个 1-latent stage 使用紧凑人物 ROI。</p>
+        </div>
+        <div class="variant-grid transition-grid">
+          <article class="variant-card transition accent-three" data-variant="O">
+            <header><span class="variant-code">O</span><span class="variant-phase">FULL → ROI</span></header>
+            <h3>首帧全图 → 紧凑 ROI</h3>
+            <p>6×1 latent · 2-step（首步预计算）· stage 0 全图</p>
+            <div class="variant-change">首帧发布后迁移 cache；stage 1+ 删除确定背景 token</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">迁移边界待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="O 专项指标"></div></footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="transition-v2-experiments" aria-labelledby="transitionV2ExperimentTitle">
+        <div class="gallery-summary transition-v2-heading">
+          <div>
+            <p class="section-kicker">TRANSITION V2 / INDEPENDENT A · F · K · N · O · P COHORT</p>
+            <h3 id="transitionV2ExperimentTitle">首帧继续全图，后续只裁确定背景</h3>
+          </div>
+          <p>P 使用独立 transition-v2 数据源与区块；同批 fresh A/F/K/N/O/P 只用于 transition-v2 内部对照，不覆盖现有 O 卡，也不借用冻结的 J–N followup。首帧 stage 0 仍保持全图，后续 stage 才按更智能的背景裁剪进入紧凑 ROI，并保留安全回退原因。</p>
+        </div>
+        <div class="variant-grid transition-v2-grid">
+          <article class="variant-card transition-v2 accent-three" data-variant="P">
+            <header><span class="variant-code">P</span><span class="variant-phase">SMART BG V2</span></header>
+            <h3>首帧全图 → 智能背景 ROI v2</h3>
+            <p>6×1 latent · 2-step（首步预计算）· stage 0 全图</p>
+            <div class="variant-change">只在后续 stage 删除确定背景 token；必要时 fail-closed 回退全图</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">回退待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="P 专项指标"></div></footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="transition-v3-experiments" aria-labelledby="transitionV3ExperimentTitle">
+        <div class="gallery-summary transition-v3-heading">
+          <div>
+            <p class="section-kicker">TRANSITION V3 / INDEPENDENT A · F · K · N · O · P · Q COHORT</p>
+            <h3 id="transitionV3ExperimentTitle">首帧全图，后续非矩形人物 token</h3>
+          </div>
+          <p>Q 只读取独立 transition-v3 数据源。同批 fresh A/F/K/N/O/P/Q 用于严格对照；不会覆盖旧 O/P 卡。stage 0 仍全图，stage 1+ 按固定非矩形 bucket 执行 Q/K/V/FFN，背景 latent 锁定并散射回完整画面。</p>
+        </div>
+        <div class="variant-grid transition-v3-grid">
+          <article class="variant-card transition-v3 accent-two" data-variant="Q">
+            <header><span class="variant-code">Q</span><span class="variant-phase">INDEXED TOKENS</span></header>
+            <h3>首帧全图 → 非矩形 latent token</h3>
+            <p>6×1 latent · 2-step（首步预计算）· stage 0 全图</p>
+            <div class="variant-change">stage 1+ gather 固定 token bucket；绝对 RoPE；scatter 后锁定背景</div>
+            <div class="badges"><span class="badge resolution">256×416</span><span class="badge latency unknown">延迟待测</span><span class="badge quality unknown">泛化待检</span></div>
+            <footer class="variant-metrics"><div class="primary-metric"><span class="metric-label">浏览器 TTFF p95 ↓</span><strong class="metric-value" data-role="ttff">— ms</strong></div><div class="secondary-metrics" data-role="secondary" aria-label="Q 专项指标"></div></footer>
+          </article>
+        </div>
+      </section>
+
+      <section class="first-frame-specialist" aria-labelledby="firstFrameSpecialistTitle" data-metric-scope="server-pipeline-specialist" data-browser-600ms-acceptance="false">
+        <div class="first-frame-specialist-head">
+          <div>
+            <p class="section-kicker">FIRST-FRAME AUDIO / CONTEXT SUPPLEMENT</p>
+            <h3 id="firstFrameSpecialistTitle">首个 1 latent 为什么对音频不敏感？</h3>
+          </div>
+          <div class="first-frame-specialist-scope">
+            <strong>SERVER PIPELINE 专项</strong>
+            <span>不是浏览器 600ms 验收</span>
+          </div>
+        </div>
+        <p class="first-frame-specialist-note">固定头像、seed、prompt 与两段 t=0 即强差异音频，独立比较首帧 JPEG、21 帧 bootstrap、Wan / VAE / server visual-ready，以及首个音频敏感帧。这里不包含网络与 Canvas paint。</p>
+        <div class="first-frame-specialist-toolbar">
+          <label for="firstFrameSpecialistResolution">
+            <span>分辨率赛道</span>
+            <select id="firstFrameSpecialistResolution" aria-label="选择首帧专项分辨率">
+              <option value="256x416">256×416</option>
+              <option value="416x720">416×720</option>
+            </select>
+          </label>
+          <span id="firstFrameSpecialistAudioStatus">声音主播放器：—</span>
+          <span id="firstFrameSpecialistStatus" role="status">正在读取专项 report…</span>
+        </div>
+        <div class="first-frame-specialist-grid" id="firstFrameSpecialistGrid" aria-live="polite"></div>
+      </section>
+
+      <div class="gallery-summary">
+        <div>
+          <p class="section-kicker">FIXED EXPERIMENT GALLERY</p>
+          <h3>固定样例实验状态</h3>
+        </div>
+        <div class="gallery-state is-loading" id="galleryState" role="status">正在读取实验结果…</div>
+        <button class="ghost-button" id="refreshGallery" type="button">刷新结果</button>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="ablation" role="tabpanel" aria-labelledby="tab-ablation" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SIDE-BY-SIDE / SAME TIMELINE</p>
+          <h2>消融矩阵：同步看速度，也同步挑画质</h2>
+        </div>
+        <p class="section-note">所有画面必须来自同一素材、seed、分辨率与时间点。不同分辨率不会混算加速比。</p>
+      </div>
+
+      <div class="matrix-toolbar" aria-label="同步播放控制">
+        <div class="matrix-filters" aria-label="消融素材筛选">
+          <label class="matrix-filter" for="matrixSampleSelect">
+            <span>素材组</span>
+            <select id="matrixSampleSelect" aria-label="选择同一素材组"></select>
+          </label>
+          <label class="matrix-filter" for="matrixResolutionSelect">
+            <span>分辨率</span>
+            <select id="matrixResolutionSelect" aria-label="选择同一分辨率"></select>
+          </label>
+          <span class="matrix-group-status" id="matrixGroupStatus" role="status">等待固定实验</span>
+        </div>
+        <button type="button" class="tool-button primary" id="syncPlay">▶ 同步播放</button>
+        <button type="button" class="tool-button" id="syncPause">Ⅱ 暂停</button>
+        <span class="matrix-audio-status" id="matrixAudioStatus">声音主轨：—</span>
+        <label class="timeline-control" for="syncTimeline">
+          <span id="timelineTime">00:00.00</span>
+          <input id="syncTimeline" type="range" min="0" max="1000" value="0" step="1">
+          <span id="timelineDuration">--:--</span>
+        </label>
+        <button type="button" class="tool-button toggle" id="faceZoom" aria-pressed="false">脸部放大</button>
+        <button type="button" class="tool-button toggle" id="diffMode" aria-pressed="false" title="按需生成当前版本与 A 参考的首帧 RGB 绝对差分">首帧差分</button>
+        <button type="button" class="tool-button toggle" id="maskMode" aria-pressed="false">Mask overlay</button>
+      </div>
+
+      <div class="matrix-grid" id="matrixGrid" aria-live="polite"></div>
+      <div class="empty-state" id="matrixEmpty">
+        <span class="empty-glyph" aria-hidden="true">◫</span>
+        <h3 id="matrixEmptyTitle">还没有可比较的固定实验</h3>
+        <p id="matrixEmptyMessage">完成至少一个 R–Q 版本后，这里会按严格同条件 cohort 载入视频、mask、差分图和指标。空状态不会用演示数字代替真实测量。</p>
+        <button type="button" class="ghost-button" data-go-tab="live">前往现场实跑</button>
+      </div>
+
+      <div class="quality-strip">
+        <div><span>自动质量</span><strong>SSIM · LPIPS · ROI 外漂移 · 边缘 ring · 闪烁</strong></div>
+        <div><span>人工检查</span><strong>脸 · 嘴型 · 头发 · 手 · 身份 · 背景 · 连续性</strong></div>
+        <p>延迟达标与质量通过是两套独立徽标；快但坏的版本会显示“延迟达标 / 质量失败”。</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="live" role="tabpanel" aria-labelledby="tab-live" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">LIVE RUN / SERIAL GPU QUEUE</p>
+          <h2>现场实跑：先把头像准备好，再开始计时</h2>
+        </div>
+        <p class="section-note">同一时刻只提交一个版本。计时起点是点击“运行实验”，终点是浏览器 Canvas 真正完成首帧绘制。</p>
+      </div>
+
+      <div class="live-layout">
+        <form class="control-panel" id="runForm">
+          <div class="panel-title">
+            <span>INPUT / CONTROL</span>
+            <strong id="formState">等待素材</strong>
+          </div>
+
+          <div class="upload-row">
+            <label class="upload-box" for="avatarFile">
+              <input id="avatarFile" name="avatar" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <span class="upload-icon" aria-hidden="true">＋</span>
+              <strong>上传头像</strong>
+              <small id="avatarFileName">PNG / JPG / WEBP</small>
+              <img id="avatarThumb" alt="头像预览" hidden>
+            </label>
+            <label class="upload-box audio" for="audioFile">
+              <input id="audioFile" name="audio" type="file" accept="audio/*" hidden>
+              <span class="upload-icon" aria-hidden="true">♫</span>
+              <strong>上传音频</strong>
+              <small id="audioFileName">WAV / MP3 / M4A</small>
+              <audio id="audioPreview" controls hidden></audio>
+            </label>
+          </div>
+
+          <div class="avatar-progress" id="avatarProgress">
+            <div><span class="progress-dot"></span><strong id="avatarState">尚未上传头像</strong><span id="avatarPrepTime">—</span></div>
+            <div class="progress-track"><span id="avatarProgressBar"></span></div>
+            <small>分割、人工 mask 编辑及必要预计算属于准备期，不计入 600ms。</small>
+          </div>
+
+          <fieldset class="mask-editor" id="maskEditor" disabled>
+            <div class="mask-toolbar">
+              <div>
+                <strong>人物 Mask</strong>
+                <span id="maskCoverage">覆盖率 —</span>
+              </div>
+              <div class="mask-tool-groups">
+                <div class="segmented" aria-label="编辑工具">
+                  <button type="button" class="is-active" data-mask-tool="brush">画笔</button>
+                  <button type="button" data-mask-tool="lasso">套索</button>
+                </div>
+                <div class="segmented" aria-label="编辑语义">
+                  <button type="button" class="is-active" data-brush="add">＋人物</button>
+                  <button type="button" data-brush="erase">－背景</button>
+                </div>
+              </div>
+            </div>
+            <div class="mask-canvas-wrap" id="maskCanvasWrap">
+              <canvas id="maskCanvas" width="720" height="416" aria-label="人物 mask 编辑画布"></canvas>
+              <span class="canvas-hint" id="maskHint">红色区域参与人物去噪</span>
+            </div>
+            <div class="mask-actions">
+              <label id="brushControl">笔刷 <input id="brushSize" type="range" min="4" max="100" value="28"><span id="brushSizeValue">28</span></label>
+              <button type="button" class="text-button lasso-action" id="lassoCancel" disabled hidden>取消套索</button>
+              <button type="button" class="text-button strong lasso-action" id="lassoApply" disabled hidden>应用套索</button>
+              <button type="button" class="text-button" id="maskUndo" disabled>撤销</button>
+              <button type="button" class="text-button" id="maskReset">重置</button>
+              <button type="button" class="text-button strong" id="maskSave">保存修订</button>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>实验版本</span>
+              <select id="variantSelect" name="variant">
+                <option value="V" selected>V · 主服务：2-step / 首帧优先 / 稳态 2 latent</option>
+                <option value="A">A · 单卡公平基线</option>
+                <option value="B">B · 1+5 latent / 3-step</option>
+                <option value="C">C · 6 latent / 2-step</option>
+                <option value="D">D · 1+5 latent / 2-step</option>
+                <option value="E">E · 真正 1-step</option>
+                <option value="F">F · 在线仅一步</option>
+                <option value="G">G · 背景锁定</option>
+                <option value="H">H · ROI K/V</option>
+                <option value="I">I · 完整 ROI</option>
+                <option value="J">J · 6×1 latent / 1-step</option>
+                <option value="K">K · 6×1 latent / 2-step</option>
+                <option value="L">L · 6×1 latent / 3-step</option>
+                <option value="M">M · 智能背景锚定</option>
+                <option value="N">N · 智能背景 ROI</option>
+                <option value="O">O · 首帧全图 → 紧凑 ROI</option>
+                <option value="P">P · 首帧全图 → 边界条带 ROI v3</option>
+                <option value="Q">Q · 首帧全图 → 非矩形 latent token</option>
+                <option value="R">R · 原生参考</option>
+              </select>
+              <small class="field-note" id="variantConstraint">正在检测 worker GPU 模式…</small>
+            </label>
+            <label class="field">
+              <span>分辨率赛道</span>
+              <select id="resolutionSelect" name="resolution">
+                <option value="416x720">416×720 · 忠实画质</option>
+                <option value="256x416">256×416 · 600ms</option>
+              </select>
+              <small class="field-note" id="resolutionConstraint">正在检测 worker 分辨率…</small>
+            </label>
+            <label class="field wide" id="chunkScheduleField">
+              <span>V · 每次生成的 latent 数</span>
+              <select id="chunkScheduleSelect" name="chunk_schedule">
+                <option value="1,5,2" selected>1 → 5 → 2 → 2… · 当前稳定配置</option>
+                <option value="1,2">1 → 2 → 2 → 2…</option>
+                <option value="1,2,4">1 → 2 → 4 → 4…</option>
+              </select>
+              <small class="field-note" id="chunkScheduleNote">首块输出 1 帧；随后每个 latent 新增 4 帧。最后一个值持续重复，仅在创建新任务时生效。</small>
+            </label>
+            <label class="field wide">
+              <span>主提示词</span>
+              <input id="promptInput" name="prompt" type="text" value="A person is speaking naturally to the camera" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Seed</span>
+              <input id="seedInput" name="seed" type="number" value="42" min="0" step="1">
+            </label>
+            <label class="field">
+              <span>FPS</span>
+              <input id="fpsInput" name="fps" type="number" value="20" min="20" max="20" step="1" disabled title="当前实验固定为 20 FPS">
+            </label>
+            <label class="field" id="firstFrameAudioModeField">
+              <span>E 首帧音频专项模式</span>
+              <select id="firstFrameAudioModeSelect" name="first_frame_audio_mode" disabled>
+                <option value="legacy-muted">legacy · 原始首帧清零</option>
+                <option value="unmuted-single">unmuted-single · 单 audio context</option>
+                <option value="unmuted-short-lookahead">short-lookahead · [-1,0,1]→[0,0,1]</option>
+                <option value="unmuted-lookahead4">audio-kv4 · audio context [0,1,2,3]</option>
+              </select>
+              <small class="field-note" id="firstFrameAudioModeNote">仅 E / 单卡 micro 路径可选；T4 是独立 server probe。</small>
+            </label>
+          </div>
+
+          <div class="preparation-card" id="preparationCard" data-status="invalid">
+            <div class="preparation-copy">
+              <span class="preparation-dot" aria-hidden="true"></span>
+              <div>
+                <strong id="preparationTitle">需要准备静态条件</strong>
+                <small id="preparationMessage">所有版本先缓存头像 VAE / CLIP / T5 与固定初始噪声；F–I、M、N、O 额外预计算第 0 步，M/N/O 还准备静态参考背景条件。</small>
+              </div>
+            </div>
+            <div class="preparation-action">
+              <span id="preparationTime">prepare_ms —</span>
+              <button type="button" id="prepareButton" disabled>准备音频无关步骤</button>
+            </div>
+          </div>
+
+          <div class="run-disclaimer">
+            <i aria-hidden="true">i</i>
+            <span><strong>600ms 口径</strong>：仅热态头像就绪后的点击 → Canvas paint。点击只解锁上传原声；Canvas 首帧立即显示，HLS 完成动态预缓冲后音频与视频再从同一时间点同步启动，不延迟视觉 TTFF；1-latent 单帧不计作音频响应。</span>
+          </div>
+
+          <button class="run-button" id="runButton" type="submit" disabled>
+            <span>运行实验</span><small id="runButtonHint">请先准备头像和音频</small>
+          </button>
+          <div class="browser-batch" id="browserBatch">
+            <div class="browser-batch-actions">
+              <button type="button" id="browserBatchStart" disabled>正式批跑（2 预热 + 20 测量）</button>
+              <button type="button" id="browserBatchCancel" disabled>完成当前轮后取消</button>
+            </div>
+            <p id="browserBatchStatus">等待头像、音频与 preparation 就绪</p>
+            <div class="browser-batch-links" id="browserBatchLinks" hidden>
+              <a id="browserBatchSummary" href="#" target="_blank" rel="noopener">服务端验证 summary</a>
+              <a id="browserBatchExport" href="#" download="browser-benchmark-local.json">导出浏览器逐轮记录</a>
+            </div>
+          </div>
+        </form>
+
+        <div class="stage-panel">
+          <div class="panel-title">
+            <span>LIVE OUTPUT</span>
+            <div class="stage-status"><i id="runStatusDot"></i><strong id="runStatus">IDLE</strong></div>
+          </div>
+
+          <div class="output-stage" id="outputStage">
+            <canvas id="firstFrameCanvas" width="720" height="416" aria-label="首帧画布"></canvas>
+            <video id="liveVideo" playsinline controls muted></video>
+            <div class="stage-placeholder" id="stagePlaceholder">
+              <span aria-hidden="true">◎</span>
+              <strong>首帧将在这里直接绘制</strong>
+              <small>不会等待 1 秒 HLS 切片</small>
+            </div>
+            <div class="stage-badges">
+              <span id="stageVariant">—</span>
+              <span id="stageResolution">—</span>
+              <span id="stageTransport">CANVAS WAITING</span>
+            </div>
+          </div>
+
+          <div class="live-audio-strip" id="liveAudioStrip" data-status="idle">
+            <div>
+              <span>UPLOAD AUDIO / MASTER CLOCK</span>
+              <strong id="liveAudioStatus">等待运行</strong>
+              <small>原始上传音频；LiveAct 只驱动画面，不合成声音</small>
+            </div>
+            <audio id="liveAudio" controls playsinline preload="metadata"></audio>
+          </div>
+
+          <div class="metric-board">
+            <article class="metric-card hero-metric">
+              <span>浏览器 TTFF</span>
+              <strong id="browserTtff">—</strong>
+              <small>click → Canvas paint</small>
+            </article>
+            <article class="metric-card">
+              <span>点击 → 任务接收</span>
+              <strong id="requestAcceptedMetric">—</strong>
+              <small>run_request_to_accepted_ms · 含网络，不含音频上传</small>
+            </article>
+            <article class="metric-card">
+              <span>服务端首帧</span>
+              <strong id="serverTtff">—</strong>
+              <small>run accepted → emit</small>
+            </article>
+            <article class="metric-card">
+              <span>服务端 → JPEG 收齐</span>
+              <strong id="clientSegment">—</strong>
+              <small id="clockUncertainty">时钟未同步</small>
+            </article>
+            <article class="metric-card prep">
+              <span>头像上传 → Mask 就绪</span>
+              <strong id="prepMetric">—</strong>
+              <small>不计入 600ms</small>
+            </article>
+            <article class="metric-card prep">
+              <span>Mask 模型准备</span>
+              <strong id="maskPrepareMetric">—</strong>
+              <small>服务端分割耗时 · 独立口径</small>
+            </article>
+            <article class="metric-card prep">
+              <span>音频上传 → 推理缓存就绪</span>
+              <strong id="audioPrepMetric">—</strong>
+              <small>audio_upload_to_ready_ms · 不计入热态 TTFF</small>
+            </article>
+            <article class="metric-card precompute">
+              <span>静态条件准备</span>
+              <strong id="staticPrepareMetric">—</strong>
+              <small>static_prepare_ms · 不计入 TTFF</small>
+            </article>
+            <article class="metric-card precompute">
+              <span>版本准备总计</span>
+              <strong id="precomputeMetric">—</strong>
+              <small>variant_prepare_ms · 不计入 TTFF</small>
+            </article>
+            <article class="metric-card">
+              <span>点击 → 整段运行完成</span>
+              <strong id="firstCompleteUseMetric">—</strong>
+              <small>first_complete_use_ms · 与视觉 TTFF 分开</small>
+            </article>
+            <article class="metric-card">
+              <span>本次运行热/冷态</span>
+              <strong id="runColdMetric">—</strong>
+              <small>formal batch 不混入准备成本</small>
+            </article>
+            <article class="metric-card precompute">
+              <span>启动编译形状成本</span>
+              <strong id="compileShapeMetric">—</strong>
+              <small>compile_shape_ms · 各 T 独立显示</small>
+            </article>
+            <article class="metric-card audio-start">
+              <span>有声播放开始</span>
+              <strong id="audioStartMetric">—</strong>
+              <small>click → uploaded audio playing</small>
+            </article>
+            <article class="metric-card audio-start">
+              <span>HLS 同步启动等待</span>
+              <strong id="hlsAlignmentMetric">—</strong>
+              <small>click → 真实 A/V 偏差 ≤ 80ms</small>
+            </article>
+            <article class="metric-card audio-start">
+              <span>HLS 动态预缓冲</span>
+              <strong id="hlsBufferMetric">—</strong>
+              <small>available / required · 不计入视觉 TTFF</small>
+            </article>
+            <article class="metric-card audio-segment">
+              <span>服务端音频条件片段</span>
+              <strong id="audioSegmentMetric">—</strong>
+              <small>chunk emit · micro 排除 1-latent 首帧</small>
+            </article>
+          </div>
+
+          <details class="event-console" open>
+            <summary><span>实时事件</span><strong id="eventCount">0 EVENTS</strong></summary>
+            <ol id="eventLog"><li class="muted">等待任务启动…</li></ol>
+          </details>
+
+          <div class="run-artifacts" id="runArtifacts" hidden>
+            <a id="downloadVideo" href="#" download>下载 MP4</a>
+            <a id="downloadMetrics" href="#" download>查看 metrics.json</a>
+            <span id="runIdLabel"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SoulX-LiveAct 首帧加速实验台 · 非生产服务</span>
+    <span>结果需同时通过延迟与画质验收</span>
+  </footer>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+</body>
+</html>

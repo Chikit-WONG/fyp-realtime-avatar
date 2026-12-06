@@ -1,0 +1,71 @@
+{
+  "original_sha256": "d97f89062ba3cda05738b1b11f091bad920058d90a1d958f878551b3c009df33",
+  "bytes": 86244,
+  "source_provenance": {
+    "id": "gloria",
+    "packaged_path": "gloria.jpg",
+    "original_path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/tavus-ltx-falconv2-study/velvet_conversation_stage1_speaker2_v1/avatar_refs/gloria_full.jpg",
+    "bytes": 86244,
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "sha256": "d97f89062ba3cda05738b1b11f091bad920058d90a1d958f878551b3c009df33",
+    "source": {
+      "type": "reference asset in the senior-provided local Tavus/LTX research package",
+      "repository_relative_path": "velvet_conversation_stage1_speaker2_v1/avatar_refs/gloria_full.jpg",
+      "evidence": [
+        {
+          "path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/tavus-ltx-falconv2-study/velvet_conversation_stage1_speaker2_v1/README.md",
+          "line": 8,
+          "detail": "Gloria/Hassaan avatar references are described for case 11"
+        },
+        {
+          "path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/tavus-ltx-falconv2-study/velvet_conversation_stage1_speaker2_v1/README.md",
+          "line": 18,
+          "detail": "avatar_refs is the full February reference-frame set"
+        },
+        {
+          "path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/tavus-ltx-falconv2-study/baseten/ltx2_inference/data/Tavus-LTX/inference_chunked_memory_distilled.sh",
+          "line": 69,
+          "detail": "Commented example references /home/ubuntu/george-utah/data/test_data/Feb09_2026_test/full_ref_frames/gloria_full.jpg"
+        }
+      ]
+    },
+    "license_evidence": {
+      "status": "separate image license not identified",
+      "path": "D:/Users/chikitwong/Desktop/Class/AIAA4490-Final_Year_Capstone_Project/tavus-ltx-falconv2-study/LICENSE",
+      "line": 21,
+      "detail": "LTX-2 root model agreement explicitly excludes Data from that license; it is not evidence of an image-specific grant. No separate asset permission statement was found in avatar_refs or its README."
+    },
+    "visual_review": {
+      "inspected_with_view_image": true,
+      "pose": "Front-facing seated woman in light sweater, relaxed centered posture and unobstructed face; hands are outside the lower crop.",
+      "suitability": "Good neutral upper-body alternative. Avoid evaluating intricate hand motion from a reference without visible hands; do not treat the filename as independently verified real-world identity.",
+      "aspect_ratio_compatibility": "Landscape 1920x1080. Preserve aspect ratio and check composition instead of stretching to portrait."
+    },
+    "renderer_sizing": {
+      "configured_output": [
+        320,
+        544
+      ],
+      "operation": "aspect-preserving cover resize, then centered crop; no geometric stretching",
+      "scaled_input_size": [
+        967,
+        544
+      ],
+      "scaled_crop_box": [
+        323,
+        0,
+        643,
+        544
+      ]
+    }
+  },
+  "target": "inputs/page-upload/gloria.jpg",
+  "purpose": "One real authenticated page upload and alternate appearance QA check only",
+  "designated_image_remains_original_for_all_ten_main_scenes": true,
+  "public_distribution": false,
+  "model_run_started": false,
+  "new_authorization_required_for_media_publication": true
+}

@@ -1,0 +1,769 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "avatar_models_loaded": false,
+  "CPU_VAD_model_loaded": true,
+  "browser": {
+    "arm": "cpu",
+    "usable": true,
+    "all_cases_passed": true,
+    "sessions": [
+      {
+        "phase": "warmup",
+        "passed": true,
+        "browser_http_port": 30664,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261116211537763",
+        "metrics_sha": "e941ccfe949314ee1a62acd67a18ca388272b01edc0388958a8b65ad8b929806",
+        "video_sha": "ee3c2e998a8a2165fc4ad455d9e817a7ff85a2a63fb585ca0e79b5283dabcd26",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 217,
+        "frames": 217,
+        "maps": 129,
+        "inputs": [
+          "p01"
+        ],
+        "interrupts": 0
+      },
+      {
+        "phase": "pair-1",
+        "passed": true,
+        "browser_http_port": 46948,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261116211558472",
+        "metrics_sha": "7cfd0da352552ec79e401754265376d0ce50e87030e38726d86c5980ddc66972",
+        "video_sha": "d76f9350238a0120fb194003612e450565a8eb6523609a97fc9c83bdd5fdade0",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 1288,
+        "frames": 1288,
+        "maps": 739,
+        "inputs": [
+          "p02",
+          "p10",
+          "p03",
+          "p02"
+        ],
+        "interrupts": 1
+      },
+      {
+        "phase": "stress-early",
+        "passed": true,
+        "browser_http_port": 47170,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261116211705136",
+        "metrics_sha": "3b4c897632911dca34755054f70f9d874b61cce8c00e0b84f69221a472cf1e00",
+        "video_sha": "b1d8cb6b7d761dcbfb23dedcc8862eb5f52996822dbeae4a206111c94fd15518",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 1403,
+        "frames": 1403,
+        "maps": 818,
+        "inputs": [
+          "p02",
+          "p11",
+          "p12",
+          "p02"
+        ],
+        "interrupts": 2
+      },
+      {
+        "phase": "stress-late",
+        "passed": true,
+        "browser_http_port": 54647,
+        "scenario_complete": true,
+        "page_errors": [],
+        "run": "20261116211817531",
+        "metrics_sha": "c6cdec4441b72592d5eb2aac7b110bfaa11bbcee292b641f02d73855857002e8",
+        "video_sha": "fe3af7905ef6d15608a7273480b48ce2ed4a3990b468ab3070e4f5b867484f49",
+        "media_decode": true,
+        "rendered_fps_median": 20.0,
+        "stamped": 1433,
+        "frames": 1433,
+        "maps": 807,
+        "inputs": [
+          "p02",
+          "p11",
+          "p12",
+          "p02"
+        ],
+        "interrupts": 2
+      }
+    ]
+  },
+  "protocol_proofs": {
+    "vad": [
+      {
+        "passed": true,
+        "gpu_used": false,
+        "frames": 896,
+        "outputs": 896,
+        "pcm_bytes": 2293760,
+        "input_sha256": "f0043d8180b930fc807516a8a8bc49d42a2f745c7610cbcf6ba6ebad4116ab92",
+        "owner": {
+          "caller_thread": 140617800386368,
+          "owner_thread": 140613823436480,
+          "submitted": 896,
+          "completed": 896,
+          "resets_requested": 0,
+          "resets_applied": 0,
+          "max_inflight": 1,
+          "busy": false,
+          "max_infer_ms": 7.865170016884804,
+          "closing": true,
+          "thread_alive": false,
+          "failed": null
+        },
+        "input_peak": 1,
+        "input_admitted": 0,
+        "stale_results": 0,
+        "stale_inputs": 0,
+        "cuda_initialized": false,
+        "scope": "CPU integration facade using original Session.on_audio, real BalancedInput and Silero ONNX; no ASR/avatar or physical device result",
+        "error": null
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "frames": 141,
+        "outputs": 141,
+        "pcm_bytes": 360960,
+        "input_sha256": "379776fea9c73c5fe3fc0d657d64ba016add1c3911999f7cda84831df03c47d9",
+        "owner": {
+          "caller_thread": 140617800386368,
+          "owner_thread": 140614337480384,
+          "submitted": 141,
+          "completed": 141,
+          "resets_requested": 0,
+          "resets_applied": 0,
+          "max_inflight": 1,
+          "busy": false,
+          "max_infer_ms": 452.20536016859114,
+          "closing": true,
+          "thread_alive": false,
+          "failed": null
+        },
+        "input_peak": 1,
+        "input_admitted": 0,
+        "stale_results": 0,
+        "stale_inputs": 0,
+        "cuda_initialized": false,
+        "scope": "CPU integration facade using original Session.on_audio, real BalancedInput and Silero ONNX; no ASR/avatar or physical device result",
+        "error": null
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "frames": 806,
+        "outputs": 806,
+        "pcm_bytes": 2063360,
+        "input_sha256": "873a71682069b4cf76d9c27297a976a952dffa30f31141e63b2195fc1032fd09",
+        "owner": {
+          "caller_thread": 140617800386368,
+          "owner_thread": 140613882185408,
+          "submitted": 806,
+          "completed": 806,
+          "resets_requested": 0,
+          "resets_applied": 0,
+          "max_inflight": 1,
+          "busy": false,
+          "max_infer_ms": 6.54125795699656,
+          "closing": true,
+          "thread_alive": false,
+          "failed": null
+        },
+        "input_peak": 1,
+        "input_admitted": 0,
+        "stale_results": 0,
+        "stale_inputs": 0,
+        "cuda_initialized": false,
+        "scope": "CPU integration facade using original Session.on_audio, real BalancedInput and Silero ONNX; no ASR/avatar or physical device result",
+        "error": null
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "frames": 877,
+        "outputs": 877,
+        "pcm_bytes": 2245120,
+        "input_sha256": "5817208db2e34c52492353460c13f57c7177c7495122a8bd5873d16fece524d3",
+        "owner": {
+          "caller_thread": 140617800386368,
+          "owner_thread": 140613689251520,
+          "submitted": 877,
+          "completed": 877,
+          "resets_requested": 0,
+          "resets_applied": 0,
+          "max_inflight": 1,
+          "busy": false,
+          "max_infer_ms": 13.957133051007986,
+          "closing": true,
+          "thread_alive": false,
+          "failed": null
+        },
+        "input_peak": 1,
+        "input_admitted": 0,
+        "stale_results": 0,
+        "stale_inputs": 0,
+        "cuda_initialized": false,
+        "scope": "CPU integration facade using original Session.on_audio, real BalancedInput and Silero ONNX; no ASR/avatar or physical device result",
+        "error": null
+      }
+    ],
+    "presented": [
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+        "run": "cpu-pattern",
+        "started": true,
+        "HTTP_plan_reads": 22,
+        "held_before_terminal_emission_frames": 39,
+        "terminal_end_exclusive": 80,
+        "completion": {
+          "mono": 1592376.736914437,
+          "presented": [
+            "cpu-pattern",
+            4.05,
+            1592376.703599178
+          ],
+          "drawn": 82,
+          "generated": 83
+        },
+        "failed_finish": [],
+        "actual_observer_sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "actual_native_mapper": true,
+        "real_browser_presentation_feedback": true,
+        "physical_display_verified": false,
+        "scope": "Production AV observer plus production RTP mapper, actual CPU WebRTC and browser feedback, synthetic frames and HTTP terminal plan; no GPU/avatar inference"
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+        "run": "cpu-pattern",
+        "started": true,
+        "HTTP_plan_reads": 21,
+        "held_before_terminal_emission_frames": 39,
+        "terminal_end_exclusive": 80,
+        "completion": {
+          "mono": 1592223.869225909,
+          "presented": [
+            "cpu-pattern",
+            3.95,
+            1592223.844532128
+          ],
+          "drawn": 80,
+          "generated": 81
+        },
+        "failed_finish": [],
+        "actual_observer_sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "actual_native_mapper": true,
+        "real_browser_presentation_feedback": true,
+        "physical_display_verified": false,
+        "scope": "Production AV observer plus production RTP mapper, actual CPU WebRTC and browser feedback, synthetic frames and HTTP terminal plan; no GPU/avatar inference"
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+        "run": "cpu-pattern",
+        "started": true,
+        "HTTP_plan_reads": 21,
+        "held_before_terminal_emission_frames": 39,
+        "terminal_end_exclusive": 80,
+        "completion": {
+          "mono": 1592237.568117288,
+          "presented": [
+            "cpu-pattern",
+            3.95,
+            1592237.525987642
+          ],
+          "drawn": 80,
+          "generated": 81
+        },
+        "failed_finish": [],
+        "actual_observer_sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "actual_native_mapper": true,
+        "real_browser_presentation_feedback": true,
+        "physical_display_verified": false,
+        "scope": "Production AV observer plus production RTP mapper, actual CPU WebRTC and browser feedback, synthetic frames and HTTP terminal plan; no GPU/avatar inference"
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+        "run": "cpu-pattern",
+        "started": true,
+        "HTTP_plan_reads": 22,
+        "held_before_terminal_emission_frames": 39,
+        "terminal_end_exclusive": 80,
+        "completion": {
+          "mono": 1592304.38676657,
+          "presented": [
+            "cpu-pattern",
+            4.05,
+            1592304.323150484
+          ],
+          "drawn": 82,
+          "generated": 83
+        },
+        "failed_finish": [],
+        "actual_observer_sha256": "b23e6a1dc3873faa5fcb271b069563f6245bc3dc29e33f4514b612ae52c2637d",
+        "actual_native_mapper": true,
+        "real_browser_presentation_feedback": true,
+        "physical_display_verified": false,
+        "scope": "Production AV observer plus production RTP mapper, actual CPU WebRTC and browser feedback, synthetic frames and HTTP terminal plan; no GPU/avatar inference"
+      }
+    ],
+    "natural": [
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "started": true,
+        "completed": true,
+        "tail_emitted": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "last_native_feedback": [
+          "cpu-pattern",
+          71.55,
+          1592444.383620819
+        ],
+        "synthetic_delay_seconds": 0.18,
+        "physical_display_verified": false,
+        "scope": "Actual AV media class/recv and native RTP/browser feedback. Synthetic late source sequence tests isolation/preservation, not exact GPU stall reproduction or audiovisual latency."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "started": true,
+        "completed": true,
+        "tail_emitted": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "last_native_feedback": [
+          "cpu-pattern",
+          10.75,
+          1592230.827064514
+        ],
+        "synthetic_delay_seconds": 0.18,
+        "physical_display_verified": false,
+        "scope": "Actual AV media class/recv and native RTP/browser feedback. Synthetic late source sequence tests isolation/preservation, not exact GPU stall reproduction or audiovisual latency."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "started": true,
+        "completed": true,
+        "tail_emitted": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "last_native_feedback": [
+          "cpu-pattern",
+          64.3,
+          1592298.056235565
+        ],
+        "synthetic_delay_seconds": 0.18,
+        "physical_display_verified": false,
+        "scope": "Actual AV media class/recv and native RTP/browser feedback. Synthetic late source sequence tests isolation/preservation, not exact GPU stall reproduction or audiovisual latency."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "started": true,
+        "completed": true,
+        "tail_emitted": [
+          120,
+          121,
+          122,
+          123,
+          124,
+          125
+        ],
+        "last_native_feedback": [
+          "cpu-pattern",
+          70.1,
+          1592370.553312658
+        ],
+        "synthetic_delay_seconds": 0.18,
+        "physical_display_verified": false,
+        "scope": "Actual AV media class/recv and native RTP/browser feedback. Synthetic late source sequence tests isolation/preservation, not exact GPU stall reproduction or audiovisual latency."
+      }
+    ],
+    "ordinary": [
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "before_PCM_native_begins": 0,
+        "actual_begins": 1,
+        "PCM_exact": true,
+        "PCM_bytes": 38400,
+        "HTTP_requests": [
+          {
+            "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+            "kind": "begin",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+            "kind": "feed",
+            "bytes": 38400,
+            "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+          },
+          {
+            "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+            "kind": "end",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "start_index": 127,
+        "index_before_threshold": 131,
+        "continued_media_frames": 4,
+        "original_reserve_gate": true,
+        "reserve_seconds": 1.2,
+        "injected_PCM_delay_seconds": 0.18,
+        "source_generation": 2,
+        "scope": "Actual AV wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "before_PCM_native_begins": 0,
+        "actual_begins": 1,
+        "PCM_exact": true,
+        "PCM_bytes": 38400,
+        "HTTP_requests": [
+          {
+            "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+            "kind": "begin",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+            "kind": "feed",
+            "bytes": 38400,
+            "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+          },
+          {
+            "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+            "kind": "end",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "start_index": 128,
+        "index_before_threshold": 132,
+        "continued_media_frames": 4,
+        "original_reserve_gate": true,
+        "reserve_seconds": 1.2,
+        "injected_PCM_delay_seconds": 0.18,
+        "source_generation": 2,
+        "scope": "Actual AV wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "before_PCM_native_begins": 0,
+        "actual_begins": 1,
+        "PCM_exact": true,
+        "PCM_bytes": 38400,
+        "HTTP_requests": [
+          {
+            "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+            "kind": "begin",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+            "kind": "feed",
+            "bytes": 38400,
+            "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+          },
+          {
+            "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+            "kind": "end",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "start_index": 127,
+        "index_before_threshold": 131,
+        "continued_media_frames": 4,
+        "original_reserve_gate": true,
+        "reserve_seconds": 1.2,
+        "injected_PCM_delay_seconds": 0.18,
+        "source_generation": 2,
+        "scope": "Actual AV wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "before_PCM_native_begins": 0,
+        "actual_begins": 1,
+        "PCM_exact": true,
+        "PCM_bytes": 38400,
+        "HTTP_requests": [
+          {
+            "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+            "kind": "begin",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+            "kind": "feed",
+            "bytes": 38400,
+            "sha256": "3db854d28bf18d7fd8691e1b7f2f06bbe124fb3853b92148f0faaf08189d80b4"
+          },
+          {
+            "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+            "kind": "end",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "start_index": 127,
+        "index_before_threshold": 131,
+        "continued_media_frames": 4,
+        "original_reserve_gate": true,
+        "reserve_seconds": 1.2,
+        "injected_PCM_delay_seconds": 0.18,
+        "source_generation": 2,
+        "scope": "Actual AV wrapper/deferred state machine and reserve method, actual media recv/native browser protocol, synthetic PCM/source and local HTTP. Not full avatar/ASR, physical display or exact GPU fault replay."
+      }
+    ],
+    "inventory": [
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+        "actual_idle_pacing_sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "original_reserve_seconds": 1.2,
+        "initial_inventory_seconds": 1.15,
+        "legacy_cursor_span_seconds": 1.8000000000000007,
+        "legacy_target": 10.0,
+        "initial_fed": 10.0,
+        "admitted_target": 10.4,
+        "exact_samples": 9600,
+        "HTTP_requests": [
+          {
+            "samples": 9600,
+            "session": "cpu-vad-24926a480a1a4634aabb5ba9f590976a",
+            "kind": "feed",
+            "bytes": 19200,
+            "sha256": "17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4"
+          }
+        ],
+        "announced_first": 192,
+        "announced_end": 200,
+        "native_feedback_snapshot": [
+          "cpu-pattern",
+          7.75,
+          1592380.571491274
+        ],
+        "source_generation": 2,
+        "worker_generation": 51,
+        "snapshot_drawn": 168,
+        "after_feed": 168,
+        "before_arrival": 171,
+        "continued_media_frames": 3,
+        "gate_waited_for_actual_inventory": true,
+        "native_mapper_pacer_unchanged": true,
+        "retained_native_snapshot_delay_seconds": 0.8189023640006781,
+        "synthetic_frame_delay_seconds": 0.18,
+        "scope": "Actual bound IdlePacer.feed, media inventory and original SpecOpen reserve method; synthetic worker window and exact silence HTTP. Real browser/RTP mapping continues, with a retained real feedback snapshot to simulate delay. No GPU/avatar/physical or exact GPU timing claim."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+        "actual_idle_pacing_sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "original_reserve_seconds": 1.2,
+        "initial_inventory_seconds": 1.15,
+        "legacy_cursor_span_seconds": 1.7500000000000009,
+        "legacy_target": 10.0,
+        "initial_fed": 10.0,
+        "admitted_target": 10.4,
+        "exact_samples": 9600,
+        "HTTP_requests": [
+          {
+            "samples": 9600,
+            "session": "cpu-vad-360158c02440472791ca6d65e844b51b",
+            "kind": "feed",
+            "bytes": 19200,
+            "sha256": "17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4"
+          }
+        ],
+        "announced_first": 192,
+        "announced_end": 200,
+        "native_feedback_snapshot": [
+          "cpu-pattern",
+          7.8,
+          1592227.8829311
+        ],
+        "source_generation": 2,
+        "worker_generation": 51,
+        "snapshot_drawn": 168,
+        "after_feed": 168,
+        "before_arrival": 171,
+        "continued_media_frames": 3,
+        "gate_waited_for_actual_inventory": true,
+        "native_mapper_pacer_unchanged": true,
+        "retained_native_snapshot_delay_seconds": 0.718535034917295,
+        "synthetic_frame_delay_seconds": 0.18,
+        "scope": "Actual bound IdlePacer.feed, media inventory and original SpecOpen reserve method; synthetic worker window and exact silence HTTP. Real browser/RTP mapping continues, with a retained real feedback snapshot to simulate delay. No GPU/avatar/physical or exact GPU timing claim."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+        "actual_idle_pacing_sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "original_reserve_seconds": 1.2,
+        "initial_inventory_seconds": 1.15,
+        "legacy_cursor_span_seconds": 1.700000000000001,
+        "legacy_target": 10.0,
+        "initial_fed": 10.0,
+        "admitted_target": 10.4,
+        "exact_samples": 9600,
+        "HTTP_requests": [
+          {
+            "samples": 9600,
+            "session": "cpu-vad-cd58825199af4d5ab5d2b16be3374274",
+            "kind": "feed",
+            "bytes": 19200,
+            "sha256": "17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4"
+          }
+        ],
+        "announced_first": 192,
+        "announced_end": 200,
+        "native_feedback_snapshot": [
+          "cpu-pattern",
+          7.85,
+          1592241.575623439
+        ],
+        "source_generation": 2,
+        "worker_generation": 51,
+        "snapshot_drawn": 168,
+        "after_feed": 168,
+        "before_arrival": 171,
+        "continued_media_frames": 3,
+        "gate_waited_for_actual_inventory": true,
+        "native_mapper_pacer_unchanged": true,
+        "retained_native_snapshot_delay_seconds": 0.7383246591780335,
+        "synthetic_frame_delay_seconds": 0.18,
+        "scope": "Actual bound IdlePacer.feed, media inventory and original SpecOpen reserve method; synthetic worker window and exact silence HTTP. Real browser/RTP mapping continues, with a retained real feedback snapshot to simulate delay. No GPU/avatar/physical or exact GPU timing claim."
+      },
+      {
+        "passed": true,
+        "gpu_used": false,
+        "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+        "actual_idle_pacing_sha256": "24098a48d0ddef0819b88e348e1e4efa7bc247068aad6c2362422a50b8dd6db4",
+        "actual_media_sha256": "b6cd03e0024ba926c90b939769970305cb05203421811f366063ccecb649e208",
+        "actual_spec_open_sha256": "05a4939b14620f9eb6efcc2fee509335393e13e5cd05973649d770ebf9c97589",
+        "original_reserve_seconds": 1.2,
+        "initial_inventory_seconds": 1.15,
+        "legacy_cursor_span_seconds": 1.6500000000000004,
+        "legacy_target": 10.0,
+        "initial_fed": 10.0,
+        "admitted_target": 10.4,
+        "exact_samples": 9600,
+        "HTTP_requests": [
+          {
+            "samples": 9600,
+            "session": "cpu-vad-d416b716e51947368250b0436a8e563d",
+            "kind": "feed",
+            "bytes": 19200,
+            "sha256": "17744bb6a4ed1d9d51d85d7eb645cde30352530d494233c434027f9e3193bae4"
+          }
+        ],
+        "announced_first": 192,
+        "announced_end": 200,
+        "native_feedback_snapshot": [
+          "cpu-pattern",
+          7.9,
+          1592308.30584606
+        ],
+        "source_generation": 2,
+        "worker_generation": 51,
+        "snapshot_drawn": 168,
+        "after_feed": 168,
+        "before_arrival": 171,
+        "continued_media_frames": 3,
+        "gate_waited_for_actual_inventory": true,
+        "native_mapper_pacer_unchanged": true,
+        "retained_native_snapshot_delay_seconds": 0.7037382139824331,
+        "synthetic_frame_delay_seconds": 0.18,
+        "scope": "Actual bound IdlePacer.feed, media inventory and original SpecOpen reserve method; synthetic worker window and exact silence HTTP. Real browser/RTP mapping continues, with a retained real feedback snapshot to simulate delay. No GPU/avatar/physical or exact GPU timing claim."
+      }
+    ]
+  },
+  "scope": "Actual full composition HTTP/WebRTC/native feedback, CPU Silero and original PCM/owned/natural-tail guards; synthetic scene/model signals, not avatar performance or visual acceptance",
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "turn",
+        "pid": 985822,
+        "exit": -15
+      },
+      {
+        "role": "engine",
+        "pid": 985843,
+        "exit": -15
+      },
+      {
+        "role": "browser",
+        "pid": 989186,
+        "exit": 0
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794863972.789268
+  }
+}

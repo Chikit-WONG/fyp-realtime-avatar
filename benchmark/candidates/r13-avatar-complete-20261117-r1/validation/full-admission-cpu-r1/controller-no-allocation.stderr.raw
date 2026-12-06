@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py", line 344, in <module>
+    main()
+    ~~~~^^
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py", line 337, in main
+    c.need(bool(os.environ.get('SLURM_JOB_ID')), 'Slurm allocation required')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/reference_contract.py", line 23, in need
+    if not value: raise ValueError(message)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Slurm allocation required

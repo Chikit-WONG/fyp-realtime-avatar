@@ -1,0 +1,409 @@
+{
+  "binding": {
+    "job": "845710",
+    "reservation": "r-6f03775b84b948b1ab5b7cf71fdf5ca6",
+    "payload_sha256": "87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b",
+    "qualification_sha256": "d98bd569c7084200463431c97d0bc231c587fd92d1ed3e3a4377bebe32e228c4"
+  },
+  "job": "845710",
+  "gpu_released": true,
+  "status": {
+    "binding": {
+      "job": "845710",
+      "reservation": "r-6f03775b84b948b1ab5b7cf71fdf5ca6",
+      "payload_sha256": "87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b",
+      "qualification_sha256": "d98bd569c7084200463431c97d0bc231c587fd92d1ed3e3a4377bebe32e228c4"
+    },
+    "job": "845710",
+    "scheduler": {
+      "JobId": "845710",
+      "JobName": "fyp-r13-avatar-s1r5",
+      "UserId": "ckwong627(13355)",
+      "GroupId": "formal(10034)",
+      "MCS_label": "N/A",
+      "Priority": "3883",
+      "Nice": "0",
+      "Account": "ckwong627",
+      "QOS": "formal-user",
+      "JobState": "FAILED",
+      "Reason": "NonZeroExitCode",
+      "Dependency": "(null)",
+      "Requeue": "0",
+      "Restarts": "0",
+      "BatchFlag": "1",
+      "Reboot": "0",
+      "ExitCode": "1:0",
+      "RunTime": "00:17:59",
+      "TimeLimit": "02:00:00",
+      "TimeMin": "N/A",
+      "SubmitTime": "2026-11-17T03:20:40",
+      "EligibleTime": "2026-11-17T03:21:49",
+      "AccrueTime": "2026-11-17T03:21:49",
+      "StartTime": "2026-11-17T04:32:50",
+      "EndTime": "2026-11-17T04:50:49",
+      "Deadline": "N/A",
+      "SuspendTime": "None",
+      "SecsPreSuspend": "0",
+      "LastSchedEval": "2026-11-17T04:32:50",
+      "Scheduler": "Backfill",
+      "Partition": "acd_u",
+      "ReqNodeList": "(null)",
+      "ExcNodeList": "ACD1-[12-13,56,59]",
+      "NodeList": "ACD1-32",
+      "BatchHost": "ACD1-32",
+      "NumNodes": "1",
+      "NumCPUs": "24",
+      "NumTasks": "1",
+      "ReqTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+      "AllocTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+      "CoreSpec": "*",
+      "MinCPUsNode": "24",
+      "MinMemoryNode": "256G",
+      "MinTmpDiskNode": "0",
+      "Features": "(null)",
+      "DelayBoot": "00:00:00",
+      "OverSubscribe": "OK",
+      "Contiguous": "0",
+      "Licenses": "(null)",
+      "Network": "(null)",
+      "Command": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full.sbatch",
+      "WorkDir": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1",
+      "Comment": "r-6f03775b84b948b1ab5b7cf71fdf5ca6:87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b",
+      "StdErr": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/logs/slurm-845710.err",
+      "StdIn": "/dev/null",
+      "StdOut": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/logs/slurm-845710.out",
+      "Power": "",
+      "TresPerNode": "gres/gpu:3",
+      "TresPerTask": "cpu:24"
+    },
+    "scontrol": {
+      "exit": 0,
+      "stdout": "JobId=845710 JobName=fyp-r13-avatar-s1r5 UserId=ckwong627(13355) GroupId=formal(10034) MCS_label=N/A Priority=3883 Nice=0 Account=ckwong627 QOS=formal-user JobState=FAILED Reason=NonZeroExitCode Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=1:0 RunTime=00:17:59 TimeLimit=02:00:00 TimeMin=N/A SubmitTime=2026-11-17T03:20:40 EligibleTime=2026-11-17T03:21:49 AccrueTime=2026-11-17T03:21:49 StartTime=2026-11-17T04:32:50 EndTime=2026-11-17T04:50:49 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-17T04:32:50 Scheduler=Backfill Partition=acd_u AllocNode:Sid=ACD-Login-3:2463408 ReqNodeList=(null) ExcNodeList=ACD1-[12-13,56,59] NodeList=ACD1-32 BatchHost=ACD1-32 NumNodes=1 NumCPUs=24 NumTasks=1 CPUs/Task=24 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=24,mem=256G,node=1,billing=24,gres/gpu=3 AllocTRES=cpu=24,mem=256G,node=1,billing=24,gres/gpu=3 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=24 MinMemoryNode=256G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full.sbatch WorkDir=/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1 Comment=r-6f03775b84b948b1ab5b7cf71fdf5ca6:87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b  StdErr=/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/logs/slurm-845710.err StdIn=/dev/null StdOut=/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/logs/slurm-845710.out Power= TresPerNode=gres/gpu:3 TresPerTask=cpu:24 \n",
+      "stderr": ""
+    },
+    "queue": "",
+    "queue_exit": 0,
+    "queue_stderr": "",
+    "line_queue": "",
+    "accounting": [
+      "845710",
+      "FAILED",
+      "1079",
+      "billing=24,cpu=24,gres/gpu=3,mem=256G,node=1",
+      "2026-11-17T04:32:50",
+      "2026-11-17T04:50:49",
+      "ACD1-32",
+      "fyp-r13-avatar-s1r5",
+      "ckwong627"
+    ],
+    "accounting_raw": "845710|FAILED|1079|billing=24,cpu=24,gres/gpu=3,mem=256G,node=1|2026-11-17T04:32:50|2026-11-17T04:50:49|ACD1-32|fyp-r13-avatar-s1r5|ckwong627\n",
+    "evidence": {
+      "job-launch.json": {
+        "binding": {
+          "job": "845710",
+          "reservation": "r-6f03775b84b948b1ab5b7cf71fdf5ca6",
+          "payload_sha256": "87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b",
+          "qualification_sha256": "d98bd569c7084200463431c97d0bc231c587fd92d1ed3e3a4377bebe32e228c4"
+        },
+        "fields": {
+          "JobId": "845710",
+          "JobName": "fyp-r13-avatar-s1r5",
+          "UserId": "ckwong627(13355)",
+          "GroupId": "formal(10034)",
+          "MCS_label": "N/A",
+          "Priority": "3883",
+          "Nice": "0",
+          "Account": "ckwong627",
+          "QOS": "formal-user",
+          "JobState": "RUNNING",
+          "Reason": "None",
+          "Dependency": "(null)",
+          "Requeue": "0",
+          "Restarts": "0",
+          "BatchFlag": "1",
+          "Reboot": "0",
+          "ExitCode": "0:0",
+          "RunTime": "00:00:16",
+          "TimeLimit": "02:00:00",
+          "TimeMin": "N/A",
+          "SubmitTime": "2026-11-17T03:20:40",
+          "EligibleTime": "2026-11-17T03:21:49",
+          "AccrueTime": "2026-11-17T03:21:49",
+          "StartTime": "2026-11-17T04:32:50",
+          "EndTime": "2026-11-17T06:32:50",
+          "Deadline": "N/A",
+          "SuspendTime": "None",
+          "SecsPreSuspend": "0",
+          "LastSchedEval": "2026-11-17T04:32:50",
+          "Scheduler": "Backfill",
+          "Partition": "acd_u",
+          "ReqNodeList": "(null)",
+          "ExcNodeList": "ACD1-[12-13,56,59]",
+          "NodeList": "ACD1-32",
+          "BatchHost": "ACD1-32",
+          "NumNodes": "1",
+          "NumCPUs": "24",
+          "NumTasks": "1",
+          "ReqTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+          "AllocTRES": "cpu=24,mem=256G,node=1,billing=24,gres/gpu=3",
+          "CoreSpec": "*",
+          "MinCPUsNode": "24",
+          "MinMemoryNode": "256G",
+          "MinTmpDiskNode": "0",
+          "Features": "(null)",
+          "DelayBoot": "00:00:00",
+          "OverSubscribe": "OK",
+          "Contiguous": "0",
+          "Licenses": "(null)",
+          "Network": "(null)",
+          "Command": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/payload/full.sbatch",
+          "WorkDir": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1",
+          "Comment": "r-6f03775b84b948b1ab5b7cf71fdf5ca6:87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b",
+          "StdErr": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/logs/slurm-845710.err",
+          "StdIn": "/dev/null",
+          "StdOut": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261116-r1/logs/slurm-845710.out",
+          "Power": "",
+          "TresPerNode": "gres/gpu:3",
+          "TresPerTask": "cpu:24"
+        },
+        "scope": {
+          "job": "845710",
+          "node": "ACD1-32",
+          "slurm_step": "batch",
+          "scope_verified": true,
+          "source": "actual_scontrol_batch_step",
+          "query_exit": 0,
+          "reason": null,
+          "schema": "host-step-scope-v2",
+          "query_stdout_sha256": "ddfc81af4c696be2b4747de13f2b362a9c8e476015c9056e36acf29381b78ff3",
+          "identity_field_counts": {
+            "StepId": 1,
+            "NodeList": 1,
+            "Nodes": 1,
+            "State": 1
+          },
+          "scheduler_fields": {
+            "StepId": "845710.batch",
+            "NodeList": "ACD1-32",
+            "Nodes": "1",
+            "State": "RUNNING"
+          }
+        },
+        "epoch": 1794861186.2302785
+      },
+      "full/gpu-identity.json": {
+        "passed": true,
+        "job_id": "845710",
+        "original_mask": "0,1,2",
+        "devices": [
+          {
+            "ordinal": 0,
+            "uuid": "GPU-6d458f92-1bda-f9be-df30-32697da78334",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:18:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "0",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          },
+          {
+            "ordinal": 1,
+            "uuid": "GPU-0565a98c-a073-5f62-f7d5-0eb8bce6b8d8",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:9A:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "1",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          },
+          {
+            "ordinal": 2,
+            "uuid": "GPU-a9632fae-96e6-5600-2db9-afcb41916911",
+            "name": "NVIDIA H100 80GB HBM3",
+            "pci": "0000:BA:00.0",
+            "total_bytes": 85009367040,
+            "compute_capability": [
+              9,
+              0
+            ],
+            "nvml": {
+              "index": "2",
+              "driver": "610.43.02",
+              "mig": "Disabled",
+              "used_mib": "0"
+            }
+          }
+        ],
+        "ordered_indices": [
+          "0",
+          "1",
+          "2"
+        ],
+        "renderer_mask_verified": true,
+        "backend_mask_verified": true
+      },
+      "service-ready.json": null,
+      "restored-speakers.json": {
+        "response": {
+          "voices": [
+            "default",
+            "spk_bcec238c7c9543fe",
+            "spk_e98171a06bb94e90",
+            "spk_faf2cdcb67e04893"
+          ],
+          "uploaded_voices": [
+            {
+              "name": "spk_bcec238c7c9543fe",
+              "consent": "roadmap-local-reference",
+              "created_at": 1794836945,
+              "file_size": 314506,
+              "mime_type": "audio/wav",
+              "embedding_source": "audio",
+              "embedding_dim": null,
+              "speaker_description": "Hindi 视频女生（VoxCPM2）"
+            },
+            {
+              "name": "spk_e98171a06bb94e90",
+              "consent": "roadmap-local-reference",
+              "created_at": 1794836986,
+              "file_size": 276558,
+              "mime_type": "audio/wav",
+              "embedding_source": "audio",
+              "embedding_dim": null,
+              "speaker_description": "r13 S1 private trial"
+            },
+            {
+              "name": "spk_faf2cdcb67e04893",
+              "consent": "roadmap-local-reference",
+              "created_at": 1794836987,
+              "file_size": 253518,
+              "mime_type": "audio/wav",
+              "embedding_source": "audio",
+              "embedding_dim": null,
+              "speaker_description": "r13 R5 private trial"
+            }
+          ]
+        },
+        "required": [
+          "spk_bcec238c7c9543fe",
+          "spk_e98171a06bb94e90",
+          "spk_faf2cdcb67e04893"
+        ],
+        "no_registration_POST": true
+      },
+      "processes-reaped.json": {
+        "all_reaped": true,
+        "children": [
+          {
+            "role": "scheduler-access-check",
+            "pid": 2868176,
+            "exit": 0
+          },
+          {
+            "role": "gpu-identity-1",
+            "pid": 2869262,
+            "exit": 0
+          },
+          {
+            "role": "gpu-identity-2",
+            "pid": 2873164,
+            "exit": 0
+          },
+          {
+            "role": "gpu-identity-3",
+            "pid": 2874245,
+            "exit": 0
+          },
+          {
+            "role": "gpu-identity-4",
+            "pid": 2874601,
+            "exit": 0
+          },
+          {
+            "role": "tts-link-check",
+            "pid": 2874796,
+            "exit": 0
+          },
+          {
+            "role": "turn",
+            "pid": 2904463,
+            "exit": -15
+          },
+          {
+            "role": "llm",
+            "pid": 2904465,
+            "exit": 0
+          },
+          {
+            "role": "llm-warmup",
+            "pid": 3039552,
+            "exit": 0
+          },
+          {
+            "role": "voxcpm-omni",
+            "pid": 3040058,
+            "exit": 0
+          },
+          {
+            "role": "voxcpm-tts",
+            "pid": 3127453,
+            "exit": -15
+          }
+        ],
+        "remaining_owned_processes": [],
+        "epoch": 1794862249.0314856
+      },
+      "controller-end-reason.json": {
+        "binding": {
+          "job": "845710",
+          "reservation": "r-6f03775b84b948b1ab5b7cf71fdf5ca6",
+          "payload_sha256": "87d006da0971f9a8e37fc040e51b8eaf984224efb9baf855990eef6d54bd3a4b",
+          "qualification_sha256": "d98bd569c7084200463431c97d0bc231c587fd92d1ed3e3a4377bebe32e228c4"
+        },
+        "reason": "failed",
+        "error": "AssertionError: ",
+        "epoch": 1794862249.0335777,
+        "quality_accepted": false,
+        "new_registration_requests": 0,
+        "audition_preview_requests": 0
+      },
+      "full/browser-result.json": null
+    },
+    "epoch": 1794862274.2216017
+  },
+  "settlement": {
+    "reservation_id": "r-6f03775b84b948b1ab5b7cf71fdf5ca6",
+    "label": "r13-avatar-complete-20261116-r1",
+    "external": false,
+    "gpus": 3,
+    "max_seconds": 7200,
+    "reserved_cost": "14.400000",
+    "partition": "acd_u",
+    "rate_per_gpu_hour": "2.400000",
+    "state": "settled",
+    "job_id": "845710",
+    "created_at": "2026-11-16T19:20:34+00:00",
+    "bound_at": "2026-11-16T19:20:41+00:00",
+    "elapsed_seconds": 1079,
+    "slurm_status": "FAILED",
+    "accounting_source": "sacct",
+    "actual_cost": "2.158000",
+    "settled_at": "2026-11-16T20:51:14+00:00",
+    "exceeded_reserved_walltime": false
+  },
+  "epoch": 1794862274.9945474
+}

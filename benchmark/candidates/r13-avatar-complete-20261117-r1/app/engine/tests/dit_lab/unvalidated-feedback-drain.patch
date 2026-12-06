@@ -1,0 +1,164 @@
+diff --git a/engine/listening_feedback.py b/engine/listening_feedback.py
+index 991f25a..e459eea 100644
+--- a/engine/listening_feedback.py
++++ b/engine/listening_feedback.py
+@@ -4,6 +4,7 @@ from __future__ import annotations
+ import asyncio
+ import json
+ import logging
++import math
+ import os
+ import re
+ import time
+@@ -155,6 +156,8 @@ class Listener:
+         self.source_text = ""
+         self.play_epoch = 0
+         self.last_media_turn = None
++        self._draining = None
++        self._drain_task = None
+
+     def start(self):
+         if self.task and not self.task.done():
+@@ -177,8 +180,77 @@ class Listener:
+                 and s.turn.state in {State.LISTENING, State.ARMED}
+                 and not getattr(s.metrics, "t_commit", 0))
+
+-    async def stop(self):
++    def draining(self):
++        record = self._draining
++        return bool(record and record[0] is self.task and self.live is record[1]
++                    and record[1].turn is record[2]
++                    and record[3] == (self.session.sid, record[1].run_id))
++
++    def _finish_budget(self):
++        s, live = self.session, self.live
++        transport = getattr(s, 'ws', None)
++        video = getattr(transport, 'video', None)
++        queued = getattr(getattr(transport, 'audio', None), 'queued', None)
++        wrapper = getattr(s, '_spec_open', None)
++        if (os.environ.get('DH_FEEDBACK_DRAIN_ON_COMMIT') != '1'
++                or wrapper is None or wrapper is not s._avatar_live
++                or getattr(wrapper, '_early', None) or getattr(wrapper, '_opening', False)
++                or self.task is None or self.task.done() or not self.media_active
++                or self.done.is_set() or live is None or not s._owns_live(live)
++                or live.turn is not self.last_media_turn
++                or not getattr(live.turn, 'ended', False) or live.turn.aborted
++                or not getattr(transport, '_feedback', False)
++                or not getattr(transport, '_bot_done', False) or transport._held
++                or video is None or video.awaiting_epoch or video._display != 'sync'
++                or type(queued) not in (int, float) or not math.isfinite(queued)
++                or not 0 < queued <= .4):
++            return 0
++        return min(.6, queued + .16)
++
++    async def _finish_tail(self, record, budget):
++        from . import av_trace
++        task, live, turn, owner = record
++        try:
++            await asyncio.wait_for(asyncio.shield(task), budget)
++            av_trace.event('feedback_drain_finished', run=owner[1],
++                           completed=bool(getattr(turn, '_dh_playback_finished', False)))
++        except asyncio.CancelledError:
++            raise
++        except Exception as exc:
++            log.info('feedback drain ended: %s', type(exc).__name__)
++        finally:
++            if self._draining is record:
++                self._draining = None
++            if self.task is task:
++                self.task = None
++                if not task.done():
++                    task.cancel()
++                await asyncio.gather(task, return_exceptions=True)
++
++    async def wait_tail(self):
++        task = self._drain_task
++        if task is not None:
++            await asyncio.shield(task)
++
++    async def stop(self, *, allow_finish=False):
+         self.epoch += 1
++        if allow_finish:
++            if self._drain_task is not None and not self._drain_task.done():
++                return
++            budget = self._finish_budget()
++            if budget:
++                from . import av_trace
++                record = (self.task, self.live, self.last_media_turn,
++                          (self.session.sid, self.live.run_id))
++                self._draining = record
++                self._drain_task = asyncio.create_task(self._finish_tail(record, budget))
++                av_trace.event('feedback_drain_started', run=self.live.run_id,
++                               budget_ms=budget * 1000)
++                return
++        drain, self._drain_task = self._drain_task, None
++        if drain is not None and drain is not asyncio.current_task():
++            drain.cancel()
++            await asyncio.gather(drain, return_exceptions=True)
+         task, self.task = self.task, None
+         if task and task is not asyncio.current_task():
+             task.cancel()
+@@ -375,7 +447,8 @@ class Listener:
+                 return
+             await s.send_json({"type": "feedback_done"})
+             await asyncio.wait_for(self.done.wait(), 4.0)
+-            if turn.aborted or not self.current(epoch):
++            finishing = self.draining() and getattr(turn, '_dh_playback_finished', False)
++            if turn.aborted or not (self.current(epoch) or finishing):
+                 return
+             # The PCM sender can finish while all audio is still behind the
+             # mouth gate. Only completed playback counts as delivered context
+@@ -388,7 +461,8 @@ class Listener:
+             self.events = self.events[-8:]
+             await s.send_json({"type": "listener_feedback", "text": result.text,
+                                "action": result.action, "audio_sec": len(pcm) / 2 / sr})
+-            await asyncio.wait_for(live.resume_idle(), 2.0)
++            if not finishing:
++                await asyncio.wait_for(live.resume_idle(), 2.0)
+         finally:
+             try:
+                 if turn is None and live.turn is not previous_turn:
+@@ -419,11 +493,16 @@ def wrap_session(base):
+
+         async def _dispatch(self, action):
+             if action in {Action.COMMIT, Action.INTERRUPT, Action.USER_SPEECH_START}:
+-                await self._listener.stop()
++                await self._listener.stop(allow_finish=action == Action.COMMIT)
+             await super()._dispatch(action)
+             if action == Action.USER_SPEECH_START:
+                 self._listener.start()
+
++        async def _cut_lingering_playback(self, reason):
++            if reason == 'new reply' and self._listener.draining():
++                return  # Actual worker opening waits; LLM/TTS and microphone do not.
++            return await super()._cut_lingering_playback(reason)
++
+         async def _on_live_playback_start(self):
+             if self._semantic_feedback_active:
+                 listener = self._listener
+diff --git a/engine/spec_open.py b/engine/spec_open.py
+index 3a91063..0048537 100644
+--- a/engine/spec_open.py
++++ b/engine/spec_open.py
+@@ -558,6 +558,9 @@ class SpecOpenAvatarLive:
+     # --------------------------------------------------- wrapped interface
+     async def begin_turn(self, play_q: asyncio.Queue):
+         """Promote the early turn, or open normally when the hit did not happen."""
++        listener = getattr(self.session, '_listener', None)
++        if listener is not None:
++            await listener.wait_tail()
+         async with self._lock:
+             early = self._early
+             if early is None:
+diff --git a/engine/tests/dit_lab/opening_wait_remote.py b/engine/tests/dit_lab/opening_wait_remote.py
+index e90aac6..78baf37 100644
+--- a/engine/tests/dit_lab/opening_wait_remote.py
++++ b/engine/tests/dit_lab/opening_wait_remote.py
+@@ -103,6 +103,7 @@ def main():
+                         'DH_LIVEACT_PRESERVE_CLAIMED_IDLE',
+                         'DH_LIVEACT_RECOVER_PROVEN_IDLE',
+                         'DH_AV_ALIGN_SPEECH_TICKS',
++                        'DH_FEEDBACK_DRAIN_ON_COMMIT',
+                         'DH_DRAFT_MIN_PAUSE_MS', 'DH_DRAFT_MIN_INTERVAL_MS',
+                         'DH_SPEC_OPEN_WINDOW_MS', 'DH_SPEC_OPEN_FULL_CHUNK',
+                         'LIPS_FIRST_LOOKAHEAD_SEC', 'DH_AV_START_LEAD_SEC'}

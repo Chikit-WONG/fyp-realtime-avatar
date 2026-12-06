@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "records": [
+    {
+      "name": "actual-HTTP-WebRTC-VAD",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/cpu_full_protocol.py"
+      ],
+      "exit": 0,
+      "expected_exit": 0,
+      "timed_out": false,
+      "seconds": 251.14646530151367,
+      "cleanup": {
+        "all_reaped": true,
+        "children": [
+          {
+            "role": "actual-HTTP-WebRTC-VAD",
+            "pid": 985629,
+            "exit": 0
+          }
+        ],
+        "remaining_owned_processes": [],
+        "epoch": 1794863973.902854
+      },
+      "stdout": "{\"passed\": true, \"error\": null, \"all_reaped\": true, \"state\": \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/state/cpu-full-webrtc-r3/full\"}\n",
+      "stderr": ""
+    }
+  ],
+  "GPU_started": false,
+  "avatar_models_loaded": false,
+  "CPU_VAD_model_loaded": true,
+  "new_qualification": false,
+  "epoch": 1794863973.9163964
+}

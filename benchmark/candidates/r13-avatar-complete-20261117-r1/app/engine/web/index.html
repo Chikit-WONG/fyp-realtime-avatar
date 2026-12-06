@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <title>数字人</title>
+  <link rel="stylesheet" href="/static/style.css?v=avatarvoice1">
+</head>
+<body>
+  <main class="stage">
+    <video id="avatar" autoplay playsinline></video>
+    <img id="poster" src="/assets/avatar.jpeg?v=8adb5532" alt="数字人">
+    <div class="shade"></div>
+    <details id="setup-panel" class="setup-panel" open>
+      <summary>形象与声音</summary>
+      <section id="image-panel" class="image-panel" aria-label="选择形象" hidden>
+        <label for="image-select">数字人形象</label>
+        <div class="image-row">
+          <img id="image-preview" class="image-preview" alt="所选形象预览" hidden>
+          <select id="image-select" aria-describedby="image-hint" disabled></select>
+          <button id="image-retry" type="button" hidden>重试</button>
+        </div>
+        <p id="image-hint" role="status" aria-live="polite">正在加载形象…</p>
+        <details class="upload-panel">
+          <summary>上传参考图</summary>
+          <label for="image-file">PNG 或 JPEG，最多 10 MB</label>
+          <input id="image-file" type="file" accept="image/png,image/jpeg">
+          <label for="image-name">形象名称（选填）</label>
+          <input id="image-name" type="text" maxlength="40" placeholder="例如：我的数字人">
+          <label for="image-key">访问密钥</label>
+          <input id="image-key" type="password" autocomplete="off" placeholder="使用现有访问密钥授权上传">
+          <button id="image-upload" type="button" disabled>上传并选用</button>
+          <p id="image-upload-hint" role="status" aria-live="polite">图片将加入此 demo 的形象列表。</p>
+        </details>
+      </section>
+      <section id="voice-panel" class="voice-panel" aria-label="选择声音" hidden>
+      <label for="voice-select">对话声音</label>
+      <div class="voice-row">
+        <select id="voice-select" aria-describedby="voice-hint" disabled></select>
+        <button id="voice-preview" type="button" aria-pressed="false" disabled>试听</button>
+        <button id="voice-retry" type="button" hidden>重试</button>
+      </div>
+      <p id="voice-hint" role="status" aria-live="polite">正在加载声音…</p>
+      <audio id="voice-audio" preload="none"></audio>
+      </section>
+    </details>
+    <section class="status-panel" aria-live="polite">
+      <span id="status" class="status" hidden></span>
+      <p id="subtitle" class="subtitle">允许麦克风权限后，直接和数字人说话</p>
+    </section>
+    <nav class="controls">
+      <button id="start" class="primary" aria-pressed="false">开始对话</button>
+      <button id="end" class="secondary danger" disabled>结束</button>
+    </nav>
+  </main>
+  <script type="module" src="/static/app.js?v=avatarvoice1"></script>
+</body>
+</html>

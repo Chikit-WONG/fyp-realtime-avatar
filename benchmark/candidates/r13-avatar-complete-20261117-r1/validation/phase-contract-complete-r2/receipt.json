@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "retained": [
+    {
+      "label": "parent-phase-reproduction",
+      "remote": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/state/phase-contract-linux-r2/parent-phase-reproduction",
+      "receipt": {
+        "name": "parent-phase-reproduction",
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "-c",
+          "import sys,importlib.util,unittest;from pathlib import Path;sys.path.insert(0,'/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload');spec=importlib.util.spec_from_file_location('gpu_admission','/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/phase-repair-r1/before/gpu_admission.py');gate=importlib.util.module_from_spec(spec);spec.loader.exec_module(gate);sys.modules['gpu_admission']=gate;import test_full_controller as t;unittest.main(module=t,argv=['phase-reproduction','ActualMain.test_actual_main_positive'],verbosity=2)"
+        ],
+        "exit": 1,
+        "expected_exit": 1,
+        "timed_out": false,
+        "seconds": 1.6041169166564941,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "parent-phase-reproduction",
+              "pid": 693911,
+              "exit": 1
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794862995.5214918
+        },
+        "stdout": "",
+        "stderr": "test_actual_main_positive (test_full_controller.ActualMain.test_actual_main_positive) ... FAIL\n\n======================================================================\nFAIL: test_actual_main_positive (test_full_controller.ActualMain.test_actual_main_positive)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_full_controller.py\", line 148, in test_actual_main_positive\n    f.main();self.assertEqual(self.identities,[BIND['job']]);self.assertEqual(len(self.cleanups),1)\n    ~~~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py\", line 340, in main\n    FullRun(binding, runtime_base).run()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py\", line 319, in run\n    self.admit(); self.tts_admission(); self.backends(); self.avatar(); self.record()\n                                                         ~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py\", line 266, in avatar\n    gpu_admission.require_idle(device['uuid'], self.root, 'renderer-before-preflight')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/phase-repair-r1/before/gpu_admission.py\", line 35, in require_idle\n    assert UUID.fullmatch(uid) and phase in PHASES\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nFAILED (failures=1)\n"
+      }
+    },
+    {
+      "label": "actual-full-main-with-real-helper",
+      "remote": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/state/phase-contract-linux-r2/actual-full-main-with-real-helper",
+      "receipt": {
+        "name": "actual-full-main-with-real-helper",
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_full_controller.py"
+        ],
+        "exit": 0,
+        "expected_exit": 0,
+        "timed_out": false,
+        "seconds": 1.6590638160705566,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "actual-full-main-with-real-helper",
+              "pid": 694794,
+              "exit": 0
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794862997.187688
+        },
+        "stdout": "",
+        "stderr": "test_actual_main_positive (__main__.ActualMain.test_actual_main_positive) ... ok\ntest_busy_first_renderer_before_model (__main__.ActualMain.test_busy_first_renderer_before_model) ... ok\ntest_busy_first_renderer_before_preflight (__main__.ActualMain.test_busy_first_renderer_before_preflight) ... ok\ntest_busy_second_renderer_before_model (__main__.ActualMain.test_busy_second_renderer_before_model) ... ok\ntest_busy_second_renderer_before_preflight (__main__.ActualMain.test_busy_second_renderer_before_preflight) ... ok\ntest_capture_failure_still_cleans_all_children (__main__.ActualMain.test_capture_failure_still_cleans_all_children) ... ok\ntest_container_nss_failure_before_gpu (__main__.ActualMain.test_container_nss_failure_before_gpu) ... ok\ntest_missing_execution_freeze_before_gpu (__main__.ActualMain.test_missing_execution_freeze_before_gpu) ... ok\ntest_no_re_registration_on_missing_persisted_voice (__main__.ActualMain.test_no_re_registration_on_missing_persisted_voice) ... ok\ntest_nss_missing_socket_lookup_before_gpu (__main__.ActualMain.test_nss_missing_socket_lookup_before_gpu) ... ok\ntest_nss_missing_user_before_gpu (__main__.ActualMain.test_nss_missing_user_before_gpu) ... ok\ntest_nss_numeric_name_before_gpu (__main__.ActualMain.test_nss_numeric_name_before_gpu) ... ok\ntest_nss_wrong_gid_before_gpu (__main__.ActualMain.test_nss_wrong_gid_before_gpu) ... ok\ntest_nss_wrong_uid_before_gpu (__main__.ActualMain.test_nss_wrong_uid_before_gpu) ... ok\ntest_renderer_query_unavailable_before_model (__main__.ActualMain.test_renderer_query_unavailable_before_model) ... ok\ntest_renderer_query_unavailable_before_preflight (__main__.ActualMain.test_renderer_query_unavailable_before_preflight) ... ok\ntest_pending_exact_single_node_range (__main__.Contracts.test_pending_exact_single_node_range) ... ok\ntest_qualification_scope_and_booleans (__main__.Contracts.test_qualification_scope_and_booleans) ... ok\ntest_reject_foreign_or_changed_resource (__main__.Contracts.test_reject_foreign_or_changed_resource) ... ok\ntest_reviewed_parameters (__main__.Contracts.test_reviewed_parameters) ... ok\ntest_running_named_owner (__main__.Contracts.test_running_named_owner) ... ok\ntest_three_gpu_batch (__main__.Contracts.test_three_gpu_batch) ... ok\ntest_uid_gid_fields_are_strict (__main__.Contracts.test_uid_gid_fields_are_strict) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 0.393s\n\nOK\n"
+      }
+    },
+    {
+      "label": "helper-import-failure",
+      "remote": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/state/phase-contract-linux-r2/actual-gpu-helper-contract",
+      "receipt": {
+        "name": "actual-gpu-helper-contract",
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py"
+        ],
+        "exit": 1,
+        "expected_exit": 0,
+        "timed_out": false,
+        "seconds": 1.28129243850708,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "actual-gpu-helper-contract",
+              "pid": 695645,
+              "exit": 1
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794862998.4821002
+        },
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 8, in <module>\n    import gpu_admission as gate\nModuleNotFoundError: No module named 'gpu_admission'\n"
+      }
+    },
+    {
+      "label": "helper-legacy-scope-failure",
+      "remote": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/state/phase-contract-helper-r1",
+      "receipt": {
+        "name": "actual-gpu-helper-contract",
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "-c",
+          "import sys,runpy;sys.path.insert(0,'/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload');sys.argv=['/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py'];runpy.run_path(sys.argv[0],run_name='__main__')"
+        ],
+        "exit": 1,
+        "expected_exit": 0,
+        "timed_out": false,
+        "seconds": 1.3212475776672363,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "actual-gpu-helper-contract",
+              "pid": 730191,
+              "exit": 1
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794863084.3981571
+        },
+        "stdout": "",
+        "stderr": "E..EE..........\n======================================================================\nERROR: test_both_production_gates_use_helper (__main__.AdmissionEvidence.test_both_production_gates_use_helper)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 72, in test_both_production_gates_use_helper\n    ctrl=ast.parse((P/\"window_controller.py\").read_text())\n                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/window_controller.py'\n\n======================================================================\nERROR: test_failed_node_is_excluded (__main__.AdmissionEvidence.test_failed_node_is_excluded)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 85, in test_failed_node_is_excluded\n    from launch_contract import validate\nModuleNotFoundError: No module named 'launch_contract'\n\n======================================================================\nERROR: test_full_and_legacy_controller_phase_contracts (__main__.AdmissionEvidence.test_full_and_legacy_controller_phase_contracts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 79, in test_full_and_legacy_controller_phase_contracts\n    tree=ast.parse((P/name).read_bytes())\n                   ~~~~~~~~~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/window_controller.py'\n\n----------------------------------------------------------------------\nRan 15 tests in 0.030s\n\nFAILED (errors=3)\n"
+      }
+    },
+    {
+      "label": "actual-helper-contract-fixed-scope",
+      "remote": "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/state/phase-contract-helper-r2",
+      "receipt": {
+        "name": "actual-gpu-helper-contract",
+        "command": [
+          "python3",
+          "-I",
+          "-B",
+          "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py"
+        ],
+        "exit": 0,
+        "timed_out": false,
+        "seconds": 1.4628777503967285,
+        "cleanup": {
+          "all_reaped": true,
+          "children": [
+            {
+              "role": "actual-gpu-helper-contract",
+              "pid": 860797,
+              "exit": 0
+            }
+          ],
+          "remaining_owned_processes": [],
+          "epoch": 1794863413.5085506
+        },
+        "stdout": "",
+        "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.032s\n\nOK\n"
+      }
+    }
+  ],
+  "original_failure_reproduced": true,
+  "actual_controller_main_tests": 23,
+  "actual_helper_tests": 15,
+  "completed_red_and_controller_not_rerun": true,
+  "prior_helper_failures_retained": true,
+  "test_only_scope_repaired": true,
+  "production_changed_this_step": false,
+  "actual_controller_and_gpu_helper": true,
+  "scheduler_process_health_and_nvidia_smi_are_CPU_fixtures": true,
+  "actual_GPU": false,
+  "actual_models": false,
+  "actual_ledger_writes": 0,
+  "production_query_predicate_not_relaxed": true,
+  "all_four_renderer_busy_positions_reject_before_model": true,
+  "queue": {
+    "command": [
+      "squeue",
+      "-h",
+      "-u",
+      "ckwong627",
+      "-n",
+      "fyp-r13-avatar-s1r5-r2",
+      "-o",
+      "%i|%T|%R"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "epoch": 1794863413.602644
+}

@@ -1,0 +1,28 @@
+{
+  "name": "actual-gpu-helper-contract",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "-c",
+    "import sys,runpy;sys.path.insert(0,'/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload');sys.argv=['/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py'];runpy.run_path(sys.argv[0],run_name='__main__')"
+  ],
+  "exit": 1,
+  "expected_exit": 0,
+  "timed_out": false,
+  "seconds": 1.3212475776672363,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "actual-gpu-helper-contract",
+        "pid": 730191,
+        "exit": 1
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794863084.3981571
+  },
+  "stdout": "",
+  "stderr": "E..EE..........\n======================================================================\nERROR: test_both_production_gates_use_helper (__main__.AdmissionEvidence.test_both_production_gates_use_helper)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 72, in test_both_production_gates_use_helper\n    ctrl=ast.parse((P/\"window_controller.py\").read_text())\n                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py\", line 546, in read_text\n    return PathBase.read_text(self, encoding, errors, newline)\n           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_abc.py\", line 632, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/window_controller.py'\n\n======================================================================\nERROR: test_failed_node_is_excluded (__main__.AdmissionEvidence.test_failed_node_is_excluded)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 85, in test_failed_node_is_excluded\n    from launch_contract import validate\nModuleNotFoundError: No module named 'launch_contract'\n\n======================================================================\nERROR: test_full_and_legacy_controller_phase_contracts (__main__.AdmissionEvidence.test_full_and_legacy_controller_phase_contracts)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 79, in test_full_and_legacy_controller_phase_contracts\n    tree=ast.parse((P/name).read_bytes())\n                   ~~~~~~~~~~~~~~~~~~~^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/window_controller.py'\n\n----------------------------------------------------------------------\nRan 15 tests in 0.030s\n\nFAILED (errors=3)\n"
+}

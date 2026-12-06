@@ -1,0 +1,46 @@
+E..EE..........
+======================================================================
+ERROR: test_both_production_gates_use_helper (__main__.AdmissionEvidence.test_both_production_gates_use_helper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py", line 72, in test_both_production_gates_use_helper
+    ctrl=ast.parse((P/"window_controller.py").read_text())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/window_controller.py'
+
+======================================================================
+ERROR: test_failed_node_is_excluded (__main__.AdmissionEvidence.test_failed_node_is_excluded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py", line 85, in test_failed_node_is_excluded
+    from launch_contract import validate
+ModuleNotFoundError: No module named 'launch_contract'
+
+======================================================================
+ERROR: test_full_and_legacy_controller_phase_contracts (__main__.AdmissionEvidence.test_full_and_legacy_controller_phase_contracts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py", line 79, in test_full_and_legacy_controller_phase_contracts
+    tree=ast.parse((P/name).read_bytes())
+                   ~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/data/user/ckwong627/miniconda3/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/window_controller.py'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.030s
+
+FAILED (errors=3)

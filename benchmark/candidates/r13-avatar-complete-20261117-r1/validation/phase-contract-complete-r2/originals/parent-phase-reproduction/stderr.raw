@@ -1,0 +1,27 @@
+test_actual_main_positive (test_full_controller.ActualMain.test_actual_main_positive) ... FAIL
+
+======================================================================
+FAIL: test_actual_main_positive (test_full_controller.ActualMain.test_actual_main_positive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_full_controller.py", line 148, in test_actual_main_positive
+    f.main();self.assertEqual(self.identities,[BIND['job']]);self.assertEqual(len(self.cleanups),1)
+    ~~~~~~^^
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py", line 340, in main
+    FullRun(binding, runtime_base).run()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py", line 319, in run
+    self.admit(); self.tts_admission(); self.backends(); self.avatar(); self.record()
+                                                         ~~~~~~~~~~~^^
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/full_controller.py", line 266, in avatar
+    gpu_admission.require_idle(device['uuid'], self.root, 'renderer-before-preflight')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/phase-repair-r1/before/gpu_admission.py", line 35, in require_idle
+    assert UUID.fullmatch(uid) and phase in PHASES
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+FAILED (failures=1)

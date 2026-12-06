@@ -1,0 +1,159 @@
+{
+  "passed": true,
+  "pure_gate_cases": 16,
+  "actual_Edge_RTC_and_recorder": true,
+  "model_signaling_and_worker_are_fixtures": true,
+  "no_GPU_or_models": true,
+  "timing": {
+    "record": {
+      "type": "recording_started",
+      "t_ms": 856.6000000014901,
+      "mime": "video/webm;codecs=vp8,opus",
+      "before_service_ready": true
+    },
+    "hello": {
+      "type": "hello",
+      "t_ms": 1590.1999999955297,
+      "session_id": "explicit-cpu-peer"
+    }
+  },
+  "onset": {
+    "type": "interruption_input_onset_observed",
+    "t_ms": 7545.89999999851,
+    "id": "p13",
+    "gate": {
+      "eligible": true,
+      "audible": true,
+      "stamped_frame_fresh": true,
+      "action_main_phase_presented": true,
+      "frame": {
+        "t_ms": 7514.5,
+        "expected_display_t_ms": 7531.1,
+        "presentation_t_ms": 7512.1,
+        "mediaTime": 5.697,
+        "rtpTimestamp": 2058731883,
+        "presentedFrames": 70,
+        "source_run_code": 42,
+        "source_index": 134,
+        "width": 352,
+        "height": 608,
+        "mapped_at_callback": false
+      },
+      "level": {
+        "t_ms": 7542.19999999553,
+        "rms": 0.042938479970870115,
+        "peak": 0.060516357421875,
+        "audio_context_s": 6.770666666666667
+      },
+      "plan": {
+        "run_code": 42,
+        "run_id": "explicit-cpu-run",
+        "state": {
+          "phase": 0,
+          "terminal": false,
+          "command_id": "7",
+          "first_index": 129,
+          "end_index": 1129
+        },
+        "observed_t_ms": 7336.39999999851
+      },
+      "observed_t_ms": 7545.89999999851,
+      "visual_action_acceptance": false
+    },
+    "scheduled_start_t_ms": 7537.60000000149,
+    "clock_error_ms": 8.299999997019768
+  },
+  "media": {
+    "frames": 130,
+    "levels": 554,
+    "injections": [
+      "p02",
+      "p13"
+    ],
+    "peerErrors": [],
+    "maxPeerReceivedInput": 0.838531494140625,
+    "peerStates": [
+      "closed"
+    ]
+  },
+  "files": {
+    "20261116211207927.json": {
+      "bytes": 96774,
+      "sha256": "24f4a7daa4211e6bc9caca304a9b71ba466f56fb3bd851cf4be3d56027ca642e"
+    },
+    "20261116211207927.webm": {
+      "bytes": 853023,
+      "sha256": "734ab521b9f43c917fda4dddbc57a6192fe5867dfa82788d31282210687ad104"
+    }
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "url": "/"
+    },
+    {
+      "method": "GET",
+      "url": "/duplex-audio.js"
+    },
+    {
+      "method": "GET",
+      "url": "/acceptance-input-r8.js"
+    },
+    {
+      "method": "GET",
+      "url": "/capture_contract.js"
+    },
+    {
+      "method": "GET",
+      "url": "/full-capture.js"
+    },
+    {
+      "method": "GET",
+      "url": "/favicon.ico"
+    },
+    {
+      "method": "GET",
+      "url": "/fixtures.json"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p01.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p02.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p03.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p10.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p11.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p12.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/fixture/p13.wav"
+    },
+    {
+      "method": "GET",
+      "url": "/favicon.ico"
+    },
+    {
+      "method": "POST",
+      "url": "/save/20261116211207927.json"
+    },
+    {
+      "method": "POST",
+      "url": "/save/20261116211207927.webm"
+    }
+  ]
+}

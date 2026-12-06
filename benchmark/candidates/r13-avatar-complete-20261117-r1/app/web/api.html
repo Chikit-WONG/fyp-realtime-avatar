@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<title>RoadmapDemo · 对外 API</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262a33; --fg:#e6e6e6; --dim:#8a919e; --acc:#4f8cff; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header a { color:var(--acc); text-decoration:none; font-size:12px; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px 20px 48px; }
+  h2 { font-size:13px; color:var(--dim); margin:28px 0 8px; text-transform:uppercase; letter-spacing:.08em; }
+  h3 { font-size:14px; margin:18px 0 6px; }
+  code, pre { background:#0b0d11; border:1px solid var(--line); border-radius:6px; }
+  code { padding:1px 6px; }
+  pre { padding:10px 12px; overflow:auto; white-space:pre; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { color:var(--dim); font-weight:500; }
+  .dim { color:var(--dim); }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:4px; background:#232833; color:var(--dim); margin-right:6px; }
+  .tag.get { color:#3ddc84; } .tag.post { color:#7aa7ff; } .tag.del { color:#ff8080; } .tag.ws { color:#ffcc4d; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RoadmapDemo · 对外 API</h1>
+  <span class="dim">HTTP + WebSocket，默认 <code>http://&lt;host&gt;:8000</code></span>
+  <span style="flex:1"></span>
+  <a href="/">← 返回对话页</a>
+  <a href="/docs">Swagger（HTTP 自动文档）</a>
+</header>
+<main>
+
+<h2>1. 会话 WebSocket <span class="tag ws">WS</span> <code>/ws</code></h2>
+<p>一条连接就是一场对话：上行 16 kHz 单声道 PCM（int16，每帧 80 ms = 1280 样本），下行 JSON 事件 + TTS PCM + 数字人视频帧。连上后服务端先发 <code>hello</code>。</p>
+
+<h3>上行：二进制帧</h3>
+<table>
+<tr><th>内容</th><th>说明</th></tr>
+<tr><td>int16 PCM，16 kHz，mono，1280 样本/帧</td><td>持续发送麦克风音频。VAD / EOT / ASR / 打断全部在服务端判断，客户端不必做端点检测。</td></tr>
+</table>
+
+<h3>上行：控制 JSON</h3>
+<table>
+<tr><th>type</th><th>字段</th><th>作用</th></tr>
+<tr><td><code>text</code></td><td><code>text</code></td><td>用文字代替一次语音提问，走同一条 LLM → TTS → 数字人链路。</td></tr>
+<tr><td><code>set_voice</code></td><td><code>spk_id</code></td><td>切换音色（见 <code>/voices</code>），下一句回复生效。</td></tr>
+<tr><td><code>set_persona</code></td><td><code>text</code>, <code>persist</code>(默认 true)</td><td>改人设 system prompt。控制标记规则固定拼在后面；会清空对话历史。回 <code>persona</code> 事件。</td></tr>
+<tr><td><code>reset</code></td><td>—</td><td>清空历史、状态机复位。</td></tr>
+<tr><td><code>avatar_stop</code></td><td>—</td><td>手动打断数字人（等价于用户插话）。</td></tr>
+<tr><td><code>playback_done</code></td><td>—</td><td>客户端播完本回合全部 PCM 后回报，服务端据此回到倾听态。</td></tr>
+<tr><td><code>avatar_test</code></td><td><code>text</code></td><td>调试：直接 TTS → 数字人，不经过 LLM。</td></tr>
+</table>
+
+<h3>下行：JSON 事件</h3>
+<table>
+<tr><th>type</th><th>关键字段</th><th>含义</th></tr>
+<tr><td><code>hello</code></td><td><code>sid, in_sample_rate, frame_samples, tts_sample_rate, components, speaker_lock</code></td><td>连接就绪与采样率约定。开启第一说话人锁定时 <code>speaker_lock=true</code>。</td></tr>
+<tr><td><code>speaker_lock</code></td><td><code>state</code> (locked / ignore / reset), <code>sim</code></td><td>已锁定第一说话人 / 忽略其他人声 / 会话重置后重新登记。</td></tr>
+<tr><td><code>state</code></td><td><code>state</code> (listening / armed / speaking), <code>reason</code></td><td>OpenTurn 状态机变化。</td></tr>
+<tr><td><code>vad</code></td><td><code>p, speech_ms, silence_ms</code></td><td>每帧 VAD 概率与连续语音/静音时长。</td></tr>
+<tr><td><code>asr_partial</code> / <code>asr_final</code></td><td><code>text</code>, <code>preview</code></td><td>流式识别中间结果 / 本回合最终文本。</td></tr>
+<tr><td><code>action</code></td><td><code>name</code></td><td>状态机动作流：commit / speculative / interrupt / user_speech_start …</td></tr>
+<tr><td><code>llm_delta</code> / <code>llm_done</code></td><td><code>text</code></td><td>LLM 增量与完整回复（已剥掉控制标记）。</td></tr>
+<tr><td><code>log</code></td><td><code>msg</code></td><td>过程日志，含 <code>ctrl emo=… act=…</code>（LLM 输出的情绪/动作预测）。</td></tr>
+<tr><td><code>pcm</code></td><td><code>sr, data</code>(base64 int16), <code>splice</code>, <code>seq</code></td><td>TTS 音频，24 kHz。收到即按顺序排队播放。</td></tr>
+<tr><td><code>bot_speaking</code> / <code>bot_done</code></td><td><code>audio_sec</code></td><td>回合开始发声 / 本回合音频已全部下发。</td></tr>
+<tr><td><code>interrupt</code> / <code>cut_audio</code></td><td><code>splice, idle_from_ms, keep_ms, turn_seq, hard</code></td><td>用户插话：立刻停声。<code>pts &lt; idle_from_ms</code> 的视频帧是在途口型，之后是倾听帧。</td></tr>
+<tr><td><code>metrics</code></td><td><code>commit_to_llm_first_ms, commit_to_first_audio_ms, first_chunk_ms, ttff_ms …</code></td><td>本回合延迟指标。</td></tr>
+<tr><td><code>voice</code> / <code>persona</code></td><td><code>spk_id</code> / <code>text</code></td><td>设置已应用。</td></tr>
+<tr><td><code>avatar_stream_ready</code></td><td><code>run_id, transport, persistent</code></td><td>数字人视频流可用；<code>transport=push</code> 时帧通过本连接二进制下发。</td></tr>
+<tr><td><code>avatar_status</code></td><td><code>state</code> (warm / streaming_audio / idle / waiting …), <code>pts_offset_ms, turn_seq, video_sec</code></td><td>数字人阶段变化。</td></tr>
+<tr><td><code>avatar_chunk</code></td><td><code>index, frames, video_sec</code></td><td>LiveAct 又解码出一块（16 帧 = 0.8 s）。</td></tr>
+<tr><td><code>avatar_audio_start</code></td><td><code>pts_offset_ms, lead_ms, sr, turn_seq</code></td><td>口型已生成到开口位置：从此刻起播放本回合 PCM，视频帧按 <code>pts - pts_offset_ms</code> 与音频时钟对齐。</td></tr>
+<tr><td><code>avatar_stopped</code> / <code>avatar_done</code> / <code>avatar_error</code></td><td><code>reason / state / message</code></td><td>数字人被打断 / 结束 / 出错。</td></tr>
+</table>
+
+<h3>下行：二进制视频帧（push 传输）</h3>
+<pre>magic "AVF1" | uint32 index | uint32 pts_ms | uint16 width | uint16 height | uint32 jpeg_len | JPEG…   （大端）</pre>
+<p>20 fps，256×416。<code>pts_ms</code> 是该帧在数字人时间线上的位置；倾听态按 20 fps 顺播即可，说话态用 <code>avatar_audio_start.pts_offset_ms</code> 对齐到音频时钟。每条 run 的前 8 帧（index &lt; 8）是预热图，建议丢弃。</p>
+
+<h2>2. 音色 <span class="dim">（音色设置）</span></h2>
+<table>
+<tr><th>接口</th><th>说明</th></tr>
+<tr><td><span class="tag get">GET</span><code>/voices</code></td><td>音色列表：<code>{speakers:[{id,name,builtin}], default}</code></td></tr>
+<tr><td><span class="tag post">POST</span><code>/voices</code></td><td>multipart：<code>file</code>(3–6 s 参考音频)、<code>name</code>、<code>prompt_text</code>(可空，自动转写)。one-shot 克隆，返回 <code>{id,name,prompt_text,speech_sec}</code>。</td></tr>
+<tr><td><span class="tag post">POST</span><code>/voices/preview</code></td><td>JSON <code>{spk_id, text?}</code> → WAV 试听。</td></tr>
+<tr><td><span class="tag del">DELETE</span><code>/voices/{spk_id}</code></td><td>删除克隆音色。</td></tr>
+</table>
+<p class="dim">情绪由 LLM 每句预测（happy / sad / angry / surprise / gentle / excited / calm），服务端转成 CosyVoice instruct 送 TTS，不需要客户端干预。</p>
+
+<h2>3. 人设 <span class="dim">（对话设置）</span></h2>
+<table>
+<tr><th>接口</th><th>说明</th></tr>
+<tr><td><span class="tag get">GET</span><code>/api/persona</code></td><td><code>{persona, default, control_rules, max_chars}</code></td></tr>
+<tr><td><span class="tag post">POST</span><code>/api/persona</code></td><td>JSON <code>{persona}</code>。写入 <code>persona.json</code>，新会话生效；已连接会话请发 WS <code>set_persona</code>。</td></tr>
+</table>
+
+<h2>4. 形象 <span class="dim">（形象设置）</span></h2>
+<table>
+<tr><th>接口</th><th>说明</th></tr>
+<tr><td><span class="tag get">GET</span><code>/api/avatar-image</code></td><td><code>{avatar_id, mask_revision, preview_url, overlay_url}</code></td></tr>
+<tr><td><span class="tag post">POST</span><code>/api/avatar-image</code></td><td>multipart <code>image</code>(半身正面照, ≤20 MB)。抠像 → 切换 → 重开数字人流，同步返回；期间画面会空几秒。写入 <code>avatar_settings.json</code>，重启保留。</td></tr>
+<tr><td><span class="tag get">GET</span><code>/api/avatar-image/{avatar_id}/original.png|overlay.jpg|mask.png</code></td><td>形象预览资源。</td></tr>
+</table>
+
+<h2>5. 其它</h2>
+<table>
+<tr><th>接口</th><th>说明</th></tr>
+<tr><td><span class="tag get">GET</span><code>/healthz</code></td><td>存活检查。</td></tr>
+<tr><td><span class="tag get">GET</span><code>/docs</code></td><td>FastAPI 自动生成的 HTTP 文档。</td></tr>
+</table>
+
+<h2>6. 最小客户端示意（浏览器）</h2>
+<pre>const ws = new WebSocket(`ws://${location.host}/ws`); ws.binaryType = 'arraybuffer';
+ws.onmessage = (e) => {
+  if (e.data instanceof ArrayBuffer) { /* AVF1 视频帧 → 解 JPEG 画到 canvas */ return; }
+  const m = JSON.parse(e.data);
+  if (m.type === 'pcm') queuePcm(m.data, m.sr);            // base64 int16 → WebAudio
+  if (m.type === 'interrupt' || m.type === 'cut_audio') stopAudioNow();
+  if (m.type === 'avatar_audio_start') alignVideoTo(m.pts_offset_ms, m.lead_ms);
+};
+// 麦克风：AudioWorklet 重采样到 16 kHz，每 1280 样本 ws.send(int16Buffer)
+ws.send(JSON.stringify({ type: 'text', text: '你好' }));      // 或直接文字提问</pre>
+</main>
+</body>
+</html>

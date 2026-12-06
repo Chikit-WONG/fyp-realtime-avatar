@@ -1,0 +1,4 @@
+WARNING 11-17 05:14:28 [interface.py:368] Failed to import from vllm._C: ModuleNotFoundError("No module named 'vllm._C'")
+INFO 11-17 05:14:31 [patch.py:253] NVFP4 W4A4 weight_scale NaN-clamp: skipped — upstream serves ModelOpt linears through the generic ModelOptLinearMethod and rejects any NaN weight_scale (unloaded-scale sentinel), so a load-time error replaces the `!!!!` decode-time collapse.
+INFO 11-17 05:14:31 [patch.py:565] inductor factorable-divisibility patch: installed.
+{"passed": true, "cuda_initialized": false, "models_loaded": false}

@@ -1,0 +1,88 @@
+{
+  "passed": true,
+  "reason": "Controller phase names are not in the actual GPU admission allowlist; assertion precedes renderer query and launch.",
+  "actual_controller_phases": [
+    "renderer-before-preflight",
+    "renderer-before-model"
+  ],
+  "helper_allowed_phases": [
+    "bootstrap",
+    "renderer"
+  ],
+  "CPU_fixture_gap": "test_full_controller replaced require_idle entirely; valid caller/helper composition was not exercised.",
+  "actual_services_ready": [
+    "llm",
+    "voxcpm-omni",
+    "voxcpm-tts"
+  ],
+  "llm_warmup_exit": 0,
+  "renderers_started": 0,
+  "browser_started": false,
+  "recordings": 0,
+  "registration_requests": 0,
+  "audition_preview_requests": 0,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "scheduler-access-check",
+        "pid": 2868176,
+        "exit": 0
+      },
+      {
+        "role": "gpu-identity-1",
+        "pid": 2869262,
+        "exit": 0
+      },
+      {
+        "role": "gpu-identity-2",
+        "pid": 2873164,
+        "exit": 0
+      },
+      {
+        "role": "gpu-identity-3",
+        "pid": 2874245,
+        "exit": 0
+      },
+      {
+        "role": "gpu-identity-4",
+        "pid": 2874601,
+        "exit": 0
+      },
+      {
+        "role": "tts-link-check",
+        "pid": 2874796,
+        "exit": 0
+      },
+      {
+        "role": "turn",
+        "pid": 2904463,
+        "exit": -15
+      },
+      {
+        "role": "llm",
+        "pid": 2904465,
+        "exit": 0
+      },
+      {
+        "role": "llm-warmup",
+        "pid": 3039552,
+        "exit": 0
+      },
+      {
+        "role": "voxcpm-omni",
+        "pid": 3040058,
+        "exit": 0
+      },
+      {
+        "role": "voxcpm-tts",
+        "pid": 3127453,
+        "exit": -15
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794862249.0314856
+  },
+  "raw_trace_sha256": "68f7b415874c7d5a881b71420aff6af1d003c071514d6dfdc0944a6849960115",
+  "previous_oom_warnings_were_not_this_terminal_exception": true
+}

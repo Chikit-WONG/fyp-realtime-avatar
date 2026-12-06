@@ -1,0 +1,27 @@
+{
+  "name": "actual-gpu-helper-contract",
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py"
+  ],
+  "exit": 1,
+  "expected_exit": 0,
+  "timed_out": false,
+  "seconds": 1.28129243850708,
+  "cleanup": {
+    "all_reaped": true,
+    "children": [
+      {
+        "role": "actual-gpu-helper-contract",
+        "pid": 695645,
+        "exit": 1
+      }
+    ],
+    "remaining_owned_processes": [],
+    "epoch": 1794862998.4821002
+  },
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/data/user/ckwong627/workdir/fyp-r13-avatar-complete-20261117-r1/payload/test_gpu_admission.py\", line 8, in <module>\n    import gpu_admission as gate\nModuleNotFoundError: No module named 'gpu_admission'\n"
+}
