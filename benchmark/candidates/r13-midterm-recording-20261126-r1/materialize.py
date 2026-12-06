@@ -2,13 +2,17 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from tempfile import TemporaryDirectory
 
 
 def relative_path(value):
     path = PurePosixPath(value)
-    if path.is_absolute() or ".." in path.parts or "\\" in value:
+    # A source name must have the same relative meaning on Windows and POSIX.
+    invalid_chars = '<>:"\\|?*'
+    if (not path.parts or path.is_absolute() or path.as_posix() != value
+            or any(ch in invalid_chars or ord(ch) < 32 for ch in value)
+            or any(part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved() for part in path.parts)):
         raise ValueError(f"Invalid snapshot path: {value}")
     return path
 
